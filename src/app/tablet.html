@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<title>RBMagic · tablette</title>
+<!-- RBMagic tablette : interface tactile servie par RBTools (PC) sur le réseau local, pour modifier les labels pendant le câblage
+     et, si le PC l'autorise, commuter la grille, rappeler les presets et piloter les multiviews. -->
+<style>
+:root{
+  --bg:#131218;--bg2:#19181f;--panel:#211f29;--panel-hd:#2a2834;--ink:#e6e3ef;--muted:#938fa3;--line:#0c0b10;--line2:#34313f;
+  --field:#111016;--field-line:#3a3648;--btn-a:#46425a;--btn-b:#34313f;--btn-ink:#e6e3ef;--btn-hi:rgba(255,255,255,.12);
+  --accent:#8b7cf6;--accent-ink:#ffffff;--accent-glow:rgba(139,124,246,.45);
+  --warn:#ffb54d;--warnbg:#3a2a10;--err:#ff7b7b;--errbg:#3a1515;--ok:#6fdc96;--okbg:#14301f;--bar:#0f0e14;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button{font:inherit;color:var(--btn-ink);background:linear-gradient(var(--btn-a),var(--btn-b));border:1px solid #111;border-radius:10px;
+  box-shadow:inset 0 1px 0 var(--btn-hi),0 2px 3px rgba(0,0,0,.45);min-height:52px;padding:0 16px;touch-action:manipulation;user-select:none}
+button:active{filter:brightness(1.25);transform:translateY(1px)}
+button:disabled{opacity:.4}
+button.primary{background:linear-gradient(#a597ff,#e08200);color:var(--accent-ink);font-weight:700;border-color:#7a4600}
+button.danger{background:linear-gradient(#d9443f,#a32622);color:#fff;font-weight:700}
+input{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--field-line);border-radius:10px;min-height:52px;padding:0 14px;width:100%}
+input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.mono{font-family:ui-monospace,Consolas,"Roboto Mono",monospace}
+.hint{color:var(--muted);font-size:14px}
+
+/* ---------- Barre du haut ---------- */
+#top{display:flex;align-items:center;gap:10px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bar);border-bottom:1px solid #000}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.brand img{width:30px;height:30px}
+.brand b{font-size:18px;letter-spacing:.5px}
+#ttl{color:var(--muted);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conn{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);white-space:nowrap}
+.conn i{width:11px;height:11px;border-radius:50%;background:#555;box-shadow:0 0 0 2px #000}
+.conn.on i{background:#30d158;box-shadow:0 0 8px #30d158}
+.conn.err i{background:#ff453a;box-shadow:0 0 8px #ff453a}
+.ib{min-width:52px;padding:0;font-size:24px;line-height:1}
+#banner{padding:10px 14px;font-size:15px;background:var(--warnbg);color:var(--warn);border-bottom:1px solid #000}
+#banner.err{background:var(--errbg);color:var(--err)}
+
+/* ---------- Liste des ports ---------- */
+#list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 8px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;align-content:start}
+.prow{display:flex;align-items:center;gap:12px;text-align:left;min-height:68px;padding:8px 12px;border-radius:12px;background:var(--panel);
+  background-image:none;box-shadow:0 1px 0 rgba(255,255,255,.04),0 2px 4px rgba(0,0,0,.5);border:1px solid #0b0b0b;width:100%}
+.prow.cur{outline:3px solid var(--accent);outline-offset:-1px}
+.prow.pend .nm b,.prow.pend .nm .l{color:var(--accent)}
+.prow.done .st{color:var(--ok)}
+.tag{flex:none;min-width:74px;text-align:center;font:700 16px ui-monospace,Consolas,monospace;background:#0e0e0e;color:var(--accent);border:1px solid #3a2a10;border-radius:8px;padding:8px 6px}
+.nm{display:flex;flex-direction:column;min-width:0;flex:1}
+.nm b{font:700 18px ui-monospace,Consolas,monospace;letter-spacing:1px}
+.nm .l{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm .sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{flex:none;width:22px;text-align:center;color:var(--accent);font-size:18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 20px;font-size:17px;line-height:1.5}
+
+/* ---------- Dock du bas (utilisable au pouce) ---------- */
+#dock{background:var(--bar);border-top:1px solid #000;padding:8px 8px calc(8px + var(--safe-b))}
+.tools{display:flex;gap:8px;margin-bottom:8px}
+.tools input{flex:1;min-width:0}
+.tb{white-space:nowrap}
+.tog.on{background:linear-gradient(#a597ff,#e08200);color:var(--accent-ink);font-weight:700}
+#numBtn b{color:var(--accent);font-family:ui-monospace,Consolas,monospace}
+#numBtn.on b{color:var(--accent-ink)}
+#tabs{display:flex;gap:6px}
+#tabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:4px 6px;line-height:1.15}
+#tabs button small{font-size:12px;color:var(--muted);letter-spacing:.5px}
+#tabs button span{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#tabs button.on{background:#101010;box-shadow:inset 0 0 0 2px var(--accent),inset 0 -4px 0 var(--accent);color:var(--accent)}
+#tabs button.on small{color:var(--accent)}
+
+/* ---------- Feuilles (éditeur, clavier numérique, menu) ---------- */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--panel);border-top:2px solid var(--accent);border-radius:18px 18px 0 0;
+  padding:14px 14px calc(14px + var(--safe-b));max-height:92dvh;overflow-y:auto;box-shadow:0 -8px 30px rgba(0,0,0,.6);max-width:820px;margin:0 auto}
+.sh-hd{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sh-hd .tag{font-size:20px;min-width:96px;padding:10px 8px}
+.sh-hd .ti{flex:1;min-width:0}
+.sh-hd .ti b{display:block;font-size:18px}
+.fl{display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px 6px;font-size:15px;color:var(--muted)}
+.cnt{font-family:ui-monospace,Consolas,monospace}
+.cnt.full{color:var(--warn)}
+.big{font-size:24px;min-height:62px}
+.frow{display:flex;gap:8px}
+.frow input{flex:1}
+.msg{min-height:22px;margin:8px 2px 0;font-size:14px;color:var(--warn)}
+.msg.err{color:var(--err)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .xl{flex:1;font-size:20px;min-height:64px}
+.acts .tb{min-height:64px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{min-height:66px;font-size:28px;font-weight:600}
+.padv{font:700 40px ui-monospace,Consolas,monospace;text-align:center;letter-spacing:6px;background:var(--field);border:1px solid var(--field-line);border-radius:12px;padding:10px;margin-bottom:10px;min-height:68px;color:var(--accent)}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mlist button{text-align:left;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:62px;padding:8px 16px}
+.mlist button small{color:var(--muted);font-size:13px;font-weight:400}
+.mlist button.primary small{color:#4a2a00}
+.mnote{font-size:14px;color:var(--warn);background:var(--warnbg);border-radius:10px;padding:10px 12px}
+
+/* ---------- Boîte de confirmation ---------- */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:var(--panel);border:1px solid #000;border-radius:16px;max-width:560px;width:100%;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.modal h3{margin:0 0 10px;font-size:20px}
+.modal p{margin:0 0 6px;white-space:pre-line;line-height:1.45}
+.modal .warn{color:var(--warn)}
+.modal .acts button{flex:1}
+.spin{display:inline-block;width:22px;height:22px;border:3px solid #555;border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;vertical-align:middle;margin-right:10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ---------- Appairage ---------- */
+#pair{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:24px 16px}
+#pair .in{max-width:440px;width:100%}
+#pair h1{font-size:24px;margin:8px 0 6px;display:flex;align-items:center;gap:10px}
+#pair h1 img{width:40px;height:40px}
+#pair p{color:var(--muted);line-height:1.45;margin:0 0 14px}
+.code{display:flex;gap:8px;justify-content:center;margin:10px 0 14px}
+.code span{width:52px;height:64px;border-radius:10px;background:var(--field);border:1px solid var(--field-line);display:flex;align-items:center;justify-content:center;font:700 32px ui-monospace,Consolas,monospace;color:var(--accent)}
+.code span.cur{outline:2px solid var(--accent)}
+#pErr{color:var(--err);min-height:22px;margin:8px 0;text-align:center}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(170px + var(--safe-b));z-index:40;background:#000;color:#fff;border:1px solid #444;
+  border-radius:12px;padding:12px 18px;font-size:16px;max-width:92vw;display:none;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+/* ---------- Mode Labels / Commutation ---------- */
+.mode{display:flex;background:#000;border-radius:11px;padding:3px;gap:3px;flex:none}
+.mode button{min-height:44px;padding:0 14px;border:none;box-shadow:none;background:transparent;color:var(--muted);font-weight:600;font-size:15px}
+.mode button.on{background:linear-gradient(#a597ff,#e08200);color:var(--accent-ink)}
+.prow.lit{background:linear-gradient(#3a2a10,#2a1e0b)}
+.prow .src{font-size:15px;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.srcs button{min-height:66px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:6px 12px;line-height:1.2}
+.srcs button small{font:600 12px ui-monospace,Consolas,monospace;color:var(--muted)}
+.srcs button span{font-size:16px;font-weight:600;word-break:break-word}
+.srcs button.lit{background:linear-gradient(#a597ff,#e08200);color:var(--accent-ink);border-color:#7a4600}
+.srcs button.lit small{color:#4a2a00}
+.srcs button.sel{outline:3px solid #fff;outline-offset:-3px}
+.take{background:linear-gradient(#ff5a54,#c81e18)!important;color:#fff!important;font-weight:800;letter-spacing:2px;font-size:22px!important}
+.mvcard{grid-column:1/-1;background:var(--panel);border:1px solid #0b0b0b;border-radius:14px;padding:12px}
+.mvcard .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mvcard .hd b{flex:1;font-size:18px}
+.lays{display:flex;gap:6px;margin-bottom:10px}
+.lays button{flex:1;min-height:46px}
+.lays button.on{background:linear-gradient(#a597ff,#e08200);color:var(--accent-ink);font-weight:700}
+.mvscr{display:grid;gap:4px;background:#000;border-radius:8px;padding:4px;aspect-ratio:16/9;max-height:62dvh;margin:0 auto}
+.mvscr button{min-height:0;padding:4px;border-radius:5px;background:#1b1f26;box-shadow:none;border:1px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;min-width:0}
+.mvscr button b{font-size:clamp(12px,2.4vw,20px);word-break:break-word}
+.mvscr button small{font:600 11px ui-monospace,Consolas,monospace;color:var(--muted);margin-top:3px}
+.mvscr button.dis{opacity:.45}
+.prow.pend .src{color:var(--warn)}
+[hidden]{display:none!important}
+@media (max-width:520px){#list{grid-template-columns:1fr}.tag{min-width:64px}.mode button{padding:0 10px;font-size:14px}#ttl{display:none}}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="brand"><img src="/icon.svg" alt=""><b>RBMagic</b><span id="ttl"></span></div>
+  <div class="mode" id="mode" hidden><button data-m="labels">Labels</button><button data-m="switch">Commutation</button></div>
+  <span id="conn" class="conn"><i></i><span>Connexion…</span></span>
+  <button id="bMenu" class="ib" aria-label="Menu">⋯</button>
+</header>
+<div id="banner" hidden></div>
+<main id="list"></main>
+<footer id="dock">
+  <div class="tools">
+    <button id="numBtn" class="tb">N° <b id="numVal"></b></button>
+    <input id="q" type="search" placeholder="Filtrer par nom…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button id="bNext" class="tb tog" title="Après validation, ouvre directement le port suivant">Port suivant</button>
+    <button id="bTake" class="tb tog" title="Choisir la source, puis valider avec TAKE avant de commuter" hidden>TAKE</button>
+  </div>
+  <nav id="tabs"></nav>
+</footer>
+
+<div id="veil" class="veil" hidden></div>
+<div id="sheet" class="sheet" hidden></div>
+<div id="modal" class="modal" hidden><div class="box" id="mbox"></div></div>
+
+<section id="pair" hidden><div class="in">
+  <h1><img src="/icon.svg" alt="">Connexion au PC</h1>
+  <p>Sur le PC, dans RBMagic, cliquez sur <b>Tablette</b> puis activez l'accès. Scannez le QR code affiché, ou saisissez ici le code à 6 chiffres.</p>
+  <div class="code" id="pCode"></div>
+  <div class="pad" id="pPad"></div>
+  <div class="fl" style="margin-top:16px">Nom de cette tablette (affiché sur le PC)</div>
+  <input id="pName" type="text" maxlength="40" placeholder="ex : Tablette plateau" autocomplete="off">
+  <div id="pErr"></div>
+  <button class="primary" id="pGo" style="width:100%;min-height:62px;font-size:20px">Connecter</button>
+</div></section>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const TK='rbmagic.tablet.token',NK='rbmagic.tablet.name',PK='rbmagic.tablet.prefs',KK='rbmagic.tablet.key';
+let token='';try{token=localStorage.getItem(TK)||''}catch(e){}
+const T={rev:-1,ack:0,pc:false,allowSend:false,allowRoute:false,snap:null,dev:'',tab:'',q:'',num:'',next:true,pending:{},done:{},online:false,
+  mode:'labels',swTab:'',take:false,pendRoute:{}};
+try{const p=JSON.parse(localStorage.getItem(PK)||'{}');if(p.tab)T.tab=p.tab;if(typeof p.next==='boolean')T.next=p.next;
+  if(p.mode)T.mode=p.mode;if(p.swTab)T.swTab=p.swTab;if(typeof p.take==='boolean')T.take=p.take}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify({tab:T.tab,next:T.next,mode:T.mode,swTab:T.swTab,take:T.take}))}catch(e){}};
+
+/* ================= Réseau ================= */
+async function call(path,body){
+  let r;
+  try{r=await fetch(path,{method:'POST',headers:{'X-Session':token,'Content-Type':'text/plain;charset=utf-8'},body:body??''})}
+  catch(e){throw new Error('PC injoignable (Wi-Fi, ou RBTools fermé ?)')}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(r.status===401){logout(j&&j.error);throw new Error((j&&j.error)||'Tablette non appairée')}
+  if(r.status===503)throw new Error((j&&j.error)||'Accès tablette désactivé sur le PC');
+  if(!j)throw new Error('Réponse invalide du PC ('+r.status+')');
+  if(j.error)throw new Error(j.error);
+  return j;
+}
+let loopId=0;
+async function loop(){
+  const id=++loopId;
+  while(id===loopId&&token){
+    try{
+      const j=await call('/t/state?since='+T.rev);
+      if(id!==loopId)return;
+      setConn(true);
+      T.rev=j.rev;T.ack=j.ack;T.pc=j.pc;T.allowSend=j.allowSend;T.allowRoute=!!j.allowRoute;T.dev=j.dev;
+      try{T.snap=JSON.parse(j.snap||'null')}catch(e){T.snap=null}
+      prunePending();render();
+    }catch(e){if(id!==loopId||!token)return;setConn(false,e.message);await sleep(2500)}
+  }
+}
+function setConn(ok,msg){
+  T.online=ok;const c=$('#conn');c.className='conn '+(ok&&T.pc?'on':ok?'':'err');
+  c.lastChild.textContent=!ok?'Hors ligne':T.pc?'PC connecté':'PC absent';
+  if(!ok)banner(msg||'Connexion au PC perdue',true);
+}
+function banner(txt,err){const b=$('#banner');if(!txt){b.hidden=true;return}b.hidden=false;b.className=err?'err':'';b.textContent=txt}
+// Session perdue (RBTools relancé, accès réactivé, tablettes déconnectées depuis le PC) : reconnexion automatique avec la clé du QR code
+async function autoPair(msg){
+  let k='';try{k=localStorage.getItem(KK)||''}catch(e){}
+  if(!k){showPair(true,msg);return}
+  const id=++loopId;
+  while(id===loopId&&!token){
+    banner('Reconnexion au PC…');setConnRaw('err','Reconnexion');
+    try{await pairReq({key:k,name:localStorage.getItem(NK)||'Tablette'});if(id!==loopId)return;banner('');toast('Reconnectée au PC ✓');T.rev=-1;loop();return}
+    catch(e){if(e.status===403){try{localStorage.removeItem(KK)}catch(x){}showPair(true,'Le QR code a changé sur le PC : scannez le nouveau QR code ou saisissez le code.');return}}
+    await sleep(3000);
+  }
+}
+function setConnRaw(cls,txt){const c=$('#conn');c.className='conn '+cls;c.lastChild.textContent=txt}
+async function pairReq(p){
+  let r;try{r=await fetch('/t/pair',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(p).toString()})}
+  catch(e){throw new Error('PC injoignable : vérifiez le Wi-Fi.')}
+  const j=await r.json().catch(()=>({error:'Réponse invalide du PC'}));
+  if(j.error){const e=new Error(j.error);e.status=r.status;throw e}
+  token=j.token;try{localStorage.setItem(TK,token);if(j.key)localStorage.setItem(KK,j.key)}catch(e){}
+  return j;
+}
+function logout(msg,manual){
+  token='';try{localStorage.removeItem(TK);if(manual)localStorage.removeItem(KK)}catch(e){}loopId++;T.rev=-1;T.snap=null;closeSheet();render();if(manual)showPair(true,msg);else autoPair(msg);
+}
+
+/* ================= Données ================= */
+const ascii=s=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\x20-\x7E]/g,'?');
+function views(){
+  const s=T.snap,v=[];if(!s)return v;
+  if(s.atem){
+    v.push({key:'ai',grp:'ATEM',label:'Entrées',full:'Mélangeur · entrées',atem:true,rows:(s.atem.inputs||[]).map(p=>({k:'ai',id:String(p.id),num:+p.id,tag:'IN '+p.id,s:p.s,l:p.l,sub:[p.dev,p.port].filter(Boolean).join(' · ')}))});
+    v.push({key:'aa',grp:'ATEM',label:'Sorties AUX',full:'Mélangeur · sorties AUX',atem:true,rows:(s.atem.aux||[]).map(p=>({k:'aa',id:String(p.id),num:+p.n,tag:'AUX '+p.n,s:p.s,l:p.l,sub:p.dest||''}))});
+  }
+  if(s.grid){
+    const ins=s.grid.inputs||[];
+    v.push({key:'gi',grp:'GRILLE',label:'Entrées',full:'Grille · entrées',rows:ins.map((p,i)=>({k:'gi',id:String(i),num:i+1,tag:'IN '+(i+1),l:p.l,sub:p.dev||''}))});
+    v.push({key:'go',grp:'GRILLE',label:'Sorties',full:'Grille · sorties',rows:(s.grid.outputs||[]).map((p,i)=>({k:'go',id:String(i),num:i+1,tag:'OUT '+(i+1),l:p.l,
+      sub:[p.r!=null&&ins[p.r]?'← IN '+(p.r+1)+' '+ins[p.r].l:'',p.dest].filter(Boolean).join(' · ')}))});
+  }
+  // Entrées des MultiView Blackmagic (labels)
+  (s.mvs||[]).forEach((m,k)=>v.push({key:'mi'+k,grp:'MULTIVIEW',label:m.name,full:m.name+' · entrées',
+    rows:(m.inL||[]).map((l,i)=>({k:'mi'+k,id:String(i),num:i+1,tag:'IN '+(i+1),l,sub:m.feedL&&m.feedL[i]?m.feedL[i]:''}))}));
+  return v;
+}
+
+/* ================= Commutation (grille, presets, multiviews) ================= */
+const WIN={'2x2':4,'3x3':9,'4x4':16};
+function swViews(){
+  const s=T.snap,v=[];if(!s)return v;
+  if(s.grid){v.push({key:'sg',grp:'GRILLE',label:'Routage',n:(s.grid.outputs||[]).length});
+    if((s.grid.presets||[]).length)v.push({key:'sp',grp:'GRILLE',label:'Presets',n:s.grid.presets.length})}
+  (s.mvs||[]).forEach((m,k)=>v.push({key:'sm'+k,grp:'MULTIVIEW',label:m.name,n:m.net?(WIN[m.layout]||m.nWin):m.nWin}));
+  return v;
+}
+const gIn=i=>{const g=T.snap.grid;return g&&g.inputs[i]?g.inputs[i].l:'IN '+(i+1)};
+// Routage affiché : celui du PC, ou la commutation en cours d'envoi depuis cette tablette
+// (l'indicateur « en cours » disparaît dès que le PC a confirmé, ou au bout de 6 s)
+function gRoute(o){const r=T.snap.grid.outputs[o],v=r?r.r:null,p=T.pendRoute['g'+o];if(p&&p.i!==v&&Date.now()-p.t<6000)return p.i;delete T.pendRoute['g'+o];return v}
+function mvRoute(k,w){const v=(T.snap.mvs[k].rt||[])[w],p=T.pendRoute['m'+k+':'+w];if(p&&p.i!==v&&Date.now()-p.t<6000)return p.i;delete T.pendRoute['m'+k+':'+w];return v}
+function mvWin(k,w){
+  const m=T.snap.mvs[k];
+  if(m.net){const s=mvRoute(k,w);return{l:(m.inL||[])[s]??('Input '+((s??0)+1)),n:'IN '+((s??0)+1),ok:true}}
+  const f=(m.feeds||[])[w],g=T.snap.grid;
+  if(f>=0&&g&&g.outputs[f]){const s=gRoute(f);return{l:gIn(s),n:'grille OUT '+(f+1),ok:true}}
+  return{l:(m.inL||[])[w]||'Input '+(w+1),n:'IN '+(w+1)+' · non reliée',ok:false};
+}
+function renderSwitch(){
+  const s=T.snap,vs=swViews();
+  let v=vs.find(x=>x.key===T.swTab)||vs[0];if(v)T.swTab=v.key;
+  $('#tabs').innerHTML=vs.map(x=>`<button data-sw="${x.key}" class="${v&&x.key===v.key?'on':''}"><small>${x.grp} · ${x.n}</small><span>${esc(x.label)}</span></button>`).join('');
+  const L=$('#list');
+  if(!v){L.innerHTML=`<div class="empty">Aucune grille ni multiview dans le projet du PC.</div>`;return}
+  if(!T.allowRoute)banner('Commutation non autorisée : sur le PC, RBMagic › Tablette › « Autoriser la commutation ».');
+  const q=T.q.trim().toLowerCase();
+  if(v.key==='sg'){
+    const g=s.grid;
+    const rows=(g.outputs||[]).map((p,o)=>({o,l:p.l,src:gRoute(o)})).filter(x=>!q||(('out '+(x.o+1)+' '+x.l+' '+gIn(x.src)).toLowerCase().includes(q)));
+    L.innerHTML=rows.map(x=>`<button class="prow${T.pendRoute['g'+x.o]?' pend':''}" data-o="${x.o}"><span class="tag">OUT ${x.o+1}</span>
+      <span class="nm"><span class="l">${esc(x.l)}</span><span class="src">← ${x.src!=null?'IN '+(x.src+1)+' · '+esc(gIn(x.src)):'?'}</span></span><span class="st">${T.pendRoute['g'+x.o]?'⟳':''}</span></button>`).join('')||'<div class="empty">Aucune destination ne correspond au filtre.</div>';
+  }else if(v.key==='sp'){
+    L.innerHTML=s.grid.presets.map((p,i)=>`<button class="prow" data-p="${i}"><span class="tag">▶</span><span class="nm"><span class="l">${esc(p.n)}</span><span class="sub">${p.r.length} sorties</span></span></button>`).join('');
+  }else{
+    const k=+v.key.slice(2),m=s.mvs[k],lay=m.net?(m.layout||'4x4'):'2x2',n=m.net?(WIN[lay]||16):(m.nWin||4),c=Math.round(Math.sqrt(n));
+    const wins=[];for(let w=0;w<n;w++){const x=mvWin(k,w);wins.push(`<button class="${x.ok?'':'dis'}" data-m="${k}" data-w="${w}"><b>${esc(x.l)}</b><small>${w+1} · ${esc(x.n)}</small></button>`)}
+    L.innerHTML=`<div class="mvcard"><div class="hd"><b>${esc(m.name)}</b><span class="hint">${esc(m.model)}${m.net?'':' · réglage USB'}</span></div>
+      ${m.net&&(m.layouts||[]).length>1?`<div class="lays">${m.layouts.map(l=>`<button data-lay="${l}" data-m="${k}" class="${l===lay?'on':''}">${l.replace('x','×')}</button>`).join('')}</div>`:''}
+      <div class="mvscr" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${c},1fr)${n===4?';grid-auto-flow:column':''}">${wins.join('')}</div>
+      ${m.net?'':'<p class="hint" style="margin:10px 2px 0">Quad réglé en USB : chaque fenêtre affiche ce que la grille envoie sur l\'entrée correspondante. Toucher une fenêtre commute la sortie de la grille qui l\'alimente.</p>'}</div>`;
+  }
+}
+async function swSend(path,body,ok,pendKey,val){
+  if(!T.allowRoute){await ask('Commutation non autorisée','Sur le PC : RBMagic › Tablette › cochez « Autoriser la commutation ».');return false}
+  if(pendKey)T.pendRoute[pendKey]={i:val,t:Date.now()};render();
+  try{const j=await call(path,body);
+    if(/^NAK$/m.test(String(j.response||''))){delete T.pendRoute[pendKey];render();await ask('Commutation refusée','L\'appareil a refusé la commande (sortie verrouillée ?).');return false}
+    toast('✓ '+ok);if(navigator.vibrate)navigator.vibrate(25);return true}
+  catch(e){if(pendKey)delete T.pendRoute[pendKey];render();await ask('Commutation impossible',e.message);return false}
+}
+// Feuille de choix de la source (mode TAKE optionnel)
+function pickSource(title,sub,items,cur,onPick){
+  let sel=null;
+  const draw=()=>{
+    $('#sheet').innerHTML=`<div class="sh-hd"><div class="ti"><b>${esc(title)}</b><span class="hint">${esc(sub)}</span></div><button class="ib" id="sX">✕</button></div>
+      <div class="srcs">${items.map(x=>`<button data-i="${x.i}" class="${x.i===cur?'lit':''}${x.i===sel?' sel':''}"><small>${esc(x.n)}</small><span>${esc(x.l)}</span></button>`).join('')}</div>
+      ${T.take?`<div class="acts"><button class="take xl" id="sTake"${sel===null?' disabled':''}>TAKE</button></div>`:''}`;
+    $('#sX').onclick=closeSheet;
+    $('#sheet').querySelector('.srcs').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;if(T.take){sel=i;draw()}else{closeSheet();onPick(i)}};
+    if($('#sTake'))$('#sTake').onclick=()=>{if(sel!==null){closeSheet();onPick(sel)}};
+  };
+  openSheet('');draw();
+}
+function swClick(e){
+  const s=T.snap;
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.o!==undefined){const o=+b.dataset.o,g=s.grid;
+    pickSource('OUT '+(o+1)+' · '+g.outputs[o].l,'Choisissez la source',g.inputs.map((p,i)=>({i,n:'IN '+(i+1),l:p.l})),gRoute(o),
+      i=>swSend('/t/route','VIDEO OUTPUT ROUTING:\n'+o+' '+i+'\n\n','OUT '+(o+1)+' ← '+gIn(i),'g'+o,i));return}
+  if(b.dataset.p!==undefined){const p=s.grid.presets[+b.dataset.p];
+    ask('Rappeler « '+p.n+' » ?','Le routage de '+p.r.length+' sorties de la grille sera remplacé, y compris à l\'antenne.','Rappeler',true).then(okk=>{if(!okk)return;
+      swSend('/t/route','VIDEO OUTPUT ROUTING:\n'+p.r.map((i,o)=>o+' '+i).join('\n')+'\n\n','Preset « '+p.n+' » rappelé')});return}
+  if(b.dataset.lay){const k=+b.dataset.m;swSend('/t/mv?m='+k,'CONFIGURATION:\nLayout: '+b.dataset.lay+'\n\n','Disposition '+b.dataset.lay.replace('x','×'));return}
+  if(b.dataset.w!==undefined){const k=+b.dataset.m,w=+b.dataset.w,m=s.mvs[k];
+    if(b.classList.contains('dis')){toast('Entrée du quad non reliée à une sortie de la grille (à régler sur le PC)');return}
+    if(m.net)pickSource(m.name+' · fenêtre '+(w+1),'Entrées du multiview',(m.inL||[]).map((l,i)=>({i,n:'IN '+(i+1),l})),mvRoute(k,w),
+      i=>swSend('/t/mv?m='+k,'VIDEO OUTPUT ROUTING:\n'+w+' '+i+'\n\n','Fenêtre '+(w+1)+' ← '+(m.inL[i]||''),'m'+k+':'+w,i));
+    else{const f=m.feeds[w],g=s.grid;
+      pickSource(m.name+' · fenêtre '+(w+1),'via la grille, sortie '+(f+1),g.inputs.map((p,i)=>({i,n:'IN '+(i+1),l:p.l})),gRoute(f),
+        i=>swSend('/t/route','VIDEO OUTPUT ROUTING:\n'+f+' '+i+'\n\n','Fenêtre '+(w+1)+' ← '+gIn(i),'g'+f,i))}
+  }
+}
+// Relit l'état réel de la grille et des multiviews (changements faits ailleurs) ; le PC se met à jour aussi
+async function swRefresh(){
+  const s=T.snap;if(!s)return;
+  if(!T.allowRoute){await ask('Commutation non autorisée','Sur le PC : RBMagic › Tablette › cochez « Autoriser la commutation ».');return}
+  busy('Lecture de l\'état réel…');const errs=[];
+  if(s.grid&&s.grid.ip)try{await call('/t/route','')}catch(e){errs.push('Grille : '+e.message)}
+  for(let k=0;k<(s.mvs||[]).length;k++)if(s.mvs[k].net)try{await call('/t/mv?m='+k,'')}catch(e){errs.push(s.mvs[k].name+' : '+e.message)}
+  busy();if(errs.length)await ask('Lecture incomplète',errs.join('\n'));else toast('État réel relu ✓');
+}
+// Valeur affichée = valeur du PC, ou modification en cours d'envoi depuis cette tablette
+function val(row){const p=T.pending[row.k+':'+row.id];return p?{s:p.s??row.s,l:p.l}:{s:row.s,l:row.l}}
+function prunePending(){for(const k in T.pending){if(T.pending[k].seq<=T.ack){delete T.pending[k];T.done[k]=Date.now()}}}
+const curView=()=>{const v=views();return v.find(x=>x.key===T.tab)||v[0]||null};
+function filtered(v){
+  const q=T.q.trim().toLowerCase(),n=T.num;
+  return v.rows.filter(r=>{if(n&&!String(r.num).startsWith(n))return false;if(!q)return true;const x=val(r);return (r.tag+' '+(x.s||'')+' '+x.l+' '+r.sub).toLowerCase().includes(q)});
+}
+
+/* ================= Rendu ================= */
+function render(){
+  const s=T.snap,vs=views(),v=curView();
+  $('#ttl').textContent=s&&s.title?'· '+s.title:'';
+  setConn(T.online);
+  if(!T.online){}
+  else if(!T.pc)banner('RBMagic n\'est pas ouvert sur le PC : les modifications sont impossibles pour l\'instant.',true);
+  else if(!s||(!s.atem&&!s.grid))banner('');
+  else banner('');
+  // Mode Labels / Commutation (commutation disponible dès qu'il y a une grille ou un multiview)
+  const canSw=!!(s&&(s.grid||(s.mvs||[]).length));
+  $('#mode').hidden=!canSw;if(!canSw)T.mode='labels';
+  $('#mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===T.mode));
+  const sw=T.mode==='switch';
+  $('#numBtn').hidden=sw;$('#bNext').hidden=sw;$('#bTake').hidden=!sw;$('#bTake').classList.toggle('on',T.take);
+  $('#q').placeholder=sw?'Filtrer les destinations…':'Filtrer par nom…';
+  if(sw){renderSwitch();return}
+  if(v)T.tab=v.key;
+  $('#tabs').innerHTML=vs.map(x=>`<button data-tab="${x.key}" class="${v&&x.key===v.key?'on':''}"><small>${x.grp} · ${x.rows.length}</small><span>${x.label}</span></button>`).join('');
+  $('#numVal').textContent=T.num;$('#numBtn').classList.toggle('on',!!T.num);$('#numBtn').classList.toggle('tog',!!T.num);
+  $('#bNext').classList.toggle('on',T.next);
+  const L=$('#list');
+  if(!v){L.innerHTML=`<div class="empty">${!s?'En attente du projet du PC…':'Aucun projet ouvert sur le PC.<br>Ouvrez ou créez un projet dans RBMagic : il apparaîtra ici automatiquement.'}</div>`;return}
+  const rows=filtered(v),now=Date.now();
+  L.innerHTML=rows.length?rows.map(r=>{const x=val(r),key=r.k+':'+r.id,pend=!!T.pending[key],done=!pend&&now-(T.done[key]||0)<4000;
+    return `<button class="prow${pend?' pend':''}${done?' done':''}${ED&&ED.k===r.k&&ED.id===r.id?' cur':''}" data-k="${r.k}" data-id="${esc(r.id)}">
+      <span class="tag">${esc(r.tag)}</span>
+      <span class="nm">${v.atem?`<b>${esc(x.s)}</b>`:''}<span class="l">${esc(x.l)||'<i class="hint">sans nom</i>'}</span>${r.sub?`<span class="sub">${esc(r.sub)}</span>`:''}</span>
+      <span class="st">${pend?'⟳':done?'✓':''}</span></button>`}).join('')
+    :`<div class="empty">Aucun port ne correspond au filtre.</div>`;
+}
+$('#tabs').onclick=e=>{const s=e.target.closest('button[data-sw]');if(s){T.swTab=s.dataset.sw;savePrefs();$('#list').scrollTop=0;render();return}
+  const b=e.target.closest('button[data-tab]');if(!b)return;T.tab=b.dataset.tab;savePrefs();$('#list').scrollTop=0;render()};
+$('#list').onclick=e=>{if(T.mode==='switch'){swClick(e);return}const b=e.target.closest('.prow');if(b)openEditor(b.dataset.k,b.dataset.id)};
+$('#mode').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;T.mode=b.dataset.m;T.q='';$('#q').value='';savePrefs();$('#list').scrollTop=0;render()};
+$('#bTake').onclick=()=>{T.take=!T.take;savePrefs();render();toast(T.take?'Mode TAKE : choisir la source, puis valider avec TAKE':'Mode TAKE désactivé : commutation immédiate')};
+$('#q').oninput=e=>{T.q=e.target.value;render()};
+$('#bNext').onclick=()=>{T.next=!T.next;savePrefs();render();toast(T.next?'Port suivant : après « Valider », le port suivant s\'ouvre':'Port suivant désactivé')};
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tT);tT=setTimeout(()=>t.style.display='none',3000)}
+
+/* ================= Feuilles ================= */
+function openSheet(html){$('#sheet').innerHTML=html;$('#sheet').hidden=false;$('#veil').hidden=false}
+function closeSheet(){$('#sheet').hidden=true;$('#veil').hidden=true;$('#sheet').innerHTML='';if(ED){ED=null;render()}}
+$('#veil').onclick=closeSheet;
+const padHtml=ok=>`<div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-d="${n}">${n}</button>`).join('')}<button data-d="del" aria-label="Effacer">⌫</button><button data-d="0">0</button><button data-d="ok" class="primary">${ok}</button></div>`;
+
+/* ----- Clavier N° : filtre et accès direct à un port ----- */
+function openNumPad(){
+  const v=curView();if(!v)return;
+  const draw=()=>{$('#padv').textContent=T.num||'—';const n=filtered(v).length;$('#padh').textContent=T.num?n+' port'+(n>1?'s':'')+' correspond'+(n>1?'ent':''):'Tapez un numéro de port';render()};
+  openSheet(`<div class="sh-hd"><div class="ti"><b>Aller au port n°</b><span class="hint">${esc(v.full)}</span></div><button class="ib" id="pxClear" title="Effacer le filtre">✕</button></div>
+    <div class="padv" id="padv"></div><div class="hint" id="padh" style="text-align:center;margin:-4px 0 10px"></div>${padHtml('Ouvrir')}`);
+  draw();
+  $('#pxClear').onclick=()=>{T.num='';closeSheet();render()};
+  $('#sheet').querySelector('.pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;
+    if(d==='del')T.num=T.num.slice(0,-1);
+    else if(d==='ok'){const r=v.rows.find(x=>String(x.num)===T.num)||filtered(v)[0];if(!r){toast('Aucun port n° '+T.num);return}T.num='';openEditor(r.k,r.id);return}
+    else if(T.num.length<3)T.num+=d;
+    draw()};
+}
+$('#numBtn').onclick=()=>{if(T.num){T.num='';render();return}openNumPad()};
+
+/* ----- Éditeur de label ----- */
+let ED=null;
+const DEF_SHORT=/^(CAM|CM|OUT|OT|IN|AUX|AX)\d*$/i;
+function autoShort(long){
+  const a=ascii(long).toUpperCase().replace(/[^A-Z0-9 ]/g,' ').trim();if(!a)return '';
+  const dig=(a.match(/(\d+)\s*$/)||[,''])[1].slice(-3);
+  const words=a.replace(/\d+\s*$/,'').trim().split(/\s+/).filter(Boolean);
+  let letters='';for(const w of words){letters+=w;if(letters.length>=4)break}
+  return (letters.slice(0,Math.max(1,4-dig.length))+dig).slice(0,4);
+}
+function check(v,max,required){
+  if(required&&!v.trim())return['err','Le nom court ne peut pas être vide'];
+  if(v.length>max)return['err',`Maximum ${max} caractères`];
+  if(/[^\x20-\x7E]/.test(v))return['warn','Accents et caractères spéciaux : affichage incorrect possible sur l\'ATEM'];
+  return['',''];
+}
+function openEditor(k,id){
+  const v=views().find(x=>x.key===k),row=v&&v.rows.find(r=>r.id===id);if(!row)return;
+  if(T.tab!==k){T.tab=k;savePrefs()}
+  const x=val(row);ED={k,id,atem:!!v.atem,autoS:v.atem&&(DEF_SHORT.test(x.s||'')||!x.s),orig:x};
+  openSheet(`<div class="sh-hd"><span class="tag">${esc(row.tag)}</span><div class="ti"><b>${esc(v.full)}</b><span class="hint">${esc(row.sub||'')}</span></div><button class="ib" id="eX" aria-label="Fermer">✕</button></div>
+    ${v.atem?`<div class="fl"><span>Nom long</span><span class="cnt" id="cL"></span></div><input id="eL" class="big" type="text" maxlength="20" value="${esc(x.l)}" autocomplete="off" spellcheck="false" enterkeyhint="${T.next?'next':'done'}">
+      <div class="fl"><span>Nom court <span id="sAuto" class="hint"></span></span><span class="cnt" id="cS"></span></div>
+      <div class="frow"><input id="eS" class="big mono" type="text" maxlength="4" value="${esc(x.s)}" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="${T.next?'next':'done'}"><button class="tb" id="eAuto">Auto</button></div>`
+    :`<div class="fl"><span>Label</span><span class="cnt" id="cL"></span></div><input id="eL" class="big" type="text" value="${esc(x.l)}" autocomplete="off" spellcheck="false" enterkeyhint="${T.next?'next':'done'}">`}
+    <div class="msg" id="eMsg"></div>
+    <div class="acts"><button class="tb" id="ePrev" aria-label="Port précédent">◀</button><button class="tb" id="eSkip">Passer ▶</button><button class="primary xl" id="eOk">${T.next?'Valider ▶ suivant':'Valider'}</button></div>`);
+  const eL=$('#eL'),eS=$('#eS');
+  const upd=()=>{
+    $('#cL').textContent=v.atem?eL.value.length+'/20':eL.value.length+' car.';$('#cL').classList.toggle('full',v.atem&&eL.value.length>=20);
+    let m=['',''];
+    if(v.atem){if(ED.autoS){eS.value=autoShort(eL.value)||eS.value}
+      $('#cS').textContent=eS.value.length+'/4';$('#sAuto').textContent=ED.autoS?'· proposé automatiquement':'';
+      const a=check(eS.value,4,true),b=check(eL.value,20,false);m=a[0]==='err'?a:b[0]?b:a}
+    $('#eMsg').textContent=m[1];$('#eMsg').className='msg'+(m[0]==='err'?' err':'');
+  };
+  eL.oninput=upd;
+  if(eS){eS.oninput=()=>{eS.value=eS.value.toUpperCase();ED.autoS=false;upd()};$('#eAuto').onclick=()=>{ED.autoS=true;upd();eL.focus()}}
+  eL.onkeydown=eS?e=>{if(e.key==='Enter'){e.preventDefault();commit(T.next)}}:e=>{if(e.key==='Enter'){e.preventDefault();commit(T.next)}};
+  if(eS)eS.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();commit(T.next)}};
+  $('#eX').onclick=closeSheet;
+  $('#eOk').onclick=()=>commit(T.next);
+  $('#eSkip').onclick=()=>step(1);
+  $('#ePrev').onclick=()=>step(-1);
+  upd();render();
+  eL.focus();eL.select();
+  const cur=$(`.prow[data-k="${k}"][data-id="${CSS.escape(id)}"]`);if(cur)cur.scrollIntoView({block:'nearest'});
+}
+function step(d){
+  const v=views().find(x=>x.key===ED.k);if(!v)return closeSheet();
+  const list=filtered(v).some(r=>r.id===ED.id)?filtered(v):v.rows,i=list.findIndex(r=>r.id===ED.id),n=list[i+d];
+  if(!n){toast(d>0?'C\'était le dernier port':'C\'est le premier port');if(d>0)closeSheet();return}
+  openEditor(n.k,n.id);
+}
+function commit(goNext){
+  if(!ED)return;
+  const l=$('#eL').value.replace(/[\r\n]+/g,' '),s=ED.atem?$('#eS').value.trim().toUpperCase():undefined;
+  if(ED.atem){const c=check(s,4,true);if(c[0]==='err'){$('#eMsg').textContent=c[1];$('#eMsg').className='msg err';$('#eS').focus();return}}
+  if(!T.pc){$('#eMsg').textContent='RBMagic n\'est pas ouvert sur le PC : modification impossible.';$('#eMsg').className='msg err';return}
+  const changed=l!==ED.orig.l||(ED.atem&&s!==ED.orig.s);
+  if(changed){
+    const key=ED.k+':'+ED.id,data={k:ED.k,id:ED.id,l};if(ED.atem)data.s=s;
+    T.pending[key]={s,l,seq:Infinity};delete T.done[key];
+    call('/t/edit',JSON.stringify(data)).then(j=>{if(T.pending[key]&&T.pending[key].l===l)T.pending[key].seq=j.seq;prunePending();render()})
+      .catch(e=>{delete T.pending[key];render();toast('Non enregistré : '+e.message)});
+  }
+  if(goNext)step(1);else closeSheet();
+  render();
+}
+
+/* ----- Menu ----- */
+$('#bMenu').onclick=()=>{
+  const s=T.snap,a=s&&s.atem,g=s&&s.grid;
+  const note=!T.allowSend?'<div class="mnote">L\'envoi au matériel depuis la tablette est désactivé. Sur le PC : RBMagic › Tablette › « Autoriser l\'envoi au matériel ».</div>':'';
+  openSheet(`<div class="sh-hd"><div class="ti"><b>RBMagic tablette</b><span class="hint">${esc(T.dev)}${s&&s.title?' · '+esc(s.title):''}</span></div><button class="ib" id="mX">✕</button></div>
+    <div class="mlist">
+      ${note}
+      ${a?`<button class="primary" id="mAtem"${T.allowSend&&a.ip?'':' disabled'}>Envoyer les noms au mélangeur<small>${esc(a.product)} · ${a.ip?esc(a.ip):'adresse IP non renseignée sur le PC'} · entrées + sorties AUX</small></button>`:''}
+      ${g?`<button class="primary" id="mGrid"${T.allowSend&&g.ip?'':' disabled'}>Envoyer les labels à la grille<small>${esc(g.product)} · ${g.ip?esc(g.ip):'adresse IP non renseignée sur le PC'} · entrées + sorties</small></button>`:''}
+      ${g||(s&&(s.mvs||[]).length)?`<button id="mRead"${T.allowRoute?'':' disabled'}>Relire l'état réel de la grille et des multiviews<small>${T.allowRoute?'Récupère les commutations faites ailleurs (panneau, autre logiciel)':'Commutation non autorisée sur le PC'}</small></button>`:''}
+      <button id="mFull">${document.fullscreenElement?'Quitter le plein écran':'Plein écran'}<small>Masque la barre du navigateur</small></button>
+      <button id="mOut">Déconnecter cette tablette<small>Il faudra de nouveau le code ou le QR code du PC</small></button>
+    </div>`);
+  $('#mX').onclick=closeSheet;
+  if($('#mAtem'))$('#mAtem').onclick=sendAtem;
+  if($('#mGrid'))$('#mGrid').onclick=sendGrid;
+  if($('#mRead'))$('#mRead').onclick=()=>{closeSheet();swRefresh()};
+  $('#mFull').onclick=()=>{closeSheet();if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>toast('Plein écran non disponible'))};
+  $('#mOut').onclick=async()=>{closeSheet();if(await ask('Déconnecter cette tablette ?','Pour la reconnecter, il faudra scanner le QR code ou saisir le code affiché sur le PC.','Déconnecter',true))logout('',true)};
+};
+
+/* ================= Boîtes de dialogue ================= */
+function ask(title,text,okLabel,danger,warn){
+  return new Promise(res=>{
+    $('#mbox').innerHTML=`<h3>${esc(title)}</h3><p>${esc(text)}</p>${warn?`<p class="warn">${esc(warn)}</p>`:''}
+      <div class="acts">${okLabel?'<button id="aNo">Annuler</button>':''}<button id="aOk" class="${danger?'danger':'primary'}">${esc(okLabel||'OK')}</button></div>`;
+    $('#modal').hidden=false;
+    const done=v=>{$('#modal').hidden=true;res(v)};
+    $('#aOk').onclick=()=>done(true);if($('#aNo'))$('#aNo').onclick=()=>done(false);
+  });
+}
+function busy(txt){if(!txt){$('#modal').hidden=true;return}$('#mbox').innerHTML=`<p><span class="spin"></span>${esc(txt)}</p>`;$('#modal').hidden=false}
+
+/* ================= Envoi au matériel (labels uniquement, confirmation obligatoire) ================= */
+const b64=a=>{let s='';for(const x of a)s+=String.fromCharCode(x);return btoa(s)};
+const unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const u16=(d,o)=>(d[o]<<8)|d[o+1];
+const cstr=(d,a,b)=>{let s='';for(let i=a;i<b&&i<d.length&&d[i];i++)s+=String.fromCharCode(d[i]);return s};
+function putStr(d,o,s,n){s=ascii(s);for(let i=0;i<n;i++)d[o+i]=i<s.length?s.charCodeAt(i):0}
+function cmdName(id,long,short){const d=new Uint8Array(32);d[0]=3;d[2]=id>>8;d[3]=id&255;putStr(d,4,long,20);putStr(d,24,short,4);return d}
+function atemParse(j){const r={product:j.product||'',inputs:new Map()};
+  for(const c of j.cmds||[]){const d=unb64(c.d);if(c.n==='InPr'&&d.length>=26)r.inputs.set(u16(d,0),{long:cstr(d,2,22),short:cstr(d,22,26)})}return r}
+async function sendAtem(){
+  closeSheet();const a=T.snap&&T.snap.atem;if(!a)return;
+  const names=[...views().filter(v=>v.key==='ai'||v.key==='aa').flatMap(v=>v.rows)].map(r=>({id:+r.id,...val(r)}));
+  busy('Connexion au mélangeur '+a.ip+'…');
+  let r;try{r=atemParse(await call('/t/atem',''))}catch(e){busy();await ask('Mélangeur injoignable',e.message);return}
+  busy();
+  const cut=names.filter(n=>(n.l||'').length>20||(n.s||'').length>4).length;
+  const warn=[r.product&&r.product!==a.product?`Modèle différent : projet « ${a.product} », mélangeur « ${r.product} ».`:'',cut?cut+' nom(s) trop long(s) seront tronqués.':''].filter(Boolean).join('\n');
+  if(!await ask('Envoyer au mélangeur ?',`${names.length} noms (entrées et sorties AUX) vers « ${r.product||'ATEM'} » (${a.ip}).\n\nLes changements sont immédiats, y compris à l'antenne.`,'Envoyer',true,warn))return;
+  busy('Envoi au mélangeur…');
+  try{
+    const j=await call('/t/atem',names.map(n=>'CInL '+b64(cmdName(n.id,n.l,n.s))).join('\n'));
+    const after=atemParse(j);let diff=0;
+    for(const n of names){const x=after.inputs.get(n.id);if(x&&x.long!==ascii(n.l).slice(0,20))diff++}
+    busy();
+    if(j.acked<j.sent)await ask('Envoi partiel',`${j.acked} paquet(s) acquitté(s) sur ${j.sent}. Vérifiez sur le mélangeur.`);
+    else if(diff)await ask('À vérifier',`${diff} nom(s) différent(s) relus sur le mélangeur après l'envoi.`);
+    else toast('Noms envoyés au mélangeur et vérifiés ✓');
+  }catch(e){busy();await ask('Envoi impossible',e.message)}
+}
+function parseVh(txt){
+  const r={model:'',nIn:0,nOut:0};
+  for(const b of String(txt||'').replace(/\r/g,'').split(/\n\s*\n/)){const ls=b.split('\n').filter(l=>l.trim());if(!ls.length||ls[0].trim()!=='VIDEOHUB DEVICE:')continue;
+    for(const l of ls.slice(1)){const i=l.indexOf(':'),k=l.slice(0,i).trim(),v=l.slice(i+1).trim();if(k==='Model name')r.model=v;if(k==='Video inputs')r.nIn=+v;if(k==='Video outputs')r.nOut=+v}}
+  return r;
+}
+async function sendGrid(){
+  closeSheet();const g=T.snap&&T.snap.grid;if(!g)return;
+  const vs=views(),ins=vs.find(v=>v.key==='gi').rows,outs=vs.find(v=>v.key==='go').rows;
+  busy('Connexion à la grille '+g.ip+'…');
+  let pre;try{pre=parseVh((await call('/t/videohub','')).prelude)}catch(e){busy();await ask('Grille injoignable',e.message);return}
+  busy();
+  if(!pre.nIn){await ask('Réponse inattendue','La grille ne répond pas comme un Videohub.');return}
+  const nI=Math.min(pre.nIn,ins.length),nO=Math.min(pre.nOut,outs.length);
+  const warn=pre.nIn!==ins.length||pre.nOut!==outs.length?`Taille différente : grille ${pre.nIn}×${pre.nOut}, projet ${ins.length}×${outs.length}. Seuls les ports communs seront envoyés.`:'';
+  if(!await ask('Envoyer à la grille ?',`${nI} labels d'entrée + ${nO} labels de sortie vers ${pre.model||'la grille'} (${g.ip}).\n\nCela remplace les labels actuels de la grille, à l'antenne si elle est utilisée. Le routage n'est pas modifié.`,'Envoyer',true,warn))return;
+  const cl=s=>String(s??'').replace(/[\r\n]+/g,' ');
+  const body='INPUT LABELS:\n'+ins.slice(0,nI).map((r,i)=>i+' '+cl(val(r).l)).join('\n')+'\n\nOUTPUT LABELS:\n'+outs.slice(0,nO).map((r,i)=>i+' '+cl(val(r).l)).join('\n')+'\n\n';
+  busy('Envoi à la grille…');
+  try{const j=await call('/t/videohub',body);busy();
+    const naks=(String(j.response||'').match(/^NAK$/gm)||[]).length;
+    if(naks)await ask('Envoi refusé en partie',`La grille a répondu ${naks} refus (NAK).`);else toast('Labels envoyés à la grille ✓');
+  }catch(e){busy();await ask('Envoi impossible',e.message)}
+}
+
+/* ================= Appairage ================= */
+let code='';
+function drawCode(){$('#pCode').innerHTML=[0,1,2,3,4,5].map(i=>`<span class="${i===code.length?'cur':''}">${code[i]||''}</span>`).join('')}
+$('#pPad').innerHTML=padHtml('OK').replace('<div class="pad">','').replace(/<\/div>$/,'');
+$('#pPad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset.d;
+  if(d==='del')code=code.slice(0,-1);else if(d==='ok'){doPair({code});return}else if(code.length<6){code+=d;if(code.length===6)setTimeout(()=>doPair({code}),150)}
+  drawCode()};
+$('#pGo').onclick=()=>doPair({code});
+function showPair(on,msg){$('#pair').hidden=!on;if(on){code='';drawCode();$('#pErr').textContent=msg||'';try{$('#pName').value=localStorage.getItem(NK)||''}catch(e){}}}
+async function doPair(p){
+  if(p.code!==undefined&&p.code.length!==6){$('#pErr').textContent='Le code comporte 6 chiffres.';return}
+  const name=($('#pName').value||'').trim()||'Tablette';try{localStorage.setItem(NK,name)}catch(e){}
+  $('#pErr').textContent='';$('#pGo').disabled=true;
+  try{
+    await pairReq({...p,name});
+    showPair(false);T.rev=-1;toast('Connectée au PC ✓');loop();
+  }catch(e){$('#pErr').textContent=e.message;code='';drawCode()}
+  finally{$('#pGo').disabled=false}
+}
+
+/* ================= Démarrage ================= */
+function fromHash(){
+  const m=location.hash.match(/k=([0-9a-f]{16,64})/i);if(!m)return false;
+  history.replaceState(null,'',location.pathname);
+  token='';loopId++;try{localStorage.removeItem(TK)}catch(e){}
+  showPair(true);doPair({key:m[1]});return true;
+}
+window.addEventListener('hashchange',fromHash);   // QR code scanné alors que la page est déjà ouverte
+if(!fromHash()){if(token)loop();else autoPair()}
+render();
+</script>
+</body>
+</html>

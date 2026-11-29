@@ -1,0 +1,271 @@
+<p align="center"><img src="src/assets/logo-wordmark.svg" alt="RBTools" width="600"></p>
+
+# RBTools
+
+Suite d'utilitaires pour la régie vidéo, pour **Windows** et **macOS**.
+
+| Outil | État | Rôle |
+|---|---|---|
+| **RBMagic** | Disponible | Configuration hors ligne des mélangeurs **ATEM**, des grilles **Videohub** et des **MultiView** Blackmagic Design, synoptique, labels et commutation depuis une tablette |
+| **RB Pattern** | Disponible | Mires de test aux normes vidéo pour mélangeurs, moniteurs, vidéoprojecteurs, murs LED et médias serveurs |
+| **RBLED** | Disponible | Préparation de chantiers de murs LED : câblage data et électrique, layer, processeurs NovaStar et CVT, armoires, poids et accroche, matériel, dossier technique |
+
+Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo **RBTOOLS**, en haut à gauche, y ramène à tout moment.
+
+**Départ à zéro** : chaque lancement de RBTools repart d'un état neutre (aucun projet rouvert automatiquement). Seul un rechargement de la fenêtre (Ctrl+R / Cmd+R) retrouve le travail en cours. Pensez à enregistrer vos projets.
+
+**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RB Pattern, RBLED), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
+
+**Version et mises à jour** : le numéro de version s'affiche sur l'écran d'accueil. Quand une nouvelle version est publiée, un bandeau **Nouvelle version disponible** apparaît avec ses nouveautés : **Mettre à jour** la télécharge, remplace l'application, la relance et rouvre les projets en cours. Plus besoin de recopier le dossier. L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## RBMagic : fonctionnalités
+
+**Mode de travail** (choisi au démarrage, modifiable depuis l'accueil)
+- **OFFLINE** : préparation avant le chantier, sans matériel. Choix des appareils et de leur nombre, labels, multiviews, routage, export des configurations XML. Les fonctions qui demandent le matériel (réseau, mode direct, Switcher, Médias, Audio, Caméras, routage et panneau de la grille) sont masquées.
+- **ONLINE** : sur le chantier, matériel branché. **Détecter le matériel sur le réseau** trouve les ATEM (UDP 9910), Videohub et MultiView (TCP 9990) des réseaux de l'ordinateur, lit leur modèle, leur nombre et leur configuration, et prépare le projet avec.
+
+**Projet**
+- Dès la première page : appareils du projet par type, modèle et **quantité**.
+- Un projet contient **autant de mélangeurs, de grilles et de multiviews que nécessaire**, dans n'importe quelle combinaison. On peut en ajouter, en changer ou en retirer à tout moment (page d'accueil, « Projet en cours »).
+- Le menu déroulant en haut à droite des pages Mélangeur, Grille et Multiview choisit l'appareil affiché ; un clic sur un appareil du bandeau du haut l'ouvre aussi.
+- Chaque grille est reliée à un mélangeur (entrées alimentées, retours AUX) et chaque multiview à une grille : choix « Mélangeur relié » et « Grille reliée » quand le projet en a plusieurs.
+- Configuration de base de chaque modèle (noms d'usine), ou **lecture de la configuration actuelle du matériel** directement depuis l'accueil.
+- Adresse IP de chaque appareil avec bouton **Tester**, qui détecte le modèle.
+- Projets enregistrés en `.json`, qui s'ouvrent sur Windows comme sur Mac. Les projets des versions précédentes s'ouvrent toujours.
+
+**Mode direct** (bouton **Passer en direct**, en haut à droite de chaque page d'appareil)
+- RBTools garde une connexion ouverte avec l'appareil : labels, routages, fenêtres et disposition des multiviews, bus M/E partent **immédiatement**, sans bouton « Envoyer ».
+- Tout ce qui change sur l'appareil par un autre moyen (panneau, ATEM Software Control, Videohub Control, tablette, autre RBTools) **remonte en continu** dans le projet.
+- Au démarrage du direct, au choix : reprendre l'état de l'appareil dans le projet (conseillé à l'antenne), ou envoyer le projet à l'appareil.
+- Coupure réseau ou redémarrage de l'appareil : reconnexion automatique, l'état réel est relu. Seules les différences sont envoyées ; un réglage refusé par l'appareil (sortie verrouillée…) n'est pas renvoyé en boucle.
+- Le bandeau du haut indique l'état de chaque appareil (point vert : en direct, orange : connexion, rouge : hors ligne).
+
+**Mélangeur ATEM** (toute la gamme : Mini, SDI, Television Studio, Production / Broadcast Studio, Constellation HD / 4K / 8K)
+1. Labels : page **Labels** commune (grille à gauche, mélangeur à droite : entrées, sorties AUX, sources internes)
+2. Configuration des multiviews (disposition, sources, VU-mètres, repères de sécurité)
+3. Routing : crosspoint des sorties AUX et des fenêtres multiview
+4. **Switcher**, façon ATEM Software Control (en mode direct) : programme / préparation de chaque M/E, CUT, AUTO, **barre T**, style et durée des transitions (Mix, Dip, Wipe, DVE, Stinger), transition suivante, aperçu de transition, incrustateurs amont (à l'antenne, fill / key), DSK (TIE, ON AIR, AUTO), fondu au noir, media players (image ou clip de la media pool), SuperSource (boîtes, source, position, taille), macros
+5. **Médias** (en direct) : envoi d'images et de clips dans la media pool, choix de ce que lit chaque media player
+6. **Audio** (en direct) : mixeur Fairlight ou classique, faders, OFF / ON / AFV, balance, master (sans vu-mètres pour l'instant)
+7. **Caméras** (en direct) : contrôle des caméras Blackmagic (iris, mise au point, zoom, gain, balance des blancs, lift / gamma / gain, contraste, saturation)
+   - **Caméras PTZ Panasonic** pilotées par le mélangeur : un RCP ATEM Camera Control Panel (ou ATEM Software Control) règle une PTZ Panasonic (AW-UE, AW-HE) comme une caméra Blackmagic. Le mélangeur annonce chaque réglage, RBTools le traduit en commandes HTTP Panasonic (`aw_ptz` / `aw_cam`). ID caméra = numéro d'entrée ATEM.
+   - Toujours relayés : iris (passe en manuel) et iris auto, gain (−3 à +42 dB), obturation (coupée, pas standard 1/60 → 1/10000, ou synchro scan au 1/10 Hz près), filtre ND, balance des blancs (température libre 2000 → 15000 K en mode VAR ; AWB du RCP → AWB A), lift R / V / B → pedestal R / V / B, noir → pedestal master, gain couleur R / B → gain R / B (relatifs au vert, Panasonic n'ayant pas de gain vert), gamma → gamma master (0,30 → 0,75), contraste → black gamma, saturation → niveau de chroma, teinte → phase chroma.
+   - Au choix, par caméra : **mise au point** et **zoom** (position et zoom continu).
+   - Boutons **Tester** (lit le modèle), **AWB** et **ABB** (balance des blancs / des noirs automatique) sur chaque caméra.
+   - **Identifiant et mot de passe** facultatifs par caméra (authentification HTTP Basic ou Digest). Ils sont enregistrés en clair dans le fichier projet.
+   - Commandes d'après la spécification Panasonic AW-UE150 / AW-HE145. Sur un modèle plus ancien qui refuse le gain R / B récent, RBTools repasse seul aux commandes ORI / OBI / OTP. Une commande inconnue du modèle n'est plus renvoyée (signalée dans le journal).
+   - Réglages regroupés (seule la dernière valeur part) et espacés de 130 ms par caméra. Fonctionne tant que RBTools est ouvert et le mélangeur en direct.
+8. Export & envoi : XML pour ATEM Software Control, liste CSV, envoi réseau (UDP 9910)
+
+**Grille Videohub** (toute la gamme : Videohub 12G, Smart, CleanSwitch, Micro, Compact, Universal, Enterprise…)
+1. Labels des entrées et sorties (page **Labels**) ; onglet **Câblage** pour les liaisons avec le mélangeur
+2. Routage façon Videohub Control : **mode TAKE**, **verrous de sorties** (verrouiller, déverrouiller, forcer), **salvos**, **états de routing** (presets)
+3. Crosspoint façon Dante Controller
+4. **Panneau** : boutons destinations / sources / salvos personnalisables (couleurs, boutons masqués), plusieurs grilles côte à côte
+- Lecture et envoi par le réseau (TCP 9990), ou mode direct (verrous : en direct uniquement)
+
+**Multiviews Blackmagic** (MultiView 4, MultiView 4 HD, MultiView 16)
+1. Labels & câblage : label de chaque entrée et sortie de la grille qui l'alimente
+2. Fenêtres & routage : disposition (2×2, 3×3, 4×4 sur le MultiView 16) et source de chaque fenêtre
+- **Pilotage réseau (IP)** pour tous les modèles, MultiView 4 et 4 HD compris (protocole Ethernet Videohub, TCP 9990) : lecture, envoi et mode direct
+- **Pilotage USB** possible par appareil : RBMagic pilote alors chaque fenêtre à travers la sortie de la grille qui l'alimente
+
+**Synoptique**
+- Sources → mélangeur → destinations, multiviews, grille et MultiView Blackmagic, avec les liaisons entre eux.
+- Export PDF (A3), SVG ou PNG.
+
+**Interface** : thème sombre (façon console), clair ou automatique.
+
+**Tablette** : modification des labels depuis une tablette ou un téléphone pendant le câblage, et commutation de la grille, des presets et des multiviews (voir ci-dessous).
+
+### RBMagic sur tablette (Android, iPad ou téléphone)
+
+Pendant le câblage, renommez les entrées et sorties ATEM et Videohub depuis une tablette, sans retourner au PC. La tablette modifie **le projet ouvert sur le PC**, qui se met à jour en direct.
+
+1. Sur le PC, dans RBMagic, cliquez sur **Tablette** (en haut), puis **Activer l'accès tablette**. Cochez si besoin **Autoriser l'envoi des labels au matériel**.
+2. Sur la tablette, connectée au **même réseau** que le PC : scannez le **QR code** avec l'appareil photo, ou ouvrez l'adresse affichée (http://<IP du PC>:47950/) dans Chrome et saisissez le **code à 6 chiffres**.
+3. Touchez un port pour le renommer. Le mode **Port suivant** enchaîne les ports après chaque validation, le bouton **N°** ouvre directement un port par son numéro, le champ de recherche filtre par nom. Le nom court ATEM est proposé automatiquement d'après le nom long (« Caméra 3 » → CAM3) tant qu'il garde son nom d'usine.
+4. Menu **⋯** de la tablette : envoi des labels au mélangeur ou à la grille (aux adresses IP du projet du PC, **avec confirmation**), plein écran, déconnexion.
+
+**Commutation** (si le PC l'autorise : Tablette › « Autoriser la commutation ») : en haut de la tablette, basculez de **Labels** à **Commutation**.
+- **Routage** : touchez une destination de la grille, puis sa source. Le bouton **TAKE** du bas demande une validation avant chaque commutation.
+- **Presets** : rappel d'un état de routing de la grille, avec confirmation.
+- **Multiview** : l'écran est dessiné comme le multiview. Touchez une fenêtre pour changer sa source ; sur le MultiView 16, choisissez aussi la disposition (2×2, 3×3, 4×4). Sur un MultiView 4 réglé en USB, la tablette commute la sortie de la grille qui alimente la fenêtre.
+- Menu **⋯ › Relire l'état réel** : récupère les commutations faites ailleurs (panneau, autre logiciel).
+- Chaque commutation part en direct vers le matériel et met à jour le projet du PC (journal dans la fenêtre Tablette).
+
+Fichiers, export XML, configuration de l'ATEM et autres réglages restent sur le PC. Les modifications faites sur le PC apparaissent aussi sur la tablette.
+
+La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (choix en haut à droite des pages Mélangeur et Grille). Quand un appareil est en **mode direct** sur le PC, les labels modifiés depuis la tablette lui sont appliqués immédiatement.
+
+**Sécurité**
+- Rien n'écoute sur le réseau tant que l'accès n'est pas activé sur le PC ; il se coupe avec **Désactiver l'accès** ou à la fermeture de RBTools.
+- Une tablette doit être appairée (QR code ou code à 6 chiffres). Le **QR code est permanent** (clé enregistrée sur le PC) : on peut l'imprimer et le coller en régie, et une tablette déjà appairée se reconnecte seule quand l'accès est réactivé ou après un redémarrage de RBTools. Le code à 6 chiffres, lui, change à chaque activation et après 5 codes faux.
+- **Déconnecter les tablettes** déconnecte les appareils et change le code à 6 chiffres. **Nouveau QR code** rend l'ancien QR code inutilisable (même imprimé) : à utiliser si un appareil ne doit plus avoir accès.
+- L'envoi au matériel depuis la tablette est désactivé par défaut, limité aux noms (ATEM) et aux labels (Videohub), et toujours confirmé sur la tablette.
+- La commutation est désactivée par défaut et a sa propre autorisation. Seules des commandes de routage (et la disposition des MultiView) sont acceptées, vers les adresses IP du projet du PC.
+- La liaison est en HTTP simple sur le réseau local : utilisez-la sur le réseau de la régie, pas sur un Wi-Fi public.
+- Windows peut demander d'autoriser RBTools dans le pare-feu au premier usage : cochez **Réseaux privés**. Sur Mac, acceptez les connexions entrantes.
+
+**Astuce** : dans Chrome sur la tablette, menu ⋮ › **Ajouter à l'écran d'accueil** pour l'ouvrir en un geste. L'adresse reste la même d'une session à l'autre (port 47950) tant que l'adresse IP du PC ne change pas : pour un QR code vraiment fixe, donnez au PC une adresse IP fixe (ou une réservation DHCP sur le routeur de la régie).
+
+**Affiche à imprimer** : dans la fenêtre Tablette, section « Affiche à imprimer », saisissez le nom du Wi-Fi et son mot de passe, puis **Imprimer l'affiche**. On obtient une page A4 avec le QR code du Wi-Fi, le QR code RBMagic et le mode d'emploi, à coller en régie. Le Wi-Fi est mémorisé sur ce PC seulement.
+
+**Pourquoi pas d'application à installer ?** Un navigateur ne sait pas parler directement à l'ATEM (UDP 9910) ni au Videohub (TCP 9990). C'est donc RBTools sur le PC qui sert l'interface et relaie vers le matériel : un seul projet, synchronisé, et rien à installer sur la tablette ou le téléphone.
+---
+
+## RB Pattern : fonctionnalités
+
+**Format**
+- Broadcast : SD 576 / 486 (ITU-R BT.601, pixels non carrés), HD 720 (SMPTE ST 296), HD 1080 (SMPTE ST 274), UHD 4K / 8K (SMPTE ST 2036-1).
+- Cinéma DCI 2K / 4K (plein cadre, Flat, Scope), formats informatiques et vidéoprojecteurs (XGA → 5K), toiles larges pour médias serveurs, mur LED calculé d'après les cabinets, ou taille libre.
+- Cadence (23,98 → 120, dont les cadences 1000/1001), balayage p / i / PsF.
+- Plage **légale 16–235** (SDI, mélangeurs, moniteurs broadcast) ou **complète 0–255** (HDMI/DP informatique, LED, médias serveurs).
+
+**Mires** : barres SMPTE RP 219 (avec PLUGE), barres EBU 75 % / 100 %, PLUGE ITU-R BT.814, échelle de gris (paliers ou rampe), rampes R/V/B/gris, couleur unie, grille de géométrie, convergence de vidéoprojecteurs (quadrillage fin, points, réticules ou damier de pixels, en blanc, jaune R+V ou une couleur seule, avec 9 zones de mesure), balles rebondissantes (mire animée : saccades, tearing, images perdues), calage labial (flash image et bip 1 kHz synchronisés, période, niveau en dBFS, canaux G / D / alternés, correction de latence, échelle de décalage en images), damier ANSI, multiburst, carte de mur LED (cabinets numérotés, câblage par port en serpentin, alerte de surcharge de port), identification de sortie.
+
+**Pour rire : le poseur de dalles** (modèle « Pour rire · le poseur de dalles ») : un petit technicien en gilet et casque apporte chaque dalle, monte à l'échelle pour les rangées du haut, la clipse (« CLAC ! »), repart en courant chercher la suivante, glisse de temps en temps et commente son travail. Mur terminé : « MUR OK ! », puis on recommence. Taille du mur réglable (ou celle du mur LED), écran posé ou accroché au pont, coin de départ, rythme de « Pause syndicale » à « Ouverture des portes dans 5 min », répliques perso (une par ligne).
+
+**Position & départ** : point d'ancrage de la mire (9 points) et décalage X / Y. **Plusieurs mires sur un même départ** : taille de la sortie, mires de la bibliothèque placées chacune à son offset (une seule sortie pour plusieurs écrans LED).
+
+**Superpositions** (cumulables) : cadre, croix centrale, cercles (corrigés pour les pixels non carrés), zones de sécurité action / titre (SMPTE ST 2046-1, EBU R 95) et protection 4:3, règles en pixels, cadres de cabinets LED, zones de recouvrement multi-vidéoprojecteurs (avec calcul de la toile), bloc d'information, mouvement + compteur d'images + timecode.
+
+**Sortie**
+- Plein écran sur l'écran de travail, ou **fenêtre de sortie sur un écran externe** : détection des écrans (Chrome / Edge), placement automatique, plein écran par double-clic ou `F`.
+- Pixel pour pixel (1:1) ou adapté à l'écran. `←` `→` passent d'un pattern de la bibliothèque à l'autre directement sur la sortie.
+
+**Export** : PNG sans perte à la résolution exacte, pattern `.json` (à rouvrir et modifier), bibliothèque de patterns exportable / importable.
+
+---
+
+## RBLED : fonctionnalités
+
+**Projet** : un ou plusieurs écrans (mur principal, latéraux…), enregistrés en `.json`.
+
+**Écrans & dalles**
+- Base de dalles courantes en France et pays voisins (ROE Visual, Absen, Unilumin, INFiLED) : taille, résolution, poids, puissance maxi / moyenne, famille d'accroche.
+- Chaque valeur est marquée **fiche** (relevée sur une fiche technique) ou **indicatif** (à vérifier sur la dernière fiche du fabricant).
+- Dalles personnalisées, ou copie modifiée d'une dalle de la base. La bibliothèque personnelle s'exporte et s'importe.
+
+**Signal & layer** (dernière étape) : signal du client (média serveur ou captation), ratio du média, modes adapter / remplir / étirer / pixel pour pixel / échelle libre, alignement. RBLED donne la position et la taille du layer, et le recadrage d'entrée quand l'image dépasse du mur.
+
+**Data & processeurs** : processeurs NovaStar (MCTRL, VX, VX Pro, NovaPro, COEX MX20 / MX30 / MX40 Pro / MX6000 Pro, série H), charge par port (650 000 px en 8 bits à 60 Hz, 325 000 px en 10 / 12 bits), colonnes ou lignes entières, boucle backup ou processeur de secours, sortie RJ45 ou fibre avec convertisseurs CVT (CVT10 / CVT10 Pro, CVT4K, CVT310 / 320). Nombre de processeurs, de ports et de CVT calculé.
+
+**Électricité** : armoires types du spectacle (P17 32 / 63 / 125 A, Powerlock, sorties Harting 16 broches et PC16) ou armoire personnalisée. Dalles par circuit selon le disjoncteur et le taux de charge, affectation des circuits aux Harting et aux phases, courant par phase, nombre d'armoires, kW, kVA, BTU/h.
+
+**Poids & accroche** : bumpers d'accroche ou de sol, charge par point, CMU des palans, jambes de force et lest, hauteur maxi.
+
+**Synoptique** : schéma de principe (source → processeurs → CVT → murs, armoires → écrans), câblage data et électrique de chaque mur, vue de face ou de dos. Export SVG / PNG.
+
+**Exports**
+- Feuille de préparation matériel (dalles, spares, bumpers, palans, élingues, manilles, processeurs, CVT, fibres, first / link data, multis et fouets Harting mâle / femelle, first / link power, armoires…) : impression / PDF, CSV, HTML.
+- Dossier technique complet : impression / PDF ou HTML.
+- Configuration NovaStar : position de chaque dalle par port (ordre, colonne, ligne, X, Y), layer et recadrage, en CSV ou JSON, à reporter dans NovaLCT ou VMP. Les fichiers natifs NovaLCT (`.scr`) et VMP (`.ncp` / `.rcfgx`) sont propriétaires et non documentés : RBLED ne les écrit pas.
+- Carte du mur envoyée directement dans RB Pattern.
+
+---
+
+## Installation
+
+Téléchargez la dernière version depuis la page **Releases** du dépôt. Ensuite, RBTools se met à jour tout seul (bandeau **Nouvelle version disponible** sur l'écran d'accueil).
+
+Sur Windows, gardez `RBTools.exe` dans un dossier personnel (Bureau, Documents…) : la mise à jour remplace le fichier sur place, ce qui n'est pas possible dans `C:\Program Files` sans droits administrateur.
+
+### Windows 10 / 11
+1. Téléchargez `RBTools.exe` et lancez-le : rien à installer.
+2. L'interface s'ouvre dans une fenêtre dédiée, qui utilise Microsoft Edge, présent sur Windows.
+
+`RBMagic (navigateur).html` est une version qui s'ouvre dans n'importe quel navigateur, **sans liaison réseau** avec le matériel.
+
+### macOS 12 ou plus récent (Intel, et Apple Silicon via Rosetta)
+1. Téléchargez `RBTools-mac.tar.gz`, double-cliquez dessus, puis glissez **RBTools.app** dans Applications.
+2. Premier lancement : **clic droit > Ouvrir**, car l'application n'est pas signée par Apple. Si macOS bloque : *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*, ou dans le Terminal :
+   ```sh
+   xattr -cr /Applications/RBTools.app
+   ```
+3. Sur Apple Silicon, acceptez l'installation de **Rosetta** si macOS la propose.
+4. Autorisez l'**accès au réseau local** quand macOS le demande : il est nécessaire pour joindre le mélangeur et la grille.
+
+L'application s'ouvre dans Chrome ou Edge s'ils sont installés (conseillé), sinon dans Safari. Elle n'a pas d'icône dans le Dock : pour la fermer, utilisez **Quitter RBTools** sur l'écran d'accueil. Sinon elle se ferme seule 20 minutes après la fermeture de la fenêtre.
+
+---
+
+## Structure du dépôt
+
+```
+RBTools/
+├─ src/
+│  ├─ app/app.html          Interface commune (HTML/JS), embarquée dans les deux versions
+│  ├─ app/tablet.html       Interface tablette (labels RBMagic), servie sur le réseau local à la demande
+│  ├─ shared/AppInfo.cs     Version et dépôt des mises à jour (généré depuis version.json)
+│  ├─ shared/Atem.cs        Client réseau ATEM (UDP 9910) pour les lectures et envois ponctuels
+│  ├─ shared/Live.cs        Mode direct : connexions permanentes ATEM (UDP) et Videohub / MultiView (TCP)
+│  ├─ shared/Updater.cs     Mise à jour depuis les Releases GitHub (téléchargement, remplacement, relance)
+│  ├─ shared/Tablet.cs      Accès tablette : serveur réseau local, appairage, synchronisation
+│  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic, HTTP) : réglages caméra du mélangeur traduits
+│  ├─ windows/Program.cs    Lanceur Windows (.NET Framework 4.x, fourni avec Windows)
+│  ├─ mac/                  Lanceur macOS (.NET 8) : ProgramMac.cs, RBToolsMac.csproj
+│  └─ assets/               Logo : logo.svg (source), logo-wordmark.svg (bandeau),
+│                           app.ico (Windows), AppIcon.icns (Mac), logo-1024.png, social-preview.png
+├─ build/
+│  ├─ version.ps1           lit version.json, écrit src/shared/AppInfo.cs
+│  ├─ build-windows.ps1     → dist/windows/
+│  ├─ build-mac.ps1         → dist/mac/
+│  ├─ release.ps1           compile les deux versions et prépare la release (dist/release-x.y.z/)
+│  └─ make-logo.ps1         régénère les images du logo dans src/assets/
+├─ version.json             numéro de version, étape (Bêta…), dépôt GitHub des mises à jour
+├─ CHANGELOG.md             nouveautés de chaque version
+└─ dist/                    Fichiers compilés (non versionnés, à joindre aux Releases)
+   ├─ windows/  RBTools.exe, RBMagic (navigateur).html
+   └─ mac/      RBTools-mac.tar.gz, LISEZMOI.txt
+```
+
+**Principe** : chaque version est un petit lanceur natif. Il sert l'interface `app.html` en local (`http://127.0.0.1`), l'ouvre dans une fenêtre de navigateur en mode application, et fournit ce qu'un navigateur ne sait pas faire : les fenêtres Ouvrir / Enregistrer, la connexion à l'ATEM (UDP) et au Videohub (TCP), le mode direct et les mises à jour. Sur demande, il sert aussi l'interface tablette sur le réseau local (port 47950) et relaie ses modifications vers la page RBMagic du PC.
+
+---
+
+## Publier une nouvelle version
+
+1. Changez le numéro dans `version.json` (`1.1.0` → `1.2.0` pour des nouveautés, `1.1.1` pour des corrections) et décrivez les nouveautés en haut de `CHANGELOG.md`.
+2. Compilez et préparez la release :
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File build\release.ps1
+   ```
+3. Sur GitHub : **Releases › Draft a new release**, tag `v` + numéro (ex. `v1.2.0`), collez le texte de `dist/release-x.y.z/NOTES.md`, joignez `RBTools.exe` et `RBTools-mac.tar.gz` (noms inchangés), publiez.
+4. Au lancement suivant, chaque RBTools installé propose la mise à jour.
+
+Le dépôt interrogé est celui indiqué dans `version.json` (`"repo": "proprietaire/depot"`). Le fichier téléchargé est vérifié avec l'empreinte SHA-256 fournie par GitHub.
+
+---
+
+## Compiler depuis les sources
+
+Les deux versions se compilent **depuis Windows**, à la racine du dépôt.
+
+**Windows** : aucun prérequis (le compilateur C# du .NET Framework est fourni avec Windows).
+```powershell
+powershell -ExecutionPolicy Bypass -File build\build-windows.ps1
+```
+
+**macOS** : nécessite le [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). La première compilation télécharge le moteur .NET pour macOS depuis nuget.org.
+```powershell
+powershell -ExecutionPolicy Bypass -File build\build-mac.ps1
+```
+Le script produit `RBTools.app` (Mach-O x86_64) et l'archive `.tar.gz` en conservant les droits d'exécution Unix. Une archive `.zip` faite sous Windows les perdrait.
+
+---
+
+## Avertissements
+
+- **Protocole ATEM** : Blackmagic Design ne publie pas le protocole réseau des mélangeurs ATEM. RBMagic suit la documentation des projets libres (Companion, atem-connection…). **Faites toujours un premier essai hors antenne.**
+- **Envois sur le matériel** : l'envoi réseau et le mode direct modifient immédiatement le mélangeur, la grille ou le multiview, y compris à l'antenne. Une confirmation est demandée avant chaque envoi et au démarrage du mode direct.
+- **Envoi de médias** : chaque image part en Y'CbCr 10 bits non compressé (8 Mo en HD, 33 Mo en 4K) ; un clip est envoyé image par image, ce qui prend plusieurs minutes. Le son des clips n'est pas envoyé.
+- **MultiView 4 / 4 HD en réseau** : piloté avec le protocole Ethernet Videohub, comme le MultiView 16. Si un modèle ne répond pas sur le port 9990, choisissez « Pilotage : USB ».
+- **Nombre de ports par modèle** : il est tiré des fiches techniques. Seul l'ATEM 2 M/E Constellation 4K a été vérifié sur un vrai profil XML.
+- **Projet indépendant** : RBTools n'est ni affilié ni approuvé par Blackmagic Design. ATEM, Videohub et Blackmagic Design sont des marques de Blackmagic Design Pty. Ltd.
+
+## Licence
+
+Distribué sous licence **MIT** : voir le fichier [LICENSE](LICENSE). Vous pouvez utiliser, modifier et redistribuer RBTools librement, y compris pour un usage commercial, à condition de conserver la mention de copyright et le texte de la licence. Le logiciel est fourni « tel quel », sans garantie.

@@ -1,0 +1,19 @@
+# Fichiers générés par la compilation
+# Les binaires (dist/) se publient dans les "Releases" GitHub plutôt que dans le code.
+# Pour les versionner quand même dans le dépôt, supprimez la ligne "dist/" ci-dessous.
+dist/
+.build/
+
+# Sorties .NET du projet Mac
+src/mac/bin/
+src/mac/obj/
+
+# Divers
+*.user
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Claude Code (local)
+.claude/
