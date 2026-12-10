@@ -28,8 +28,10 @@ static class Program
     static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
     static TabletServer Tab;
     static LiveHub Live;
+    static NdiHub Ndi;
     static string DataDir, Resume;
     static volatile bool PageServed;
+    static int Port;
 
     [STAThread]
     static void Main(string[] args)
@@ -58,6 +60,7 @@ static class Program
         Token = Guid.NewGuid().ToString("N");
         Tab = new TabletServer { ToJson = o => Json.Serialize(o), Videohub = Videohub, AtemLock = AtemLock, Page = Res("tablet.html"), Icon = Res("logo.svg"), KeyFile = Path.Combine(dataDir, "tablet-key.txt") };
         Live = new LiveHub { ToJson = o => Json.Serialize(o) };
+        Ndi = new NdiHub { ToJson = o => Json.Serialize(o) };
 
         HttpListener listener = null;
         int port = 0;
@@ -68,6 +71,7 @@ static class Program
         }
         if (listener == null) { MessageBox.Show("Impossible de démarrer le serveur local (ports 47911-47940 occupés).", "RBTools"); return; }
         File.WriteAllText(portFile, port.ToString());
+        Port = port;
 
         Thread t = new Thread(() => Serve(listener));
         t.IsBackground = true;
@@ -87,6 +91,7 @@ static class Program
         }
         try { listener.Stop(); } catch { }
         Live.StopAll();
+        Ndi.Stop();
         GC.KeepAlive(mutex);
     }
 
@@ -100,13 +105,15 @@ static class Program
     static Process LaunchUi(int port, string dataDir)
     {
         string url = "http://127.0.0.1:" + port + "/";
+        if (Environment.GetEnvironmentVariable("RBTOOLS_NOUI") == "1") return null;   // tests automatisés
         string exe = FindBrowser();
         try
         {
             if (exe != null)
             {
                 ProcessStartInfo psi = new ProcessStartInfo(exe,
-                    "--app=" + url + " --user-data-dir=\"" + Path.Combine(dataDir, "ui") + "\" --no-first-run --no-default-browser-check --disable-features=Translate --window-size=1440,920");
+                    "--app=" + url + " --user-data-dir=\"" + Path.Combine(dataDir, "ui") + "\" --no-first-run --no-default-browser-check --disable-features=Translate --window-size=1440,920" +
+                    " --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows");
                 psi.UseShellExecute = false;
                 return Process.Start(psi);
             }
@@ -163,6 +170,9 @@ static class Program
         {
             HttpListenerRequest req = c.Request;
             string path = req.Url.AbsolutePath;
+            // Serveur réservé à l'interface locale : refus des noms d'hôte étrangers (DNS rebinding)
+            // et des appels venus d'une autre page (Origin différente)
+            if (!LocalRequest(req)) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
             if (path == "/" || path == "/index.html")
             {
                 string resume = Resume; Resume = null;
@@ -174,9 +184,10 @@ static class Program
             if (!path.StartsWith("/api/")) { Send(c, 404, "text/plain", Encoding.UTF8.GetBytes("Not found")); return; }
             if (req.HttpMethod != "POST" || req.Headers["X-Token"] != Token) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
             LastPing = DateTime.Now;
-            byte[] body = ReadAll(req.InputStream);
+            byte[] body = ReadBody(req);
             if (path.StartsWith("/api/tab/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Tab.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/live/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Live.HandlePc(path, req.QueryString, body))); return; }
+            if (path.StartsWith("/api/ndi/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Ndi.HandlePc(path, req.QueryString, body))); return; }
 
             object result;
             switch (path)
@@ -186,6 +197,14 @@ static class Program
                 case "/api/update/apply":
                     Updater.ApplyWindows(req.QueryString["url"] ?? "", req.QueryString["sha"] ?? "", Application.ExecutablePath, Path.Combine(DataDir, "resume.json"), Encoding.UTF8.GetString(body));
                     result = new { ok = true };
+                    break;
+                case "/api/feedback":
+                    {
+                        Dictionary<string, object> j = Json.Deserialize<Dictionary<string, object>>(Encoding.UTF8.GetString(body));
+                        Func<string, string> g = k => { object v; return j != null && j.TryGetValue(k, out v) && v != null ? v.ToString() : ""; };
+                        Feedback.Send(g("name"), g("email"), g("tool"), g("message"), AppInfo.Version, "win", g("lang"));
+                        result = new { ok = true };
+                    }
                     break;
                 case "/api/open": result = OpenFile(); break;
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
@@ -231,6 +250,16 @@ static class Program
     // Texte JSON inséré dans un <script> : on neutralise </script> et les séparateurs de ligne Unicode
     static string SafeJs(string json) { return json.Replace("</", "<\\/").Replace("\u2028", "\\u2028").Replace("\u2029", "\\u2029"); }
 
+    // Corps de requête lu d'un bloc quand sa taille est connue (images NDI : plusieurs Mo par image)
+    static byte[] ReadBody(HttpListenerRequest req)
+    {
+        long len = req.ContentLength64;
+        if (len <= 0 || len > 512L * 1024 * 1024) return ReadAll(req.InputStream);
+        byte[] b = new byte[len]; int off = 0, n;
+        while (off < len && (n = req.InputStream.Read(b, off, (int)Math.Min(len - off, 1 << 20))) > 0) off += n;
+        if (off != len) Array.Resize(ref b, off);
+        return b;
+    }
     static byte[] ReadAll(Stream s)
     {
         using (MemoryStream ms = new MemoryStream()) { s.CopyTo(ms); return ms.ToArray(); }
@@ -239,11 +268,21 @@ static class Program
     {
         Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Json.Serialize(o)));
     }
+    static bool LocalRequest(HttpListenerRequest req)
+    {
+        string host = req.Url.Host;
+        if (host != "127.0.0.1" && host != "localhost") return false;
+        string origin = req.Headers["Origin"];
+        return string.IsNullOrEmpty(origin) || origin == "http://127.0.0.1:" + Port || origin == "http://localhost:" + Port;
+    }
     static void Send(HttpListenerContext c, int code, string type, byte[] data)
     {
         c.Response.StatusCode = code;
         c.Response.ContentType = type;
         c.Response.Headers["Cache-Control"] = "no-store";
+        c.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        c.Response.Headers["X-Frame-Options"] = "DENY";
+        c.Response.Headers["Referrer-Policy"] = "no-referrer";
         c.Response.ContentLength64 = data.Length;
         if (data.Length > 0) c.Response.OutputStream.Write(data, 0, data.Length);
         c.Response.Close();

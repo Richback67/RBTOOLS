@@ -2,10 +2,65 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
-## Prochaine version (non publiée)
+## 2.3.0 (2026-12-10)
+
+**RBTools**
+- **English version** : choix de la langue avec les drapeaux 🇫🇷 / 🇬🇧 en haut de la fenêtre. Au premier lancement, RBTools prend la langue de l'ordinateur (français si le système est en français, anglais sinon) ; le choix est ensuite mémorisé.
+- **Suggestions** : nouveau bouton en bas de l'écran d'accueil pour envoyer une idée ou signaler un bug directement à l'auteur, avec ou sans nom et adresse de réponse.
+- Mention « Pensée par Richback, fait par Claude. » en bas de l'écran d'accueil.
+- Sécurité : le serveur local de l'application refuse les requêtes venues d'un autre nom d'hôte ou d'une autre page (protection contre le DNS rebinding et l'intégration dans une autre page) ; le serveur tablette limite le nombre de connexions simultanées.
+
+## 2.2.0 (2026-12-10)
+
+**RBTools**
+- **Alerte de nouvelle version** : quand une version plus récente est publiée, un petit message apparaît dans n'importe quel outil, avec les nouveautés principales et un bouton « Télécharger et installer ». Vérification au lancement puis toutes les 6 heures ; « Plus tard » le masque jusqu'au prochain lancement.
+
+**RBLED**
+- Onglet **Setup** (remplace « Écrans & dalles ») : nombre d'écrans, dalles, processeur, armoire et signal de chaque écran au même endroit.
+- **Processeurs et armoires partagés** : on crée les processeurs et les armoires du projet, puis on choisit lesquels alimentent chaque écran. Les ports d'un processeur sont attribués écran après écran (ou à partir d'un « port de départ ») ; avertissements si deux écrans se recouvrent dans la sortie ou n'ont pas la même cadence.
+- **Écrans mixtes** : une dalle principale plus des bandes d'autres dalles sur les bords (ex. 500 × 1000 complété par une rangée de 500 × 500). Chaînage data / power, charge des ports, poids, bumpers et carte NovaStar en tiennent compte.
+- **Links par longueur** : la feuille de prépa compte les links data et power par longueur, d'après la distance entre les dalles reliées (liste de longueurs standard et marge réglables).
+- **Dalles du calculateur LED v40** ajoutées (Starter, Lyra V2, Krystal, Polaris, ODA, Yestech, MG7S, Orion…), avec bumper (poids, charge maxi, points), flight case et poids des links. Flight cases comptés dans le matériel, charge du bumper vérifiée.
+- Onglet **Routing data** (ex-Data) : réglages du câblage, dessin et charge de tous les ports du processeur. Onglet **Routing élec** (ex-Électricité) : réglages, phases par armoire, dessin des circuits.
+- Onglet **Signal & layer** placé juste après Setup.
+- **Flux partagés** : un même signal (ex. UHD 3840 × 2160) peut porter plusieurs murs. On place chaque mur dans le flux (coordonnées, glisser sur la carte avec aimantation, ou « Répartir les murs »). Pour chaque processeur, RBLED donne le point d'ancrage, le crop d'entrée et le layer à entrer, ou un seul layer pour plusieurs murs calés pareil. Sur un contrôleur sans scaler (MCTRL), il donne le point de départ dans l'entrée. Avertissements si des zones se recouvrent, dépassent du flux ou n'ont pas le ratio du mur. Mapping exportable en CSV, repris dans le dossier technique et dans les exports NovaStar.
+- Onglet Projet : la synthèse est retirée ; il ne reste que les points d'attention.
+- Le dessin du câblage data n'apparaît plus dans la page des écrans (remplacé par la composition de l'écran).
+- Les projets enregistrés avec la version précédente s'ouvrent (un processeur et une armoire par écran, comme avant).
+
+**RB Pattern**
+- **Sortie NDI** : le pattern est diffusé comme source NDI (nom réglable), au format et à la cadence du pattern. Mires animées image par image, calage labial avec le bip dans le son NDI. Utilise le runtime de NDI Tools installé sur l'ordinateur (non livré avec RBTools) ; indicateur de récepteurs connectés, de cadence et d'images répétées. Les mires animées sont calées sur l'horloge de l'aperçu (même image que l'aperçu et la sortie écran).
 
 **RBMagic**
+- Retour à l'accueil RBTools : avec un projet ouvert, la carte RBMagic propose de **reprendre le projet** ou de **démarrer un nouveau projet** (avec ou sans enregistrement).
+- Bouton « Exporter XML ATEM » retiré de la barre du haut (toujours disponible dans Mélangeur › Export & envoi).
+- **Synoptique** : tous les IN / OUT sont affichés ; un port renommé, avec équipement, note ou liaison compte comme utilisé et apparaît tout de suite. Cases « Masquer les IN non utilisés » et « Masquer les OUT non utilisés ».
+- Synoptique : choix des **multiviews** à afficher (multiviews du mélangeur et appareils MultiView).
+- Synoptique : nouvel ordre : grille, mélangeur, multiviews du mélangeur, appareils MultiView, Web Presenter.
+
+## 2.1.0 (2026-12-02)
+
+**RBTools**
+- Retour à l'accueil explicite : bouton **« Accueil RBTools »** dans la barre du haut de chaque outil, suivi du nom de l'outil ouvert (plus besoin de savoir qu'il faut cliquer sur le logo).
+
+**RBMagic**
+- Nouvelle page **Web Presenter** (Web Presenter HD / 4K, Streaming Encoder HD / 4K), plusieurs par projet, ajoutés depuis l'accueil ou la page elle-même.
+  - **Source** : on indique ce qui alimente le Web Presenter (sortie de grille ou AUX du mélangeur) et on choisit la source envoyée au stream ; la grille ou l'AUX est commuté (en direct si l'appareil est en direct, sinon enregistré dans le projet).
+  - **Paramètres de streaming** : format vidéo, plateforme, serveur, qualité, clé de stream, mot de passe SRT, URL personnalisée. OFFLINE : préparés et enregistrés dans le projet. ONLINE en mode direct (protocole Blackmagic, TCP 9977) : chaque changement part immédiatement, les listes (plateformes, serveurs, qualités, formats) sont relues sur l'appareil, les changements faits ailleurs remontent ; « Relire l'appareil » et « Envoyer tout ».
+  - **Diffusion** : démarrer / arrêter le stream, état (arrêté, connexion, en direct, interrompu), durée, débit, cache.
+  - **Détection réseau** : « Détecter le matériel sur le réseau » trouve aussi les Web Presenter (TCP 9977) et lit leur modèle, leur nom et leurs paramètres de streaming ; l'assistant « Nouveau projet » a une rubrique Web Presenter (modèle, quantité, IP).
+  - Détection réseau : un mélangeur ATEM (qui répond aussi en protocole Videohub sur TCP 9990) n'est plus pris pour une grille, et un HyperDeck (port TCP 9977 ouvert) n'est plus pris pour un Web Presenter. Chaque appareil est classé d'après le modèle qu'il annonce ; les appareils non pris en charge sont listés comme ignorés.
+  - **Synoptique** : la sortie de grille ou l'AUX qui alimente un Web Presenter l'indique, et chaque Web Presenter a son bloc (source → plateforme, serveur, qualité). Case « Web Presenter » pour l'afficher ou non.
 - Onglet **Caméras** : **caméras PTZ Panasonic pilotées par le mélangeur**. Un RCP ATEM Camera Control Panel (ou ATEM Software Control, ou l'onglet Caméras) règle une PTZ Panasonic comme une caméra Blackmagic. Tout est relayé : iris et iris auto, gain, obturation (pas ou synchro scan), filtre ND, balance des blancs (température libre en VAR, AWB), pedestal R / V / B et master, gain R / B, gamma, contraste (black gamma), saturation et teinte (chroma). Mise au point et zoom au choix, par caméra. Une ligne par entrée ATEM : adresse IP, **identifiant et mot de passe** (Basic ou Digest), boutons **Tester**, **AWB**, **ABB**, journal des commandes. Actif en mode direct ; configuration enregistrée dans le projet.
+- Onglet **Caméras** : **type de caméra par entrée** : Blackmagic (réglages reçus par le retour SDI), PTZ Panasonic ou **PTZ Sony** (BRC / SRG, VISCA over IP, UDP 52381). Pour Sony : iris, gain, obturation (passage automatique en exposition manuelle), température → préréglage intérieur / extérieur, gain couleur R / B → balance manuelle, AWB one push, niveau de noir, gamma, black gamma, saturation, teinte, mise au point et zoom ; « Tester » lit le modèle (CAM_VersionInq). Les commandes refusées par un modèle ne sont plus renvoyées.
+- Relais RCP → PTZ : le type de chaque réglage caméra annoncé par le mélangeur est lu d'après la table du protocole Blackmagic (et non plus d'après un octet dont la position varie), ce qui pouvait empêcher tout relais. Diagnostic dans l'onglet Caméras : état du mode direct, dernier réglage reçu du mélangeur par entrée, et avertissement quand un réglage arrive pour une PTZ sans être relayé.
+- Panasonic : erreurs de la caméra mieux reconnues (aw_ptz et aw_cam) ; « occupée » réessayé deux fois puis expliqué (réglage verrouillé par le mode de la caméra : Full Auto, ATW…) au lieu de boucler ; iris manuel redemandé à chaque manipulation et après un refus ; iris envoyé en ouverture (f-stop) par le RCP pris en charge ; « Tester » indique aussi le mode iris et le mode de balance des blancs de la caméra.
+
+**RB Pattern**
+- Poseur de dalles : **choix du poseur** (le technicien, un pingouin, un chat ou un chien Spitz, tous casqués).
+- Poseur de dalles : sur la rangée du haut, les bulles de dialogue passent à côté de la tête au lieu de sortir de l'image.
+- Les **superpositions** (cadre, croix, cercles, règles, bloc d'information…) sont maintenant toujours **au-dessus** des mires animées (balles, calage labial, poseur de dalles), à l'écran comme dans le PNG.
+- Superposition « Zones de sécurité » retirée.
 
 ## 2.0.0 (2026-11-27)
 

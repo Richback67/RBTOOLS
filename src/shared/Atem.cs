@@ -193,7 +193,8 @@ class AtemSession : IDisposable
 }
 
 // Recherche des équipements Blackmagic sur les réseaux locaux (mode « sur le chantier ») :
-//   ATEM : réponse au paquet Hello en UDP 9910 ; Videohub et MultiView : port TCP 9990 ouvert.
+//   ATEM : réponse au paquet Hello en UDP 9910 ; Videohub et MultiView : port TCP 9990 ouvert ;
+//   Web Presenter / Streaming Encoder : port TCP 9977 ouvert.
 // Balaye le /24 de chaque interface réseau active (et les préfixes « a.b.c » demandés), 8 réseaux au plus.
 // Le modèle et la configuration sont lus ensuite par /api/atem et /api/videohub.
 static class NetScan
@@ -227,27 +228,8 @@ static class NetScan
         List<string> hosts = new List<string>();
         foreach (string p in prefixes) for (int i = 1; i < 255; i++) { string h = p + "." + i; if (!self.Contains(h)) hosts.Add(h); }
 
-        // Videohub / MultiView : connexion TCP 9990, par lots de 256
-        List<string> vh = new List<string>();
-        for (int k = 0; k < hosts.Count; k += 256)
-        {
-            int n = Math.Min(256, hosts.Count - k);
-            Socket[] socks = new Socket[n]; IAsyncResult[] ars = new IAsyncResult[n];
-            for (int j = 0; j < n; j++)
-            {
-                try { socks[j] = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp); ars[j] = socks[j].BeginConnect(IPAddress.Parse(hosts[k + j]), 9990, null, null); }
-                catch { socks[j] = null; }
-            }
-            DateTime t0 = DateTime.Now;
-            for (int j = 0; j < n; j++)
-            {
-                if (socks[j] == null || ars[j] == null) continue;
-                int left = 600 - (int)(DateTime.Now - t0).TotalMilliseconds;
-                bool done = ars[j].IsCompleted || (left > 0 && ars[j].AsyncWaitHandle.WaitOne(left));
-                if (done) { try { socks[j].EndConnect(ars[j]); if (socks[j].Connected) vh.Add(hosts[k + j]); } catch { } }
-                try { socks[j].Close(); } catch { }
-            }
-        }
+        // Videohub / MultiView : TCP 9990 ; Web Presenter / Streaming Encoder : TCP 9977
+        List<string> vh = TcpOpen(hosts, 9990), wp = TcpOpen(hosts, 9977);
 
         // ATEM : Hello UDP 9910 envoyé à toutes les adresses, on garde celles qui répondent
         List<string> atem = new List<string>();
@@ -273,6 +255,32 @@ static class NetScan
                 }
             }
         }
-        return new Dictionary<string, object> { { "atem", atem }, { "videohub", vh }, { "subnets", prefixes } };
+        return new Dictionary<string, object> { { "atem", atem }, { "videohub", vh }, { "webpresenter", wp }, { "subnets", prefixes } };
+    }
+
+    // Adresses dont le port TCP est ouvert (connexions lancées par lots de 256, 600 ms par lot)
+    static List<string> TcpOpen(List<string> hosts, int port)
+    {
+        List<string> found = new List<string>();
+        for (int k = 0; k < hosts.Count; k += 256)
+        {
+            int n = Math.Min(256, hosts.Count - k);
+            Socket[] socks = new Socket[n]; IAsyncResult[] ars = new IAsyncResult[n];
+            for (int j = 0; j < n; j++)
+            {
+                try { socks[j] = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp); ars[j] = socks[j].BeginConnect(IPAddress.Parse(hosts[k + j]), port, null, null); }
+                catch { socks[j] = null; }
+            }
+            DateTime t0 = DateTime.Now;
+            for (int j = 0; j < n; j++)
+            {
+                if (socks[j] == null || ars[j] == null) continue;
+                int left = 600 - (int)(DateTime.Now - t0).TotalMilliseconds;
+                bool done = ars[j].IsCompleted || (left > 0 && ars[j].AsyncWaitHandle.WaitOne(left));
+                if (done) { try { socks[j].EndConnect(ars[j]); if (socks[j].Connected) found.Add(hosts[k + j]); } catch { } }
+                try { socks[j].Close(); } catch { }
+            }
+        }
+        return found;
     }
 }

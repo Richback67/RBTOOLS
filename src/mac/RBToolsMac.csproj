@@ -21,6 +21,8 @@
     <Compile Include="../shared/Updater.cs" Link="Updater.cs" />
     <Compile Include="../shared/Tablet.cs" Link="Tablet.cs" />
     <Compile Include="../shared/Ptz.cs" Link="Ptz.cs" />
+    <Compile Include="../shared/Ndi.cs" Link="Ndi.cs" />
+    <Compile Include="../shared/Feedback.cs" Link="Feedback.cs" />
     <EmbeddedResource Include="../app/app.html" LogicalName="app.html" />
     <EmbeddedResource Include="../app/tablet.html" LogicalName="tablet.html" />
     <EmbeddedResource Include="../assets/logo.svg" LogicalName="logo.svg" />

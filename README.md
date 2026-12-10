@@ -6,17 +6,21 @@ Suite d'utilitaires pour la régie vidéo, pour **Windows** et **macOS**.
 
 | Outil | État | Rôle |
 |---|---|---|
-| **RBMagic** | Disponible | Configuration hors ligne des mélangeurs **ATEM**, des grilles **Videohub** et des **MultiView** Blackmagic Design, synoptique, labels et commutation depuis une tablette |
+| **RBMagic** | Disponible | Configuration hors ligne des mélangeurs **ATEM**, des grilles **Videohub**, des **MultiView** et des **Web Presenter** Blackmagic Design, synoptique, labels et commutation depuis une tablette |
 | **RB Pattern** | Disponible | Mires de test aux normes vidéo pour mélangeurs, moniteurs, vidéoprojecteurs, murs LED et médias serveurs |
 | **RBLED** | Disponible | Préparation de chantiers de murs LED : câblage data et électrique, layer, processeurs NovaStar et CVT, armoires, poids et accroche, matériel, dossier technique |
 
 Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo **RBTOOLS**, en haut à gauche, y ramène à tout moment.
 
+**Langue** : français ou anglais, avec les drapeaux en haut de la fenêtre. Par défaut, RBTools prend la langue de l'ordinateur (français si le système est en français, anglais sinon) ; le choix fait avec les drapeaux est mémorisé. Les traductions anglaises sont dans la table `rbI18nEn` en tête de `src/app/app.html` (une ligne `texte français¦texte anglais` par texte affiché). La page tablette reste en français pour l'instant.
+
+**Suggestions** : en bas de l'écran d'accueil, le bouton **Suggestions** envoie une idée ou un signalement de bug directement par e-mail à l'auteur (nom et adresse facultatifs). L'envoi passe par le service FormSubmit, sans mot de passe embarqué dans l'application ; dans la version navigateur, ou si l'envoi échoue, la messagerie de l'ordinateur s'ouvre avec le message prêt.
+
 **Départ à zéro** : chaque lancement de RBTools repart d'un état neutre (aucun projet rouvert automatiquement). Seul un rechargement de la fenêtre (Ctrl+R / Cmd+R) retrouve le travail en cours. Pensez à enregistrer vos projets.
 
 **Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RB Pattern, RBLED), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
 
-**Version et mises à jour** : le numéro de version s'affiche sur l'écran d'accueil. Quand une nouvelle version est publiée, un bandeau **Nouvelle version disponible** apparaît avec ses nouveautés : **Mettre à jour** la télécharge, remplace l'application, la relance et rouvre les projets en cours. Plus besoin de recopier le dossier. L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
+**Version et mises à jour** : le numéro de version s'affiche sur l'écran d'accueil. RBTools vérifie sur GitHub au lancement, puis toutes les 6 heures. Quand une nouvelle version est publiée, un petit message apparaît en bas à droite, quel que soit l'outil ouvert, avec les nouveautés principales (celles de toutes les versions manquées) ; le même résumé s'affiche dans un bandeau sur l'écran d'accueil, avec le détail complet. **Télécharger et installer** la télécharge, remplace l'application, la relance et rouvre les projets en cours ; **Plus tard** masque le message jusqu'au prochain lancement. Les nouveautés principales sont les puces du CHANGELOG qui commencent par un passage **en gras**. Plus besoin de recopier le dossier. L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -24,7 +28,7 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
 
 **Mode de travail** (choisi au démarrage, modifiable depuis l'accueil)
 - **OFFLINE** : préparation avant le chantier, sans matériel. Choix des appareils et de leur nombre, labels, multiviews, routage, export des configurations XML. Les fonctions qui demandent le matériel (réseau, mode direct, Switcher, Médias, Audio, Caméras, routage et panneau de la grille) sont masquées.
-- **ONLINE** : sur le chantier, matériel branché. **Détecter le matériel sur le réseau** trouve les ATEM (UDP 9910), Videohub et MultiView (TCP 9990) des réseaux de l'ordinateur, lit leur modèle, leur nombre et leur configuration, et prépare le projet avec.
+- **ONLINE** : sur le chantier, matériel branché. **Détecter le matériel sur le réseau** trouve les ATEM (UDP 9910), Videohub et MultiView (TCP 9990), Web Presenter (TCP 9977) des réseaux de l'ordinateur, lit leur modèle, leur nombre et leur configuration, et prépare le projet avec.
 
 **Projet**
 - Dès la première page : appareils du projet par type, modèle et **quantité**.
@@ -50,7 +54,7 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
 5. **Médias** (en direct) : envoi d'images et de clips dans la media pool, choix de ce que lit chaque media player
 6. **Audio** (en direct) : mixeur Fairlight ou classique, faders, OFF / ON / AFV, balance, master (sans vu-mètres pour l'instant)
 7. **Caméras** (en direct) : contrôle des caméras Blackmagic (iris, mise au point, zoom, gain, balance des blancs, lift / gamma / gain, contraste, saturation)
-   - **Caméras PTZ Panasonic** pilotées par le mélangeur : un RCP ATEM Camera Control Panel (ou ATEM Software Control) règle une PTZ Panasonic (AW-UE, AW-HE) comme une caméra Blackmagic. Le mélangeur annonce chaque réglage, RBTools le traduit en commandes HTTP Panasonic (`aw_ptz` / `aw_cam`). ID caméra = numéro d'entrée ATEM.
+   - **Type de caméra par entrée** : Blackmagic (réglages reçus par le retour SDI), **PTZ Panasonic** ou **PTZ Sony**. Un RCP ATEM Camera Control Panel (ou ATEM Software Control) règle alors la tourelle comme une caméra Blackmagic. Le mélangeur annonce chaque réglage, RBTools le traduit : commandes HTTP Panasonic (`aw_ptz` / `aw_cam`, AW-UE, AW-HE) ou VISCA over IP Sony (UDP 52381, BRC / SRG). ID caméra = numéro d'entrée ATEM.
    - Toujours relayés : iris (passe en manuel) et iris auto, gain (−3 à +42 dB), obturation (coupée, pas standard 1/60 → 1/10000, ou synchro scan au 1/10 Hz près), filtre ND, balance des blancs (température libre 2000 → 15000 K en mode VAR ; AWB du RCP → AWB A), lift R / V / B → pedestal R / V / B, noir → pedestal master, gain couleur R / B → gain R / B (relatifs au vert, Panasonic n'ayant pas de gain vert), gamma → gamma master (0,30 → 0,75), contraste → black gamma, saturation → niveau de chroma, teinte → phase chroma.
    - Au choix, par caméra : **mise au point** et **zoom** (position et zoom continu).
    - Boutons **Tester** (lit le modèle), **AWB** et **ABB** (balance des blancs / des noirs automatique) sur chaque caméra.
@@ -71,6 +75,11 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
 2. Fenêtres & routage : disposition (2×2, 3×3, 4×4 sur le MultiView 16) et source de chaque fenêtre
 - **Pilotage réseau (IP)** pour tous les modèles, MultiView 4 et 4 HD compris (protocole Ethernet Videohub, TCP 9990) : lecture, envoi et mode direct
 - **Pilotage USB** possible par appareil : RBMagic pilote alors chaque fenêtre à travers la sortie de la grille qui l'alimente
+
+**Web Presenter / Streaming Encoder** (HD et 4K)
+- Source : sortie de grille ou AUX du mélangeur qui l'alimente, et choix de la source envoyée au stream (commute la grille ou l'AUX)
+- Paramètres de streaming : format vidéo, plateforme, serveur, qualité, clé, mot de passe SRT, URL personnalisée ; préparés OFFLINE dans le projet, envoyés en mode direct (protocole Blackmagic, TCP 9977)
+- Diffusion : démarrer / arrêter le stream, état, durée, débit, cache
 
 **Synoptique**
 - Sources → mélangeur → destinations, multiviews, grille et MultiView Blackmagic, avec les liaisons entre eux.
@@ -130,11 +139,12 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 
 **Position & départ** : point d'ancrage de la mire (9 points) et décalage X / Y. **Plusieurs mires sur un même départ** : taille de la sortie, mires de la bibliothèque placées chacune à son offset (une seule sortie pour plusieurs écrans LED).
 
-**Superpositions** (cumulables) : cadre, croix centrale, cercles (corrigés pour les pixels non carrés), zones de sécurité action / titre (SMPTE ST 2046-1, EBU R 95) et protection 4:3, règles en pixels, cadres de cabinets LED, zones de recouvrement multi-vidéoprojecteurs (avec calcul de la toile), bloc d'information, mouvement + compteur d'images + timecode.
+**Superpositions** (cumulables) : cadre, croix centrale, cercles (corrigés pour les pixels non carrés), règles en pixels, cadres de cabinets LED, zones de recouvrement multi-vidéoprojecteurs (avec calcul de la toile), bloc d'information, mouvement + compteur d'images + timecode.
 
 **Sortie**
 - Plein écran sur l'écran de travail, ou **fenêtre de sortie sur un écran externe** : détection des écrans (Chrome / Edge), placement automatique, plein écran par double-clic ou `F`.
 - Pixel pour pixel (1:1) ou adapté à l'écran. `←` `→` passent d'un pattern de la bibliothèque à l'autre directement sur la sortie.
+- **Sortie NDI** (application Windows / Mac) : le pattern devient une source NDI sur le réseau (nom réglable), au format et à la cadence du pattern. Mires animées image par image ; calage labial avec son bip dans le flux NDI (48 kHz stéréo). Demande le runtime NDI de **NDI Tools** (gratuit, ndi.video/tools), qui n'est pas livré avec RBTools. NDI compresse l'image (YUV 4:2:2 8 bits) : ±1 à 2 niveaux et couleur sous-échantillonnée. Les mires animées en haute résolution dépendent de la puissance de l'ordinateur : quand l'interface ne suit pas, l'image précédente est répétée (compteur « images répétées »). NDI® est une marque déposée de Vizrt NDI AB.
 
 **Export** : PNG sans perte à la résolution exacte, pattern `.json` (à rouvrir et modifier), bibliothèque de patterns exportable / importable.
 
@@ -201,10 +211,10 @@ RBTools/
 │  ├─ app/tablet.html       Interface tablette (labels RBMagic), servie sur le réseau local à la demande
 │  ├─ shared/AppInfo.cs     Version et dépôt des mises à jour (généré depuis version.json)
 │  ├─ shared/Atem.cs        Client réseau ATEM (UDP 9910) pour les lectures et envois ponctuels
-│  ├─ shared/Live.cs        Mode direct : connexions permanentes ATEM (UDP) et Videohub / MultiView (TCP)
+│  ├─ shared/Live.cs        Mode direct : connexions permanentes ATEM (UDP), Videohub / MultiView et Web Presenter (TCP)
 │  ├─ shared/Updater.cs     Mise à jour depuis les Releases GitHub (téléchargement, remplacement, relance)
 │  ├─ shared/Tablet.cs      Accès tablette : serveur réseau local, appairage, synchronisation
-│  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic, HTTP) : réglages caméra du mélangeur traduits
+│  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic HTTP, Sony VISCA over IP) : réglages caméra du mélangeur traduits
 │  ├─ windows/Program.cs    Lanceur Windows (.NET Framework 4.x, fourni avec Windows)
 │  ├─ mac/                  Lanceur macOS (.NET 8) : ProgramMac.cs, RBToolsMac.csproj
 │  └─ assets/               Logo : logo.svg (source), logo-wordmark.svg (bandeau),

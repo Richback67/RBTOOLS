@@ -19,7 +19,7 @@ $exe = Join-Path $out 'RBTools.exe'
   /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
   (Join-Path $src 'windows\Program.cs') (Join-Path $src 'shared\AppInfo.cs') (Join-Path $src 'shared\Atem.cs') `
   (Join-Path $src 'shared\Live.cs') (Join-Path $src 'shared\Updater.cs') (Join-Path $src 'shared\Tablet.cs') `
-  (Join-Path $src 'shared\Ptz.cs')
+  (Join-Path $src 'shared\Ptz.cs') (Join-Path $src 'shared\Ndi.cs') (Join-Path $src 'shared\Feedback.cs')
 if ($LASTEXITCODE -ne 0) { throw "Compilation échouée" }
 Copy-Item (Join-Path $src 'app\app.html') (Join-Path $out 'RBMagic (navigateur).html') -Force
 Write-Output "OK : $exe (version $($v.version))"

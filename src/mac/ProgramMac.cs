@@ -21,8 +21,10 @@ static class ProgramMac
     static readonly bool Mac = OperatingSystem.IsMacOS();
     static TabletServer Tab;
     static LiveHub Live;
+    static NdiHub Ndi;
     static string Resume;
     static volatile bool PageServed;
+    static int Port;
     const int IdleExitSeconds = 1200;  // arrêt automatique après 20 min sans activité de l'interface (fenêtre fermée) ; sinon bouton « Quitter »
 
     static void Main(string[] args)
@@ -51,6 +53,7 @@ static class ProgramMac
         Token = Guid.NewGuid().ToString("N");
         Tab = new TabletServer { ToJson = o => JsonSerializer.Serialize(o), Videohub = Videohub, AtemLock = AtemLock, Page = Res("tablet.html"), Icon = Res("logo.svg"), KeyFile = Path.Combine(DataDir, "tablet-key.txt") };
         Live = new LiveHub { ToJson = o => JsonSerializer.Serialize(o) };
+        Ndi = new NdiHub { ToJson = o => JsonSerializer.Serialize(o) };
 
         HttpListener listener = null; int port = 0;
         for (int p = 47911; p < 47941; p++)
@@ -60,6 +63,7 @@ static class ProgramMac
         }
         if (listener == null) { Alert("Impossible de démarrer le serveur local (ports 47911-47940 occupés)."); return; }
         File.WriteAllText(portFile, port.ToString());
+        Port = port;
 
         new Thread(() => Serve(listener)) { IsBackground = true }.Start();
         // Après une mise à jour, la fenêtre déjà ouverte se recharge seule ; sinon on en ouvre une
@@ -69,6 +73,7 @@ static class ProgramMac
         while ((DateTime.Now - LastPing).TotalSeconds < IdleExitSeconds) Thread.Sleep(2000);
         try { listener.Stop(); } catch { }
         Live.StopAll();
+        Ndi.Stop();
     }
 
     static byte[] Res(string name)
@@ -106,7 +111,8 @@ static class ProgramMac
                     {
                         var psi = new ProcessStartInfo("/usr/bin/open") { UseShellExecute = false };
                         foreach (string x in new[] { "-na", a, "--args", "--app=" + url, "--user-data-dir=" + Path.Combine(DataDir, "ui"),
-                                                     "--no-first-run", "--no-default-browser-check", "--window-size=1440,920" }) psi.ArgumentList.Add(x);
+                                                     "--no-first-run", "--no-default-browser-check", "--window-size=1440,920",
+                                                     "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows" }) psi.ArgumentList.Add(x);
                         Process.Start(psi);
                         return;
                     }
@@ -137,6 +143,12 @@ static class ProgramMac
         {
             var req = c.Request;
             string path = req.Url.AbsolutePath;
+            // Serveur réservé à l'interface locale : refus des noms d'hôte étrangers (DNS rebinding)
+            // et des appels venus d'une autre page (Origin différente)
+            string origin = req.Headers["Origin"];
+            if ((req.Url.Host != "127.0.0.1" && req.Url.Host != "localhost") ||
+                (!string.IsNullOrEmpty(origin) && origin != "http://127.0.0.1:" + Port && origin != "http://localhost:" + Port))
+            { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
             if (path == "/" || path == "/index.html")
             {
                 LastPing = DateTime.Now;
@@ -152,9 +164,17 @@ static class ProgramMac
             if (req.HttpMethod != "POST" || req.Headers["X-Token"] != Token) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
             LastPing = DateTime.Now;
             byte[] body;
-            using (var ms = new MemoryStream()) { req.InputStream.CopyTo(ms); body = ms.ToArray(); }
+            long blen = req.ContentLength64;
+            if (blen > 0 && blen <= 512L * 1024 * 1024)
+            {   // taille connue (images NDI : plusieurs Mo) : lecture d'un bloc
+                body = new byte[blen]; int off = 0, n;
+                while (off < blen && (n = req.InputStream.Read(body, off, (int)Math.Min(blen - off, 1 << 20))) > 0) off += n;
+                if (off != blen) Array.Resize(ref body, off);
+            }
+            else using (var ms = new MemoryStream()) { req.InputStream.CopyTo(ms); body = ms.ToArray(); }
             if (path.StartsWith("/api/tab/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Tab.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/live/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Live.HandlePc(path, req.QueryString, body))); return; }
+            if (path.StartsWith("/api/ndi/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Ndi.HandlePc(path, req.QueryString, body))); return; }
 
             object result;
             switch (path)
@@ -165,6 +185,14 @@ static class ProgramMac
                     if (!Mac) throw new Exception("Mise à jour automatique disponible sur Mac uniquement pour cette version");
                     Updater.ApplyMac(req.QueryString["url"] ?? "", req.QueryString["sha"] ?? "", Environment.ProcessPath, Path.Combine(DataDir, "resume.json"), Encoding.UTF8.GetString(body));
                     result = new { ok = true };
+                    break;
+                case "/api/feedback":
+                    {
+                        using var fb = JsonDocument.Parse(body);
+                        string G(string k) => fb.RootElement.ValueKind == JsonValueKind.Object && fb.RootElement.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : "";
+                        Feedback.Send(G("name"), G("email"), G("tool"), G("message"), AppInfo.Version, Mac ? "mac" : "win", G("lang"));
+                        result = new { ok = true };
+                    }
                     break;
                 case "/api/open": result = OpenFile(); break;
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
@@ -211,6 +239,9 @@ static class ProgramMac
         c.Response.StatusCode = code;
         c.Response.ContentType = type;
         c.Response.Headers["Cache-Control"] = "no-store";
+        c.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        c.Response.Headers["X-Frame-Options"] = "DENY";
+        c.Response.Headers["Referrer-Policy"] = "no-referrer";
         c.Response.ContentLength64 = data.Length;
         if (data.Length > 0) c.Response.OutputStream.Write(data, 0, data.Length);
         c.Response.Close();

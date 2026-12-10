@@ -33,7 +33,8 @@ class TabletServer
     public byte[] Page = new byte[0], Icon = new byte[0];
     public string KeyFile;                                 // clé du QR code, conservée d'une session à l'autre
 
-    const int FirstPort = 47950, LastPort = 47969, MaxBody = 256 * 1024, MaxDevices = 10;
+    const int FirstPort = 47950, LastPort = 47969, MaxBody = 256 * 1024, MaxDevices = 10, MaxConnections = 64;
+    int active;   // connexions tablette en cours
     readonly object L = new object();
     readonly RandomNumberGenerator Rng = RandomNumberGenerator.Create();
 
@@ -243,7 +244,14 @@ class TabletServer
         {
             TcpClient c;
             try { c = l.AcceptTcpClient(); } catch { return; }
-            Thread th = new Thread(() => Conn(c));
+            // Plafond de connexions simultanées : une machine du réseau ne peut pas épuiser les threads du PC
+            if (Interlocked.Increment(ref active) > MaxConnections)
+            {
+                Interlocked.Decrement(ref active);
+                try { c.Close(); } catch { }
+                continue;
+            }
+            Thread th = new Thread(() => { try { Conn(c); } finally { Interlocked.Decrement(ref active); } });
             th.IsBackground = true;
             th.Start();
         }

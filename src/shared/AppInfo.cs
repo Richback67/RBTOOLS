@@ -4,7 +4,7 @@ using System.Reflection;
 [assembly: AssemblyFileVersion(AppInfo.Version + ".0")]
 static class AppInfo
 {
-    public const string Version = "2.0.0";
+    public const string Version = "2.3.0";
     public const string Stage = "";
-    public const string Repo = "";
+    public const string Repo = "Richback67/RBTOOLS";
 }

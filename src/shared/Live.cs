@@ -105,9 +105,9 @@ class LiveHub
 
     Dictionary<string, object> Open(string kind, string host, string portS, string want)
     {
-        if (kind != "atem" && kind != "vh") throw new Exception("Type d'équipement inconnu");
+        if (kind != "atem" && kind != "vh" && kind != "wp") throw new Exception("Type d'équipement inconnu");
         if (host == "" || !HostRx.IsMatch(host)) throw new Exception("Adresse IP invalide");
-        int port; if (!int.TryParse(portS, out port) || port < 1 || port > 65535) port = kind == "atem" ? 9910 : 9990;
+        int port; if (!int.TryParse(portS, out port) || port < 1 || port > 65535) port = kind == "atem" ? 9910 : kind == "wp" ? 9977 : 9990;
         string key = kind + "|" + host + "|" + port;
         LiveConn c; long r;
         lock (lk)
@@ -115,7 +115,7 @@ class LiveHub
             r = rev;
             if (!conns.TryGetValue(key, out c))
             {
-                if (kind == "atem") c = new AtemLive(want); else c = new VhLive();
+                if (kind == "atem") c = new AtemLive(want); else c = new VhLive { Wp = kind == "wp" };
                 c.Key = key; c.Host = host; c.Port = port; c.Kind = kind; c.Hub = this;
                 conns[key] = c;
                 LiveConn cc = c;
@@ -152,8 +152,11 @@ class LiveHub
 }
 
 // ---------- Protocole Videohub (grilles, MultiView) ----------
+// Même principe (blocs texte, END PRELUDE, ACK / NACK) pour les Web Presenter / Streaming Encoder HD et 4K (TCP 9977) :
+// pas de PING, le bloc STREAM STATE est redemandé toutes les 2 s (durée, débit et cache ne sont pas envoyés seuls).
 class VhLive : LiveConn
 {
+    public bool Wp;
     readonly object sendLk = new object();
     NetworkStream stream;
     readonly List<string> order = new List<string>();
@@ -203,7 +206,7 @@ class VhLive : LiveConn
                     string k = lines[i].Substring(0, c).Trim(), v = lines[i].Substring(c + 1).Trim();
                     int at = l.FindIndex(p => p.Key == k);
                     if (at >= 0) l[at] = new KeyValuePair<string, string>(k, v); else l.Add(new KeyValuePair<string, string>(k, v));
-                    if (head == "VIDEOHUB DEVICE:" && k == "Model name") Product = v;
+                    if ((head == "VIDEOHUB DEVICE:" && k == "Model name") || (head == "IDENTITY:" && k == "Model")) Product = v;
                 }
             }
         }
@@ -269,7 +272,7 @@ class VhLive : LiveConn
                                 Emit("state", FullState());
                             }
                             else if (head == "ACK") { }
-                            else if (head == "NAK") Emit("nak", "");
+                            else if (head == "NAK" || head == "NACK") Emit("nak", "");
                             else if (head.EndsWith(":"))
                             {
                                 Merge(head, lines);
@@ -282,7 +285,7 @@ class VhLive : LiveConn
                         // connexion fermée par l'équipement (arrêt, câble) : lisible tout de suite, sans attendre le PING
                         if (cl.Client.Poll(0, SelectMode.SelectRead) && cl.Client.Available == 0) throw new Exception("Connexion fermée par l'équipement");
                         if (prelude && (DateTime.Now - start).TotalSeconds > 8) throw new Exception("Réponse incomplète (pas un appareil Blackmagic ?)");
-                        if (!prelude && (DateTime.Now - lastPing).TotalSeconds > 8) { Write("PING:\n\n"); lastPing = DateTime.Now; }
+                        if (!prelude && (DateTime.Now - lastPing).TotalSeconds > (Wp ? 2 : 8)) { Write(Wp ? "STREAM STATE:\n\n" : "PING:\n\n"); lastPing = DateTime.Now; }
                         if ((DateTime.Now - lastRx).TotalSeconds > 20) throw new Exception("Plus de réponse de l'équipement");
                         Thread.Sleep(20);
                     }
