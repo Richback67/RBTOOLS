@@ -2,6 +2,16 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.6.2 (2026-12-11)
+
+**RBPattern**
+- **Export vidéo bien plus rapide** : les images partent vers ffmpeg pendant le rendu des suivantes, sans attendre l'encodage, et une mire fixe n'est envoyée qu'une fois.
+
+## 🇬🇧 English
+
+**RBPattern**
+- **Much faster video export**: frames go to ffmpeg while the next ones are rendered, without waiting for the encoder, and a still pattern is sent only once.
+
 ## 2.6.1 (2026-12-11)
 
 **RBPattern**

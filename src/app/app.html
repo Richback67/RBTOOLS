@@ -2265,6 +2265,7 @@ le zip ne contient pas¦the zip does not contain
 ffmpeg installé mais il ne démarre pas sur cet ordinateur¦ffmpeg was installed but does not start on this computer
 Adresse de téléchargement refusée¦Download address refused
 Fichier téléchargé incomplet¦Downloaded file incomplete
+export interrompu¦export interrupted
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -7512,10 +7513,15 @@ async function ptVidRun(){if(!NATIVE||PTV.run)return;const fx=ptVidFixed(),[n,d]
   catch(e){alert('Export vidéo impossible : '+e.message);return}
   if(!st||st.cancelled)return;
   PTV.run=true;PTV.cancel=false;ptVidUi();
-  const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});let still=null;
+  const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
+  // Envoi en Blob (bien plus rapide qu'un tableau d'octets), une image en route pendant le rendu de la suivante ;
+  // mire fixe : l'image n'est envoyée qu'une fois, RBTools la répète (same=1)
+  let prev=null;const send=(q,b)=>{const p=api('/api/video/frame'+q,b);p.catch(()=>{});return p};
   try{for(let i=0;i<N;i++){if(PTV.cancel)throw new Error('annulé');
-      let img;if(!anim&&still)img=still;else{ptBlit(cv,0,0,1,'1:1',t0+i/fps);img=ctx.getImageData(0,0,W,H).data;if(!anim)still=img}
-      await api('/api/video/frame',img);if(i%3===0)ptVidUi((i+1)/N)}
+      if(!anim&&i>0){await prev;prev=send('?same=1')}
+      else{ptBlit(cv,0,0,1,'1:1',t0+i/fps);const b=new Blob([ctx.getImageData(0,0,W,H).data]);if(prev)await prev;prev=send('',b)}
+      if(i%3===0)ptVidUi((i+1)/N)}
+    if(prev)await prev;
     ptVidUi(1);$('#ptVidPct').textContent='Finalisation…';
     const r=await api('/api/video/end');PTV.run=false;closeModal('ptVidModal');
     toast('Vidéo enregistrée : '+r.path+' ('+(r.size/1048576).toLocaleString(RB_LOC,{maximumFractionDigits:1})+' Mo)')}

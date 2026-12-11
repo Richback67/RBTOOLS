@@ -6,6 +6,7 @@
 // ffmpeg-mac-arm64.zip), que le bouton « Installer ffmpeg » télécharge dans le dossier utilisateur de RBTools.
 // Il est cherché à côté de l'application, dans ce dossier, puis dans le PATH et les emplacements habituels (winget, Homebrew).
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
@@ -21,6 +22,7 @@ class VideoExport
 
     readonly object L = new object();
     Process proc; Stream input; string outPath, tmpPath, audioPath; int w, h; long frames;
+    BlockingCollection<byte[]> queue; System.Threading.Thread writer; byte[] last; volatile string werr;
     byte[] audio;   // piste son en attente du prochain export
     readonly StringBuilder err = new StringBuilder();
 
@@ -56,7 +58,7 @@ class VideoExport
                 case "/api/video/install": Install(q["url"] ?? "", q["sha"] ?? ""); return ToJson(new { ok = true });
                 case "/api/video/audio": lock (L) audio = body != null && body.Length > 0 ? body : null; return ToJson(new { ok = true });
                 case "/api/video/start": return ToJson(Start(q));
-                case "/api/video/frame": Frame(body); return ToJson(new { ok = true, n = frames });
+                case "/api/video/frame": Frame(body, q["same"] == "1"); return ToJson(new { ok = true, n = frames });
                 case "/api/video/end": return ToJson(End());
                 case "/api/video/cancel": Cancel(); return ToJson(new { ok = true });
             }
@@ -126,20 +128,49 @@ class VideoExport
             proc.OutputDataReceived += (s, e) => { };
             proc.Start(); proc.BeginErrorReadLine(); proc.BeginOutputReadLine();
             input = proc.StandardInput.BaseStream;
+            werr = null; last = null;
+            BlockingCollection<byte[]> qq = queue = new BlockingCollection<byte[]>(new ConcurrentQueue<byte[]>(), Math.Max(2, Math.Min(8, (64 << 20) / (w * h * 4))));
+            Stream s0 = input;
+            writer = new System.Threading.Thread(() => Writer(qq, s0)) { IsBackground = true, Name = "ffmpeg-stdin" };
+            writer.Start();
             return new { ok = true, path = outPath, ffmpeg = ff };
         }
     }
 
-    void Frame(byte[] body)
+    // Les images passent par une file vers un fil d'écriture : la réponse HTTP part sans attendre ffmpeg,
+    // l'interface prépare l'image suivante pendant que ffmpeg encode (la file pleine ralentit l'envoi).
+    // same=1 : même image que la précédente, sans la renvoyer (mire fixe : une seule image transmise).
+    void Frame(byte[] body, bool same)
     {
+        byte[] img; BlockingCollection<byte[]> qq;
         lock (L)
         {
             if (proc == null) throw new Exception("aucun export en cours");
-            if (body.Length != w * h * 4) throw new Exception("image incomplète (" + body.Length + " octets)");
-            if (proc.HasExited) throw new Exception("ffmpeg s'est arrêté : " + ErrText());
-            try { input.Write(body, 0, body.Length); frames++; }
-            catch (IOException) { throw new Exception("ffmpeg s'est arrêté : " + ErrText()); }
+            if (werr != null || proc.HasExited) throw new Exception("ffmpeg s'est arrêté : " + ErrText());
+            img = same ? last : body;
+            if (img == null || img.Length != w * h * 4) throw new Exception("image incomplète (" + (img == null ? 0 : img.Length) + " octets)");
+            last = img; qq = queue; frames++;
         }
+        try { while (!qq.TryAdd(img, 500)) if (werr != null) break; }
+        catch (InvalidOperationException) { throw new Exception("export interrompu"); }   // file fermée ou libérée (annulation)
+        if (werr != null) throw new Exception("ffmpeg s'est arrêté : " + ErrText());
+    }
+
+    void Writer(BlockingCollection<byte[]> qq, Stream s)
+    {
+        foreach (byte[] f in qq.GetConsumingEnumerable())
+        {
+            if (werr != null) continue;   // on vide la file sans écrire, pour ne bloquer personne
+            try { s.Write(f, 0, f.Length); } catch (Exception e) { werr = e.Message; }
+        }
+    }
+
+    void StopWriter()
+    {
+        if (queue == null) return;
+        try { queue.CompleteAdding(); } catch (Exception) { }
+        if (writer != null) writer.Join();
+        queue.Dispose(); queue = null; writer = null; last = null;
     }
 
     object End()
@@ -147,6 +178,7 @@ class VideoExport
         lock (L)
         {
             if (proc == null) throw new Exception("aucun export en cours");
+            StopWriter();
             try { input.Flush(); input.Close(); } catch (IOException) { }
             bool done = proc.WaitForExit(15 * 60 * 1000);
             int code = done ? proc.ExitCode : -1;
@@ -164,7 +196,10 @@ class VideoExport
         lock (L)
         {
             if (proc == null) return;
-            try { if (!proc.HasExited) proc.Kill(); proc.WaitForExit(5000); } catch (Exception) { }
+            try { if (queue != null) queue.CompleteAdding(); } catch (Exception) { }
+            try { if (!proc.HasExited) proc.Kill(); } catch (Exception) { }
+            StopWriter();
+            try { proc.WaitForExit(5000); } catch (Exception) { }
             proc.Dispose(); proc = null; TryDelete(tmpPath); TryDelete(audioPath); audioPath = null;
         }
     }
