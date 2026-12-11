@@ -2,6 +2,18 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.6.3 (2026-12-11)
+
+**RBTools**
+- **Windows : la fenêtre Ouvrir / Enregistrer passe toujours au premier plan.** Elle s'ouvrait parfois derrière les autres fenêtres : le clic sur « Ouvrir… » (RBLED, RBMagic, RBPattern) semblait ne rien faire, et les clics suivants restaient bloqués.
+- **Mac : si le dernier dossier utilisé n'existe plus** (clé USB retirée, dossier renommé), les fenêtres Ouvrir et Enregistrer partent du dossier Documents au lieu de ne pas s'ouvrir.
+
+## 🇬🇧 English
+
+**RBTools**
+- **Windows: the Open / Save window always comes to the front.** It sometimes opened behind other windows: clicking "Open…" (RBLED, RBMagic, RBPattern) seemed to do nothing, and later clicks stayed stuck.
+- **Mac: if the last folder used no longer exists** (USB drive removed, folder renamed), the Open and Save windows start from the Documents folder instead of not opening.
+
 ## 2.6.2 (2026-12-11)
 
 **RBPattern**

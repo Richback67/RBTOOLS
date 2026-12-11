@@ -280,6 +280,16 @@ static class ProgramMac
         try { LastDir = Path.GetDirectoryName(file); File.WriteAllText(Path.Combine(DataDir, "lastdir.txt"), LastDir); } catch { }
     }
 
+    // Dossier proposé par Ouvrir/Enregistrer : le dernier utilisé s'il existe encore (clé USB retirée, dossier renommé…),
+    // sinon Documents. Un dossier disparu ferait échouer AppleScript sans message : le clic semblerait ne rien faire.
+    static string StartDir()
+    {
+        if (LastDir != null && Directory.Exists(LastDir)) return LastDir;
+        string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        string docs = Path.Combine(home, "Documents");
+        return Directory.Exists(docs) ? docs : home;
+    }
+
     static object OpenFile()
     {
         if (!Mac) throw new Exception("Fenêtre Ouvrir disponible uniquement sur Mac (glissez-déposez le fichier)");
@@ -289,7 +299,7 @@ static class ProgramMac
                 "on run argv", "activate",
                 "set f to choose file with prompt (item 1 of argv) of type {\"xml\", \"json\", \"public.xml\", \"public.json\"} default location (POSIX file (item 2 of argv))",
                 "return POSIX path of f", "end run" },
-                "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RBPattern", LastDir);
+                "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RBPattern", StartDir());
         if (string.IsNullOrEmpty(file)) return null;
         RememberDir(file);
         return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
@@ -323,7 +333,7 @@ static class ProgramMac
                 "on run argv", "activate",
                 "set f to choose file name with prompt (item 1 of argv) default name (item 2 of argv) default location (POSIX file (item 3 of argv))",
                 "return POSIX path of f", "end run" },
-                "Enregistrer", name, LastDir);
+                "Enregistrer", name, StartDir());
         if (string.IsNullOrEmpty(file)) return null;
         if (ext != "" && !file.EndsWith("." + ext, StringComparison.OrdinalIgnoreCase)) file += "." + ext;
         RememberDir(file);

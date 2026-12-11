@@ -309,7 +309,7 @@ static class Program
                 Form owner = new Form();
                 owner.TopMost = true; owner.ShowInTaskbar = false; owner.FormBorderStyle = FormBorderStyle.None;
                 owner.StartPosition = FormStartPosition.CenterScreen; owner.Size = new System.Drawing.Size(1, 1); owner.Opacity = 0;
-                owner.Show(); owner.Activate();
+                owner.Show(); ForceForeground(owner.Handle); owner.Activate();
                 try { res = f(owner); } catch (Exception e) { ex = e; }
                 owner.Close(); owner.Dispose();
             });
@@ -318,6 +318,30 @@ static class Program
             if (ex != null) throw ex;
             return res;
         }
+    }
+
+    // Windows refuse qu'un programme en arrière-plan (RBTools.exe : c'est le navigateur qui a le focus) passe au premier plan :
+    // sans ça, la boîte Ouvrir/Enregistrer s'ouvre derrière les autres fenêtres et le clic semble ne rien faire.
+    // On s'attache un instant à la file d'entrée de la fenêtre active, ce qui autorise SetForegroundWindow.
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h, IntPtr pid);
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool AttachThreadInput(uint from, uint to, bool attach);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool BringWindowToTop(IntPtr h);
+
+    static void ForceForeground(IntPtr h)
+    {
+        try
+        {
+            uint me = GetCurrentThreadId();
+            uint fg = GetWindowThreadProcessId(GetForegroundWindow(), IntPtr.Zero);
+            bool attached = fg != 0 && fg != me && AttachThreadInput(me, fg, true);
+            BringWindowToTop(h);
+            SetForegroundWindow(h);
+            if (attached) AttachThreadInput(me, fg, false);
+        }
+        catch { }
     }
 
     static void RememberDir(string file)
