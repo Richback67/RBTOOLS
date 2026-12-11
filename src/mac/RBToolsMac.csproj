@@ -23,6 +23,8 @@
     <Compile Include="../shared/Ptz.cs" Link="Ptz.cs" />
     <Compile Include="../shared/Ndi.cs" Link="Ndi.cs" />
     <Compile Include="../shared/Feedback.cs" Link="Feedback.cs" />
+    <Compile Include="../shared/VideoExport.cs" Link="VideoExport.cs" />
+    <Compile Include="../shared/HyperDeck.cs" Link="HyperDeck.cs" />
     <EmbeddedResource Include="../app/app.html" LogicalName="app.html" />
     <EmbeddedResource Include="../app/tablet.html" LogicalName="tablet.html" />
     <EmbeddedResource Include="../assets/logo.svg" LogicalName="logo.svg" />

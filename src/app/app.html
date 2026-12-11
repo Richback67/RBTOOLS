@@ -85,7 +85,7 @@ Le reprendre ou démarrer un nouveau projet ?¦Resume it or start a new project?
 Démarrer un nouveau projet ? Le projet ouvert sera fermé (les modifications non enregistrées seront perdues).¦Start a new project? The open project will be closed (unsaved changes will be lost).
 Exporter PNG¦Export PNG
 Image PNG sans perte, à la résolution exacte du pattern¦Lossless PNG image at the pattern's exact resolution
-Ouvrir un pattern ou une bibliothèque RB Pattern (.json)¦Open an RB Pattern pattern or library (.json)
+Ouvrir un pattern ou une bibliothèque RBPattern (.json)¦Open an RBPattern pattern or library (.json)
 Ouvrir un projet RBLED ou une bibliothèque de dalles (.json)¦Open an RBLED project or a panel library (.json)
 Ouvrir un projet ou un XML ATEM…¦Open a project or an ATEM XML…
 Dossier technique¦Technical file
@@ -637,8 +637,8 @@ Dans la bibliothèque :¦In the library:
 » de la bibliothèque ?¦" from the library?
 » existe déjà dans la bibliothèque. Le remplacer ?¦" already exists in the library. Replace it?
 (Annuler l'ajoute comme nouveau pattern.)¦(Cancel adds it as a new pattern.)
-RB Pattern - bibliothèque.json¦RB Pattern - library.json
-RB Pattern · Sortie¦RB Pattern · Output
+RBPattern - bibliothèque.json¦RBPattern - library.json
+RBPattern · Sortie¦RBPattern · Output
 : pattern précédent / suivant de la bibliothèque ·¦: previous / next pattern in the library ·
 Plein écran¦Full screen
 plein écran ·¦full screen ·
@@ -832,8 +832,8 @@ Ajoutée au départ :¦Added at the start:
 Copie de la mire en cours¦Copy of the current pattern
 Retirer du départ¦Remove from the start
 » dépasse du départ¦" exceeds the start
-Carte du mur dans RB Pattern¦Wall map in RB Pattern
-Carte du mur envoyée dans RB Pattern :¦Wall map sent to RB Pattern:
+Carte du mur dans RBPattern¦Wall map in RBPattern
+Carte du mur envoyée dans RBPattern :¦Wall map sent to RBPattern:
 Carte mur LED¦LED wall map
 Cadres de cabinets LED¦LED cabinet frames
 Bords des cabinets par-dessus la mire.¦Cabinet edges over the pattern.
@@ -1362,6 +1362,604 @@ Blanc 100 %¦White 100%
 Extérieur (IP65)¦Outdoor (IP65)
 Intérieur / extérieur (IP65)¦Indoor / outdoor (IP65)
 0 = à la suite de l'écran précédent sur ce processeur¦0 = right after the previous screen on this processor
+Divers¦Miscellaneous
+Exporter vidéo…¦Export video…
+Exporter en vidéo¦Export as video
+ATEM · Sorties AUX¦ATEM · AUX outputs
+Sorties AUX¦AUX outputs
+Accueil de l'outil : nouveau projet, projets récents¦Tool home: new project, recent projects
+Boucle vidéo de 5 ou 10 s (HAP, ProRes LT, ProRes, H.264, H.265)¦5 or 10 s video loop (HAP, ProRes LT, ProRes, H.264, H.265)
+Murs LED · préparation de chantier¦LED walls · site preparation
+Pattern en cours¦Current pattern
+Projet en cours¦Current project
+Reprendre¦Resume
+Commencer un nouveau pattern ? Le pattern actuel non enregistré sera perdu.¦Start a new pattern? The current unsaved pattern will be lost.
+Remplacer les labels et le routage du projet par ceux de la grille ?¦Replace the project's labels and routing with those of the router?
+(les notes, équipements et destinations sont conservés)¦(notes, equipment and destinations are kept)
+(les notes du synoptique sont conservées)¦(synoptic notes are kept)
+Réponse :¦Response:
+un autre modèle¦another model
+Le projet contiendra¦The project will contain
+appareils¦devices
+appareil¦device
+, avec la configuration lue sur le matériel.¦, with the configuration read from the hardware.
+, en configuration de base.¦, with the default configuration.
+Ajoutez au moins un appareil.¦Add at least one device.
+· reliée à¦· connected to
+Streaming : Web Presenter / Streaming Encoder HD ou 4K¦Streaming: Web Presenter / Streaming Encoder HD or 4K
+Workflow Blackmagic¦Blackmagic workflow
+Pas de HyperDeck¦No HyperDeck
+Ouvrir la page HyperDeck¦Open the HyperDeck page
+Ajouter un HyperDeck¦Add a HyperDeck
+Le XML s'importe dans ATEM Software Control : Fichier › Restaurer.¦Import the XML in ATEM Software Control: File › Restore.
+Ce mélangeur est en mode direct : les noms, routages AUX, multiviews et bus M/E partent tout seuls, sans « Envoyer ».¦This switcher is in live mode: names, AUX routing, multiviews and M/E buses are sent automatically, without “Send”.
+Filtrer (nom, n°)…¦Filter (name, no.)…
+état¦state
+Nom de l'état de routing :¦Routing state name:
+État enregistré¦State saved
+État «¦State “
+» enregistré (voir Grille › Routage)¦” saved (see Router › Routing)
+Aucune sortie valide.¦No valid output.
+· envoyé à la grille¦· sent to the router
+Nouveau nom :¦New name:
+1 = mettre à jour avec le routage actuel¦1 = update with the current routing
+2 = renommer¦2 = rename
+3 = supprimer¦3 = delete
+Routing mélangeur · sorties AUX et fenêtres multiview¦Switcher routing · AUX outputs and multiview windows
+» dans le clip¦” to clip
+images à¦frames at
+i/s¦fps
+Le clip actuel est remplacé.¦The current clip is replaced.
+L'envoi passe par le réseau image par image : compter plusieurs secondes par image en HD (davantage en 4K), soit plusieurs minutes pour un clip.¦Frames are sent over the network one by one: allow several seconds per frame in HD (more in 4K), i.e. several minutes per clip.
+mise au point¦focus
+mise au point auto¦autofocus
+iris (ouverture)¦iris (aperture)
+iris (crans, non relayé)¦iris (steps, not relayed)
+iris auto¦auto iris
+zoom continu¦continuous zoom
+balance des blancs¦white balance
+exposition¦exposure
+obturation (angle)¦shutter (angle)
+obturation¦shutter
+filtre ND¦ND filter
+gain couleur¦colour gain
+contraste¦contrast
+saturation / teinte¦saturation / hue
+réinitialisation couleur¦colour reset
+paramètre¦parameter
+(caméra Blackmagic : par le SDI)¦(Blackmagic camera: via SDI)
+Dernier réglage reçu du mélangeur :¦Last setting received from the switcher:
+à l'instant¦just now
+sans objet¦n/a
+? L'image change pendant l'opération.¦? The picture changes during the operation.
+Test en cours…¦Testing…
+Envoi…¦Sending…
+Une ligne par port. Colonnes séparées par tabulation ou point-virgule :¦One line per port. Columns separated by tab or semicolon:
+— une cellule vide ne modifie pas la valeur existante.¦— an empty cell leaves the existing value unchanged.
+Une page A4 paysage par appareil, avec le titre, le client, le lieu et la date en bandeau¦One A4 landscape page per device, with the title, client, venue and date in the header
+Quad · réglage USB¦Quad · USB setup
+clé renseignée¦key set
+Source à préciser¦Source to be specified
+Sortie à préciser¦Output to be specified
+» du projet ?¦” from the project?
+du projet ?¦from the project?
+sortie grille¦router output
+EN DIRECT¦LIVE
+APERÇU ENTRÉE¦INPUT PREVIEW
+ARRÊT¦STOPPED
+LECTURE¦PLAYING
+AVANCE¦FORWARD
+RETOUR¦REWIND
+JOG¦JOG
+ENREGISTREMENT¦RECORDING
+HORS LIGNE¦OFFLINE
+Aucun HyperDeck dans le projet. Ajoutez-en un depuis l'accueil.¦No HyperDeck in the project. Add one from the home page.
+HyperDeck du projet¦Project HyperDecks
+Tous les HyperDeck¦All HyperDecks
+HyperDeck ajouté :¦HyperDeck added:
+Retirer ce HyperDeck¦Remove this HyperDeck
+Lancer l'enregistrement sur¦Start recording on
+Lancer l'enregistrement¦Start recording
+Timecode attendu au format HH:MM:SS:FF¦Timecode expected as HH:MM:SS:FF
+connecté¦connected
+protocole¦protocol
+· durée¦· duration
+Aucun clip¦No clip
+vitesse¦speed
+· enregistrement restant :¦· recording time left:
+· entrée¦· input
+· boucle¦· loop
+· clip seul¦· single clip
+Quitter l'aperçu entrée¦Exit input preview
+Aperçu de l'entrée¦Input preview
+Activer la télécommande¦Enable remote control
+La télécommande réseau est désactivée sur l'appareil : les commandes de transport sont refusées¦Network remote control is disabled on the device: transport commands are refused
+Début du clip¦Clip start
+Fin du clip¦Clip end
+Début de la timeline¦Timeline start
+Lire à cette vitesse¦Play at this speed
+Aller au timecode¦Go to timecode
+Nom du clip enregistré¦Recorded clip name
+Entrée / aperçu¦Input / preview
+Clip précédent¦Previous clip
+Clip suivant¦Next clip
+Image précédente¦Previous frame
+Image suivante¦Next frame
+Retour rapide (×4)¦Fast rewind (×4)
+Avance rapide (×4)¦Fast forward (×4)
+Arrêt¦Stop
+Lecture¦Playback
+Boucle¦Loop
+Clip seul¦Single clip
+Aller¦Go
+facultatif¦optional
+Entrée…¦Input…
+Journal des commandes¦Command log
+Début¦Start
+Aucun clip sur le média sélectionné.¦No clips on the selected media.
+Enregistreurs¦Recorders
+Enregistreurs HyperDeck¦HyperDeck recorders
+Pilotage ·¦Control ·
+Connexion à¦Connecting to
+nouvelle tentative…¦retrying…
+Renseignez l'adresse IP du HyperDeck (à droite).¦Enter the HyperDeck's IP address (on the right).
+Passez RBMagic en ONLINE (accueil) pour voir l'état des HyperDeck en direct (transport, timecode, clip, slots) et les piloter.¦Switch RBMagic to ONLINE (home page) to see the HyperDecks' status live (transport, timecode, clip, slots) and control them.
+Le pilotage en direct est disponible dans l'application RBTools.¦Live control is available in the RBTools application.
+Source enregistrée¦Recorded source
+Sortie vers¦Output to
+ex. ATEM PGM, AUX 2…¦e.g. ATEM PGM, AUX 2…
+ex. ATEM IN 7, écran…¦e.g. ATEM IN 7, screen…
+Enregistreurs / lecteurs Blackmagic HyperDeck¦Blackmagic HyperDeck recorders / players
+enregistreur / lecteur ·¦recorder / player ·
+Enregistreur / lecteur¦Recorder / player
+IP ?¦IP ?
+: paramètres de streaming envoyés¦: streaming settings sent
+Connexion au Web Presenter…¦Connecting to the Web Presenter…
+enregistré dans le projet (routage AUX du mélangeur)¦saved in the project (switcher AUX routing)
+Sortie de grille ou AUX du mélangeur branché sur l'entrée du Web Presenter.¦Router output or switcher AUX feeding the Web Presenter input.
+Ce qui part sur le stream : commute la sortie de la grille ou l'AUX du mélangeur qui alimente le Web Presenter.¦What goes out on the stream: switches the router output or switcher AUX feeding the Web Presenter.
+⇪ Envoyer tout¦⇪ Send all
+Arrêter le stream de «¦Stop the stream of “
+Appareil trouvé :¦Device found:
+le multiview¦the multiview
+Envoyer labels, routage des¦Send labels, routing of the
+fenêtres et disposition¦windows and layout
+Les changements sont immédiats à l'écran.¦Changes are immediate on screen.
+en attente¦pending
+Rien n'est accessible depuis le réseau tant que l'accès n'est pas activé, et seules les tablettes qui saisissent le code ou scannent le QR code peuvent se connecter. L'accès se coupe à la fermeture de RBTools. Au premier lancement, Windows peut demander d'autoriser RBTools dans le pare-feu : cochez « Réseaux privés ».¦Nothing is reachable from the network until access is enabled, and only tablets that enter the code or scan the QR code can connect. Access stops when RBTools closes. On first launch, Windows may ask to allow RBTools through the firewall: tick “Private networks”.
+Renommez les entrées et sorties, et si vous l'autorisez commutez la grille et les multiviews, depuis une tablette ou un téléphone sur le¦Rename inputs and outputs, and if you allow it switch the router and multiviews, from a tablet or phone on the
+même réseau¦same network
+que ce PC.¦as this PC.
+La tablette peut alors commuter la grille Videohub, rappeler les presets et piloter les MultiView Blackmagic, en direct. Seules des commandes de routage (et de disposition des MultiView) sont acceptées.¦The tablet can then switch the Videohub router, recall presets and control Blackmagic MultiViews, live. Only routing (and MultiView layout) commands are accepted.
+Sans mot de passe¦No password
+Une page A4 avec le QR code du Wi-Fi et celui de RBMagic (¦An A4 page with the Wi-Fi QR code and the RBMagic QR code (
+). Le Wi-Fi est mémorisé sur ce PC.¦). The Wi-Fi is remembered on this PC.
+1 · Sur la tablette, scannez le QR code avec l'appareil photo, ou ouvrez dans Chrome¦1 · On the tablet, scan the QR code with the camera, or open in Chrome
+2 · puis saisissez le code (inutile avec le QR code)¦2 · then enter the code (not needed with the QR code)
+Bords exacts de l'image : overscan, recadrage.¦Exact picture edges: overscan, cropping.
+Centre exact de l'image.¦Exact picture centre.
+SORTIE¦OUTPUT
+· pixels non carrés¦· non-square pixels
+· toutes les¦· every
+Blagues de plateau (RBTools)¦Stage jokes (RBTools)
+Banques de répliques¦Quote banks
+Exporter toutes¦Export all
+Fichier .json exporté depuis RBTools, ou fichier texte (une réplique par ligne)¦.json file exported from RBTools, or a text file (one quote per line)
+Toute la base¦Whole database
+répliques¦quotes
+réplique¦quote
+· modifiée¦· modified
+Rétablir l'original¦Restore the original
+Banque vide : ajoutez vos répliques préférées (une par ligne) ou importez un fichier.¦Empty bank: add your favourite quotes (one per line) or import a file.
+Lire cette banque¦Play this bank
+Lire toute la base¦Play the whole database
+Banque enregistrée :¦Bank saved:
+Banque importée¦Bank imported
+: fichier illisible (¦: unreadable file (
+Supprimer la banque «¦Delete the bank “
+Revenir à la version fournie de «¦Revert to the supplied version of “
+Lecture de toute la base de répliques¦Playing the whole quote database
+Répliques - toutes les banques.json¦Quotes - all banks.json
+Répliques -¦Quotes -
+Répliques¦Quotes
+Toute la base de répliques¦Whole quote database
+Créer, modifier, importer ou exporter des banques de répliques¦Create, edit, import or export quote banks
+Banque lue par le poseur. Chaque réplique n'est lue qu'une fois tant que toute la banque n'a pas été lue.¦Bank read by the installer. Each quote is read only once until the whole bank has been read.
+Une réplique par ligne¦One quote per line
+Banques…¦Banks…
+Terminé ! Pixel parfait !¦Done! Pixel perfect!
+Bon… on démonte ?¦Right… shall we strip it down?
+Oups !¦Oops!
+Ouh là !¦Whoa!
+Ça glisse !¦Slippery!
+Waouh !¦Wow!
+RBPattern · sortie¦RBPattern · output
+RBPattern · Sortie¦RBPattern · Output
+Double-clic ou¦Double-click or
+: plein écran ·¦: full screen ·
+: quitter le plein écran¦: exit full screen
+: pattern précédent / suivant de la bibliothèque ·¦: previous / next pattern in the library ·
+: afficher / masquer cette aide¦: show / hide this help
+Passe le format en personnalisé, à la résolution native de l'écran choisi¦Switches the format to custom, at the native resolution of the chosen screen
+Format = résolution de l'écran¦Format = screen resolution
+: le temps que met le poseur pour monter tout le mur (mire non bouclable)¦: the time the installer takes to build the whole wall (non-looping pattern)
+s en boucle¦s loop
+· exportée en progressif¦· exported as progressive
+L'export vidéo est disponible dans l'application RBTools (Windows ou Mac), pas dans la version navigateur.¦Video export is available in the RBTools application (Windows or Mac), not in the browser version.
+ffmpeg est introuvable sur cet ordinateur : il faut l'installer pour l'export vidéo (Windows :¦ffmpeg was not found on this computer: install it for video export (Windows:
+), ou placer ffmpeg à côté de RBTools.¦), or place ffmpeg next to RBTools.
+Encodage par ffmpeg :¦Encoding with ffmpeg:
+Export vidéo impossible :¦Video export failed:
+HAP (.mov) · médias serveurs¦HAP (.mov) · media servers
+images/s¦frames/s
+px · depuis le centre¦px · from the centre
+1 px = damier pixel allumé / éteint, le plus exigeant.¦1 px = pixel on / off checkerboard, the most demanding.
+% de la hauteur¦% of the height
+px par image (en 1080)¦px per frame (at 1080)
+cabinets de¦cabinets of
+: ceux du mur LED (palette Mur LED)¦: those of the LED wall (LED wall palette)
+dépasse de l'image¦extends beyond the picture
+Cabinets par port. 0 = pas de câblage.¦Cabinets per port. 0 = no cabling.
+Couleur et tracé par port¦Colour and path per port
+Largeur × hauteur en pixels.¦Width × height in pixels.
+Sous-grille (demi-pas)¦Sub-grid (half step)
+9 zones de mesure (centre, bords, coins)¦9 measurement zones (centre, edges, corners)
+Corrigés pour les pixels non carrés (¦Corrected for non-square pixels (
+ID de sortie¦Output ID
+Point de la mire aligné sur le même point du départ (ex. Centre = mire centrée), puis décalé de X / Y.¦Pattern point aligned with the same point of the origin (e.g. Centre = centred pattern), then offset by X / Y.
+Mire animée : le PNG exporté contient seulement la première image. Pour l'animation, utilisez l'export vidéo, la sortie écran ou le plein écran.¦Animated pattern: the exported PNG only contains the first frame. For the animation, use the video export, the screen output or full screen.
+fichier RBPattern non reconnu¦unrecognised RBPattern file
+écran externe, puis double-cliquez dedans.¦external screen, then double-click inside it.
+· cet écran¦· this screen
+(écran mixte : seule la dalle principale est reprise)¦(mixed screen: only the main panel is used)
+RBLED - mes dalles.json¦RBLED - my panels.json
+jambe de force¦rear support
+Absen rear support (jambe de force)¦Absen rear support
+Bumper de sol¦Ground bumper
+Bumpers de sol¦Ground bumpers
+Brochure ROE févr. 2024 : 500 × 500 × 90 mm, 1 500 nits.¦ROE brochure Feb. 2024: 500 × 500 × 90 mm, 1,500 nits.
+Puissance d'après tableau comparatif ROE 2022.¦Power from the ROE 2022 comparison chart.
+600 / 200 W par m² d'après fiche revendeur. Pilotage Brompton d'origine.¦600 / 200 W per m² from the reseller sheet. Brompton control as standard.
+D'après fiches loueurs (LMG, 4Wall) : 500 × 500 × 70 mm, 6,3 kg.¦From rental company sheets (LMG, 4Wall): 500 × 500 × 70 mm, 6.3 kg.
+· écran ajouré (see-through)¦· see-through screen
+· pitch horizontal et vertical différents¦· different horizontal and vertical pitch
+Carte de sortie 16 × RJ45 (1G)¦Output card 16 × RJ45 (1G)
+Carte de sortie 4 × 10G optique (40 RJ45 via CVT10)¦Output card 4 × 10G optical (40 RJ45 via CVT10)
+Cartes d'entrée au choix¦Input cards of your choice
+D'après fiche loueur : 16 PC16, 2 Harting 8 circuits, recopie 63 A tri, différentiel 30 mA.¦From the rental sheet: 16 PC16, 2 Harting 8 circuits, 63 A 3-phase thru, 30 mA RCD.
+Bande¦Strip
+dalles de¦panels of
+mm ne couvrent pas exactement¦mm do not exactly cover
+en haut¦at the top
+en bas¦at the bottom
+px, au-delà de la capacité du port (¦px, beyond the port capacity (
+bits : capacité par port réduite à¦bits: port capacity reduced to
+(cartes A10s Pro)¦(A10s Pro cards)
+(480 000 px avec cartes de réception A10s Pro)¦(480,000 px with A10s Pro receiving cards)
+Mpx > capacité du¦Mpx > capacity of the
+n'alimente aucun écran : il n'est pas compté dans le matériel.¦feeds no screen: it is not counted in the equipment.
+n'alimente aucun écran : elle n'est pas comptée dans le matériel.¦feeds no screen: it is not counted in the equipment.
+: il faut¦: needs
+(+ autant en secours)¦(+ as many as backup)
+pour tous ses ports. Ajoutez des processeurs dans le Setup pour répartir les écrans vous-même.¦for all its ports. Add processors in the Setup to distribute the screens yourself.
+: la sortie fait¦: the output is
+px (position des écrans comprise), au-delà du maxi du¦px (including screen positions), beyond the maximum of the
+Chaque fibre du¦Each fibre of the
+transporte¦carries
+ports, le¦ports, the
+n'en restitue que¦only delivers
+Le dernier¦The last
+dépasse du mur (¦extends beyond the wall (
+m de large).¦m wide).
+A au maximum >¦A maximum >
+A au maximum (plus de 80 % de¦A maximum (over 80 % of
+La zone dans le flux n'a pas le ratio du mur : image déformée (×¦The area in the feed does not have the wall's ratio: distorted picture (×
+en largeur, ×¦in width, ×
+en hauteur).¦in height).
+Mode « étirer » : l'image est déformée (×¦“Stretch” mode: the picture is distorted (×
+(supplémentaire¦(additional
+Dalle de spare¦Spare panel
+Link data de spare ·¦Spare data link ·
+Link power de spare ·¦Spare power link ·
+Link data etherCON (dalle à dalle) ·¦etherCON data link (panel to panel) ·
+First power de spare¦Spare first power
+en secours)¦as backup)
+en secours¦as backup
+en backup¦as backup
+portée¦range
+m (armoire → mur)¦m (distro → wall)
+m (processeur / CVT → mur)¦m (processor / CVT → wall)
+m (fouet → dalle)¦m (whip → panel)
+Circuits (courant maxi · phase · sortie)¦Circuits (max current · phase · output)
+Ports (charge du port)¦Ports (port load)
+Mur¦Wall
+% utilisé¦% used
+Point de départ dans l'entrée X¦Starting point in input X
+(pixel pour pixel)¦(pixel for pixel)
+Crop entrée X¦Input crop X
+Mur (px)¦Wall (px)
+Charges statiques, sans coefficient dynamique. Les poids des bumpers et les hauteurs maximales sont indicatifs : la note de calcul de structure et la validation de l'accroche restent à la charge du rigger / bureau de contrôle, d'après les documents du fabricant.¦Static loads, without dynamic factor. Bumper weights and maximum heights are indicative: the structural calculation and the rigging approval remain the responsibility of the rigger / inspection body, based on the manufacturer's documents.
+Flux partagé ·¦Shared feed ·
+bits. Point d'ancrage = coin haut gauche de la zone du mur dans le flux.¦bits. Anchor point = top-left corner of the wall area in the feed.
+Par colonnes (vertical)¦By columns (vertical)
+Par lignes (horizontal)¦By rows (horizontal)
+★ Mes dalles¦★ My panels
+★ Mes processeurs¦★ My processors
+Retirer cette bande¦Remove this strip
+Modifier cette dalle…¦Edit this panel…
+0 = à la suite de l'écran précédent sur ce processeur¦0 = right after the previous screen on this processor
+Nouvelle dalle…¦New panel…
+Base de données…¦Database…
+Ouvrir les bases de données…¦Open the databases…
+Bases de données…¦Databases…
+dalles principales¦main panels
+Dalles de spare¦Spare panels
+Modifier cette dalle dans la base, lui associer ses fichiers de configuration¦Edit this panel in the database, attach its configuration files
+Boucle backup (retour fin de ligne)¦Backup loop (return at end of line)
+Processeur de secours en miroir¦Mirrored backup processor
+Retirer ce processeur¦Remove this processor
+Retirer cette armoire¦Remove this distro
+Média à l'écran¦Media on screen
+Bandes noires¦Black bars
+Choisissez un¦Choose a
+dalles câblées¦panels cabled
+dalles maxi par¦max panels per
+le coupe après elle. Cliquer une dalle d'un autre¦cuts it after that panel. Clicking a panel of another
+la déplace ici. Vue¦moves it here. View
+Cliquer une dalle déjà dans ce¦Clicking a panel already in this
+0 = valeur de la famille d'accroche¦0 = rigging family value
+Dalles maxi par ligne power selon le fabricant (0 = calcul)¦Max panels per power line according to the manufacturer (0 = calculated)
+Armoires élec¦Power distros
+Poids du bumper propre (kg, 0 = famille)¦Bumper's own weight (kg, 0 = family)
+Charge maxi du bumper (kg)¦Bumper max load (kg)
+Dalles par bumper¦Panels per bumper
+Dalles maxi accrochées (0 = famille)¦Max flown panels (0 = family)
+Dalles maxi par circuit (0 = calcul)¦Max panels per circuit (0 = calculated)
+Capacité (pixels)¦Capacity (pixels)
+Capacité (px)¦Capacity (px)
+Mise à l'échelle¦Scaling
+10G (4 × 10 RJ45 par fibre)¦10G (4 × 10 RJ45 per fibre)
+1G (un port)¦1G (one port)
+Convertisseur de sortie optique¦Optical output converter
+Paire de convertisseurs¦Converter pair
+Étanche IP65¦IP65 waterproof
+Calibre d'entrée (A tri)¦Input rating (A 3-phase)
+Connecteur d'entrée¦Input connector
+Circuits par Harting¦Circuits per Harting
+Dalles maxi accrochées¦Max flown panels
+Dalles maxi posées (ground stack)¦Max ground-stacked panels
+Poids jambe de force (kg)¦Rear support weight (kg)
+Exporter mes données¦Export my data
+Importer une doc constructeur…¦Import a manufacturer document…
+Vos dalles, processeurs, CVT, armoires et bumpers créés ou modifiés, dans un fichier .json¦Your created or edited panels, processors, CVTs, distros and bumpers, in a .json file
+Fichier exporté depuis RBLED (sur un autre ordinateur, par exemple)¦File exported from RBLED (on another computer, for example)
+Fiche technique du fabricant (PDF, texte, page web) : RBLED en extrait les caractéristiques pour créer l'élément¦Manufacturer data sheet (PDF, text, web page): RBLED extracts the specifications to create the item
+modifié¦modified
+Aucun élément.¦No items.
+Choisissez un élément dans la liste, ou créez-en un.¦Choose an item from the list, or create one.
+oui¦yes
+non¦no
+Nouvel élément¦New item
+Pas encore enregistré.¦Not saved yet.
+Élément de la base,¦Database item,
+modifié par vous¦modified by you
+: votre version est conservée lors des mises à jour de RBTools.¦: your version is kept when RBTools is updated.
+Élément de la base RBTools. Vos modifications seront conservées lors des mises à jour.¦RBTools database item. Your changes will be kept across updates.
+Élément créé par vous.¦Item created by you.
+Valeurs relevées sur une fiche technique.¦Values taken from a data sheet.
+Valeurs indicatives, à vérifier sur la fiche du fabricant.¦Indicative values, check them against the manufacturer's sheet.
+Retire vos modifications et revient à la version de la base RBTools¦Removes your changes and reverts to the RBTools database version
+Donnez un nom.¦Enter a name.
+Enregistré dans votre base :¦Saved in your database:
+Retirer vos modifications et revenir à la version de la base RBTools ?¦Remove your changes and revert to the RBTools database version?
+Supprimer cet élément de votre base ? Les projets qui l'utilisent reviendront à un élément par défaut.¦Delete this item from your database? Projects using it will fall back to a default item.
+Choisissez un fichier ou collez le texte de la fiche technique.¦Choose a file or paste the data sheet text.
+texte collé¦pasted text
+RBLED - mes bases de données.json¦RBLED - my databases.json
+Retirer ce fichier de configuration ?¦Remove this configuration file?
+Stockage des fichiers indisponible ici.¦File storage is unavailable here.
+Aucun fichier. Associez ici les fichiers de configuration de cette dalle (NovaLCT .rcfgx / .scr, calibration, firmware, fiche PDF…) pour les retrouver à chaque chantier.¦No files. Attach this panel's configuration files here (NovaLCT .rcfgx / .scr, calibration, firmware, PDF sheet…) to find them on every job.
+Importer une doc constructeur ·¦Import a manufacturer document ·
+Choisissez la fiche technique (PDF, texte ou page web enregistrée) ou collez son texte. RBLED repère les caractéristiques (taille, pitch, résolution, poids, puissances, ports, capacité…), crée l'élément et vous laisse vérifier avant d'enregistrer.¦Choose the data sheet (PDF, text or saved web page) or paste its text. RBLED picks out the specifications (size, pitch, resolution, weight, power, ports, capacity…), creates the item and lets you check it before saving.
+Choisir un fichier…¦Choose a file…
+… ou collez ici le texte de la fiche technique¦… or paste the data sheet text here
+Lecture de¦Reading
+Texte illisible dans ce fichier (PDF scanné ou police codée) : ouvrez la fiche, copiez son texte et collez-le ci-dessous.¦Unreadable text in this file (scanned PDF or encoded font): open the sheet, copy its text and paste it below.
+) : copiez le texte de la fiche et collez-le ci-dessous.¦): copy the sheet's text and paste it below.
+Vérifiez et complétez avant d'enregistrer.¦Check and complete before saving.
+Résolution H (calculée)¦H resolution (calculated)
+Résolution V (calculée)¦V resolution (calculated)
+Extérieur¦Outdoor
+échelle¦scale
+Charge maxi relevée :¦Max load found:
+kg (à reporter dans les notes)¦kg (to copy into the notes)
+Créé depuis la doc constructeur «¦Created from the manufacturer document “
+» le¦” on
+. Valeurs à vérifier.¦. Values to be checked.
+Aucune caractéristique reconnue dans «¦No specifications recognised in “
+». Complétez le formulaire à la main.¦”. Fill in the form by hand.
+⚠ Le projet est configuré pour «¦⚠ The project is configured for “
+», le mélangeur est un «¦”, the switcher is a “
+» non répertorié : ouvrez d'abord un XML de ce mélangeur.¦” not listed: first open an XML from this switcher.
+Modèle «¦Model “
+routages AUX,¦AUX routings,
+Rien à envoyer : cochez au moins un élément.¦Nothing to send: tick at least one item.
+Envoi de¦Sending
+acquitté(s) par le mélangeur.¦acknowledged by the switcher.
+Vérification : les noms relus sur le mélangeur correspondent.¦Check: the names read back from the switcher match.
+Noms des sorties AUX¦AUX output names
+Routage des sorties AUX¦AUX output routing
+labels d'entrée +¦input labels +
+labels de sortie¦output labels
+- projet.json¦- project.json
+Cliquez pour arrêter le mode direct¦Click to stop live mode
+Recherche des appareils sur le réseau…¦Searching for devices on the network…
+Détection impossible :¦Detection failed:
+Fichier de presets invalide :¦Invalid presets file:
+» rappelé¦” recalled
+: appliqué à la grille en direct¦: applied to the router live
+Sortie AUX du mélangeur branchée sur cette entrée de la grille.¦Switcher AUX output connected to this router input.
+labels, routage AUX, multiviews et bus M/E¦labels, AUX routing, multiviews and M/E buses
+: commande refusée¦: command refused
+(sortie verrouillée ?)¦(output locked?)
+: l'appareil est un «¦: the device is a “
+» (projet :¦” (project:
+: le mélangeur est un «¦: the switcher is a “
+: taille différente (¦: different size (
+), seuls les ports communs sont suivis¦), only common ports are tracked
+: en direct · envoi du projet¦: live · sending the project
+» est déjà en direct à cette adresse (¦” is already live at this address (
+Salvo «¦Salvo “
+» :¦”:
+Régie vidéo · RBMagic tablette¦Video control · RBMagic tablet
+RÉGIE VIDÉO · Labels sur tablette¦VIDEO CONTROL · Labels on tablet
+Renommer les entrées et sorties ATEM / Videohub depuis une tablette pendant le câblage¦Rename ATEM / Videohub inputs and outputs from a tablet during cabling
+Mode d'emploi¦How to use
+Sur le PC de régie : RBTools › RBMagic, ouvrez le projet, puis¦On the control PC: RBTools › RBMagic, open the project, then
+Tablette › Activer l'accès tablette¦Tablet › Enable tablet access
+Sur la tablette : scannez le QR code¦On the tablet: scan QR code
+avec l'appareil photo pour rejoindre le Wi-Fi.¦with the camera to join the Wi-Fi.
+Scannez le QR code¦Scan QR code
+: RBMagic s'ouvre et se connecte au PC. Une tablette déjà appairée se reconnecte seule.¦: RBMagic opens and connects to the PC. An already paired tablet reconnects on its own.
+Sans QR code : ouvrez l'adresse dans Chrome et saisissez le code à 6 chiffres affiché sur le PC.¦Without a QR code: open the address in Chrome and enter the 6-digit code shown on the PC.
+RBMagic · RBTools — imprimé le¦RBMagic · RBTools — printed on
+. Le QR code 2 reste valable tant que l'adresse IP du PC ne change pas et qu'aucun « Nouveau QR code » n'est créé sur le PC.¦. QR code 2 remains valid as long as the PC's IP address does not change and no “New QR code” is created on the PC.
+rédigé par¦written by
+vue de face¦front view
+vue de dos (côté câblage)¦rear view (cabling side)
+vue de dos¦rear view
+dalles¦panels
+dalle¦panel
+dalle(s) personnelle(s)¦custom panel(s)
+par dalle principale,¦per main panel,
+utilisables par circuit.¦usable per circuit.
+par circuit¦per circuit
+par ligne¦per line
+par port¦per port
+par fibre¦per fibre
+Associer des fichiers…¦Attach files…
+Un bumper par ligne : nom ; dalles couvertes ; poids en kg¦One bumper per line: name ; panels covered ; weight in kg
+Nom ; dalles ; kg¦Name ; panels ; kg
+Une réplique par ligne. {n} = nombre de dalles restantes.¦One quote per line. {n} = number of panels left.
+IMAGE¦FRAME
+Choisissez les appareils et leur nombre. Les configurations de base reprennent les noms d'usine (Camera 1, Input 1…). On peut en ajouter ou en retirer à tout moment.¦Choose the devices and how many. Default configurations use the factory names (Camera 1, Input 1…). You can add or remove devices at any time.
+Préparation : les paramètres sont enregistrés dans le projet et envoyés sur le chantier (ONLINE, mode direct).¦Preparation: the settings are saved in the project and sent on site (ONLINE, live mode).
+Passez en direct pour envoyer ces paramètres au Web Presenter.¦Go live to send these settings to the Web Presenter.
+Envoi au Web Presenter disponible dans l'application RBTools.¦Sending to the Web Presenter is available in the RBTools application.
+Retirer ce projet de la liste ?¦Remove this project from the list?
+Ce projet n'est pas disponible ici (ouvrez-le depuis l'application RBTools).¦This project is not available here (open it from the RBTools application).
+Remplacer les noms, le routage AUX et les multiviews du projet par ceux du mélangeur «¦Replace the project's names, AUX routing and multiviews with those of the switcher “
+» ?¦”?
+⚠ MODÈLE DIFFÉRENT : projet «¦⚠ DIFFERENT MODEL: project “
+», mélangeur «¦”, switcher “
+».¦”.
+commandes au mélangeur «¦commands to the switcher “
+⚠ Taille différente : grille¦⚠ Different size: router
+, projet¦, project
+. Seuls les ports communs seront envoyés.¦. Only common ports will be sent.
+vers¦to
+la grille¦the router
+Cela remplace la configuration actuelle de la grille, à l'antenne si elle est utilisée.¦This replaces the router's current configuration, on air if it is in use.
+Ce fichier n'est pas un profil ATEM (balise <Profile> absente)¦This file is not an ATEM profile (no <Profile> tag)
+XML ATEM chargé :¦ATEM XML loaded:
+(modèle «¦(model “
+» non répertorié, édition possible quand même)¦” not listed, editing still possible)
+Impossible d'ouvrir ce fichier :¦Cannot open this file:
+Labels, routage, presets et notes sont conservés pour les ports existants.¦Labels, routing, presets and notes are kept for existing ports.
+streaming RTMP / SRT · jusqu'en¦RTMP / SRT streaming · up to
+Passer en direct¦Go live
+DIRECT · hors ligne¦LIVE · offline
+DIRECT · connexion…¦LIVE · connecting…
+DIRECT¦LIVE
+Passer de «¦Switch from “
+» à «¦” to “
+Les noms, routages et notes sont conservés quand le port existe sur le nouveau modèle.¦Names, routing and notes are kept when the port exists on the new model.
+détecté¦detected
+détectés¦detected
+: la liste des appareils est remplie avec leur configuration. Vérifiez-la (format vidéo des mélangeurs notamment), puis « Créer le projet ».¦: the device list is filled with their configuration. Check it (especially the switchers' video format), then “Create project”.
+Configuration lue sur le matériel :¦Configuration read from the hardware:
+Format vidéo des mélangeurs : vérifiez-le, il n'est pas lu sur le matériel.¦Switchers' video format: check it, it is not read from the hardware.
+Preset «¦Preset “
+1 = écraser avec le routage actuel¦1 = overwrite with the current routing
+✕ non routable vers¦✕ cannot be routed to
+Remplacer labels, routage des fenêtres et disposition du projet ?¦Replace the project's labels, window routing and layout?
+⇪ Envoyer le projet à l'équipement¦⇪ Send the project to the equipment
+Les paramètres de streaming du projet remplacent ceux du Web Presenter (le stream n'est pas lancé)¦The project's streaming settings replace those of the Web Presenter (the stream is not started)
+Les labels et routages du projet remplacent ceux de l'équipement, immédiatement¦The project's labels and routing replace those of the equipment, immediately
+En direct, chaque modification (¦Live, every change (
+) part immédiatement vers l'équipement, sans bouton « Envoyer ». Les changements faits ailleurs (panneau, ATEM Software Control, Videohub Control, tablette…) remontent ici en continu.¦) goes straight to the equipment, without a “Send” button. Changes made elsewhere (panel, ATEM Software Control, Videohub Control, tablet…) come back here continuously.
+Renseignez d'abord l'adresse IP de l'équipement¦Enter the equipment's IP address first
+: en direct · état relu sur l'appareil¦: live · state read back from the device
+: en direct · état relu sur l'équipement¦: live · state read back from the equipment
+: reconnecté · état relu¦: reconnected · state read back
+MUR OK !¦WALL OK!
+La détection des écrans demande Chrome ou Edge (API Window Management).¦Screen detection requires Chrome or Edge (Window Management API).
+Sans elle : ouvrez la sortie, faites glisser la fenêtre sur l'écran externe, puis double-cliquez dedans.¦Without it: open the output, drag the window onto the external screen, then double-click inside it.
+En diffusion ·¦Broadcasting ·
+récepteur(s)¦receiver(s)
+image(s) répétée(s)¦repeated frame(s)
+- départ¦- canvas
+Export impossible (image trop grande pour ce navigateur ?)¦Export failed (image too large for this browser?)
+Vidéo enregistrée :¦Video saved:
+Mo)¦MB)
+Export vidéo interrompu :¦Video export interrupted:
+Export vidéo annulé¦Video export cancelled
+Ancrage du mur¦Wall anchor
+Point du mur aligné sur le même point de l'image (Haut gauche = première dalle au pixel 0, 0), puis décalé de X / Y.¦Wall point aligned with the same point of the picture (Top left = first panel at pixel 0, 0), then offset by X / Y.
+Mur¦Wall
+px, première dalle en¦px, first panel at
+Image = taille du mur¦Picture = wall size
+Un mur complet de¦A complete wall of
+dalles prend environ¦panels takes about
+min, puis tout recommence.¦min, then it all starts again.
+Serpentin horizontal¦Horizontal serpentine
+Serpentin vertical¦Vertical serpentine
+depuis haut gauche¦from top left
+depuis haut droite¦from top right
+depuis bas gauche¦from bottom left
+depuis bas droite¦from bottom right
+Lignes sur toute l'image¦Lines across the whole picture
+Largeur paire : la croix fait 2 px pour rester centrée.¦Even width: the cross is 2 px wide to stay centred.
+px · chaque VP :¦px · each VP:
+Cette mire (¦This pattern (
+) : en¦): at
+dépasse du départ¦extends beyond the canvas
+(en¦(at
+) : elle sera coupée.¦): it will be cropped.
+La largeur d'un VP (¦The width of one VP (
+px) n'est pas un nombre entier : ajustez la toile ou le recouvrement.¦px) is not a whole number: adjust the canvas or the overlap.
+attribué à «¦assigned to “
+» et à «¦” and to “
+Avec un¦With a
+, le CVT10 n'utilise que ses 8 premiers ports RJ45 (fiche NovaStar).¦, the CVT10 only uses its first 8 RJ45 ports (NovaStar sheet).
+sur mesure (¦custom (
+(maille de¦(grid of
+Origine¦Origin
+coin haut gauche du mur, vue de face, colonnes et lignes numérotées à partir de 1¦top-left corner of the wall, front view, columns and rows numbered from 1
+Base de calcul :¦Calculation basis:
+V mono par circuit, facteur de puissance¦V single-phase per circuit, power factor
+, disjoncteurs¦, breakers
+A chargés au plus à¦A loaded to at most
+%, armoires :¦%, distros:
+Média conseillé¦Recommended media
+px (pixel pour pixel,¦px (pixel for pixel,
+Supprimer les¦Delete the last
+dernier(s) écran(s) ?¦screen(s)?
+Effacer tout le câblage¦Clear all the
+manuel de «¦manual cabling of “
+(RBPattern la redessine en serpentin : le câblage manuel n'y est pas repris)¦(RBPattern redraws it as a serpentine: manual cabling is not carried over)
+annulé¦cancelled
+Plus de réponse du HyperDeck¦No more response from the HyperDeck
+Connexion fermée par le HyperDeck¦Connection closed by the HyperDeck
+HyperDeck non connecté (¦HyperDeck not connected (
+HyperDeck non connecté¦HyperDeck not connected
+Pas de réponse de¦No response from
+Adresse IP invalide¦Invalid IP address
+Commande inconnue¦Unknown command
+ffmpeg est introuvable. Installez-le (par exemple : winget install Gyan.FFmpeg) ou placez ffmpeg.exe à côté de RBTools.exe, puis relancez l'export.¦ffmpeg was not found. Install it (for example: winget install Gyan.FFmpeg) or place ffmpeg.exe next to RBTools.exe, then restart the export.
+ffmpeg s'est arrêté :¦ffmpeg stopped:
+image incomplète (¦incomplete frame (
+échec de l'encodage ffmpeg :¦ffmpeg encoding failed:
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -1375,7 +1973,7 @@ const RB_LANG=(()=>{let l='';try{l=localStorage.getItem('rbtools.lang')||''}catc
 const RB_LOC=RB_LANG==='en'?'en-GB':'fr-FR';
 document.documentElement.lang=RB_LANG;
 const rbTr=(()=>{
-  if(RB_LANG!=='en')return s=>s;
+  if(RB_LANG!=="en"){const id=s=>s;id.exact=s=>s;return id}
   const exact=new Map(),byWord=new Map(),byChar=new Map(),cache=new Map();
   const isL=c=>/\p{L}/u.test(c),isLN=c=>/[\p{L}\p{N}]/u.test(c);
   const src=document.getElementById('rbI18nEn');
@@ -1399,12 +1997,19 @@ const rbTr=(()=>{
     return hit?out:s};
   const one=s=>{if(!/\p{L}/u.test(s))return s;
     const core=s.trim().replace(/\s+/g,' ');if(!core)return s;
-    let r=exact.get(core);if(r===undefined)r=frag(core);if(r===core)return s;
+    let r=exact.get(core);if(r===undefined){const m=/^([^\p{L}\p{N}]*?)(\p{L}[\s\S]*?)([\s:.…?!)]*)$/u.exec(core);const x=m&&(m[1]||m[3])?exact.get(m[2]):undefined;r=x!==undefined?m[1]+x+m[3]:frag(core)}if(r===core)return s;
     return /^\s*/.exec(s)[0]+r+/\s*$/.exec(s)[0]};
-  return s=>{if(typeof s!=='string'||!s)return s;let r=cache.get(s);if(r!==undefined)return r;
+  const f=s=>{if(typeof s!=='string'||!s)return s;let r=cache.get(s);if(r!==undefined)return r;
     r=s.includes('\n')?s.split('\n').map(one).join('\n'):one(s);
     if(cache.size>20000)cache.clear();cache.set(s,r);return r};
+  f.exact=s=>{if(typeof s!=='string')return s;const r=exact.get(s.trim().replace(/\s+/g,' '));return r===undefined?s:r};   // phrase entière connue seulement (répliques de films : jamais traduites)
+  return f;
 })();
+// Traduit un document à part (fenêtre de sortie, affiche imprimée dans un cadre) : textes, info-bulles, titre
+function rbTrDoc(doc){if(RB_LANG!=='en'||!doc||!doc.body)return;doc.documentElement.lang='en';doc.title=rbTr(doc.title);
+  const w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;
+  while((n=w.nextNode())){if(n.nodeType===3){if(!n.parentElement.closest('script,style,.notr')){const t=rbTr(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t}}
+    else ['title','placeholder','aria-label'].forEach(a=>{const v=n.getAttribute(a);if(v)n.setAttribute(a,rbTr(v))})}}
 if(RB_LANG==='en')(()=>{
   const ATTRS=['title','placeholder','data-tip','aria-label','label'],done=new WeakMap();
   const skip=el=>!el||el.closest('script,style,textarea,[contenteditable="true"],.notr');
@@ -1475,6 +2080,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Segoe UI",sys
 body:not([data-tool="rbled"]) .rbled-only{display:none!important}
 body:not([data-tool="rbmagic"]) .rbmagic-only{display:none!important}
 body:not([data-tool="rbpattern"]) .rbpattern-only{display:none!important}
+body:not([data-tool="rbpattern"]):not([data-tool="rbled"]) .ledpat-only{display:none!important}
 body:not([data-tool="launcher"]) .launcher-only{display:none!important}
 body[data-tool="launcher"] .tool-only{display:none!important}
 body[data-tool="rbmagic"] .not-rbmagic{display:none!important}
@@ -1733,8 +2339,22 @@ tr.unused td{opacity:.5}
 .spec b{display:block;font-size:17px;color:var(--ink);letter-spacing:0;text-transform:none;font-family:Consolas,monospace}
 .hero{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .home2{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:14px;align-items:start}
+/* Accueil RBLED / RBPattern */
+.tool-home{display:none;max-width:1200px;margin:0 auto;padding:18px}
+body[data-home="1"] .tool-home{display:block}
+body[data-home="1"] #ldBody,body[data-home="1"] #ldSteps,body[data-home="1"] #toolPattern>.pt{display:none!important}
+.th-cur{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.th-cur>div{flex:1;min-width:200px}.th-cur b{font-size:15px}
+.th-rc .rc{cursor:pointer}
+/* HyperDeck */
+.hd-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hd-tc{font:700 40px/1 Consolas,"SF Mono",monospace;letter-spacing:1px;padding:10px 16px;border:3px solid;border-radius:8px;background:#0b0d12;color:#fff;min-width:300px;text-align:center}
+.hd-st{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.hd-badge{display:inline-block;color:#fff;font-weight:700;font-size:11px;letter-spacing:.5px;padding:3px 8px;border-radius:4px;width:max-content}
+.hd-tr{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.hd-tr button{font-size:18px;min-width:48px;padding:8px 10px}
+.hd-log{font-size:11px;max-height:160px;overflow:auto;margin:6px 0 0;white-space:pre-wrap}
 @media (max-width:1050px){.home2{grid-template-columns:1fr}}
-.np-meta{display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px}
+.np-meta{display:grid;grid-template-columns:2fr 2fr 2fr 1fr 2fr;gap:10px}
+@media (max-width:1100px){.np-meta{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.np-meta{grid-template-columns:1fr}}
 .slots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:800px){.slots{grid-template-columns:1fr}}
@@ -1892,7 +2512,7 @@ table.xp{border-collapse:separate;border-spacing:0;min-width:0;width:auto;user-s
 .modal textarea{height:250px;font-family:Consolas,monospace;font-size:12px}
 #toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:#111;color:#eee;border:1px solid #000;border-left:3px solid var(--accent);padding:8px 14px;border-radius:5px;display:none;z-index:30;max-width:90vw;box-shadow:0 4px 14px rgba(0,0,0,.5)}
 
-/* ---------- RB Pattern ---------- */
+/* ---------- RBPattern ---------- */
 .pt{display:grid;grid-template-columns:380px minmax(0,1fr);gap:14px;max-width:1700px;margin:0 auto;align-items:start}
 @media (max-width:1000px){.pt{grid-template-columns:1fr}}
 .pt-side .palette>.bd{display:flex;flex-direction:column;gap:8px}
@@ -1972,6 +2592,19 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
   body.ldprinting>*:not(#ldPrint){display:none!important}
   body.ldprinting #ldPrint{display:block!important;page:ldp}
 }
+/* Synoptique RBMagic : un appareil par page A4 paysage */
+#synPrint{display:none}
+@page synp{size:A4 landscape;margin:8mm}
+@media print{
+  body.synprinting>*:not(#synPrint){display:none!important}
+  body.synprinting #synPrint{display:block!important}
+  .synp{page:synp;break-after:page;height:190mm;display:flex;flex-direction:column;background:#fff;color:#1d2330;font-family:"Segoe UI",Arial,sans-serif}
+  .synp:last-child{break-after:auto}
+  .synp-hd{display:flex;align-items:baseline;gap:14px;background:#1d2330;color:#fff;padding:7px 12px;border-radius:4px;margin-bottom:6px}
+  .synp-hd b{font-size:15px}.synp-hd span{font-size:11px;color:#c9ced8}
+  .synp svg{flex:1;min-height:0;width:100%;height:100%}
+  .synp-ft{text-align:right;font-size:9px;color:#98a2b3}
+}
 
 @media print{
   @page{size:A3 landscape;margin:8mm}
@@ -2004,8 +2637,10 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
   <button class="btn rbmagic-only" id="bOpen">Ouvrir…</button>
   <button class="btn rbmagic-only" id="bTablet" hidden title="Modifier les labels depuis une tablette sur le réseau local">Tablette</button>
   <button class="btn primary rbmagic-only" id="bSaveProj" disabled>Enregistrer projet</button>
-  <button class="btn rbpattern-only" onclick="openDialog()" title="Ouvrir un pattern ou une bibliothèque RB Pattern (.json)">Ouvrir…</button>
+  <button class="btn ledpat-only" onclick="toolHomeShow(document.body.dataset.tool)" title="Accueil de l'outil : nouveau projet, projets récents">Accueil</button>
+  <button class="btn rbpattern-only" onclick="openDialog()" title="Ouvrir un pattern ou une bibliothèque RBPattern (.json)">Ouvrir…</button>
   <button class="btn rbpattern-only" id="ptSaveJson" title="Enregistrer le pattern pour le rouvrir plus tard">Enregistrer pattern</button>
+  <button class="btn rbpattern-only" onclick="ptVidOpen()" title="Boucle vidéo de 5 ou 10 s (HAP, ProRes LT, ProRes, H.264, H.265)">Exporter vidéo…</button>
   <button class="btn primary rbpattern-only" id="ptExportPng" title="Image PNG sans perte, à la résolution exacte du pattern">Exporter PNG</button>
   <button class="btn rbled-only" onclick="openDialog()" title="Ouvrir un projet RBLED ou une bibliothèque de dalles (.json)">Ouvrir…</button>
   <button class="btn rbled-only" id="ldNew">Nouveau</button>
@@ -2032,6 +2667,7 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
   <section class="tab" id="tab-bmvd" hidden></section>
   <section class="tab" id="tab-bmvw" hidden></section>
   <section class="tab" id="tab-wpc" hidden></section>
+  <section class="tab" id="tab-hdk" hidden></section>
 </main>
 <main class="launcher-only" id="launcher">
   <div class="launch">
@@ -2040,13 +2676,13 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
       <button class="toolcard" data-open="rbmagic">
         <span class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><rect x="5" y="8" width="3" height="3" rx=".5"/><rect x="9.5" y="8" width="3" height="3" rx=".5"/><rect x="5" y="13" width="3" height="3" rx=".5"/><rect x="9.5" y="13" width="3" height="3" rx=".5"/><path d="M17 8v8"/><rect x="15.5" y="10" width="3" height="2.5" rx=".5"/></svg></span>
         <span class="tn2">RBMagic</span>
-        <span class="td">Mélangeurs ATEM et grilles Videohub</span>
+        <span class="td">Workflow Blackmagic</span>
         <span class="tr" id="launchResume"></span>
         <span class="go">Ouvrir ›</span>
       </button>
       <button class="toolcard" data-open="rbpattern">
         <span class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M6.5 4v8M10.5 4v8M14.5 4v8M18.5 4v8M2.5 12h19"/><circle cx="12" cy="14.5" r="1"/><path d="M9 17v3M15 17v3M7 20.5h10"/></svg></span>
-        <span class="tn2">RB Pattern</span>
+        <span class="tn2">RBPattern</span>
         <span class="td">Mires de test vidéo</span>
         <span class="tr" id="launchPattern"></span>
         <span class="go">Ouvrir ›</span>
@@ -2066,8 +2702,9 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
   </div>
 </main>
 <div class="subtabs rbled-only" id="ldSteps"></div>
-<main class="rbled-only" id="toolLed"><div class="ld" id="ldBody"></div></main>
+<main class="rbled-only" id="toolLed"><div class="tool-home" id="ldHome"></div><div class="ld" id="ldBody"></div></main>
 <main class="rbpattern-only" id="toolPattern">
+  <div class="tool-home" id="ptHome"></div>
   <div class="pt">
     <aside class="pt-side" id="ptSide"></aside>
     <div class="pt-main">
@@ -2141,7 +2778,7 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
     <div class="sug-grid">
       <label>Votre nom (facultatif)<input type="text" id="sugName" maxlength="80" autocomplete="name"></label>
       <label>Votre e-mail (facultatif, pour recevoir une réponse)<input type="text" id="sugMail" maxlength="120" autocomplete="email" inputmode="email"></label>
-      <label>Outil concerné<select id="sugTool"><option value="RBTools">RBTools (général)</option><option value="RBMagic">RBMagic</option><option value="RB Pattern">RB Pattern</option><option value="RBLED">RBLED</option></select></label>
+      <label>Outil concerné<select id="sugTool"><option value="RBTools">RBTools (général)</option><option value="RBMagic">RBMagic</option><option value="RBPattern">RBPattern</option><option value="RBLED">RBLED</option></select></label>
       <label class="wide">Message<textarea id="sugMsg" maxlength="5000" placeholder="Décrivez votre idée ou le problème rencontré…"></textarea></label>
     </div>
     <p class="hint" id="sugState" role="status" aria-live="polite"></p>
@@ -2194,16 +2831,16 @@ const NATIVE=window.NATIVE||null;
 const LS_KEY='rbtools.rbmagic.autosave.v2';
 const IN_GROUPS={cam:['Caméra','#2563eb'],play:['Lecteur / Serveur','#7c3aed'],gfx:['Graphique / PC','#059669'],ext:['Liaison / Externe','#d97706'],atem:['Retour mélangeur','#e8590c'],other:['Autre','#6b7280']};
 const OUT_GROUPS={screen:['Écran / Diffusion salle','#0891b2'],rec:['Enregistrement','#dc2626'],stream:['Stream / Antenne','#16a34a'],mon:['Monitoring / Régie','#4b5563'],atem:['Vers mélangeur','#e8590c'],other:['Autre','#6b7280']};
-const defaultMeta=()=>({project:{title:'',venue:'',date:new Date().toISOString().slice(0,10),author:''},inputs:{},outputs:{},atemIp:'',syno:{showAll:false,showMV:true,showRoute:true,showGrid:true,showBmv:true,hideIn:false,hideOut:false,mvHide:[]}});
+const defaultMeta=()=>({project:{title:'',client:'',venue:'',date:new Date().toISOString().slice(0,10),author:'',notes:''},inputs:{},outputs:{},atemIp:'',syno:{showAll:false,showMV:true,showRoute:true,showGrid:true,showBmv:true,hideIn:false,hideOut:false,mvHide:[]}});
 // Plusieurs mélangeurs et grilles par projet : S.doc / S.meta.inputs / S.meta.outputs / S.meta.atemIp et S.grid
 // désignent l'équipement affiché ; S.atems et S.grids gardent la liste complète (voir atemSync / gridSync).
 const S={doc:null,fileName:'',tab:'home',meta:defaultMeta(),grid:null,bmvs:[],curBmv:0,curPreset:-1,net:{atem:null,grid:null},selDest:0,
-  atems:[],curAtem:0,grids:[],curGrid:0,wps:[],curWp:0};
+  atems:[],curAtem:0,grids:[],curGrid:0,wps:[],curWp:0,hds:[],curHd:0};
 // Mode direct de l'équipement affiché (lecture seule : on l'active avec liveToggle)
 Object.defineProperty(S,'gridLive',{get(){return !!(S.grid&&S.grid.live)},set(v){}});
 Object.defineProperty(S,'atemLive',{get(){const e=S.doc&&S.atems[S.curAtem];return !!(e&&e.live)},set(v){}});
 // Un projet est ouvert dès qu'il contient un mélangeur, une grille ou un multiview
-function hasProject(){return !!(S.doc||S.grid||(S.bmvs&&S.bmvs.length)||S.atems.length||S.grids.length||(S.wps&&S.wps.length))}
+function hasProject(){return !!(S.doc||S.grid||(S.bmvs&&S.bmvs.length)||S.atems.length||S.grids.length||(S.wps&&S.wps.length)||(S.hds&&S.hds.length))}
 const rid=p=>p+Math.random().toString(36).slice(2,9);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2228,10 +2865,10 @@ function applyTheme(t){try{localStorage.setItem('rbtools.theme',t)}catch(e){}
 document.querySelectorAll('#themeSeg button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));
 
 /* ================= Outils RBTools : écran de démarrage ================= */
-const TOOLS={rbmagic:'RBMagic',rbpattern:'RB Pattern',rbled:'RBLED'};
+const TOOLS={rbmagic:'RBMagic',rbpattern:'RBPattern',rbled:'RBLED'};
 function setTool(t){
   if(t!=='launcher'&&!TOOLS[t])t='launcher';
-  document.body.dataset.tool=t;try{sessionStorage.setItem('rbtools.tool',t)}catch(e){}
+  document.body.dataset.tool=t;document.body.dataset.home='';try{sessionStorage.setItem('rbtools.tool',t)}catch(e){}
   document.title=t==='launcher'?'RBTools':TOOLS[t]+' · RBTools';
   $('#toolCrumb').textContent=TOOLS[t]||'';
   if(t==='launcher')launcherInfo();
@@ -2301,9 +2938,38 @@ document.querySelectorAll('.toolcard').forEach(b=>b.onclick=()=>{
   if(b.dataset.open==='rbmagic'&&hasProject()){
     $('#rmChoiceTxt').innerHTML=`Un projet est ouvert : <b>${esc(S.meta.project.title||'sans titre')}</b>. Le reprendre ou démarrer un nouveau projet ?`;
     $('#rmChoice').classList.add('on');return}
-  setTool(b.dataset.open)});
+  setTool(b.dataset.open);if(b.dataset.open==='rbled'||b.dataset.open==='rbpattern')toolHomeShow(b.dataset.open)});
+/* ================= Accueil RBLED / RBPattern (comme RBMagic) ================= */
+const TH_DESC={rbled:'Murs LED · préparation de chantier',rbpattern:'Mires de test vidéo'};
+function toolHomeShow(t){if(t!=='rbled'&&t!=='rbpattern')return;if(document.body.dataset.tool!==t)setTool(t);
+  document.body.dataset.home='1';toolHomeUi(t);(t==='rbled'?$('#toolLed'):$('#toolPattern')).scrollTop=0}
+function toolHomeClose(){document.body.dataset.home='';const t=document.body.dataset.tool;if(t==='rbled'&&window.ldShow)ldShow();if(t==='rbpattern'&&window.ptShow)ptShow()}
+function toolHomeUi(t){const box=t==='rbled'?$('#ldHome'):$('#ptHome');if(!box)return;
+  const rc=recentList().map((r,i)=>Object.assign({i},r)).filter(r=>r.tool===t);
+  let cur='';
+  if(t==='rbled'&&typeof LD!=='undefined'){if(!LD.p)ldInit();const m=LD.p.meta;
+    cur=`<div class="th-cur"><div><b>${esc(m.title||'Projet sans titre')}</b><div class="hint">${esc([m.client,m.venue,synDate(m.date)].filter(Boolean).join(' · '))}</div>
+      <div class="hint">${LD.p.screens.length} écran(s) · ${LD.p.screens.map(s=>esc(s.name)).join(', ')}</div></div><button class="primary" data-th="resume">Reprendre</button></div>`}
+  if(t==='rbpattern'&&typeof PAT!=='undefined'){
+    cur=`<div class="th-cur"><div><b>${esc(PAT.name||'Pattern')}</b><div class="hint">${PAT.w} × ${PAT.h} · ${esc(PAT.fps)} ${PAT.scan==='i'?'i':'p'}</div></div><button class="primary" data-th="resume">Reprendre</button></div>`}
+  box.innerHTML=`<div class="hero"><h2 style="margin:0 auto 0 0">${TOOLS[t]} <span class="hint" style="font-weight:400;font-size:13px">· ${TH_DESC[t]}</span></h2>
+    <button class="primary" data-th="new">${t==='rbled'?'Nouveau projet':'Nouveau pattern'}</button><button data-th="open">Ouvrir un fichier…</button>${t==='rbled'?'<button data-th="db">Bases de données…</button>':''}</div>
+   <div class="home2"><div>${pal('Projets récents',rc.length?`<div class="th-rc">${rc.map(r=>`<div class="rc" data-ri="${r.i}" title="${esc(r.path||r.name)}">
+      <span class="rc-n"><b>${esc(r.title)}</b><span class="hint">${esc(r.path||r.name)}</span></span><span class="rc-d hint">${esc(recentWhen(r.at))}</span>
+      <button class="small rc-x" data-rdel="${r.i}" title="Retirer de la liste (le fichier n'est pas supprimé)">✕</button></div>`).join('')}</div>`
+      :`<p class="hint" style="margin:0">Aucun ${t==='rbled'?'projet':'pattern'} récent. Les fichiers que vous enregistrez ou ouvrez apparaîtront ici.</p>`)}</div>
+   <div>${pal(t==='rbled'?'Projet en cours':'Pattern en cours',cur)}</div></div>`;
+  box.onclick=e=>{const x=e.target.closest('[data-rdel]');if(x){e.stopPropagation();recentDel(+x.dataset.rdel);toolHomeUi(t);return}
+    const r=e.target.closest('[data-ri]');if(r){recentOpen(+r.dataset.ri);return}
+    const b=e.target.closest('[data-th]');if(!b)return;
+    switch(b.dataset.th){
+      case 'resume':toolHomeClose();break;
+      case 'open':openDialog();break;
+      case 'db':toolHomeClose();ldDbOpen();break;
+      case 'new':if(t==='rbled'){if(!confirm('Commencer un nouveau projet RBLED ? Le projet actuel non enregistré sera perdu.'))return;LD.p=ldNorm(ldDefProj());LD.cur=0;LD.step='proj';toolHomeClose();ldChanged(true)}
+        else{if(!confirm('Commencer un nouveau pattern ? Le pattern actuel non enregistré sera perdu.'))return;ptNormCfg(ptDef());toolHomeClose();ptChanged(true)}break}}}
 function rmNewProject(){liveStopAll();
-  S.doc=null;S.grid=null;S.bmvs=[];S.curBmv=0;S.wps=[];S.curWp=0;S.atems=[];S.curAtem=0;S.grids=[];S.curGrid=0;S.meta=defaultMeta();S.curPreset=-1;S.net={atem:null,grid:null};S.selDest=0;S.fileName='';
+  S.doc=null;S.grid=null;S.bmvs=[];S.curBmv=0;S.wps=[];S.curWp=0;S.hds=[];S.curHd=0;S.atems=[];S.curAtem=0;S.grids=[];S.curGrid=0;S.meta=defaultMeta();S.curPreset=-1;S.net={atem:null,grid:null};S.selDest=0;S.fileName='';
   S.np.title='';S.np.venue='';S.np.list=null;
   try{sessionStorage.removeItem(LS_KEY)}catch(e){}
   setTool('rbmagic');showTab('home');refreshHeader()}
@@ -2744,7 +3410,7 @@ function openText(name,txt,quiet){
       liveStopAll();
       const resume=[];   // équipements en direct avant un rechargement de la fenêtre : on reprend le direct
       S.doc=null;S.atems=[];S.curAtem=0;S.grids=[];S.curGrid=0;
-      S.meta=Object.assign(defaultMeta(),j.meta||{});S.meta.syno=Object.assign(defaultMeta().syno,S.meta.syno);
+      S.meta=Object.assign(defaultMeta(),j.meta||{});S.meta.syno=Object.assign(defaultMeta().syno,S.meta.syno);S.meta.project=Object.assign(defaultMeta().project,S.meta.project);
       if(Array.isArray(j.atems)&&j.atems.length){
         for(const a of j.atems){if(!a||!a.xml)continue;const doc=new DOMParser().parseFromString(a.xml,'application/xml');
           if(doc.getElementsByTagName('parsererror').length||doc.documentElement.nodeName!=='Profile')continue;
@@ -2758,6 +3424,7 @@ function openText(name,txt,quiet){
       S.bmvs=Array.isArray(j.bmvs)?j.bmvs:[];S.curBmv=0;
       S.bmvs.forEach(m=>{if(!m.uid)m.uid=rid('m');if(m.live){delete m.live;resume.push(['bmv',m])}});
       S.wps=(Array.isArray(j.wps)?j.wps:[]).filter(w=>w&&typeof w==='object').map(w=>{const x=newWp(wpModel(w),w);if(w.live)resume.push(['wp',x]);return x});S.curWp=0;
+      S.hds=(Array.isArray(j.hds)?j.hds:[]).filter(h=>h&&typeof h==='object').map(h=>newHd(hdModel(h),h));S.curHd=0;
       S.net={atem:null,grid:null};toast('Projet chargé : '+name);
       if(NATIVE&&resume.length)setTimeout(()=>resume.forEach(([k,d])=>liveStart(k,d,'pull')),300);
     }else{
@@ -2777,7 +3444,7 @@ function projectJson(keepLive){
   const a0=atems[0],meta=Object.assign({},S.meta,{inputs:a0?a0.inputs:{},outputs:a0?a0.outputs:{},atemIp:a0?a0.ip:''});
   // xml / grid / meta.inputs : premier mélangeur et première grille, pour les versions précédentes de RBMagic
   return JSON.stringify({tool:'RBMagic',version:3,app:NATIVE?NATIVE.version:'',fileName:S.fileName,savedAt:new Date().toISOString(),meta,
-    xml:a0?a0.xml:null,grid:S.grids[0]||null,atems,curAtem:S.curAtem,grids:S.grids,curGrid:S.curGrid,bmvs:S.bmvs,wps:S.wps},(k,v)=>k==='live'&&!keepLive?undefined:v)}
+    xml:a0?a0.xml:null,grid:S.grids[0]||null,atems,curAtem:S.curAtem,grids:S.grids,curGrid:S.curGrid,bmvs:S.bmvs,wps:S.wps,hds:S.hds},(k,v)=>k==='live'&&!keepLive?undefined:v)}
 let saveT=null;
 // Filet de sécurité limité à la fenêtre en cours (sessionStorage) : survit à un rechargement, pas à un nouveau lancement de RBTools
 function touch(){refreshHeader();if(window.tabPublishSoon)tabPublishSoon();liveSyncSoon();clearTimeout(saveT);saveT=setTimeout(()=>{try{if(hasProject())sessionStorage.setItem(LS_KEY,projectJson(true))}catch(e){}},700)}
@@ -2803,6 +3470,7 @@ const ICONS={
   syno:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="6" height="5" rx="1"/><rect x="2" y="15" width="6" height="5" rx="1"/><rect x="10" y="8" width="5" height="8" rx="1"/><rect x="17" y="9.5" width="5" height="5" rx="1"/><path d="M8 6.5h2v3M8 17.5h2v-3M15 12h2"/></svg>',
   bmv:'<svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M12 4v13M2.5 10.5h19M8 21h8M12 17v4"/></svg>',
   wp:'<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1.5"/><circle cx="12" cy="14.5" r="1.6"/><path d="M8.5 6.5a5 5 0 0 1 7 0M6 4a8.5 8.5 0 0 1 12 0"/></svg>',
+  hd:'<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><circle cx="6.5" cy="12" r="1.8"/><path d="M11 10h7M11 14h4"/></svg>',
   labels:'<svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg>'};
 const PAGES={
   home:{label:'Accueil',tabs:[['home','Accueil']]},
@@ -2811,13 +3479,14 @@ const PAGES={
   grid:{label:'Grille',need:'grid',tabs:[['grid','Câblage'],['gmx','Routage'],['gxp','Crosspoint'],['gpn','Panneau']]},
   bmv:{label:'Multiview',need:'bmv',tabs:[['bmvd','Labels & câblage'],['bmvw','Fenêtres & routage']]},
   wp:{label:'Web Presenter',need:'wp',tabs:[['wpc','Streaming']]},
+  hd:{label:'HyperDeck',need:'hd',tabs:[['hdk','Enregistreurs']]},
   syno:{label:'Synoptique',need:'any',tabs:[['syno','Synoptique']]}};
 const pageOf=t=>Object.keys(PAGES).find(p=>PAGES[p].tabs.some(x=>x[0]===t));
 // Onglets affichés : en OFFLINE, ceux de la commutation et du direct sont masqués
 const pageTabs=p=>PAGES[p].tabs.filter(([t])=>!(isOffline()&&OFFLINE_HIDE.has(t)));
 const lastTab={};
 function renderNav(){
-  const cur=pageOf(S.tab),need=n=>n==='ag'?!!(S.doc||S.grid):n==='atem'?!!S.doc:n==='grid'?!!S.grid:n==='bmv'?S.bmvs.length>0:n==='wp'?S.wps.length>0:n==='any'?hasProject():true;
+  const cur=pageOf(S.tab),need=n=>n==='ag'?!!(S.doc||S.grid):n==='atem'?!!S.doc:n==='grid'?!!S.grid:n==='bmv'?S.bmvs.length>0:n==='wp'?S.wps.length>0:n==='hd'?S.hds.length>0:n==='any'?hasProject():true;
   $('#pagebar').innerHTML=Object.entries(PAGES).map(([k,p])=>`<button data-page="${k}" class="${k===cur?'on':''}"${need(p.need)?'':' disabled'}>${ICONS[k]}${p.label}</button>`).join('');
   const P=PAGES[cur],tabs=pageTabs(cur);
   $('#subtabs').innerHTML=`<span class="title">${P.label}</span>`+(tabs.length>1?tabs.map(([t,l],i)=>`<button data-tab="${t}" class="${t===S.tab?'on':''}"><span class="tn">${i+1}</span>${l}</button>`).join(''):'')+devBar(cur);
@@ -2829,6 +3498,7 @@ function devBar(page){
   else if(page==='grid'&&S.grids.length){list=S.grids.map(gridName);cur=S.curGrid;dev=S.grid;add='＋ Ajouter une grille…'}
   else if(page==='bmv'&&S.bmvs.length){list=S.bmvs.map(bmvName);cur=Math.min(S.curBmv,S.bmvs.length-1);dev=curBmv()}
   else if(page==='wp'&&S.wps.length){list=S.wps.map(wpName);cur=Math.min(S.curWp,S.wps.length-1);dev=curWp()}
+  else if(page==='hd'&&S.hds.length){const sel=`<select id="devSel" class="devsel" title="Équipement affiché">${S.hds.map((h,i)=>`<option value="${i}"${i===Math.min(S.curHd,S.hds.length-1)?' selected':''}>${esc(hdName(h,i))}</option>`).join('')}</select>`;return `<span class="grow"></span>${sel}`}
   else return '';
   const sel=`<select id="devSel" class="devsel" title="Équipement affiché">${list.map((n,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(n)}</option>`).join('')}${add?`<option value="add">${add}</option>`:''}</select>`;
   return `<span class="grow"></span>${sel}${liveBtnHtml(kind,dev)}`;
@@ -2847,7 +3517,7 @@ $('#subtabs').onclick=e=>{const b=e.target.closest('button[data-tab]');if(b){sho
   const l=e.target.closest('button[data-live]');if(l){const k=l.dataset.live;liveToggle(k,k==='atem'?curAtemE():k==='grid'?S.grid:k==='wp'?curWp():curBmv())}};
 $('#subtabs').onchange=e=>{if(e.target.id!=='devSel')return;const v=e.target.value,page=pageOf(S.tab);
   if(v==='add'){showTab('home');setTimeout(()=>{const a=document.querySelector(page==='atem'?'#pcAtem':'#pcVh');if(a){a.scrollIntoView({block:'center'});a.focus()}},50);return}
-  if(page==='atem')atemSelect(+v);else if(page==='grid')gridSelect(+v);else if(page==='wp')S.curWp=+v;else S.curBmv=+v;
+  if(page==='atem')atemSelect(+v);else if(page==='grid')gridSelect(+v);else if(page==='wp')S.curWp=+v;else if(page==='hd')S.curHd=+v;else S.curBmv=+v;
   showTab(S.tab);touch()};
 function showTab(t){
   devSync();
@@ -2856,14 +3526,14 @@ function showTab(t){
   S.tab=t;lastTab[pageOf(t)]=t;
   document.querySelectorAll('.tab').forEach(s=>{if(!s.hidden&&s.id!=='tab-'+t)s.innerHTML='';s.hidden=true});
   const sec=$('#tab-'+t);sec.hidden=false;
-  ({home:renderHome,lbl:renderLabels,mv:renderMV,anet:renderAtemNet,axp:renderAtemXp,asw:renderSwitcher,amd:renderMedia,aau:renderAudio,acc:renderCcu,gxp:renderGridXp,gmx:renderGridMatrix,gpn:renderGridPanel,grid:renderGrid,syno:renderSyno,bmvd:renderBmvDevices,bmvw:renderBmvWindows,wpc:renderWp})[t](sec);
+  ({home:renderHome,lbl:renderLabels,mv:renderMV,anet:renderAtemNet,axp:renderAtemXp,asw:renderSwitcher,amd:renderMedia,aau:renderAudio,acc:renderCcu,gxp:renderGridXp,gmx:renderGridMatrix,gpn:renderGridPanel,grid:renderGrid,syno:renderSyno,bmvd:renderBmvDevices,bmvw:renderBmvWindows,wpc:renderWp,hdk:renderHd})[t](sec);
   renderNav();
 }
 const groupSelect=(attrs,groups,val)=>`<select ${attrs} style="width:auto">`+Object.entries(groups).map(([k,[l]])=>`<option value="${k}"${k===val?' selected':''}>${l}</option>`).join('')+'</select>';
 const pal=(title,body,tools='',flush=false)=>`<div class="palette"><div class="hd"><h3>${title}</h3>${tools}</div><div class="bd${flush?' flush':''}">${body}</div></div>`;
 
 /* ================= Accueil ================= */
-S.np={title:'',venue:'',date:new Date().toISOString().slice(0,10),atemIp:'',gridIp:'',atemOn:true,atem:String(ATEM_MODELS.findIndex(m=>m.verified)),vm:'1080p50',gridOn:false,vh:'0',bmvOn:false,bmv:'2',bmvIp:'',
+S.np={title:'',client:'',venue:'',date:new Date().toISOString().slice(0,10),author:'',atemIp:'',gridIp:'',atemOn:true,atem:String(ATEM_MODELS.findIndex(m=>m.verified)),vm:'1080p50',gridOn:false,vh:'0',bmvOn:false,bmv:'2',bmvIp:'',
   c:{prod:'ATEM',ins:8,aux:2,me:1,mv:1,port:'SDI'},cv:{i:16,o:16},subnets:'',list:null};
 /* Mode de travail RBMagic, choisi au démarrage :
    offline : préparation avant le chantier, sans matériel (configs XML, labels, multiviews, routage), pas de réseau ni de commutation
@@ -2876,13 +3546,14 @@ function setMode(m){if(m==='offline'&&typeof liveStopAll==='function')liveStopAl
   if(S.tab!=='home'&&OFFLINE_HIDE.has(S.tab)&&isOffline())showTab('home');else showTab(S.tab)}
 // Équipements du nouveau projet : par type, une ligne par modèle avec sa quantité (et en ONLINE, l'adresse IP de chaque appareil)
 const NP_ROW={atem:()=>({m:String(ATEM_MODELS.findIndex(m=>m.verified)),vm:'1080p50',q:1,ips:[],c:{prod:'ATEM',ins:8,aux:2,me:1,mv:1,port:'SDI'}}),
-  vh:()=>({m:'0',q:1,ips:[],cv:{i:16,o:16}}),bmv:()=>({m:'2',q:1,ips:[]}),wp:()=>({m:'0',q:1,ips:[]})};
-const NP_KINDS=[['atem','Mélangeurs ATEM'],['vh','Grilles Videohub'],['bmv','Multiviews Blackmagic'],['wp','Web Presenter / Streaming Encoder']];
-const npList=()=>{const L=S.np.list??={atem:[NP_ROW.atem()],vh:[],bmv:[],wp:[]};L.wp??=[];return L};
+  vh:()=>({m:'0',q:1,ips:[],cv:{i:16,o:16}}),bmv:()=>({m:'2',q:1,ips:[]}),wp:()=>({m:'0',q:1,ips:[]}),hd:()=>({m:'0',q:1,ips:[]})};
+const NP_KINDS=[['atem','Mélangeurs ATEM'],['vh','Grilles Videohub'],['bmv','Multiviews Blackmagic'],['wp','Web Presenter / Streaming Encoder'],['hd','Enregistreurs HyperDeck']];
+const npList=()=>{const L=S.np.list??={atem:[NP_ROW.atem()],vh:[],bmv:[],wp:[],hd:[]};L.wp??=[];L.hd??=[];return L};
 function npRowModel(kind,r){
   if(kind==='atem')return r.m==='learn'?r.lm:r.m==='custom'?M(r.c.prod||'ATEM',+r.c.ins||8,r.c.port,+r.c.aux||0,+r.c.me||1,+r.c.mv||0,16,2,0,2,1,4):ATEM_MODELS[+r.m]||ATEM_MODELS[0];
   if(kind==='vh')return r.m==='learn'?r.lm:r.m==='custom'?{product:'Videohub personnalisé',i:+r.cv.i||16,o:+r.cv.o||16}:VH_MODELS[+r.m]||VH_MODELS[0];
   if(kind==='wp')return WP_MODELS[+r.m]||WP_MODELS[0];
+  if(kind==='hd')return HD_MODELS[+r.m]||HD_MODELS[0];
   return BMV_MODELS[+r.m]||BMV_MODELS[0]}
 const npCount=()=>{const L=npList();return NP_KINDS.reduce((s,[k])=>s+L[k].reduce((a,r)=>a+(+r.q||0),0),0)};
 const atemOptsHtml=(sel,custom)=>ATEM_FAMILIES.map(([f,ms])=>`<optgroup label="${f}">`+ms.map(m=>{const i=String(ATEM_MODELS.indexOf(m));return `<option value="${i}"${i===sel?' selected':''}>${esc(m.product)}</option>`}).join('')+'</optgroup>').join('')+(custom?`<option value="custom"${sel==='custom'?' selected':''}>Personnalisé…</option>`:'');
@@ -2968,7 +3639,7 @@ function renderHome(sec){
   const rerender=()=>{const y=$('main').scrollTop;renderHome(sec);$('main').scrollTop=y};
   // 1 · Choix du mode de travail
   if(!S.mode){
-    sec.innerHTML=`<div class="hero"><h2 style="margin:0 auto 0 0">RBMagic <span class="hint" style="font-weight:400;font-size:13px">· configuration ATEM &amp; Videohub</span></h2>${open}${restore}</div>
+    sec.innerHTML=`<div class="hero"><h2 style="margin:0 auto 0 0">RBMagic <span class="hint" style="font-weight:400;font-size:13px">· Workflow Blackmagic</span></h2>${open}${restore}</div>
     <p class="hint" style="text-align:center;margin:18px 0 4px;font-size:14px">Comment travaillez-vous aujourd'hui ?</p>
     <div class="modes">
       <button class="modecard" data-mode="offline"><span class="mtag">OFFLINE</span><b>Préparation avant le chantier</b>
@@ -2979,16 +3650,16 @@ function renderHome(sec){
     ${hasProj?`<p class="hint" style="text-align:center">Un projet est ouvert : choisissez un mode pour continuer.</p>`:''}`;
     sec.onclick=e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode)};sec.onchange=sec.oninput=null;return}
   // 2 · Appareils du projet (type, modèle, quantité ; en ONLINE, adresse IP de chacun)
-  const on=S.mode==='online',kindIcon={atem:ICONS.atem,vh:ICONS.grid,bmv:ICONS.bmv,wp:ICONS.wp};
+  const on=S.mode==='online',kindIcon={atem:ICONS.atem,vh:ICONS.grid,bmv:ICONS.bmv,wp:ICONS.wp,hd:ICONS.hd};
   const learnBadge=ip=>{const x=ip&&S.learn[String(ip).trim()];if(!x)return '';return x.err?`<span class="probe err" title="${esc(x.err)}">✕ pas de réponse</span>`:`<span class="probe ok">✓ ${esc(x.text)}</span>`};
   const rowHtml=(kind,r,i)=>{const md=npRowModel(kind,r),k=`${kind}:${i}`;
     const lopt=r.m==='learn'?`<option value="learn" selected>${esc(md.product)} (détecté)</option>`:'';
     let sel;
     if(kind==='atem')sel=`<select data-nr="${k}:m" style="flex:1;min-width:0">${lopt}${atemOptsHtml(r.m,true)}</select><select data-nr="${k}:vm" style="width:auto" title="Format vidéo">${vmOptsHtml(r.vm)}</select>`;
     else if(kind==='vh')sel=`<select data-nr="${k}:m" style="flex:1;min-width:0">${lopt}${vhOptsHtml(r.m,true)}</select>`;
-    else{const ML=kind==='wp'?WP_MODELS:BMV_MODELS;sel=`<select data-nr="${k}:m" style="flex:1;min-width:0">${ML.map((m,j)=>`<option value="${j}"${String(j)===r.m?' selected':''}>${esc(m.product)}</option>`).join('')}</select>`}
+    else{const ML=kind==='wp'?WP_MODELS:kind==='hd'?HD_MODELS:BMV_MODELS;sel=`<select data-nr="${k}:m" style="flex:1;min-width:0">${ML.map((m,j)=>`<option value="${j}"${String(j)===r.m?' selected':''}>${esc(m.product)}</option>`).join('')}</select>`}
     const qty=`<span class="qty" title="Quantité"><button class="small" data-nq="${k}:-1"${r.q<=1?' disabled':''}>−</button><input type="number" min="1" max="32" data-nr="${k}:q" value="${r.q}"><button class="small" data-nq="${k}:1">＋</button></span>`;
-    const spec=kind==='atem'?`${md.ins} entrées ${md.port} · ${md.aux} AUX · ${md.me} M/E · ${md.mv} multiview${md.mv>1?'s':''}`:kind==='vh'?`${md.i} entrées × ${md.o} sorties`:kind==='wp'?`streaming RTMP / SRT · jusqu'en ${md.uhd?'2160p':'1080p'}`:`${md.nIn} entrées · ${md.nWin} fenêtres · ${md.network?'pilotage réseau':'pilotage USB'}`;
+    const spec=kind==='atem'?`${md.ins} entrées ${md.port} · ${md.aux} AUX · ${md.me} M/E · ${md.mv} multiview${md.mv>1?'s':''}`:kind==='vh'?`${md.i} entrées × ${md.o} sorties`:kind==='wp'?`streaming RTMP / SRT · jusqu'en ${md.uhd?'2160p':'1080p'}`:kind==='hd'?`enregistreur / lecteur · ${md.media}`:`${md.nIn} entrées · ${md.nWin} fenêtres · ${md.network?'pilotage réseau':'pilotage USB'}`;
     let custom='';
     if(r.m==='custom'&&kind==='atem')custom=`<div class="row"><label>Nom</label><input type="text" data-nc="${k}:prod" value="${esc(r.c.prod)}" style="width:130px"><label>Entrées</label><input type="number" data-nc="${k}:ins" value="${r.c.ins}" style="width:58px"><label>AUX</label><input type="number" data-nc="${k}:aux" value="${r.c.aux}" style="width:58px"><label>M/E</label><input type="number" data-nc="${k}:me" value="${r.c.me}" style="width:50px"><label>MV</label><input type="number" data-nc="${k}:mv" value="${r.c.mv}" style="width:50px"><select data-nc="${k}:port" style="width:auto"><option${r.c.port==='SDI'?' selected':''}>SDI</option><option${r.c.port==='HDMI'?' selected':''}>HDMI</option></select></div>`;
     if(r.m==='custom'&&kind==='vh')custom=`<div class="row"><label>Entrées</label><input type="number" data-nc="${k}:i" value="${r.cv.i}" style="width:70px"><label>Sorties</label><input type="number" data-nc="${k}:o" value="${r.cv.o}" style="width:70px"></div>`;
@@ -3011,19 +3682,22 @@ function renderHome(sec){
    ${learnPal}
    ${pal('Nouveau projet'+tip('Choisissez les appareils et leur nombre. Les configurations de base reprennent les noms d\'usine (Camera 1, Input 1…). On peut en ajouter ou en retirer à tout moment.'),`
     <div class="np-meta">
-      <div><span class="lbl">Nom du projet</span><input type="text" data-npf="title" value="${esc(n.title)}" placeholder="ex : Concert Ailes de Cristal"></div>
-      <div><span class="lbl">Lieu / événement</span><input type="text" data-npf="venue" value="${esc(n.venue)}" placeholder="ex : Salle Loctambule"></div>
-      <div><span class="lbl">Date</span><input type="text" data-npf="date" value="${esc(n.date)}"></div>
+      <div><span class="lbl">Titre</span><input type="text" data-npf="title" value="${esc(n.title)}"></div>
+      <div><span class="lbl">Client</span><input type="text" data-npf="client" value="${esc(n.client)}"></div>
+      <div><span class="lbl">Lieu</span><input type="text" data-npf="venue" value="${esc(n.venue)}"></div>
+      <div><span class="lbl">Date</span><input type="date" data-npf="date" value="${esc(n.date)}"></div>
+      <div><span class="lbl">Rédigé par</span><input type="text" data-npf="author" value="${esc(n.author)}"></div>
     </div>
     <div class="lbl" style="margin:14px 0 6px">Appareils du projet</div>
     <div class="npkinds">${blocks}</div>
     <div class="np-go"><span class="hint">${tot?'Le projet contiendra <b style="color:var(--ink)">'+tot+' appareil'+(tot>1?'s':'')+'</b> : '+summary.map(esc).join(' + ')+(learned?', avec la configuration lue sur le matériel.':', en configuration de base.'):'Ajoutez au moins un appareil.'}</span>
       <button class="primary" id="npCreate"${tot?'':' disabled'}>Créer le projet</button></div>`)}
   </div><div>
-   ${hasProj?pal('Projet en cours'+(S.meta.project.title?' · '+esc(S.meta.project.title):''),projCard()):pal('Projet en cours','<p class="hint" style="margin:0">Aucun projet ouvert. Créez-en un ou glissez un fichier ici.</p>')}
+   ${hasProj?projInfoPal()+pal('Projet en cours'+(S.meta.project.title?' · '+esc(S.meta.project.title):''),projCard()):pal('Projet en cours','<p class="hint" style="margin:0">Aucun projet ouvert. Créez-en un ou glissez un fichier ici.</p>')}
   </div></div>`;
   sec.onchange=e=>{const t=e.target;
-    if(t.dataset.npf){n[t.dataset.npf]=t.value}
+    if(t.dataset.pm){S.meta.project[t.dataset.pm]=t.value;touch()}
+    else if(t.dataset.npf){n[t.dataset.npf]=t.value}
     else if(t.dataset.nr){const[kind,i,f]=t.dataset.nr.split(':'),r=L[kind][+i];if(!r)return;
       if(f==='q')r.q=Math.max(1,Math.min(32,Math.round(+t.value)||1));else{r[f]=t.value;if(f==='m'&&t.value!=='learn')delete r.lm}rerender()}
     else if(t.dataset.nc){const[kind,i,f]=t.dataset.nc.split(':'),r=L[kind][+i];if(!r)return;(kind==='atem'?r.c:r.cv)[f]=t.value;rerender()}
@@ -3044,6 +3718,10 @@ function renderHome(sec){
   sec.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>useProbe(b.dataset.use));
   sec.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>projAction(b.dataset.pa));
 }
+// Infos du projet : mêmes champs que RBLED (titre, client, lieu, date, auteur, notes), repris par le synoptique
+function projInfoPal(){const P=S.meta.project,f=(k,l,t='text')=>`<label>${l}</label><input type="${t}" data-pm="${k}" value="${esc(P[k]||'')}">`;
+  return pal('Projet',`<div class="ldf">${f('title','Titre')}${f('client','Client')}${f('venue','Lieu')}${f('date','Date','date')}${f('author','Rédigé par')}
+    <label>Notes</label><textarea data-pm="notes" rows="3">${esc(P.notes||'')}</textarea></div>`)}
 function projCard(){
   devSync();
   const nat=NATIVE?'':' disabled title="Disponible dans l\'application RBTools"',off=isOffline();
@@ -3080,12 +3758,19 @@ function projCard(){
       <span class="hint">${S.wps.map((w,i)=>esc(wpName(w,i))+(w.ip&&!off?' · '+esc(w.ip):'')+(wpFeedLabel(w)?' ← '+esc(wpFeedLabel(w)):'')).join(' — ')||'Streaming : Web Presenter / Streaming Encoder HD ou 4K'}</span>
       <div class="row"><select id="pcWp" style="flex:1;min-width:0">${WP_MODELS.map((m,i)=>`<option value="${i}">${esc(m.product)}</option>`).join('')}</select></div>
       <div class="row"><button class="small${S.wps.length?'':' primary'}" data-pa="wpAdd">＋ Ajouter un Web Presenter</button>${S.wps.length?'<button class="small primary" data-pa="wpOpen">Ouvrir la page Web Presenter</button>':''}</div></div></div>
+    <div class="pc-it${S.hds.length?' on':''}"><span class="si">${ICONS.hd}</span><div style="flex:1;min-width:0">
+      <b>${S.hds.length?S.hds.length+' HyperDeck':'Pas de HyperDeck'}</b>
+      <span class="hint">${S.hds.map((h,i)=>esc(hdName(h,i))+(h.ip&&!off?' · '+esc(h.ip):'')).join(' — ')||'Enregistreurs / lecteurs Blackmagic HyperDeck'}</span>
+      <div class="row"><select id="pcHd" style="flex:1;min-width:0">${HD_MODELS.map((m,i)=>`<option value="${i}">${esc(m.product)}</option>`).join('')}</select></div>
+      <div class="row"><button class="small${S.hds.length?'':' primary'}" data-pa="hdAdd">＋ Ajouter un HyperDeck</button>${S.hds.length?'<button class="small primary" data-pa="hdOpen">Ouvrir la page HyperDeck</button>':''}</div></div></div>
     </div>`;
 }
 function projAction(action){
   const[a,ix]=action.split(':'),i=+ix;devSync();
   if(a==='bmvOpen'){showTab('bmvd');return}
   if(a==='wpOpen'){showTab('wpc');return}
+  if(a==='hdOpen'){showTab('hdk');return}
+  if(a==='hdAdd'){const md=HD_MODELS[+$('#pcHd').value];S.hds.push(newHd(md));S.curHd=S.hds.length-1;touch();renderHome($('#tab-home'));toast('HyperDeck ajouté : '+md.product);return}
   if(a==='wpAdd'){const md=WP_MODELS[+$('#pcWp').value];S.wps.push(newWp(md));S.curWp=S.wps.length-1;touch();renderHome($('#tab-home'));toast('Web Presenter ajouté : '+md.product);return}
   if(a==='bmvAdd'){const md=BMV_MODELS[+$('#pcBmv').value];S.bmvs.push(newBmv(md));S.curBmv=S.bmvs.length-1;touch();renderHome($('#tab-home'));toast('Multiview ajouté : '+md.product);return}
   if(/^atem(Read|Change|Open|Del)$/.test(a))atemSelect(i);
@@ -3171,8 +3856,8 @@ function createProject(){
   const n=S.np,L=npList(),on=S.mode==='online';if(!npCount())return;
   if(hasProject()&&!confirm('Un projet est déjà ouvert. Le remplacer par ce nouveau projet ?\n(pensez à enregistrer le projet en cours avant si nécessaire)'))return;
   liveStopAll();
-  S.doc=null;S.grid=null;S.bmvs=[];S.curBmv=0;S.wps=[];S.curWp=0;S.atems=[];S.curAtem=0;S.grids=[];S.curGrid=0;S.meta=defaultMeta();S.curPreset=-1;S.net={atem:null,grid:null};S.selDest=0;S.fileName='';
-  S.meta.project.title=n.title.trim();S.meta.project.venue=n.venue.trim();S.meta.project.date=n.date.trim();
+  S.doc=null;S.grid=null;S.bmvs=[];S.curBmv=0;S.wps=[];S.curWp=0;S.hds=[];S.curHd=0;S.atems=[];S.curAtem=0;S.grids=[];S.curGrid=0;S.meta=defaultMeta();S.curPreset=-1;S.net={atem:null,grid:null};S.selDest=0;S.fileName='';
+  ['title','client','venue','date','author'].forEach(k=>S.meta.project[k]=String(n[k]||'').trim());
   // appareil lu sur le réseau à cette adresse (ONLINE)
   const learned=(ip,kind)=>{const x=on&&ip?S.learn[ip]:null;return x&&!x.err&&x.kind===kind?x:null};
   const ipOf=(r,u)=>on?String(r.ips[u]||'').trim():'';
@@ -3196,12 +3881,13 @@ function createProject(){
     if(x){Object.assign(w.set,x.r.set);if(x.r.label&&x.r.label!==x.r.model)w.name=x.r.label;
       report.push(`${md.product} (${ip}) : ${x.r.set.platform||'plateforme ?'}, ${x.r.set.quality||''}, ${x.r.set.videoMode||''}`)}
     S.wps.push(w);titles.push(md.product)}
+  for(const r of L.hd||[])for(let u=0;u<r.q;u++){const md=npRowModel('hd',r),h=newHd(md);h.ip=ipOf(r,u);S.hds.push(h);titles.push(md.product)}
   if(S.atems.length)atemLoad(0);
   if(S.grids.length){S.curGrid=0;S.grid=S.grids[0]}
   S.net={atem:S.doc&&learned(S.meta.atemIp,'atem')?true:null,grid:S.grid&&learned(S.grid.ip,'vh')?true:null};
   if(!S.meta.project.title)S.meta.project.title=[...new Set(titles)].join(' + ');
   S.fileName=S.meta.project.title.replace(/[\\/:*?"<>|]/g,'-')+'.json';
-  touch();showTab(S.doc?'in':S.grid?'grid':S.bmvs.length?'bmvd':S.wps.length?'wpc':'home');toast('Projet créé : '+S.meta.project.title);
+  touch();showTab(S.doc?'in':S.grid?'grid':S.bmvs.length?'bmvd':S.wps.length?'wpc':S.hds.length?'hdk':'home');toast('Projet créé : '+S.meta.project.title);
   if(report.length)alert('Configuration lue sur le matériel :\n\n• '+report.join('\n• ')+(S.atems.length?'\n\nFormat vidéo des mélangeurs : vérifiez-le, il n\'est pas lu sur le matériel.':''));
 }
 
@@ -3875,7 +4561,7 @@ function ptzInText(e,cam){const r=(PTZ.in||{})[e.uid+':'+cam];if(!r)return'';
 function ptzInUi(){const e=curAtemE(),box=$('#ptzBox');if(!e||!box)return;
   box.querySelectorAll('tr[data-pz]').forEach(tr=>{const cell=tr.querySelector('[data-pin]');if(cell)cell.textContent=ptzInText(e,tr.dataset.pz)});
   const any=Object.entries(PTZ.in||{}).filter(([k])=>k.startsWith(e.uid+':')).map(([,r])=>r.at),g=$('#ptzRx');
-  if(g&&any.length){const s=Math.round((Date.now()-Math.max(...any))/1000);g.textContent=`Dernier réglage reçu du mélangeur : ${s<2?'à l\'instant':'il y a '+s+' s'}.`}}
+  if(g&&any.length){const s=Math.round((Date.now()-Math.max(...any))/1000);g.textContent=`Dernier réglage reçu du mélangeur : ${s<2?'à l\'instant':(RB_LANG==='en'?s+' s ago':'il y a '+s+' s')}.`}}
 setInterval(()=>{if($('#ptzBox'))ptzInUi()},2000);
 const ptzLogText=e=>PTZ.log.filter(l=>l.uid===e.uid).slice(-60).map(l=>`${l.t}  CAM${l.cam}  ${l.host}  ${l.cmd}${l.err?'  ⚠ '+l.err:''}`).join('\n')||'Aucune commande envoyée pour l\'instant.';
 function ptzPanel(e,cams){const P=ptzCfg(e);
@@ -4064,15 +4750,16 @@ function renderSyno(sec){
   const P=S.meta.project,O=S.meta.syno;
   sec.innerHTML=pal('Cartouche & affichage',`<div class="synopts">
     <div><span class="lbl">Titre</span><input type="text" data-p="title" value="${esc(P.title)}"></div>
-    <div><span class="lbl">Lieu / événement</span><input type="text" data-p="venue" value="${esc(P.venue)}"></div>
-    <div><span class="lbl">Date</span><input type="text" data-p="date" value="${esc(P.date)}"></div>
-    <div><span class="lbl">Réalisé par</span><input type="text" data-p="author" value="${esc(P.author)}"></div>
+    <div><span class="lbl">Client</span><input type="text" data-p="client" value="${esc(P.client||'')}"></div>
+    <div><span class="lbl">Lieu</span><input type="text" data-p="venue" value="${esc(P.venue)}"></div>
+    <div><span class="lbl">Date</span><input type="date" data-p="date" value="${esc(P.date)}"></div>
+    <div><span class="lbl">Rédigé par</span><input type="text" data-p="author" value="${esc(P.author)}"></div>
     <div><label class="chk" title="Entrées restées au nom d'usine, sans équipement, note ni liaison"><input type="checkbox" data-o="hideIn"${O.hideIn?' checked':''}> Masquer les IN non utilisés</label>
       <label class="chk" title="Sorties restées au nom d'usine, sans destination, note ni liaison"><input type="checkbox" data-o="hideOut"${O.hideOut?' checked':''}> Masquer les OUT non utilisés</label>
       <label class="chk"><input type="checkbox" data-o="showRoute"${O.showRoute?' checked':''}> Source routée</label>
       ${S.grid&&S.doc?`<label class="chk"><input type="checkbox" data-o="showGrid"${O.showGrid?' checked':''}> Grille vidéo</label>`:''}
       ${S.wps.length?`<label class="chk"><input type="checkbox" data-o="showWp"${O.showWp!==false?' checked':''}> Web Presenter</label>`:''}</div>
-  </div>${synoMvList().length?`<div class="synmv"><span class="lbl">Multiviews à afficher</span>${synoMvList().map(m=>`<label class="chk"><input type="checkbox" data-mv="${esc(m.key)}"${O.mvHide.includes(m.key)?'':' checked'}> ${esc(m.label)}</label>`).join('')}</div>`:''}`,`<button class="primary" onclick="window.print()">Imprimer / PDF (A3)</button><button onclick="exportSvg()">SVG</button><button onclick="exportPng()">PNG</button>`)+
+  </div>${synoMvList().length?`<div class="synmv"><span class="lbl">Multiviews à afficher</span>${synoMvList().map(m=>`<label class="chk"><input type="checkbox" data-mv="${esc(m.key)}"${O.mvHide.includes(m.key)?'':' checked'}> ${esc(m.label)}</label>`).join('')}</div>`:''}`,`<button class="primary" onclick="synPrint()" title="Une page A4 paysage par appareil, avec le titre, le client, le lieu et la date en bandeau">Imprimer / PDF</button><button onclick="exportSvg()">SVG</button><button onclick="exportPng()">PNG</button>`)+
   `<div id="synoView">${buildSyno()}</div>`;
   sec.oninput=sec.onchange=e=>{const t=e.target;if(t.dataset.p)P[t.dataset.p]=t.value;else if(t.dataset.o)O[t.dataset.o]=t.checked;
     else if(t.dataset.mv){O.mvHide=O.mvHide.filter(k=>k!==t.dataset.mv);if(!t.checked)O.mvHide.push(t.dataset.mv)}else return;$('#synoView').innerHTML=buildSyno();touch()};
@@ -4122,12 +4809,13 @@ function buildSyno(){
   let s='',y=150;
   s+=`<rect x="0" y="0" width="${W}" height="96" fill="#1d2330"/>
   <text x="30" y="44" font-size="28" font-weight="700" fill="#fff">${esc(P.title||'Synoptique vidéo')}</text>
-  <text x="30" y="74" font-size="15" fill="#c9ced8">${esc([P.venue,P.date,P.author&&('par '+P.author)].filter(Boolean).join('  ·  '))}</text>
+  <text x="30" y="74" font-size="15" fill="#c9ced8">${esc(synSub(P))}</text>
   <text x="${W-30}" y="44" font-size="18" font-weight="600" fill="#8b7cf6" text-anchor="end">${esc(trunc([...S.atems.map(atemProduct),...grids.map(g=>g.product)].join('  +  '),90))}</text>
   <text x="${W-30}" y="72" font-size="14" fill="#c9ced8" text-anchor="end">${esc(vm?'Format : '+vm:'')}</text>`;
   const gTag=g=>S.grids.length>1?gridName(g,S.grids.indexOf(g))+' ':'Grille ';
   // Ordre : grilles, puis chaque mélangeur suivi de ses multiviews, puis les appareils MultiView, puis les Web Presenter
-  let nb=0;const gap=()=>{if(nb++)y+=40};
+  // SYN_SEGS : début (y) de chaque appareil, pour l'impression à raison d'un appareil par page
+  let nb=0;SYN_SEGS=[];const gap=()=>{if(nb++)y+=40;SYN_SEGS.push(y-34)};
   const drawAtems=()=>S.atems.forEach((ae,ai)=>withAtem(ae,()=>{gap();
     const map=sourceMap(),linked=grids.filter(g=>gridAtem(g)===ae);
     const gFeed=id=>{for(const g of linked){const k=g.outputs.findIndex(p=>p.atemIn===String(id));if(k>=0)return{g,k}}return null};
@@ -4210,13 +4898,29 @@ function buildSyno(){
     if(w.ip)chips.push({label:'Réseau',sub:w.ip+':'+(w.port||9977),col:'#4b5563'});
     const b=drawBlock(y,wpName(w,k),left,right,chips);s+=b.s;y+=b.h+20;
   });
-  y+=24;let lx=30;
-  s+=`<text x="${lx}" y="${y}" font-size="11" font-weight="700" fill="#667085">LÉGENDE</text>`;lx+=70;
-  const leg=[...Object.values(IN_GROUPS).filter(x=>x[0]!=='Autre'&&x[0]!=='Retour mélangeur'),...Object.values(OUT_GROUPS)];
-  for(const[l,c]of leg){s+=`<rect x="${lx}" y="${y-10}" width="12" height="12" rx="2" fill="${c}"/><text x="${lx+17}" y="${y}" font-size="11" fill="#1d2330">${esc(l)}</text>`;lx+=26+l.length*6.3}
-  y+=24;s+=`<text x="${W-30}" y="${y}" font-size="10" fill="#98a2b3" text-anchor="end">Généré le ${new Date().toLocaleString(RB_LOC)} — RBMagic · RBTools</text>`;y+=16;
+  // HyperDeck : ce qui est enregistré → appareil → où il sort
+  S.hds.forEach((h,k)=>{gap();const HC='#be123c';
+    const left=[{port:'IN',short:'',inner:'',title:h.src||'Source à préciser',sub:[h.note].filter(Boolean).join(' · '),color:HC,used:!!h.src}];
+    const right=[{port:'OUT',short:'',inner:'',title:h.dest||'Sortie à préciser',sub:'',color:HC,used:!!h.dest}];
+    const chips=[{label:h.product.replace('Blackmagic ',''),sub:'Enregistreur / lecteur',col:HC}];if(h.ip)chips.push({label:'Réseau',sub:h.ip+':'+(h.port||9993),col:'#4b5563'});
+    const b=drawBlock(y,hdName(h,k),left,right,chips);s+=b.s;y+=b.h+20});
+  SYN_END=y;y+=24;s+=`<text x="${W-30}" y="${y}" font-size="10" fill="#98a2b3" text-anchor="end">Généré le ${new Date().toLocaleString(RB_LOC)} — RBMagic · RBTools</text>`;y+=16;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${y}" width="${W}" height="${y}" font-family="Segoe UI, Arial, sans-serif"><rect width="${W}" height="${y}" fill="#fff"/>${s}</svg>`;
 }
+let SYN_SEGS=[],SYN_END=0;
+const synDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'')?new Date(d+'T12:00').toLocaleDateString(RB_LOC,{day:'numeric',month:'long',year:'numeric'}):(d||'');
+const synSub=P=>[P.client,P.venue,synDate(P.date),P.author&&('rédigé par '+P.author)].filter(Boolean).join('  ·  ');
+// Impression : un appareil par page (A4 paysage), le bandeau rappelle titre, client, lieu et date
+function synPrint(){const svg=buildSyno(),P=S.meta.project,segs=SYN_SEGS.length?SYN_SEGS:[96];
+  const inner=svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'');
+  const head=`<div class="synp-hd"><b>${esc(P.title||'Synoptique vidéo')}</b><span>${esc(synSub(P))}</span></div>`;
+  const pages=segs.map((y0,i)=>{const y1=i+1<segs.length?segs[i+1]-6:SYN_END,h=Math.max(50,y1-y0);
+    return `<section class="synp">${head}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${y0} ${W} ${h}" preserveAspectRatio="xMidYMin meet" font-family="Segoe UI, Arial, sans-serif">${inner}</svg>
+      <div class="synp-ft">${i+1} / ${segs.length}</div></section>`}).join('');
+  let el=$('#synPrint');if(!el){el=document.createElement('div');el.id='synPrint';document.body.appendChild(el)}
+  el.innerHTML=pages;document.body.classList.add('synprinting');
+  const done=()=>{document.body.classList.remove('synprinting');el.innerHTML='';window.removeEventListener('afterprint',done)};
+  window.addEventListener('afterprint',done);setTimeout(()=>window.print(),80)}
 function exportSvg(){saveFile(baseName()+' - synoptique.svg',buildSyno(),'svg')}
 function exportPng(){const svg=buildSyno(),img=new Image();
   img.onload=()=>{const k=2,c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;const x=c.getContext('2d');x.scale(k,k);x.drawImage(img,0,0);c.toBlob(b=>saveFile(baseName()+' - synoptique.png',b,'png'),'image/png')};
@@ -4394,6 +5098,111 @@ const WP_COL='#c2255c';   // couleur des liaisons vers les Web Presenter (synopt
 const wpFedBy=(kind,uid,key)=>S.wps.find(w=>w.feed===`${kind}:${uid}:${key}`)||null;
 const wpName=(w,i)=>w.name||(w.product.replace('Blackmagic ','')+(S.wps.length>1?' · '+(i+1):''));
 const curWp=()=>S.wps[Math.min(S.curWp,S.wps.length-1)];
+
+/* ================= HyperDeck : enregistreurs / lecteurs Blackmagic (protocole Ethernet, TCP 9993) =================
+   OFFLINE : appareils du projet (nom, modèle, IP, ce qui entre et ce qui sort) et synoptique.
+   ONLINE  : état en direct (transport, timecode, clip, slots, format) et pilotage complet. */
+const HD_MODELS=[['HyperDeck Studio HD Mini','SD / SDXC + SSD'],['HyperDeck Studio HD Plus','SD / UHS-II + USB-C'],['HyperDeck Studio HD Pro','2 × SSD + USB-C'],['HyperDeck Studio 4K Pro','2 × SSD + 2 × SD'],
+  ['HyperDeck Studio Mini','2 × SD'],['HyperDeck Studio Plus','2 × SD + USB-C'],['HyperDeck Studio Pro','2 × SSD + USB-C'],['HyperDeck Studio 12G','2 × SSD'],['HyperDeck Studio','2 × SSD'],
+  ['HyperDeck Extreme 4K HDR','2 × CFast + USB-C'],['HyperDeck Extreme 8K HDR','2 × CFast + USB-C'],['HyperDeck Shuttle HD','SD / SSD USB']].map(([p,media])=>({product:'Blackmagic '+p,media}));
+function newHd(model,old){return{uid:old?.uid||rid('h'),product:model.product,name:old?.name||'',ip:old?.ip||'',port:old?.port||9993,src:old?.src||'',dest:old?.dest||'',note:old?.note||'',clip:old?.clip||''}}
+const hdModel=h=>HD_MODELS.find(m=>m.product===h.product)||HD_MODELS[0];
+const hdName=(h,i)=>h.name||(h.product.replace('Blackmagic ','')+(S.hds.length>1?' · '+(i+1):''));
+const curHd=()=>S.hds[Math.min(S.curHd,S.hds.length-1)];
+const HDL={st:{},busy:false,clipSig:''};
+const hdOnline=()=>NATIVE&&!isOffline();
+const hdQ=h=>'host='+encodeURIComponent(String(h.ip||'').trim())+'&port='+(+h.port||9993);
+const HD_STATUS={preview:['APERÇU ENTRÉE','#0891b2'],stopped:['ARRÊT','#667085'],play:['LECTURE','#16a34a'],forward:['AVANCE','#16a34a'],rewind:['RETOUR','#16a34a'],jog:['JOG','#d97706'],shuttle:['SHUTTLE','#d97706'],record:['ENREGISTREMENT','#e5484d']};
+function hdClips(st){return (st&&st.clips||[]).map(l=>{const m=/^(\d+):\s*(.+?)\s+(\d\d:\d\d:\d\d[:;.]\d\d)\s+(\d\d:\d\d:\d\d[:;.]\d\d)\s*$/.exec(l)||/^(\d+):\s*(.+)$/.exec(l);return m?{id:+m[1],name:m[2],tc:m[3]||'',dur:m[4]||''}:null}).filter(Boolean)}
+function renderHd(sec){
+  if(!S.hds.length){sec.innerHTML=pal('HyperDeck','<p class="hint" style="margin:0">Aucun HyperDeck dans le projet. Ajoutez-en un depuis l\'accueil.</p>');return}
+  const h=curHd(),i=S.hds.indexOf(h),on=hdOnline();
+  const f=(k,l,ph='')=>`<label>${l}</label><input type="text" data-hdf="${k}" value="${esc(h[k]??'')}"${ph?` placeholder="${esc(ph)}"`:''} spellcheck="false">`;
+  sec.innerHTML=`<div class="home2"><div>
+    ${on?pal('Pilotage · '+esc(hdName(h,i)),`<div id="hdLive"><p class="hint">Connexion à ${esc(h.ip||'?')}…</p></div>`,`<span class="hint" id="hdConn"></span>`):''}
+    ${on?pal('Clips',`<div id="hdClips"><p class="hint">—</p></div>`):''}
+    ${!on?pal('Pilotage',`<p class="hint" style="margin:0">${NATIVE?'Passez RBMagic en ONLINE (accueil) pour voir l\'état des HyperDeck en direct (transport, timecode, clip, slots) et les piloter.':'Le pilotage en direct est disponible dans l\'application RBTools.'}</p>`):''}
+   </div><div>
+    ${pal('HyperDeck du projet',`<div class="ldf">${f('name','Nom',h.product.replace('Blackmagic ',''))}
+      <label>Modèle</label><select data-hdf="product">${HD_MODELS.map(m=>`<option${m.product===h.product?' selected':''}>${esc(m.product)}</option>`).join('')}</select>
+      ${f('ip','Adresse IP','192.168.10.50')}<label>Port</label><input type="number" data-hdf="port" value="${+h.port||9993}" class="short">
+      ${f('src','Source enregistrée','ex. ATEM PGM, AUX 2…')}${f('dest','Sortie vers','ex. ATEM IN 7, écran…')}
+      <label>Notes</label><textarea data-hdf="note" rows="2">${esc(h.note)}</textarea></div>
+      <div class="toolbar" style="margin-top:10px"><select id="hdAddModel" style="width:auto">${HD_MODELS.map((m,j)=>`<option value="${j}">${esc(m.product)}</option>`).join('')}</select><button data-hda="add">＋ Ajouter</button><span class="grow"></span><button class="danger" data-hda="del">Retirer ce HyperDeck</button></div>`)}
+    ${on&&S.hds.length>1?pal('Tous les HyperDeck',`<div id="hdAll"></div>`):''}
+   </div></div>`;
+  sec.onchange=e=>{const t=e.target,k=t.dataset.hdf;if(k){h[k]=k==='port'?(+t.value||9993):t.value;touch();if(k==='product'||k==='ip'||k==='port'){HDL.clipSig='';renderHd(sec);renderNav()}return}
+    if(t.id==='hdTc'||t.id==='hdClipName'||t.id==='hdSpeed')return;
+    if(t.dataset.hdsel)hdCmd(h,t.dataset.hdsel+t.value)};
+  sec.onclick=e=>{const b=e.target.closest('[data-hda],[data-hdc],[data-hdclip],[data-hdgo]');if(!b)return;
+    if(b.dataset.hdgo){S.curHd=+b.dataset.hdgo;showTab('hdk');return}
+    if(b.dataset.hdclip){hdCmd(h,'goto: clip id: '+b.dataset.hdclip);return}
+    if(b.dataset.hdc){hdAct(h,b.dataset.hdc);return}
+    const a=b.dataset.hda;
+    if(a==='add'){const m=HD_MODELS[+$('#hdAddModel').value];S.hds.push(newHd(m));S.curHd=S.hds.length-1;touch();showTab('hdk');toast('HyperDeck ajouté : '+m.product)}
+    else if(a==='del'){if(!confirm('Retirer '+hdName(h,i)+' du projet ?'))return;S.hds.splice(i,1);S.curHd=0;touch();showTab(S.hds.length?'hdk':'home')}};
+  HDL.clipSig='';if(on)hdPoll()}
+// Commandes du transport (protocole HyperDeck Ethernet)
+function hdAct(h,a){const tc=($('#hdTc')||{}).value||'',sp=+(($('#hdSpeed')||{}).value||100),st=HDL.st[h.uid],T=st&&st.transport||{};
+  const loop=T.loop==='true',single=T['single clip']==='true';
+  const m={play:'play',stop:'stop',rec:'record'+(($('#hdClipName')||{}).value?.trim()?': name: '+$('#hdClipName').value.trim().replace(/[\r\n]/g,' '):''),
+    prev:'goto: clip id: -1',next:'goto: clip id: +1',start:'goto: clip: start',end:'goto: clip: end',tlstart:'goto: timeline: start',
+    rew:'play: speed: -400',ff:'play: speed: 400',speed:'play: speed: '+Math.max(-1600,Math.min(1600,Math.round(sp))),
+    jogb:'jog: timecode: -00:00:00:01',jogf:'jog: timecode: +00:00:00:01',
+    loop:'play: loop: '+(!loop)+' single clip: '+single,single:'play: single clip: '+(!single)+' loop: '+loop,
+    prevOn:'preview: enable: true',prevOff:'preview: enable: false',remote:'remote: enable: true',
+    gotc:/^\d{1,2}:\d\d:\d\d[:;]\d\d$/.test(tc.trim())?'goto: timecode: '+tc.trim():null}[a];
+  if(a==='rec'&&!confirm('Lancer l\'enregistrement sur '+hdName(h,S.hds.indexOf(h))+' ?'))return;
+  if(m===null){alert('Timecode attendu au format HH:MM:SS:FF');return}
+  if(m)hdCmd(h,m)}
+async function hdCmd(h,cmd){try{const r=await api('/api/hd/cmd?'+hdQ(h),cmd);HDL.st[h.uid]=r;if(r.errors&&r.errors.length)toast('HyperDeck : '+r.errors.join(' · '));hdUi()}catch(e){toast('HyperDeck : '+e.message)}}
+// Interrogation en continu tant que la page HyperDeck est affichée (le HyperDeck affiché souvent, les autres moins)
+async function hdPoll(){if(HDL.busy)return;HDL.busy=true;let n=0;
+  try{while(document.body.dataset.tool==='rbmagic'&&S.tab==='hdk'&&hdOnline()&&S.hds.length){
+      const cur=curHd(),list=S.hds.filter(h=>String(h.ip||'').trim()&&(h===cur||n%6===0));
+      await Promise.all(list.map(h=>api('/api/hd/state?'+hdQ(h)).then(r=>{HDL.st[h.uid]=r}).catch(e=>{HDL.st[h.uid]={connected:false,error:e.message}})));
+      hdUi();n++;await liveSleep(150)}}
+  finally{HDL.busy=false}}
+const hdFmt=v=>String(v||'').replace(/^(\d+)([pi])(\d+)$/i,'$1$2 $3').replace(/^ntsc|^pal/i,x=>x.toUpperCase());
+function hdUi(){if(S.tab!=='hdk')return;const h=curHd();if(!h)return;const st=HDL.st[h.uid],box=$('#hdLive');if(!box)return;
+  const conn=$('#hdConn');
+  if(!String(h.ip||'').trim()){box.innerHTML='<p class="hint">Renseignez l\'adresse IP du HyperDeck (à droite).</p>';if(conn)conn.textContent='';return}
+  if(!st||!st.connected){box.innerHTML=`<p class="hint">${st&&st.error?'<b style="color:var(--err,#e5484d)">'+esc(st.error)+'</b> · nouvelle tentative…':'Connexion à '+esc(h.ip)+'…'}</p>`;if(conn)conn.textContent='';return}
+  const T=st.transport||{},D=st.device||{},C=st.config||{},clips=hdClips(st),[sl,col]=HD_STATUS[T.status]||[String(T.status||'?').toUpperCase(),'#667085'];
+  const clip=clips.find(c=>String(c.id)===String(T['clip id'])),slot=(st.slots||{})[T['slot id']]||{};
+  if(conn)conn.innerHTML=`<span class="badge ok">connecté</span> ${esc(D.model||h.product)}${D['protocol version']?' · protocole '+esc(D['protocol version']):''}`;
+  const rem=+slot['recording time']||0,remTxt=rem?Math.floor(rem/3600)+' h '+String(Math.floor(rem%3600/60)).padStart(2,'0')+' min':'';
+  const keep=id=>{const el=$("#"+id);return el?el.value:""},tcV=keep("hdTc"),nameV=keep("hdClipName")||h.clip||"",spV=keep("hdSpeed")||"100";
+  if(!$("#hdHead")){box.innerHTML=`<div id="hdHead"></div><div id="hdCtl"></div>`;HDL.ctlSig=""}
+  const head=$("#hdHead");
+  head.innerHTML=`<div class="hd-top"><div class="hd-tc" style="border-color:${col}">${esc(T['display timecode']||T.timecode||'--:--:--:--')}</div>
+      <div class="hd-st"><span class="hd-badge" style="background:${col}">${esc(sl)}</span>${T.speed&&T.speed!=='0'&&T.status!=='record'?` <span class="hint">vitesse ${esc(T.speed)} %</span>`:''}
+        <div><b>${esc(clip?clip.name:T['clip id']&&T['clip id']!=='none'?'Clip '+T['clip id']:'Aucun clip')}</b>${clip&&clip.dur?' <span class="hint">· durée '+esc(clip.dur)+'</span>':''}</div>
+        <div class="hint">Slot ${esc(T['slot id']||'—')}${slot.status?' · '+esc(slot.status):''}${slot['volume name']?' · '+esc(slot['volume name']):''}${remTxt?' · enregistrement restant : '+remTxt:''}</div>
+        <div class="hint">${esc(hdFmt(T['video format']||slot['video format']||''))}${C['video input']?' · entrée '+esc(C['video input']):''}${C['file format']?' · '+esc(C['file format']):''}${T.loop==='true'?' · boucle':''}${T['single clip']==='true'?' · clip seul':''}</div></div></div>`;
+  // commandes : redessinées seulement si elles changent (un menu ouvert ou une saisie en cours ne sont pas coupés)
+  const ctlSig=[T.loop,T["single clip"],T.status==="preview",C["video input"],Object.keys(st.slots||{}).map(k=>k+(st.slots[k]||{}).status).join(),(st.remote||{}).enabled,(st.log||[]).length].join("|");
+  const ae=document.activeElement,busy=ae&&ae.closest&&ae.closest("#hdCtl")&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName);
+  if(ctlSig!==HDL.ctlSig&&!busy){HDL.ctlSig=ctlSig;$("#hdCtl").innerHTML=`
+    <div class="hd-tr">
+      <button data-hdc="prev" title="Clip précédent">⏮</button><button data-hdc="rew" title="Retour rapide (×4)">⏪</button><button data-hdc="jogb" title="Image précédente">◀︎|</button>
+      <button class="primary" data-hdc="play" title="Lecture">▶</button><button data-hdc="stop" title="Arrêt">■</button><button class="danger" data-hdc="rec" title="Lancer l'enregistrement">●</button>
+      <button data-hdc="jogf" title="Image suivante">|▶︎</button><button data-hdc="ff" title="Avance rapide (×4)">⏩</button><button data-hdc="next" title="Clip suivant">⏭</button></div>
+    <div class="ldf" style="margin-top:10px">
+      <label>Lecture</label><div class="two"><button class="small${T.loop==='true'?' lit':''}" data-hdc="loop">Boucle</button><button class="small${T['single clip']==='true'?' lit':''}" data-hdc="single">Clip seul</button>
+        <button class="small" data-hdc="start">Début du clip</button><button class="small" data-hdc="end">Fin du clip</button><button class="small" data-hdc="tlstart">Début de la timeline</button></div>
+      <label>Vitesse</label><div class="two"><input type="number" id="hdSpeed" class="short" min="-1600" max="1600" step="25" value="${esc(spV)}"><span class="hint">%</span><button class="small" data-hdc="speed">Lire à cette vitesse</button></div>
+      <label>Aller au timecode</label><div class="two"><input type="text" id="hdTc" class="short" style="width:120px" placeholder="00:00:00:00" value="${esc(tcV)}" spellcheck="false"><button class="small" data-hdc="gotc">Aller</button></div>
+      <label>Nom du clip enregistré</label><div class="two"><input type="text" id="hdClipName" value="${esc(nameV)}" placeholder="facultatif" spellcheck="false"></div>
+      <label>Entrée / aperçu</label><div class="two"><select data-hdsel="configuration: video input: "><option value="">Entrée…</option>${['SDI','HDMI','component','composite','optical'].map(x=>`<option${C['video input']===x?' selected':''}>${x}</option>`).join('')}</select>
+        <button class="small${T.status==='preview'?' lit':''}" data-hdc="${T.status==='preview'?'prevOff':'prevOn'}">${T.status==='preview'?'Quitter l\'aperçu entrée':'Aperçu de l\'entrée'}</button>
+        <select data-hdsel="slot select: slot id: "><option value="">Slot…</option>${Object.keys(st.slots||{}).map(k=>`<option value="${esc(k)}">Slot ${esc(k)} · ${esc((st.slots[k]||{}).status||'')}</option>`).join('')}</select>
+        ${(st.remote||{}).enabled==='false'?'<button class="small danger" data-hdc="remote" title="La télécommande réseau est désactivée sur l\'appareil : les commandes de transport sont refusées">Activer la télécommande</button>':''}</div></div>
+    ${(st.log||[]).length?`<details style="margin-top:8px"><summary class="hint">Journal des commandes</summary><pre class="hd-log">${esc(st.log.slice(-12).join('\n'))}</pre></details>`:''}`}
+  const sig=JSON.stringify(st.clips)+'|'+T['clip id'];
+  if(sig!==HDL.clipSig&&$('#hdClips')){HDL.clipSig=sig;$('#hdClips').innerHTML=clips.length?`<table class="ldt"><thead><tr><th>#</th><th>Clip</th><th>Début</th><th>Durée</th><th></th></tr></thead><tbody>${clips.map(c=>`<tr class="${String(c.id)===String(T['clip id'])?'ldcur':''}"><td>${c.id}</td><td>${esc(c.name)}</td><td class="hint">${esc(c.tc)}</td><td class="hint">${esc(c.dur)}</td><td style="text-align:right"><button class="small" data-hdclip="${c.id}">Aller</button></td></tr>`).join('')}</tbody></table>`:'<p class="hint" style="margin:0">Aucun clip sur le média sélectionné.</p>'}
+  const all=$('#hdAll');if(all)all.innerHTML=S.hds.map((x,j)=>{const s=HDL.st[x.uid],t=s&&s.transport||{},[l2,c2]=s&&s.connected?(HD_STATUS[t.status]||[t.status||'?','#667085']):['HORS LIGNE','#98a2b3'];
+    return `<div class="rc${x===h?' on':''}" data-hdgo="${j}" style="cursor:pointer;padding:6px 8px"><span class="rc-n"><b>${esc(hdName(x,j))}</b><span class="hint">${esc(x.ip||'IP ?')}</span></span><span class="hd-badge" style="background:${c2}">${esc(l2)}</span><span class="hint" style="font-family:Consolas,monospace">${esc(t['display timecode']||'')}</span></div>`}).join('')}
 // Liste du protocole : séparée par des virgules, « \, » et « \\ » échappés
 function wpList(s){const out=[];let cur='',bs=false;for(const ch of String(s||'')){if(bs){cur+=ch;bs=false}else if(ch==='\\')bs=true;else if(ch===','){if(cur.trim())out.push(cur.trim());cur=''}else cur+=ch}
   if(cur.trim())out.push(cur.trim());return out}
@@ -4638,7 +5447,7 @@ function tabRender(){
   }
   if(!TAB.ip)try{TAB.ip=localStorage.getItem('rbtools.tablet.ip')||''}catch(e){}
   const ips=st.ips||[],ip=ips.includes(TAB.ip)?TAB.ip:ips[0],url=ip?`http://${ip}:${st.port}/`:'',wf=tabWifi();
-  let qr='';try{qr=url?qrSvg(url+'#k='+st.key):''}catch(e){qr=''}
+  let qr='';try{qr=url?qrSvg(url+'#k='+st.key+'&l='+RB_LANG):''}catch(e){qr=''}
   b.innerHTML=`<div class="tabq"><div class="qr">${qr||'<p class="hint" style="padding:20px;line-height:1.4">Aucune adresse réseau : connectez le PC au réseau de la régie.</p>'}</div><div>
       <div class="lbl">1 · Sur la tablette, scannez le QR code avec l'appareil photo, ou ouvrez dans Chrome</div>
       <div class="tab-url">${esc(url||'—')}</div>
@@ -4664,7 +5473,7 @@ function tabRender(){
     const w={ssid:$('#tpSsid').value.trim(),pass:$('#tpPass').value,sec:$('#tpSec').value};
     try{localStorage.setItem('rbtools.tablet.wifi',JSON.stringify(w))}catch(e){}
     if(!url){alert('Aucune adresse réseau : connectez le PC au réseau de la régie.');return}
-    tabPrintPoster(tabPosterHtml(url+'#k='+st.key,url,w));
+    tabPrintPoster(tabPosterHtml(url+'#k='+st.key+'&l='+RB_LANG,url,w));
   };
   const tabCfg=async()=>{try{TAB.st=await api('/api/tab/config?send='+($('#tabSend').checked?1:0)+'&route='+($('#tabRoute').checked?1:0));tabPublish()}catch(err){alert(err.message)}tabRender()};
   $('#tabSend').onchange=tabCfg;$('#tabRoute').onchange=tabCfg;
@@ -4710,7 +5519,7 @@ ${card(2,'Ouvrir RBMagic',qrSvg(qrUrl),`<div class="kv"><div><span>Adresse (dans
 }
 function tabPrintPoster(html){
   const f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(f);
-  f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();
+  f.contentDocument.open();f.contentDocument.write(html);f.contentDocument.close();rbTrDoc(f.contentDocument);
   setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),2000)},300);
 }
 if(NATIVE){
@@ -4990,8 +5799,10 @@ function updUi(){
 }
 // Nouveautés principales tirées du texte des releases (sections **Outil** et puces du CHANGELOG) :
 // d'abord les puces dont le début est en gras (les nouveautés mises en avant), puis les autres, la version la plus récente d'abord.
+// Texte de release bilingue : la partie anglaise commence par une ligne « ## 🇬🇧 English » ; on ne garde que la langue choisie
+function updLang(body){const s=String(body||''),m=/^#{2,4}\s*🇬🇧[^\n]*$/mu.exec(s);if(!m)return s;return RB_LANG==='en'?s.slice(m.index+m[0].length):s.slice(0,m.index)}
 function updParse(body){const out=[];let tool='';
-  String(body||'').split(/\r?\n/).forEach(line=>{const l=line.trim();
+  updLang(body).split(/\r?\n/).forEach(line=>{const l=line.trim();
     const h=/^(?:#{2,4}\s*|\*\*)([^*#]+?)(?:\*\*)?\s*$/.exec(l);if(h&&!/^[-*]\s/.test(l)){const t=h[1].trim();if(!/^\d+\.\d+/.test(t)&&t.length<40)tool=t;return}
     const m=/^[-*]\s+(.+)$/.exec(l);if(!m)return;const txt=m[1],b=/\*\*(.+?)\*\*/.exec(txt);
     const plain=txt.replace(/\*\*(.+?)\*\*/g,'$1').replace(/`([^`]+)`/g,'$1').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
@@ -5006,7 +5817,7 @@ function updHighlights(rels,max){const all=[];rels.forEach(r=>updParse(r.body).f
 function updHlHtml(hl){if(!hl.pick.length)return '<p class="hint">Voir le détail des nouveautés sur la page de la version.</p>';
   return `<ul class="upd-hl">${hl.pick.map(x=>`<li>${x.tool?`<span class="tool">${esc(x.tool)}</span> · `:''}${x.bold?`<b>${esc(x.title)}</b>`:esc(x.title)}${x.rest?(/^[(]/.test(x.rest)?' ':' : ')+esc(x.rest):''}</li>`).join('')}</ul>`+
     (hl.total>hl.pick.length?`<p class="hint" style="margin:4px 0 0">… et ${hl.total-hl.pick.length} autre(s) changement(s).</p>`:'')}
-function updFullHtml(rels){const txt=rels.map(r=>`${r.name||r.tag_name}\n${String(r.body||'').trim()}`).join('\n\n');
+function updFullHtml(rels){const txt=rels.map(r=>`${r.name||r.tag_name}\n${updLang(r.body).trim()}`).join('\n\n');
   return txt.trim()?`<details class="upd-more"><summary>Toutes les nouveautés</summary><div class="upd-notes">${esc(txt.length>6000?txt.slice(0,6000)+'…':txt)}</div></details>`:''}
 async function updApply(){
   const rel=UPD.rel,a=rel&&updAsset(rel);if(!a)return;
@@ -5108,7 +5919,7 @@ const ptDef=()=>({name:'Nouveau pattern',fmt:'hd1080',w:1920,h:1080,fps:'50',sca
  bp:{smpte2:'w75',bars:75,steps:11,grayMode:'steps',grayLabels:true,solid:'w100',solidHex:'#808080',gridCell:120,gridLw:1,gridSub:true,gridDiag:false,gridBg:'black',gridColor:'#ffffff',chkCols:4,chkRows:4,
    convMode:'hatch',convColor:'w',convStep:60,convLw:1,convZones:true,
    ballN:6,ballSize:8,ballSpeed:4,ballBg:'grid',ballFrame:true,ballNums:true,
-   lsPeriod:2,lsFlash:2,lsFreq:1000,lsLevel:-18,lsChan:'both',lsOffset:0,instCols:8,instRows:4,instTw:240,instTh:270,instAnc:'tl',instX:0,instY:0,instSpeed:3,instMount:'ground',instStart:'bl',instQuotes:'',instOwn:false,instAvatar:'guy'},
+   lsPeriod:2,lsFlash:2,lsFreq:1000,lsLevel:-18,lsChan:'both',lsOffset:0,instCols:8,instRows:4,instTw:240,instTh:270,instAnc:'tl',instX:0,instY:0,instSpeed:3,instMount:'ground',instStart:'bl',instQuotes:'',instOwn:false,instBank:'rb',instAvatar:'guy'},
  pos:{anc:'tl',x:0,y:0},
  cv:{on:false,w:3840,h:2160,items:[]},
  led:{cw:128,ch:128,cols:12,rows:6,perPort:8,dir:'h',start:'tl',wiring:true,labels:true,diag:true},
@@ -5171,7 +5982,7 @@ function ptNorm(){
   b.instCols=ptInt(b.instCols,1,64,8);b.instRows=ptInt(b.instRows,1,32,4);b.instSpeed=ptInt(b.instSpeed,1,5,3);
   b.instTw=ptInt(b.instTw,4,4096,240);b.instTh=ptInt(b.instTh,4,4096,270);if(!PT_ANC[b.instAnc])b.instAnc='tl';b.instX=ptInt(b.instX,-16384,16384,0);b.instY=ptInt(b.instY,-16384,16384,0);
   if(b.instMount!=='hang')b.instMount='ground';if(!['tl','tr','bl','br'].includes(b.instStart))b.instStart=b.instMount==='hang'?'tl':'bl';
-  if(!PT_INST_AV[b.instAvatar])b.instAvatar='guy';
+  if(!PT_INST_AV[b.instAvatar])b.instAvatar='guy';if(b.instBank!=='all'&&!ptQBanks().some(q=>q.id===b.instBank))b.instBank='rb';
   const A=P.pos;if(!PT_ANC[A.anc])A.anc='tl';A.x=ptInt(A.x,-16384,16384,0);A.y=ptInt(A.y,-16384,16384,0);
   const V=P.cv;V.on=!!V.on;V.w=ptInt(V.w,16,16384,3840);V.h=ptInt(V.h,16,16384,2160);if(V.w*V.h>200e6)V.h=Math.floor(200e6/V.w);
   if(!ptNormSub)V.items=(Array.isArray(V.items)?V.items:[]).filter(x=>x&&x.cfg&&typeof x.cfg==='object').slice(0,32).map(ptNormItem);
@@ -5201,7 +6012,7 @@ const ptHex=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');const n=m?parseInt(m[1]
 function pR(c,x0,y0,x1,y1,col){const a=Math.round(x0),b=Math.round(y0),w=Math.round(x1)-a,h=Math.round(y1)-b;if(w>0&&h>0){c.fillStyle=col;c.fillRect(a,b,w,h)}}
 function pFrame(c,x0,y0,x1,y1,lw,col){pR(c,x0,y0,x1,y0+lw,col);pR(c,x0,y1-lw,x1,y1,col);pR(c,x0,y0,x0+lw,y1,col);pR(c,x1-lw,y0,x1,y1,col)}
 const PT_FONT='"Segoe UI",system-ui,-apple-system,Arial,sans-serif';
-function pTxt(c,s,x,y,px,col,o={}){
+function pTxt(c,s,x,y,px,col,o={}){s=rbTr(String(s));
   px=Math.max(6,px);c.font=`${o.w||600} ${Math.round(px)}px ${PT_FONT}`;
   if(o.max){const m=c.measureText(s).width;if(m>o.max){px=Math.max(6,px*o.max/m);c.font=`${o.w||600} ${Math.round(px)}px ${PT_FONT}`}}
   c.textAlign=o.al||'center';c.textBaseline=o.bl||'middle';
@@ -5355,9 +6166,87 @@ const PT_INST_SAY=['Et une de plus !','Ça pèse, ces bêtes-là…','C\'est dro
   'On lâche rien !','Câble data… OK !','Encore {n}, facile.','Elle est où, la régie ?','Clic ! Verrouillée.','Ça va être beau !','Personne ne m\'aide ?'];
 const PT_INST_OOPS=['Oups !','Ouh là !','Ça glisse !','Waouh !'];
 const ptInstMult=()=>[.5,.75,1,1.5,2][PAT.bp.instSpeed-1]||1;
-// Répliques : celles de RB Pattern, plus (ou seulement) celles saisies par l'utilisateur, une par ligne
-function ptInstLines(){const b=PAT.bp,own=String(b.instQuotes||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,200);
-  return b.instOwn&&own.length?own:PT_INST_SAY.concat(own)}
+/* ----- Banques de répliques du poseur de dalles -----
+   Banques fournies (modifiables : la version modifiée est gardée à part et survit aux mises à jour) + banques créées ou importées.
+   Une banque choisie est lue en entier, dans un ordre mélangé, avant qu'une réplique ne revienne. */
+const PT_QB_KEY='rbtools.quotes.v1';
+const PT_QBANKS=[
+ {id:'rb',name:'Blagues de plateau (RBTools)',lines:PT_INST_SAY},
+ {id:'dikkenek',name:'Dikkenek',lines:[]},
+ {id:'bronzes',name:'Les Bronzés',lines:['Je sens que je vais conclure.','Oublie que t\'as aucune chance, vas-y, fonce ! On sait jamais !']},
+ {id:'bronzesski',name:'Les Bronzés font du ski',lines:['Sur un malentendu, ça peut marcher.','Tu vois le planté du bâton ?','Tu veux un whisky ? — Juste un doigt. — Tu veux pas un whisky d\'abord ?']},
+ {id:'rrrrrr',name:'RRRrrrr!!!',lines:[]},
+ {id:'citepeur',name:'La Cité de la peur',lines:['Barrez-vous, cons de mimes !']},
+ {id:'cleopatre',name:'Astérix & Obélix : Mission Cléopâtre',lines:['Vous savez, moi je ne crois pas qu\'il y ait de bonne ou de mauvaise situation.','Si je devais résumer ma vie aujourd\'hui avec vous, je dirais que c\'est d\'abord des rencontres.','C\'est une bonne situation, ça, scribe ?','Ils sont fous, ces Romains !']},
+ {id:'classeam',name:'La Classe américaine',lines:['Monde de merde !','Je suis George Abitbol, l\'homme le plus classe du monde.','Le train de tes injures roule sur le rail de mon indifférence.','Ça, c\'est vraiment toi !']},
+ {id:'strategie',name:'La Stratégie de l\'échec',lines:[]}];
+function ptQbStore(){try{const d=JSON.parse(localStorage.getItem(PT_QB_KEY)||'{}')||{};return{banks:Array.isArray(d.banks)?d.banks:[],edits:d.edits&&typeof d.edits==='object'?d.edits:{}}}catch(e){return{banks:[],edits:{}}}}
+function ptQbSave(d){try{localStorage.setItem(PT_QB_KEY,JSON.stringify(d))}catch(e){alert('Enregistrement impossible : '+e.message)}PT_QB_CACHE=null}
+let PT_QB_CACHE=null;
+// Toutes les banques : fournies (avec les modifications de l'utilisateur) puis perso
+function ptQBanks(){if(PT_QB_CACHE)return PT_QB_CACHE;const d=ptQbStore();
+  return PT_QB_CACHE=[...PT_QBANKS.map(b=>{const e=d.edits[b.id];return{id:b.id,name:e&&e.name||b.name,lines:e&&Array.isArray(e.lines)?e.lines:b.lines,builtin:true,edited:!!e}}),
+    ...d.banks.filter(b=>b&&b.id).map(b=>({id:b.id,name:b.name||'Banque',lines:Array.isArray(b.lines)?b.lines:[],builtin:false}))]}
+const ptQClean=l=>l.map(x=>String(x).trim()).filter(Boolean).slice(0,2000);
+// Répliques lues : banque choisie (ou toute la base), plus (ou seulement) les répliques perso du pattern
+function ptInstLines(){const b=PAT.bp,own=ptQClean(String(b.instQuotes||'').split(/\r?\n/)).slice(0,200),B=ptQBanks();
+  if(b.instOwn&&own.length)return own;
+  const base=b.instBank==='all'?[...new Set(B.flatMap(x=>x.lines))]:(B.find(x=>x.id===b.instBank)||B[0]).lines;
+  const l=ptQClean(base).concat(own);return l.length?l:PT_INST_SAY}
+// Ordre mélangé sans répétition : chaque cycle de N répliques est une permutation (graine = numéro du cycle)
+const PT_QPERM=new Map();
+function ptQuotePick(lines,g){const N=lines.length;if(N<2)return lines[0]||'';const cyc=Math.floor(g/N),key=N+':'+cyc+':'+lines[0];
+  let p=PT_QPERM.get(key);
+  if(!p){let s=(cyc*2654435761+N*97+1)>>>0;const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+    p=[...Array(N).keys()];for(let i=N-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+    if(PT_QPERM.size>40)PT_QPERM.clear();PT_QPERM.set(key,p)}
+  return lines[p[((g%N)+N)%N]]}
+// Fenêtre de gestion des banques
+let PTQ={sel:'rb'};
+function ptQbOpen(){let m=$('#ptQbModal');
+  if(!m){m=document.createElement('div');m.className='modal';m.id='ptQbModal';
+    m.innerHTML=`<div class="palette" style="width:min(980px,100%);height:85vh"><div class="hd"><h3>Banques de répliques</h3><span class="grow"></span>
+      <button class="small" data-q="new">＋ Nouvelle banque</button><label class="btn small" style="cursor:pointer" title="Fichier .json exporté depuis RBTools, ou fichier texte (une réplique par ligne)">Importer…<input type="file" id="ptQbIn" accept=".json,.txt" multiple hidden></label>
+      <button class="small" data-q="expAll">Exporter toutes</button><button class="small" data-q="close">Fermer</button></div>
+      <div class="bd" style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px;flex:1;min-height:0;overflow:hidden"><div id="ptQbList" style="overflow:auto"></div><div id="ptQbEd" style="display:flex;flex-direction:column;min-height:0;gap:8px"></div></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-q],[data-qb]');if(!b)return;if(b.dataset.qb){ptQbKeep();PTQ.sel=b.dataset.qb;ptQbUi();return}ptQbAct(b.dataset.q)});
+    m.addEventListener('change',e=>{if(e.target.id==='ptQbIn'){ptQbImport([...e.target.files]);e.target.value=''}})}
+  ptQbUi();m.classList.add('on')}
+function ptQbUi(){const B=ptQBanks(),cur=B.find(b=>b.id===PTQ.sel)||B[0];PTQ.sel=cur.id;
+  $('#ptQbList').innerHTML=`<div class="rc${PAT.bp.instBank==='all'?' on':''}" style="padding:6px 8px"><span class="rc-n"><b>Toute la base</b><span class="hint">${new Set(B.flatMap(b=>b.lines)).size} répliques</span></span></div>`+
+    B.map(b=>`<div class="rc${b.id===PTQ.sel?' on':''}" data-qb="${esc(b.id)}" style="cursor:pointer;padding:6px 8px"><span class="rc-n"><b>${esc(b.name)}</b><span class="hint">${b.lines.length} réplique(s)${b.builtin?(b.edited?' · modifiée':' · fournie'):' · perso'}</span></span></div>`).join('');
+  $('#ptQbEd').innerHTML=`<div class="ldf"><label>Nom</label><input type="text" id="ptQbName" value="${esc(cur.name)}"></div>
+    <textarea id="ptQbLines" style="flex:1;min-height:200px;width:100%;resize:none;font-family:inherit;font-size:13px" placeholder="Une réplique par ligne. {n} = nombre de dalles restantes.">${esc(cur.lines.join('\n'))}</textarea>
+    <div class="toolbar"><button class="primary" data-q="use">Lire cette banque</button><button data-q="useAll">Lire toute la base</button><span class="grow"></span>
+      <button data-q="exp">Exporter</button>${cur.builtin?(cur.edited?'<button data-q="revert">Rétablir l\'original</button>':''):'<button class="danger" data-q="del">Supprimer</button>'}<button class="primary" data-q="save">Enregistrer</button></div>
+    ${cur.lines.length?'':'<p class="hint" style="margin:0">Banque vide : ajoutez vos répliques préférées (une par ligne) ou importez un fichier.</p>'}`}
+// Garde les modifications de la banque affichée
+function ptQbKeep(silent){const B=ptQBanks(),cur=B.find(b=>b.id===PTQ.sel);if(!cur||!$('#ptQbLines'))return;
+  const name=$('#ptQbName').value.trim()||cur.name,lines=ptQClean($('#ptQbLines').value.split(/\r?\n/));
+  if(name===cur.name&&lines.join('\n')===cur.lines.join('\n'))return;const d=ptQbStore();
+  if(cur.builtin)d.edits[cur.id]={name,lines};else{const x=d.banks.find(b=>b.id===cur.id);if(x){x.name=name;x.lines=lines}}
+  ptQbSave(d);ptChanged(false);if(!silent)toast('Banque enregistrée : '+name)}
+function ptQbExport(list,file){saveFile(file,JSON.stringify({tool:'RBTools',kind:'quotes',version:1,savedAt:new Date().toISOString(),banks:list.map(b=>({name:b.name,lines:b.lines}))},null,1),'json')}
+async function ptQbImport(files){const d=ptQbStore();let n=0,q=0;
+  for(const f of files){try{const txt=await f.text();let banks;
+      if(/\.json$/i.test(f.name)){const j=JSON.parse(txt);banks=(Array.isArray(j.banks)?j.banks:Array.isArray(j)?[{name:f.name.replace(/\.json$/i,''),lines:j}]:[]).filter(b=>b&&Array.isArray(b.lines))}
+      else banks=[{name:f.name.replace(/\.\w+$/,''),lines:txt.split(/\r?\n/)}];
+      banks.forEach(b=>{const lines=ptQClean(b.lines),name=String(b.name||'Banque importée').slice(0,80),ex=d.banks.find(x=>x.name===name);
+        if(ex)ex.lines=[...new Set(ex.lines.concat(lines))];else d.banks.push({id:'q_'+Math.random().toString(36).slice(2,9),name,lines});n++;q+=lines.length})}
+    catch(e){alert(f.name+' : fichier illisible ('+e.message+')')}}
+  ptQbSave(d);ptQbUi();ptChanged(true);if(n)toast(n+' banque(s), '+q+' réplique(s) importée(s)')}
+function ptQbAct(a){const B=ptQBanks(),cur=B.find(b=>b.id===PTQ.sel)||B[0];
+  switch(a){
+    case 'close':ptQbKeep(true);closeModal('ptQbModal');ptChanged(true);break;
+    case 'save':ptQbKeep();ptQbUi();break;
+    case 'new':{ptQbKeep(true);const d=ptQbStore(),id='q_'+Math.random().toString(36).slice(2,9);d.banks.push({id,name:'Nouvelle banque',lines:[]});ptQbSave(d);PTQ.sel=id;ptQbUi();$('#ptQbName').select();break}
+    case 'del':if(!confirm('Supprimer la banque « '+cur.name+' » ?'))return;{const d=ptQbStore();d.banks=d.banks.filter(b=>b.id!==cur.id);ptQbSave(d);if(PAT.bp.instBank===cur.id)PAT.bp.instBank='rb';PTQ.sel='rb';ptQbUi();ptChanged(true)}break;
+    case 'revert':if(!confirm('Revenir à la version fournie de « '+cur.name+' » ?'))return;{const d=ptQbStore();delete d.edits[cur.id];ptQbSave(d);ptQbUi();ptChanged(true)}break;
+    case 'use':ptQbKeep(true);PAT.bp.instBank=cur.id;ptQbUi();ptChanged(true);toast('Banque lue : '+cur.name);break;
+    case 'useAll':ptQbKeep(true);PAT.bp.instBank='all';ptQbUi();ptChanged(true);toast('Lecture de toute la base de répliques');break;
+    case 'exp':ptQbKeep(true);{const b=ptQBanks().find(x=>x.id===PTQ.sel);ptQbExport([b],'Répliques - '+b.name.replace(/[\\/:*?"<>|]/g,'-')+'.json')}break;
+    case 'expAll':ptQbKeep(true);ptQbExport(ptQBanks().filter(b=>b.lines.length),'Répliques - toutes les banques.json');break}}
 let ptInstCache=null;
 function ptInstGeo(W,H){
   // Au pixel : chaque dalle fait exactement instTw × instTh px (ou le cabinet du format Mur LED),
@@ -5512,7 +6401,7 @@ function ptInstHuman(c,x,y,h,o){
   arm(hands[1][0],hands[1][1],1);
   c.restore();
 }
-function ptInstBubble(c,x,y,txt,s,W,H){
+function ptInstBubble(c,x,y,txt,s,W,H){txt=rbTr.exact(txt);
   let px=Math.round(30*s);c.font=`700 ${px}px ${PT_FONT}`;const tw=c.measureText(txt).width;
   if(tw+px*1.2>W*.9){px=Math.max(8,Math.floor(px*W*.9/(tw+px*1.2)));c.font=`700 ${px}px ${PT_FONT}`} // réplique longue : police réduite
   const w=c.measureText(txt).width+px*1.2,h=px*1.9,m=8*s,tl=14*s;
@@ -5550,7 +6439,7 @@ function dInstall(c,W,H,t){
   const tr=G.trips[k],[cx0,cy0]=cell(k);let tl=T-tr.start;
   for(let j=0;j<k;j++){const[x,y]=cell(j);ptInstPanel(c,x,y,G.cw,G.ch,j,s,true)}
   const lines=ptInstLines();
-  let say=lines[(k*7+3)%lines.length].replace('{n}',String(N-k-1));
+  let say=ptQuotePick(lines,Math.floor((t*ptInstMult()+T0)/G.total)*N+k).replace('{n}',String(N-k-1));
   if(G.odd&&k<2)say=G.hang?'On accroche par le bas ? Bon…':'Ça tient comment, là-haut ?';
   const climbH=tr.climbH;
   const pw=Math.min(G.cw,hh*1.1),ph=pw*G.ch/G.cw;
@@ -5660,7 +6549,7 @@ function oInfo(c,W,H){const o=PAT.op,s=Math.min(W,H)/1080,lines=[];
   lines.push([`${W} × ${H} px · ${ptVidLabel()} · ${ptAspect()}`,28,400,.9]);
   lines.push([`${ptFmt(PAT.fmt).std} · ${PAT.range==='legal'?'plage légale 16–235':'plage complète 0–255'}`,22,400,.75]);
   if(o.note)lines.push([o.note,24,400,.9]);
-  lines.push(['RB Pattern · RBTools',14,400,.5]);
+  lines.push(['RBPattern · RBTools',14,400,.5]);
   const pad=26*s;let k=s,bw=0,bh=0;
   const meas=()=>{bw=0;bh=0;lines.forEach(([t,px,w])=>{c.font=`${w} ${Math.round(px*k)}px ${PT_FONT}`;bw=Math.max(bw,c.measureText(t).width);bh+=px*k*1.35});bw+=2*pad;bh+=2*pad};
   meas();if(bw>W*.92){k*=W*.92/bw;meas()}
@@ -5674,7 +6563,7 @@ function ptDynamic(c,W,H,t){ // Superposition animée (aperçu et sorties)
   const q=Math.round(44*s),qx=W-3*q-40*s,qy=40*s;pR(c,qx,qy,qx+q,qy+q,fr%2?ptG(1):blk);pR(c,qx+q,qy,qx+2*q,qy+q,fr%2?blk:ptG(1));pFrame(c,qx,qy,qx+2*q,qy+q,1,ptG(.5));
   const tcr=PAT.scan==='i'?fps/2:fps,nom=Math.round(tcr),tf=Math.floor(t*tcr),p2=n=>String(n).padStart(2,'0');
   const tc=`${p2(Math.floor(tf/nom/3600)%24)}:${p2(Math.floor(tf/nom/60)%60)}:${p2(Math.floor(tf/nom)%60)}:${p2(tf%nom)}`;
-  const txt=`IMAGE ${String(fr).padStart(7,'0')}   TC ${tc}   ${ptNum(PAT.fps)} ${PAT.scan==='p'?'p':PAT.scan==='i'?'i':'PsF'}`;
+  const txt=`${RB_LANG==="en"?"FRAME":"IMAGE"} ${String(fr).padStart(7,'0')}   TC ${tc}   ${ptNum(PAT.fps)} ${PAT.scan==='p'?'p':PAT.scan==='i'?'i':'PsF'}`;
   c.font=`600 ${Math.round(30*s)}px Consolas,"SF Mono",Menlo,monospace`;const tw=c.measureText(txt).width+40*s,bx=(W-tw)/2,by=40*s;
   pR(c,bx,by,bx+tw,by+56*s,blk);pFrame(c,bx,by,bx+tw,by+56*s,Math.max(1,Math.round(2*s)),orange);
   c.fillStyle=ptG(1);c.textAlign='center';c.textBaseline='middle';c.fillText(txt,W/2,by+28*s)}
@@ -5736,14 +6625,14 @@ function ptTick(){PT.raf=0;const vis=document.body.dataset.tool==='rbpattern';if
   if(ptAnim())ptKick()}
 
 /* ---------- Sortie sur écran externe ---------- */
-const PT_OUT_HTML='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>RB Pattern · Sortie</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{cursor:none}canvas{position:absolute;left:0;top:0}#h{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);color:#eee;font:15px/1.6 "Segoe UI",system-ui,sans-serif;padding:16px 22px;border:1px solid #8b7cf6;border-radius:8px;text-align:center;cursor:default;transition:opacity .4s}#h b{color:#a597ff}#h.off{opacity:0;pointer-events:none}</style></head><body><canvas id="c"></canvas><div id="h"><b>RB Pattern · sortie</b><br>Double-clic ou <b>F</b> : plein écran · <b>Échap</b> : quitter le plein écran<br><b>←</b> <b>→</b> : pattern précédent / suivant de la bibliothèque · <b>H</b> : afficher / masquer cette aide</div></body></html>';
+const PT_OUT_HTML='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>RBPattern · Sortie</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{cursor:none}canvas{position:absolute;left:0;top:0}#h{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);color:#eee;font:15px/1.6 "Segoe UI",system-ui,sans-serif;padding:16px 22px;border:1px solid #8b7cf6;border-radius:8px;text-align:center;cursor:default;transition:opacity .4s}#h b{color:#a597ff}#h.off{opacity:0;pointer-events:none}</style></head><body><canvas id="c"></canvas><div id="h"><b>RBPattern · sortie</b><br>Double-clic ou <b>F</b> : plein écran · <b>Échap</b> : quitter le plein écran<br><b>←</b> <b>→</b> : pattern précédent / suivant de la bibliothèque · <b>H</b> : afficher / masquer cette aide</div></body></html>';
 function ptOutOpen(){
   const sel=$('#ptScreen'),idx=sel?+sel.value:-1,s=PT.scr&&idx>=0?PT.scr.screens[idx]:null;
   if(PT.out&&!PT.out.w.closed)PT.out.w.close();
   const feat=s?`popup=yes,left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`:'popup=yes,width=1280,height=720';
   const w=window.open('','rbpattern_out',feat);
   if(!w){alert('La fenêtre de sortie a été bloquée : autorisez les fenêtres pop-up pour RBTools.');return}
-  w.document.open();w.document.write(PT_OUT_HTML);w.document.close();
+  w.document.open();w.document.write(PT_OUT_HTML);w.document.close();rbTrDoc(w.document);
   const d=w.document,hint=d.getElementById('h');
   const o=PT.out={w,cv:d.getElementById('c'),scr:s,key:''};
   if(s){try{w.moveTo(s.availLeft,s.availTop);w.resizeTo(s.availWidth,s.availHeight)}catch(e){}}
@@ -5801,7 +6690,7 @@ function ptNdiAudio(n){ // PCM float 48 kHz, stéréo planaire (G puis D), de l'
     const v=amp*Math.min(1,u/rp,(dur-u)/rp)*Math.sin(2*Math.PI*b.lsFreq*u),ch=b.lsChan==='alt'?(k%2?'right':'left'):b.lsChan;
     if(ch!=='right')out[j]=v;if(ch!=='left')out[ns+j]=v}
   return out}
-async function ptNdiStart(){if(!NATIVE)return;const inp=$('#ptNdiName'),name=(inp?inp.value:PTN.name).trim()||'RB Pattern';PTN.name=name;
+async function ptNdiStart(){if(!NATIVE)return;const inp=$('#ptNdiName'),name=(inp?inp.value:PTN.name).trim()||'RBPattern';PTN.name=name;
   try{localStorage.setItem('rbpattern.ndiName',name)}catch(e){}
   const [n,d]=ptNdiRate();
   try{PTN.st=await api(`/api/ndi/start?name=${encodeURIComponent(name)}&n=${n}&d=${d}`);PTN.err='';PTN.fail='';PTN.fly=0;PTN.on=true;PTN.n=0;PTN.key='';PTN.queue=0;PTN.rate=n+'/'+d;ptNdiUi();ptNdiLoop()}
@@ -5836,11 +6725,11 @@ async function ptNdiLoop(){if(PTN.loop)return;PTN.loop=true;let lastSt=0;
 function ptNdiUi(){const bd=$('#ptNdiBd');if(!bd)return;
   if(!NATIVE){bd.innerHTML='<p class="hint">La sortie NDI demande l\'application RBTools (Windows ou Mac) et NDI Tools installé sur l\'ordinateur.</p>';ptNdiState();return}
   const st=PTN.st,na=st&&!st.available;
-  bd.innerHTML=`<div class="row"><label>Nom de la source</label><input type="text" id="ptNdiName" value="${esc(PTN.name||'RB Pattern')}" style="width:200px"${PTN.on?' disabled':''}>
+  bd.innerHTML=`<div class="row"><label>Nom de la source</label><input type="text" id="ptNdiName" value="${esc(PTN.name||'RBPattern')}" style="width:200px"${PTN.on?' disabled':''}>
     <button class="${PTN.on?'':'primary'}" id="ptNdiGo"${na?' disabled':''}>${PTN.on?'Arrêter la sortie NDI':'Démarrer la sortie NDI'}</button></div>
    ${na?`<div class="ldmsg w">${esc(st.error)}</div>`:''}${PTN.err?`<div class="ldmsg e">${esc(PTN.err)}</div>`:''}
    <p class="hint">Diffuse le pattern sur le réseau, au format et à la cadence du pattern (progressif). NDI compresse l'image en YUV 4:2:2 8 bits : écarts de ±1 à 2 niveaux et couleur sous-échantillonnée, à garder en tête pour les mires de chroma et de netteté au pixel. Mires animées : une image par trame. Calage labial : bip dans le son NDI (48 kHz stéréo).
-   La source apparaît sous le nom « ORDINATEUR (${esc(PTN.name||'RB Pattern')}) ».${tip('Le runtime NDI est celui de NDI Tools (gratuit, ndi.video/tools). NDI® est une marque déposée de Vizrt NDI AB.')}</p>`;
+   La source apparaît sous le nom « ORDINATEUR (${esc(PTN.name||'RBPattern')}) ».${tip('Le runtime NDI est celui de NDI Tools (gratuit, ndi.video/tools). NDI® est une marque déposée de Vizrt NDI AB.')}</p>`;
   $('#ptNdiGo').onclick=()=>PTN.on?ptNdiStop():ptNdiStart();
   ptNdiState()}
 function ptNdiState(){const el=$('#ptNdiState');if(!el)return;const st=PTN.st||{};
@@ -5877,16 +6766,56 @@ function ptLibUi(){const el=$('#ptLib');if(!el)return;
     <div class="ac"><button class="small" onclick="ptLibUse(${i})">Charger</button><button class="small" onclick="ptLibPng(${i})">PNG</button><span class="grow"></span><button class="small" onclick="ptLibDel(${i})" title="Retirer">✕</button></div></div>`}).join('')+'</div>'}
 function ptExportPng(){if(PT.dirty)ptRender();const W=ptOW(),H=ptOH();toast(`Création du PNG ${W}×${H}…`);
   ptSnapshot().toBlob(b=>{if(!b){alert('Export impossible (image trop grande pour ce navigateur ?)');return}saveFile(`${ptSafeName(PAT.name)}${PAT.cv.on?' - départ':''} - ${W}x${H}.png`,b,'png')},'image/png')}
+/* ----- Export vidéo : boucle de 5 ou 10 s, ou durée complète du poseur de dalles (non bouclable) -----
+   Chaque image est rendue exactement comme la sortie (1:1) puis envoyée à RBTools, qui l'encode avec ffmpeg. */
+const PT_VCODECS=[['hap','HAP (.mov) · médias serveurs'],['prores_lt','Apple ProRes 422 LT (.mov)'],['prores','Apple ProRes 422 (.mov)'],['h264','H.264 (.mp4)'],['h265','H.265 / HEVC (.mp4)']];
+const PTV={run:false,cancel:false,codec:'prores_lt',secs:10};
+// Poseur de dalles : durée d'un mur complet (pose + finale), départ au début du cycle
+function ptVidFixed(){const one=(cfg,w,h)=>ptWith(cfg,()=>{if(PAT.base!=='install')return null;const G=ptInstGeo(w,h),m=ptInstMult();return{dur:G.total/m,t0:-G.trips[0].dIn*.55/m}});
+  if(!PAT.cv.on)return one(PAT,PAT.w,PAT.h);let r=null;for(const z of ptZones()){const x=one(z.cfg,z.w,z.h);if(x&&(!r||x.dur>r.dur))r=x}return r}
+function ptVidOpen(){let m=$('#ptVidModal');
+  if(!m){m=document.createElement('div');m.className='modal';m.id='ptVidModal';
+    m.innerHTML=`<div class="palette" style="width:min(560px,100%)"><div class="hd"><h3>Exporter en vidéo</h3></div><div class="bd" id="ptVidBd"></div></div>`;document.body.appendChild(m);
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='go')ptVidRun();else if(b.dataset.v==='stop')PTV.cancel=true;else if(!PTV.run)closeModal('ptVidModal')});
+    m.addEventListener('change',e=>{if(e.target.id==='ptVidCodec')PTV.codec=e.target.value;if(e.target.name==='ptVidSecs')PTV.secs=+e.target.value;ptVidUi()})}
+  ptVidUi();m.classList.add('on');
+  if(NATIVE)api('/api/video/status').then(s=>{PTV.ff=s.ok?s.ffmpeg:'';ptVidUi()}).catch(()=>{})}
+function ptVidUi(p){const bd=$('#ptVidBd');if(!bd)return;const fx=ptVidFixed(),[n,d]=ptNdiRate(),fps=n/d,dur=fx?fx.dur:PTV.secs,W=ptOW(),H=ptOH();
+  if(p!=null){const st=$('#ptVidProg');if(st){st.value=p;$('#ptVidPct').textContent=Math.round(p*100)+' %'}return}
+  bd.innerHTML=`<div class="ldf"><label>Format</label><select id="ptVidCodec"${PTV.run?' disabled':''}>${PT_VCODECS.map(([k,l])=>`<option value="${k}"${k===PTV.codec?' selected':''}>${l}</option>`).join('')}</select>
+    <label>Durée</label><div>${fx?`<b>${(Math.round(dur*10)/10).toLocaleString(RB_LOC)} s</b> <span class="hint">: le temps que met le poseur pour monter tout le mur (mire non bouclable)</span>`
+      :[5,10].map(s=>`<label class="chk" style="display:inline-flex;margin-right:14px"><input type="radio" name="ptVidSecs" value="${s}"${PTV.secs===s?' checked':''}${PTV.run?' disabled':''}> ${s} s en boucle</label>`).join('')}</div>
+    <label>Image</label><div class="hint">${W} × ${H} · ${(Math.round(fps*1000)/1000).toLocaleString(RB_LOC)} images/s · ${Math.round(dur*fps)} images${PAT.scan==='i'?' · exportée en progressif':''}</div></div>
+    ${PAT.base==='lipsync'?'<p class="hint">Calage labial : seule l\'image est exportée (sans le son).</p>':''}
+    ${!NATIVE?'<div class="ldmsg warn">L\'export vidéo est disponible dans l\'application RBTools (Windows ou Mac), pas dans la version navigateur.</div>'
+      :PTV.ff===''?'<div class="ldmsg warn">ffmpeg est introuvable sur cet ordinateur : il faut l\'installer pour l\'export vidéo (Windows : <code>winget install Gyan.FFmpeg</code> · Mac : <code>brew install ffmpeg</code>), ou placer ffmpeg à côté de RBTools.</div>'
+      :PTV.ff?`<p class="hint">Encodage par ffmpeg : ${esc(PTV.ff)}</p>`:''}
+    ${PTV.run?`<div class="row" style="gap:10px;margin-top:10px"><progress id="ptVidProg" max="1" value="0" style="flex:1"></progress><span id="ptVidPct" class="hint">0 %</span></div>`:''}
+    <div class="toolbar" style="justify-content:flex-end;margin-top:12px">${PTV.run?'<button class="danger" data-v="stop">Annuler l\'export</button>':`<button data-v="close">Fermer</button><button class="primary" data-v="go"${NATIVE?'':' disabled'}>Exporter…</button>`}</div>`}
+async function ptVidRun(){if(!NATIVE||PTV.run)return;const fx=ptVidFixed(),[n,d]=ptNdiRate(),fps=n/d,dur=fx?fx.dur:PTV.secs,t0=fx?fx.t0:0,N=Math.max(1,Math.round(dur*fps));
+  if(PT.dirty)ptRender();const W=ptOW(),H=ptOH(),anim=ptAnim();
+  let st;try{st=await api(`/api/video/start?w=${W}&h=${H}&n=${n}&d=${d}&codec=${PTV.codec}&sd=${H<=576?1:0}&legal=${PAT.range==='legal'?1:0}&name=${encodeURIComponent(ptSafeName(PAT.name)+' - '+W+'x'+H+(fx?'':' - '+PTV.secs+'s'))}`)}
+  catch(e){alert('Export vidéo impossible : '+e.message);return}
+  if(!st||st.cancelled)return;
+  PTV.run=true;PTV.cancel=false;ptVidUi();
+  const cv=document.createElement('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});let still=null;
+  try{for(let i=0;i<N;i++){if(PTV.cancel)throw new Error('annulé');
+      let img;if(!anim&&still)img=still;else{ptBlit(cv,0,0,1,'1:1',t0+i/fps);img=ctx.getImageData(0,0,W,H).data;if(!anim)still=img}
+      await api('/api/video/frame',img);if(i%3===0)ptVidUi((i+1)/N)}
+    ptVidUi(1);$('#ptVidPct').textContent='Finalisation…';
+    const r=await api('/api/video/end');PTV.run=false;closeModal('ptVidModal');
+    toast('Vidéo enregistrée : '+r.path+' ('+(r.size/1048576).toLocaleString(RB_LOC,{maximumFractionDigits:1})+' Mo)')}
+  catch(e){PTV.run=false;try{await api('/api/video/cancel')}catch(x){}ptVidUi();if(e.message!=='annulé')alert('Export vidéo interrompu : '+e.message);else toast('Export vidéo annulé')}}
 function ptSaveJson(){saveFile(ptSafeName(PAT.name)+'.rbpattern.json',JSON.stringify({tool:'RBPattern',version:1,kind:'pattern',savedAt:new Date().toISOString(),pattern:PAT},null,1),'json')}
 function ptLibExport(){if(!PT.lib.length){toast('Bibliothèque vide');return}
-  saveFile('RB Pattern - bibliothèque.json',JSON.stringify({tool:'RBPattern',version:1,kind:'library',savedAt:new Date().toISOString(),patterns:PT.lib.map(x=>x.cfg)},null,1),'json')}
+  saveFile('RBPattern - bibliothèque.json',JSON.stringify({tool:'RBPattern',version:1,kind:'library',savedAt:new Date().toISOString(),patterns:PT.lib.map(x=>x.cfg)},null,1),'json')}
 function ptOpenFile(j,name){
   try{
     if(j.kind==='library'&&Array.isArray(j.patterns)){const keep=ptClone(PAT);let n=0;
       for(const cfg of j.patterns){ptNormCfg(cfg);ptRender();PT.lib.push({id:ptUid(),cfg:ptClone(PAT),thumb:ptThumb()});n++}
       ptNormCfg(keep);PT.dirty=true;ptLibSave();setTool('rbpattern');ptLibUi();ptKick();toast(n+' pattern(s) importé(s) : '+name);return}
     if(j.pattern&&typeof j.pattern==='object'){ptNormCfg(j.pattern);PT.libCur=-1;setTool('rbpattern');ptChanged(true);ptLibUi();toast('Pattern chargé : '+name);return}
-    throw new Error('fichier RB Pattern non reconnu');
+    throw new Error('fichier RBPattern non reconnu');
   }catch(e){alert('Impossible d\'ouvrir ce fichier : '+e.message)}}
 let ptSaveT=null;
 function ptSaveCur(){clearTimeout(ptSaveT);ptSaveT=setTimeout(()=>{try{sessionStorage.setItem(PT_LS_CUR,JSON.stringify(PAT))}catch(e){}},400)}
@@ -5933,7 +6862,8 @@ function ptBaseOpts(){const b=PAT.bp;switch(PAT.base){
     +ptF('Départ',ptSel('bp.instStart',b.instStart,[['bl','Coin bas gauche'],['br','Coin bas droite'],['tl','Coin haut gauche'],['tr','Coin haut droite']],1),'Premier coin monté. Le technicien arrive du même côté, rangée par rangée.')
     +ptF('Poseur',ptSel('bp.instAvatar',b.instAvatar,Object.entries(PT_INST_AV)),'Qui monte le mur : le technicien, un pingouin, un chat ou un chien Spitz (casque de chantier obligatoire pour tout le monde).')
     +ptF('Rythme',ptSel('bp.instSpeed',b.instSpeed,[[1,'Pause syndicale'],[2,'Tranquille'],[3,'Normal'],[4,'Pressé'],[5,'Ouverture des portes dans 5 min']]))
-    +ptF('Répliques perso',`<textarea data-k="bp.instQuotes" rows="4" style="width:100%;resize:vertical" placeholder="Une réplique par ligne (vos répliques cultes préférées…)">${esc(b.instQuotes)}</textarea>`,'Ajoutées aux blagues du technicien. {n} = nombre de dalles restantes.')
+    +ptF('Répliques',`<div class="pf2">${ptSel('bp.instBank',b.instBank,[['all','Toute la base de répliques'],...ptQBanks().map(q=>[q.id,q.name+' ('+q.lines.length+')'])])}<button class="small" onclick="ptQbOpen()" title="Créer, modifier, importer ou exporter des banques de répliques">Banques…</button></div>`,'Banque lue par le poseur. Chaque réplique n\'est lue qu\'une fois tant que toute la banque n\'a pas été lue.')
+    +ptF('Répliques perso',`<textarea data-k="bp.instQuotes" rows="3" style="width:100%;resize:vertical" placeholder="Une réplique par ligne">${esc(b.instQuotes)}</textarea>`,'Ajoutées à la banque choisie. {n} = nombre de dalles restantes.')
     +ptF('',ptChk('bp.instOwn',b.instOwn,'Seulement mes répliques'))
     +`<p class="hint" style="margin:2px 0 0">Un mur complet de ${PAT.fmt==='led'?PAT.led.cols*PAT.led.rows:b.instCols*b.instRows} dalles prend environ ${Math.round(ptInstGeo(PAT.w,PAT.h).total/ptInstMult()/60*10)/10} min, puis tout recommence.</p>`}
   case 'checker':return ptF('Cases',`<div class="pf2">${ptNumI('bp.chkCols',b.chkCols,1,64)}${ptNumI('bp.chkRows',b.chkRows,1,64)}</div>`,'Colonnes × lignes. Contraste ANSI : 4 × 4.');
@@ -6025,7 +6955,7 @@ function ptInfoUi(){const P=PAT,f=ptFmt(P.fmt),mpx=ptNum((P.w*P.h/1e6).toFixed(2
   if(P.ov.blend){const g=ptBlendGeom();if(Math.abs(g.pw-Math.round(g.pw))>1e-6)w.push(`La largeur d'un VP (${ptNum(Math.round(g.pw*100)/100)} px) n'est pas un nombre entier : ajustez la toile ou le recouvrement.`)}
   if(P.w*P.h>34e6)w.push('Très grande image : l\'aperçu, la sortie et l\'export PNG peuvent être lents.');
   if(P.ov.motion)w.push('Le mouvement et le compteur ne sont pas inclus dans le PNG exporté.');
-  if(PT_DYNFN[P.base])w.push('Mire animée : le PNG exporté contient seulement la première image. Utilisez la sortie écran ou le plein écran.');
+  if(PT_DYNFN[P.base])w.push('Mire animée : le PNG exporté contient seulement la première image. Pour l\'animation, utilisez l\'export vidéo, la sortie écran ou le plein écran.');
   if(P.base==='lipsync'&&!PTA.on)w.push('Son coupé : cliquez sur « Activer le son » pour émettre les bips.');
   if(P.base==='conv'&&P.ov.blend)w.push('Convergence : réglez chaque vidéoprojecteur seul avant le recouvrement.');
   const el=$('#ptWarn');if(el)el.innerHTML=w.map(x=>`<div class="ptwarn">${esc(x)}</div>`).join('')}
@@ -6117,7 +7047,7 @@ const LD_PANELS=[
  LDP_('inf_x19','INFiLED','XII 1.9',1.95,500,500,256,256,8,180,60,'inf500','i'),
 ];
 /* Dalles de la feuille CABINET du « LED Display Calculator » v40 : bumper (poids, charge maxi, points), flight case, poids des links */
-const LDX=(id,model,w,h,px,py,kg,pmax,pavg,bk,bmax,ppb,fcKg,fc,lkP,lkD,mesh)=>LDP_(id,'Calculateur LED',model,Math.round(w/px*100)/100,w,h,px,py,kg,pmax,pavg,w>=1000?'gen1000':'gen500','f',
+const LDX=(id,model,w,h,px,py,kg,pmax,pavg,bk,bmax,ppb,fcKg,fc,lkP,lkD,mesh)=>LDP_(id,'',model,Math.round(w/px*100)/100,w,h,px,py,kg,pmax,pavg,w>=1000?'gen1000':'gen500','f',
   {bumperKg:bk,bumperMax:bmax,ppb,flightKg:fcKg,flight:fc,lkP,lkD,mesh:!!mesh,notes:'Feuille CABINET du calculateur LED v40'+(mesh?' · écran ajouré (see-through)':'')+(px/w!==py/h?' · pitch horizontal et vertical différents':'')});
 LD_PANELS.push(
  LDX('x_generic','Générique 500 × 500',500,500,128,128,10,150,100,5,0,2,50,10,.22,.1,0),
@@ -6237,7 +7167,9 @@ function ldRatio(str,def){const m=/^(\d+(?:[.,]\d+)?)\s*[:x\/]\s*(\d+(?:[.,]\d+)
 function ldAspect(w,h){const g=(a,b)=>b?g(b,a%b):a,k=g(w,h),a=w/k,b=h/k;return b<=10?`${a}:${b}`:ldF(w/h,2)+':1'}
 
 /* ---------- Bases : accès ---------- */
-function ldPanels(){const m=new Map();LD_PANELS.forEach(p=>m.set(p.id,p));(LD.p&&LD.p.custom||[]).forEach(p=>m.set(p.id,Object.assign({},p,{custom:true,src:'u'})));LD.lib.forEach(p=>m.set(p.id,Object.assign({},p,{custom:true,src:'u'})));return m}
+function ldPanels(){const m=new Map();LD_PANELS.forEach(p=>m.set(p.id,p));(LD.p&&LD.p.custom||[]).forEach(p=>m.set(p.id,Object.assign({},p,{custom:true,src:'u'})));
+  // Bibliothèque perso : dalles créées, ou dalles de la base modifiées par l'utilisateur (même id : la modification l'emporte, y compris après une mise à jour)
+  LD.lib.forEach(p=>{const b=LD_PANELS.find(x=>x.id===p.id);m.set(p.id,b?Object.assign({},b,p,{src:'u',edited:true}):Object.assign({},p,{custom:true,src:'u'}))});return m}
 const ldPanel=id=>ldPanels().get(id)||LD_PANELS[0];
 const ldProc=id=>LD_PROCS.find(p=>p.id===id)||LD_PROCS.find(p=>p.id==='mx40pro');
 const ldCvt=id=>LD_CVT.find(c=>c.id===id)||LD_CVT[0];
@@ -6849,7 +7781,7 @@ const fChk=(k,v,l)=>`<label class="chk"><input type="checkbox" data-k="${k}"${v?
 const ldKpi=(l,v)=>`<div>${l}<b>${v}</b></div>`;
 const ldWarnHtml=list=>list.map(([t,m])=>`<div class="ldmsg ${t}">${esc(m)}</div>`).join('');
 const LD_DIRS=[['v','Par colonnes (vertical)'],['h','Par lignes (horizontal)']],LD_STARTS=[['tl','Haut gauche'],['tr','Haut droite'],['bl','Bas gauche'],['br','Bas droite']];
-function ldPanelOpts(sel){const by={};[...ldPanels().values()].forEach(p=>(by[p.custom?'★ Mes dalles':p.brand]=by[p.custom?'★ Mes dalles':p.brand]||[]).push(p));
+function ldPanelOpts(sel){const by={};[...ldPanels().values()].forEach(p=>(by[p.custom?'★ Mes dalles':p.brand||'Divers']=by[p.custom?'★ Mes dalles':p.brand||'Divers']||[]).push(p));
   return Object.entries(by).sort((a,b)=>a[0].startsWith('★')?1:b[0].startsWith('★')?-1:a[0].localeCompare(b[0])).map(([b,l])=>`<optgroup label="${esc(b)}">`+l.map(p=>`<option value="${esc(p.id)}"${p.id===sel?' selected':''}>${esc(p.model)} · ${ldF(p.pitch,2)} mm · ${p.w}×${p.h}${p.src==='i'?' (indicatif)':''}</option>`).join('')+'</optgroup>').join('')}
 function ldProcOpts(sel){return LD_PROC.map(([g,l])=>`<optgroup label="${esc(g)}">`+l.map(p=>`<option value="${p.id}"${p.id===sel?' selected':''}>${esc(p.name)}${p.ports?` · ${p.ports} ports · ${ldF(p.cap/1e6,1)} Mpx`:' · modulaire'}</option>`).join('')+'</optgroup>').join('')}
 function ldScrBar(add){return `<div class="ldscr"><span class="lbl">Écran</span>`+LD.p.screens.map((s,i)=>`<button class="small${i===LD.cur?' lit':''}" data-act="scr" data-arg="${i}">${esc(s.name)}</button>`).join('')+(add?`<button class="small" data-act="addScr">＋ Ajouter un écran</button>`:'')+'</div>'}
@@ -6857,12 +7789,12 @@ function ldScrBar(add){return `<div class="ldscr"><span class="lbl">Écran</span
 function ldRProj(){const P=LD.p,m=P.meta,{calcs,pwr,procs}=LD.cache;
   const allW=[...calcs.flatMap(c=>[...c.warn,...c.layer.warn].map(w=>[w[0],c.sc.name+' : '+w[1]])),...procs.flatMap(R=>R.warn),...LD.cache.feeds.flatMap(f=>f.warn),...pwr.warn];
   return `<div class="ld2"><div>${pal('Projet',`<div class="ldf">
-    <label>Titre</label>${fT('p.meta.title',m.title,'placeholder="Ex. : Tournée 2026 · Zénith de Paris"')}
+    <label>Titre</label>${fT('p.meta.title',m.title)}
     <label>Client</label>${fT('p.meta.client',m.client)}<label>Lieu</label>${fT('p.meta.venue',m.venue)}
     <label>Date</label><input type="date" data-k="p.meta.date" value="${esc(m.date)}"><label>Rédigé par</label>${fT('p.meta.author',m.author)}
     <label>Notes</label><textarea data-k="p.meta.notes" rows="4">${esc(m.notes)}</textarea></div>`)}
     ${pal('Bases de données'+tip(`${LD_PANELS.length} dalles (dont celles du calculateur LED v40), ${LD_PROCS.length} processeurs NovaStar, ${LD_CVT.length} convertisseurs fibre, ${LD_DISTRO.length} armoires électriques. « fiche » = relevé sur une fiche technique · « indicatif » = à vérifier sur la dernière fiche du fabricant.`),`
-      <div class="toolbar"><button data-act="newPanel">Créer une dalle personnalisée</button><button data-act="libExport"${LD.lib.length?'':' disabled'}>Exporter mes dalles</button><button onclick="openDialog()">Importer des dalles…</button><span class="hint">${LD.lib.length} dalle(s) personnelle(s)</span></div>`)}</div>
+      <div class="toolbar"><button data-act="newPanel">Créer une dalle personnalisée</button><button class="primary" onclick="ldDbOpen()">Ouvrir les bases de données…</button><button data-act="libExport"${LD.lib.length?'':' disabled'}>Exporter mes dalles</button><span class="hint">${LD.lib.length} dalle(s) personnelle(s)</span></div>`)}</div>
     <div>${pal('Points d\'attention',allW.length?ldWarnHtml(allW):'<div class="ldmsg ok">Aucun problème détecté.</div>')}</div></div>`}
 
 /* ---------- Setup : écrans, dalles, processeurs, armoires, signal ---------- */
@@ -6878,7 +7810,7 @@ function ldRSetup(){const P=LD.p,sc=ldScr(),c=LD.cache.calcs[LD.cur],pan=c.pan,f
   const scr=`<div class="ldf">
     <label>Nom</label>${fT('s.name',sc.name)}
     <label>Dalle principale</label><select data-k="s.panel">${ldPanelOpts(sc.panel)}</select>
-    <span></span><div class="toolbar"><button class="small" data-act="newPanel">Nouvelle dalle…</button><button class="small" data-act="dupPanel">${pan.custom?'Modifier cette dalle…':'Dupliquer et modifier…'}</button></div>
+    <span></span><div class="toolbar"><button class="small" data-act="newPanel">Nouvelle dalle…</button><button class="small" data-act="dupPanel">${pan.custom?'Modifier cette dalle…':'Dupliquer et modifier…'}</button><button class="small" onclick="ldDbOpen('panels','${esc(pan.id)}')" title="Modifier cette dalle dans la base, lui associer ses fichiers de configuration">Base de données…</button></div>
     <label>Colonnes × lignes</label><div class="two">${fN('s.cols',sc.cols,'min="1" max="300" class="short"')}×${fN('s.rows',sc.rows,'min="1" max="150" class="short"')}<span class="hint">dalles principales</span></div>
     <label>Taille visée</label><div class="two"><input type="number" id="ldTW" step="0.1" min="0" class="short" placeholder="L m">×<input type="number" id="ldTH" step="0.1" min="0" class="short" placeholder="H m"><button class="small" data-act="fitSize">Calculer</button></div>
     <label>Autres dalles${tip('Écran mixte : ajoutez sur un bord des rangées ou colonnes d\'une autre dalle (ex. mur en 500 × 1 000 complété en haut par une rangée de 500 × 500 pour atteindre la hauteur). Les bandes du haut et du bas couvrent toute la largeur, celles des côtés la hauteur des dalles principales. Le chaînage data / power, la charge des ports, le poids et la longueur des links en tiennent compte.')}</label>
@@ -6888,7 +7820,7 @@ function ldRSetup(){const P=LD.p,sc=ldScr(),c=LD.cache.calcs[LD.cur],pan=c.pan,f
     <label>Processeur</label><div class="two">${fSel('s.proc',procOpts,sc.proc)}<span class="hint">port de départ</span>${fN('s.data.port0',sc.data.port0,'min="0" class="short" title="0 = à la suite de l\'écran précédent sur ce processeur"')}</div>
     <label>Armoire</label>${fSel('s.dist',distOpts,sc.dist)}
     <label>Signal</label>${fSel('s.sig.feed',[['','Signal propre à cet écran'],...P.feeds.map(f=>[f.id,'Flux partagé : '+f.name+' · '+f.w+' × '+f.h])],s.feed)}
-    ${c.feed?`<span></span><div class="hint">Zone ${c.layer.mw} × ${c.layer.mh} à ${c.layer.mx}, ${c.layer.my} · ${ldF(s.fps,2)} Hz · ${s.bit} bits (réglés sur le flux)</div>`:`<label>Format</label>${fSel('s.sig.src',LD_SIG,s.src)}
+    ${c.feed?`<span></span><div class="hint">Zone ${c.layer.mw} × ${c.layer.mh} ${RB_LANG==='en'?'at':'à'} ${c.layer.mx}, ${c.layer.my} · ${ldF(s.fps,2)} Hz · ${s.bit} bits (réglés sur le flux)</div>`:`<label>Format</label>${fSel('s.sig.src',LD_SIG,s.src)}
     ${s.src==='custom'?`<label>Taille</label><div class="two">${fN('s.sig.w',s.w,'min="16" class="short"')}×${fN('s.sig.h',s.h,'min="16" class="short"')}<span class="hint">px</span></div>`:''}
     <label>Cadence / couleur</label><div class="two">${fSel('s.sig.fps',LD_FPS,s.fps,'data-num')}<span class="hint">Hz</span>${fSel('s.sig.bit',LD_BITS,s.bit,'data-num')}</div>`}
     </div><p class="hint">Flux partagés entre plusieurs murs, layer, adaptation du média et position dans la sortie : onglet Signal &amp; layer.</p>`;
@@ -6909,7 +7841,7 @@ function ldRSetup(){const P=LD.p,sc=ldScr(),c=LD.cache.calcs[LD.cur],pan=c.pan,f
       <div class="hint" style="margin:6px 0 4px">${scs.length?esc(scs.map(c=>c.sc.name).join(', ')):'Aucun écran'}${ds.length>1?' · '+ds.length+' armoires nécessaires':''}</div>
       ${ds.map(d=>`<div class="ldphrow">${d.ph.map((a,p)=>{const pc=a/D.inA*100;return `<span><span class="ldph" style="background:${LD_PHC[p]}"></span>${['L1','L2','L3'][p]} ${ldF(a)} A<div class="ldbar"><i class="${pc>100?'e':pc>80?'w':''}" style="width:${Math.min(100,pc)}%"></i></div></span>`}).join('')}</div>`).join('')}</div>`}).join('');
   return `<div class="ld2"><div>${pal('Écrans du projet',list)}${pal('Écran · '+esc(sc.name),scr)}
-    ${pal('Dalle principale',`<div class="ldpan"><b>${esc(pan.brand)} ${esc(pan.model)}</b> ${ldSrcTag(pan.src)}<table class="ldt"><tbody>
+    ${pal('Dalle principale',`<div class="ldpan"><b>${esc(pan.brand||'Divers')} ${esc(pan.model)}</b> ${ldSrcTag(pan.src)}<table class="ldt"><tbody>
       <tr><td>Pitch</td><td>${ldF(pan.pitch,2)} mm</td><td>Taille</td><td>${pan.w} × ${pan.h} mm</td></tr>
       <tr><td>Résolution</td><td>${pan.px} × ${pan.py} px</td><td>Poids</td><td>${ldF(pan.kg,2)} kg</td></tr>
       <tr><td>Puissance maxi</td><td>${pan.pmax} W</td><td>Puissance moy.</td><td>${pan.pavg} W</td></tr>
@@ -6958,9 +7890,9 @@ function ldRSig(){const P=LD.p,sc=ldScr(),s=sc.sig,c=LD.cache.calcs[LD.cur],L=c.
     <label>Mur dans la sortie</label><div class="two">X ${fN('s.sig.ox',s.ox,'min="0" class="short"')} Y ${fN('s.sig.oy',s.oy,'min="0" class="short"')}${tip('Position du mur dans la sortie du processeur (0, 0 si le mur commence en haut à gauche).')}</div></div>`)}</div>
     <div>${pal('Réglages du layer',`<div class="spec">${ldKpi('Layer X',L.L.x)}${ldKpi('Layer Y',L.L.y)}${ldKpi('Largeur',L.L.w)}${ldKpi('Hauteur',L.L.h)}</div>
       ${F?`<div class="ldmsg i"><b>À entrer dans ${esc(c.inst.name)} (${esc(proc.name)})</b> : ${esc(ldFeedSet({c,sc,proc,x:L.mx,y:L.my}))}.</div>`:L.crop?`<div class="ldmsg i"><b>Variante sans layer hors du mur</b> (conseillée sur NovaStar) : recadrez l'entrée à X ${L.crop.x}, Y ${L.crop.y}, ${L.crop.w} × ${L.crop.h}, puis layer X ${L.inter.x}, Y ${L.inter.y}, ${L.inter.w} × ${L.inter.h}.</div>`:''}
-      <table class="ldt"><tbody><tr><td>Signal</td><td>${L.Sw} × ${L.Sh} (${ldAspect(L.Sw,L.Sh)})</td><td>Média</td><td>${L.mw} × ${L.mh} (${ldAspect(L.mw,L.mh)}) à ${L.mx}, ${L.my}</td></tr>
+      <table class="ldt"><tbody><tr><td>Signal</td><td>${L.Sw} × ${L.Sh} (${ldAspect(L.Sw,L.Sh)})</td><td>Média</td><td>${L.mw} × ${L.mh} (${ldAspect(L.mw,L.mh)}) ${RB_LANG==='en'?'at':'à'} ${L.mx}, ${L.my}</td></tr>
       <tr><td>Mur</td><td>${c.W} × ${c.H} (${ldAspect(c.W,c.H)})</td><td>Échelle</td><td>${ldF(L.kx*100,2)} %${L.distort?' × '+ldF(L.ky*100,2)+' %':''}</td></tr>
-      <tr><td>Média à l'écran</td><td>${L.med.w} × ${L.med.h} à ${L.med.x}, ${L.med.y}</td><td>Bandes noires</td><td>G ${L.bars.l} · D ${L.bars.r} · H ${L.bars.t} · B ${L.bars.b}</td></tr>
+      <tr><td>Média à l'écran</td><td>${L.med.w} × ${L.med.h} ${RB_LANG==='en'?'at':'à'} ${L.med.x}, ${L.med.y}</td><td>Bandes noires</td><td>G ${L.bars.l} · D ${L.bars.r} · H ${L.bars.t} · B ${L.bars.b}</td></tr>
       <tr><td>Média conseillé</td><td colspan="3">${c.W} × ${c.H} px, pixel pour pixel (à demander au client / au média serveur)</td></tr></tbody></table>
       ${ldWarnHtml(L.warn)}<div class="ldprev">${ldSvgLayer(c)}</div>`)}</div></div>`}
 
@@ -7076,7 +8008,7 @@ function ldROut(){const P=LD.p,L=P.len,mat=ldMaterial();let last='';
     ${pal('Exports',`<div class="ldexp">
       <div><b>Feuille de préparation matériel${tip('Liste à cocher pour la prépa et le retour.')}</b><div class="toolbar"><button class="primary" data-act="print" data-arg="mat">Imprimer / PDF</button><button data-act="matCsv">CSV (Excel)</button><button data-act="html" data-arg="mat">HTML</button></div></div>
       <div><b>Dossier technique complet${tip('Synthèse, puissance, poids, accroche, data, layer, synoptiques, matériel.')}</b><div class="toolbar"><button class="primary" data-act="print" data-arg="dossier">Imprimer / PDF</button><button data-act="html" data-arg="dossier">HTML</button></div></div>
-      <div><b>Configuration NovaStar (NovaLCT / VMP)${tip('Position de chaque dalle par port (X, Y en pixels, ordre de chaînage), layer et recadrage, à reporter dans la configuration d\'écran. Les formats natifs NovaLCT (.scr) et VMP (.ncp / .rcfgx) sont propriétaires et non documentés : RBLED ne les écrit pas.')}</b><div class="toolbar"><button data-act="novaCsv">CSV (écran actif)</button><button data-act="novaJson">JSON (tous les écrans)</button><button data-act="toPattern">Carte du mur dans RB Pattern</button></div></div>
+      <div><b>Configuration NovaStar (NovaLCT / VMP)${tip('Position de chaque dalle par port (X, Y en pixels, ordre de chaînage), layer et recadrage, à reporter dans la configuration d\'écran. Les formats natifs NovaLCT (.scr) et VMP (.ncp / .rcfgx) sont propriétaires et non documentés : RBLED ne les écrit pas.')}</b><div class="toolbar"><button data-act="novaCsv">CSV (écran actif)</button><button data-act="novaJson">JSON (tous les écrans)</button><button data-act="toPattern">Carte du mur dans RBPattern</button></div></div>
       <div><b>Projet RBLED</b><div class="toolbar"><button data-act="saveProj">Enregistrer .json</button></div></div></div>`)}</div>
     <div>${pal('Matériel nécessaire',`<table class="ldt"><thead><tr><th>Désignation</th><th style="width:70px">Qté</th><th>Remarques</th></tr></thead><tbody>${mat.map(r=>{const h=r.cat!==last?`<tr class="ldcat"><td colspan="3">${esc(r.cat.replace(/^\d\.\s*/,''))}</td></tr>`:'';last=r.cat;return h+`<tr><td>${esc(r.item)}</td><td><b>${ldF(r.qty,0)}</b></td><td class="hint">${esc(r.notes.join(' · '))}</td></tr>`}).join('')}</tbody></table>`)}</div></div>`}
 
@@ -7168,11 +8100,12 @@ function ldToPattern(){const c=LD.cache.calcs[LD.cur];if(typeof ptNormCfg!=='fun
   const cfg=JSON.parse(JSON.stringify(PAT));cfg.name=c.sc.name;cfg.fmt='led';cfg.base='led';
   Object.assign(cfg.led,{cw:c.pan.px,ch:c.pan.py,cols:c.C,rows:c.R,perPort:Math.max(...c.data.chains.map(x=>x.length),1),dir:c.sc.data.dir,start:c.sc.data.start,wiring:true,labels:true});
   ptNormCfg(cfg);setTool('rbpattern');ptChanged(true);
-  toast('Carte du mur envoyée dans RB Pattern : '+c.sc.name+(c.lay.mixed?' (écran mixte : seule la dalle principale est reprise)':'')+(c.data.manual?' (RB Pattern la redessine en serpentin : le câblage manuel n\'y est pas repris)':''))}
+  toast('Carte du mur envoyée dans RBPattern : '+c.sc.name+(c.lay.mixed?' (écran mixte : seule la dalle principale est reprise)':'')+(c.data.manual?' (RBPattern la redessine en serpentin : le câblage manuel n\'y est pas repris)':''))}
 function ldSaveProj(){saveFile(`${ldBase()} - RBLED.json`,JSON.stringify(Object.assign({},LD.p,{savedAt:new Date().toISOString()}),null,1),'json')}
 function ldOpenFile(j,name){
   try{
     if(j.kind==='panels'&&Array.isArray(j.panels)){let n=0;j.panels.forEach(p=>{if(p&&p.id&&p.px>0&&p.py>0){const i=LD.lib.findIndex(x=>x.id===p.id);if(i>=0)LD.lib[i]=p;else LD.lib.push(p);n++}});ldSaveLib();setTool('rbled');ldRender();toast(n+' dalle(s) importée(s) : '+name);return}
+    if(j.kind==='rbled-db'){if(window.ldDbImport)ldDbImport(j,name);setTool('rbled');return}
     if(j.kind==='novastar-mapping')throw new Error('ce fichier est un export NovaStar, pas un projet RBLED');
     LD.p=ldLoadProj(j);LD.cur=0;LD.step='proj';ldSave();setTool('rbled');toast('Projet RBLED chargé : '+name);
   }catch(e){alert('Impossible d\'ouvrir ce fichier : '+e.message)}}
@@ -7213,6 +8146,303 @@ function ldInit(){
 window.ldShow=ldShow;window.ldOpenFile=ldOpenFile;
 if(rbTool0&&rbTool0!=='launcher')setTool(rbTool0);
 window.RLed={LD,ldCalc,ldAll,ldMaterial,ldReport,ldNovaRows,LD_PANELS,LD_PROCS,LD_CVT,LD_DISTRO,LD_RIG};
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   RBLED · Bases de données modifiables
+   Dalles, processeurs, convertisseurs fibre (CVT), armoires électriques, bumpers.
+   Les modifications et créations de l'utilisateur sont stockées à part (localStorage),
+   indexées par id, et réappliquées au démarrage : une mise à jour du logiciel
+   ne les écrase jamais (« Rétablir l'original » les retire).
+   Fichiers de configuration associés aux dalles : IndexedDB (fichiers binaires).
+   ===================================================================== */
+const LD_DB_KEY='rbtools.rbled.db.v1';
+const LDB_ORIG={procs:new Map(LD_PROCS.map(p=>[p.id,ldClone(p)])),cvt:new Map(LD_CVT.map(p=>[p.id,ldClone(p)])),
+  distro:new Map(LD_DISTRO.map(p=>[p.id,ldClone(p)])),rig:new Map(Object.entries(LD_RIG).map(([k,v])=>[k,ldClone(v)]))};
+const LDB_USER_GRP='★ Mes processeurs';
+function ldDbLoad(){let d={};try{d=JSON.parse(localStorage.getItem(LD_DB_KEY)||'{}')||{}}catch(e){}
+  LD.db={procs:[],cvt:[],distro:[],rig:[]};for(const k in LD.db)if(Array.isArray(d[k]))LD.db[k]=d[k].filter(x=>x&&typeof x.id==='string'&&x.id)}
+function ldDbStore(){try{localStorage.setItem(LD_DB_KEY,JSON.stringify(LD.db))}catch(e){alert('Enregistrement impossible : '+e.message)}}
+const ldReset=(o,src)=>{Object.keys(o).forEach(k=>delete o[k]);Object.assign(o,ldClone(src))};
+// Remet les bases d'origine puis applique les modifications de l'utilisateur
+function ldDbApply(){
+  // processeurs (LD_PROCS partage ses objets avec les groupes de LD_PROC)
+  for(let i=LD_PROCS.length-1;i>=0;i--){const p=LD_PROCS[i];if(LDB_ORIG.procs.has(p.id))ldReset(p,LDB_ORIG.procs.get(p.id));else LD_PROCS.splice(i,1)}
+  const gi=LD_PROC.findIndex(g=>g[0]===LDB_USER_GRP);if(gi>=0)LD_PROC.splice(gi,1);
+  const ug=[];LD.db.procs.forEach(e=>{const o=LD_PROCS.find(p=>p.id===e.id);
+    if(o)ldReset(o,Object.assign(ldClone(LDB_ORIG.procs.get(e.id)),e,{src:'u'}));else{const n=LDPR(e.id,e.name||'Processeur',e.fam||'Perso',+e.ports||0,+e.cap||0,Object.assign({},e,{src:'u'}));LD_PROCS.push(n);ug.push(n)}});
+  if(ug.length)LD_PROC.push([LDB_USER_GRP,ug]);
+  // CVT, armoires : tableaux simples
+  const arr=(list,orig,db,mk)=>{for(let i=list.length-1;i>=0;i--){const p=list[i];if(orig.has(p.id))ldReset(p,orig.get(p.id));else list.splice(i,1)}
+    db.forEach(e=>{const o=list.find(p=>p.id===e.id);if(o)ldReset(o,ldMergeDeep(ldClone(orig.get(e.id)),e,{src:'u'}));else list.push(mk(e))})};
+  arr(LD_CVT,LDB_ORIG.cvt,LD.db.cvt,e=>LDC(e.id,e.name||'CVT',Object.assign({},e,{src:'u'})));
+  arr(LD_DISTRO,LDB_ORIG.distro,LD.db.distro,e=>LDD(e.id,e.name||'Armoire',e.brand||'',+e.inA||63,e.inConn||'',e.outs||{},Object.assign({},e,{src:'u'})));
+  // bumpers : familles d'accroche (objet indexé)
+  Object.keys(LD_RIG).forEach(k=>{if(LDB_ORIG.rig.has(k))LD_RIG[k]=ldClone(LDB_ORIG.rig.get(k));else delete LD_RIG[k]});
+  LD.db.rig.forEach(e=>{const b=LDB_ORIG.rig.get(e.id);const r=Object.assign(b?ldClone(b):LDR(e.name||'Bumper',[],[],null,15,8),ldClone(e),{src:'u'});delete r.id;LD_RIG[e.id]=r})}
+function ldMergeDeep(a,...bs){bs.forEach(b=>{for(const k in b){const v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))ldMergeDeep(a[k],v);else a[k]=ldClone(v===undefined?null:v)}});return a}
+
+/* ---------- Schémas d'édition ---------- */
+const LDB_TYPES=[['panels','Dalles'],['procs','Processeurs'],['cvt','Convertisseurs (CVT)'],['distro','Armoires élec'],['rig','Bumpers / accroche']];
+const LDB_F={
+ panels:[['brand','Fabricant (vide = Divers)'],['model','Modèle'],['w','Largeur (mm)','n'],['h','Hauteur (mm)','n'],['px','Résolution horizontale (px)','n'],['py','Résolution verticale (px)','n'],
+   ['kg','Poids (kg)','n'],['pmax','Puissance maxi (W)','n'],['pavg','Puissance moyenne (W)','n'],['rig','Famille d\'accroche','rig'],['bumperKg','Poids du bumper propre (kg, 0 = famille)','n'],
+   ['bumperMax','Charge maxi du bumper (kg)','n'],['ppb','Dalles par bumper','n'],['maxHang','Dalles maxi accrochées (0 = famille)','n'],['maxPw','Dalles maxi par circuit (0 = calcul)','n'],
+   ['use','Usage'],['data','Connecteur data'],['power','Connecteur power'],['notes','Notes','t']],
+ procs:[['name','Nom'],['fam','Famille'],['ports','Ports Ethernet (RJ45)','n'],['cap','Capacité (pixels)','n'],['maxW','Largeur maxi (px)','n'],['maxH','Hauteur maxi (px)','n'],
+   ['scaler','Mise à l\'échelle','b'],['inputs','Entrées'],['w','Consommation (W)','n'],['u','Hauteur rack (U)','n'],['notes','Notes','t']],
+ cvt:[['name','Nom'],['kind','Type','s',[['10g','10G (4 × 10 RJ45 par fibre)'],['4k','MCTRL4K'],['1g','1G (un port)']]],['mode','Usage','s',[['opt','Convertisseur de sortie optique'],['pair','Paire de convertisseurs']]],
+   ['eth','Ports Ethernet','n'],['groups','Groupes','n'],['fib','Fibre'],['dist','Distance maxi'],['ip65','Étanche IP65','b'],['w','Consommation (W)','n'],['notes','Notes','t']],
+ distro:[['name','Nom'],['brand','Fabricant'],['inA','Calibre d\'entrée (A tri)','n'],['inConn','Connecteur d\'entrée'],['outs.h.0','Sorties Harting 16 b','n'],['outs.h.1','Circuits par Harting','n'],
+   ['outs.pc','Prises PC16','n'],['outs.p32','Recopies P17 32 A','n'],['outs.p63','Recopies P17 63 A','n'],['outs.p125','Recopies P17 125 A','n'],['notes','Notes','t']],
+ rig:[['name','Nom'],['maxHang','Dalles maxi accrochées','n'],['maxStack','Dalles maxi posées (ground stack)','n'],['brace.n','Jambe de force'],['brace.kg','Poids jambe de force (kg)','n'],
+   ['hang','Bumpers d\'accroche','bump'],['ground','Bumpers de sol','bump'],['notes','Notes','t']]};
+const ldGet=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+function ldPut(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){if(a[ks[i]]==null||typeof a[ks[i]]!=='object')a[ks[i]]=/^\d+$/.test(ks[i+1])?[]:{};a=a[ks[i]]}a[ks[ks.length-1]]=v}
+// Liste courante d'un type (base + modifications)
+function ldDbItems(t){
+  if(t==='panels')return [...ldPanels().values()].filter(p=>!(p.custom&&!LD.lib.some(x=>x.id===p.id))).map(p=>({id:p.id,name:p.model,grp:p.custom?'★ Mes dalles':(p.brand||'Divers'),o:p,src:p.src,edited:!!p.edited}));
+  if(t==='procs')return LD_PROCS.map(p=>({id:p.id,name:p.name,grp:(LD_PROC.find(g=>g[1].includes(p))||['Divers'])[0],o:p,src:p.src,edited:p.src==='u'&&LDB_ORIG.procs.has(p.id)}));
+  if(t==='cvt')return LD_CVT.map(p=>({id:p.id,name:p.name,grp:'NovaStar',o:p,src:p.src,edited:p.src==='u'&&LDB_ORIG.cvt.has(p.id)}));
+  if(t==='distro')return LD_DISTRO.map(p=>({id:p.id,name:p.name,grp:p.brand||'Divers',o:p,src:p.src,edited:p.src==='u'&&LDB_ORIG.distro.has(p.id)}));
+  return Object.entries(LD_RIG).map(([k,r])=>({id:k,name:r.name,grp:'Familles d\'accroche',o:Object.assign({id:k},r),src:r.src,edited:r.src==='u'&&LDB_ORIG.rig.has(k)}))}
+const ldIsOrig=(t,id)=>t==='panels'?LD_PANELS.some(p=>p.id===id):t==='rig'?LDB_ORIG.rig.has(id):LDB_ORIG[t].has(id);
+const ldIsMod=(t,id)=>t==='panels'?LD.lib.some(p=>p.id===id):LD.db[t].some(e=>e.id===id);
+
+/* ---------- Fenêtre ---------- */
+const LDBS={t:'panels',sel:'',q:'',draft:null,note:''};
+function ldDbOpen(t,id){if(!LD.p)ldInit();let m=$('#ldDbModal');
+  if(!m){m=document.createElement('div');m.className='modal';m.id='ldDbModal';
+    m.innerHTML=`<div class="palette" style="width:min(1180px,100%);height:90vh"><div class="hd"><h3>Bases de données RBLED</h3><div class="seg" id="ldDbSeg"></div><span class="grow"></span>
+      <button class="small" data-db="export" title="Vos dalles, processeurs, CVT, armoires et bumpers créés ou modifiés, dans un fichier .json">Exporter mes données</button><button class="small" onclick="openDialog()" title="Fichier exporté depuis RBLED (sur un autre ordinateur, par exemple)">Importer…</button><button class="small" data-db="close">Fermer</button></div>
+      <div class="bd" style="display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;min-height:0;flex:1;overflow:hidden">
+        <div style="display:flex;flex-direction:column;min-height:0;gap:8px"><input type="search" id="ldDbQ" placeholder="Rechercher…">
+          <div class="toolbar"><button class="small primary" data-db="new">＋ Nouveau</button><button class="small" data-db="doc" title="Fiche technique du fabricant (PDF, texte, page web) : RBLED en extrait les caractéristiques pour créer l'élément">Importer une doc constructeur…</button></div>
+          <div id="ldDbList" style="overflow:auto;flex:1;min-height:0"></div></div>
+        <div id="ldDbForm" style="overflow:auto;min-height:0"></div></div></div>`;
+    document.body.appendChild(m);
+    m.addEventListener('click',ldDbClick);$('#ldDbQ').oninput=e=>{LDBS.q=e.target.value;ldDbList()};
+    m.addEventListener('change',e=>{if(e.target.id==='ldDbCfgIn'&&e.target.files.length){ldCfgAdd(LDBS.sel,[...e.target.files]);e.target.value=''}
+      if(e.target.id==='ldDbDocIn'&&e.target.files[0]){ldDocFile(e.target.files[0]);e.target.value=''}})}
+  if(t)LDBS.t=t;LDBS.sel=id||'';LDBS.draft=null;LDBS.note='';
+  $('#ldDbSeg').innerHTML=LDB_TYPES.map(([k,l])=>`<button data-dbt="${k}" class="${k===LDBS.t?'on':''}">${l}</button>`).join('');
+  ldDbList();ldDbForm();m.classList.add('on')}
+function ldDbList(){const q=LDBS.q.trim().toLowerCase(),items=ldDbItems(LDBS.t).filter(x=>!q||(x.name+' '+x.grp).toLowerCase().includes(q));
+  if(!LDBS.sel&&!LDBS.draft&&items[0])LDBS.sel=items[0].id;
+  const by={};items.forEach(x=>(by[x.grp]=by[x.grp]||[]).push(x));
+  $('#ldDbList').innerHTML=Object.entries(by).sort((a,b)=>a[0].startsWith('★')?-1:b[0].startsWith('★')?1:a[0].localeCompare(b[0])).map(([g,l])=>`<div class="lbl" style="margin:8px 0 4px">${esc(g)}</div>`+
+    l.map(x=>`<div class="rc${x.id===LDBS.sel&&!LDBS.draft?' on':''}" data-dbi="${esc(x.id)}" style="cursor:pointer;padding:5px 8px"><span class="rc-n"><b style="font-weight:500">${esc(x.name)}</b></span>${x.edited?'<span class="badge warn">modifié</span>':x.src==='u'?'<span class="badge warn">perso</span>':''}</div>`).join('')).join('')
+    ||'<p class="hint">Aucun élément.</p>'}
+function ldDbCur(){if(LDBS.draft)return LDBS.draft;const it=ldDbItems(LDBS.t).find(x=>x.id===LDBS.sel);return it?ldClone(it.o):null}
+function ldDbForm(){const box=$('#ldDbForm'),o=ldDbCur(),t=LDBS.t;if(!o){box.innerHTML='<p class="hint">Choisissez un élément dans la liste, ou créez-en un.</p>';return}
+  const isNew=!!LDBS.draft,orig=!isNew&&ldIsOrig(t,o.id),mod=!isNew&&ldIsMod(t,o.id);
+  const fld=([k,l,ty,opts])=>{const v=ldGet(o,k);
+    if(ty==='t')return `<label>${l}</label><textarea data-dbk="${k}" rows="3">${esc(v||'')}</textarea>`;
+    if(ty==='b')return `<label>${l}</label><label class="chk"><input type="checkbox" data-dbk="${k}"${v?' checked':''}> oui</label>`;
+    if(ty==='s')return `<label>${l}</label><select data-dbk="${k}">${opts.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+    if(ty==='rig')return `<label>${l}</label><select data-dbk="${k}">${Object.entries(LD_RIG).map(([a,r])=>`<option value="${esc(a)}"${a===v?' selected':''}>${esc(r.name)}</option>`).join('')}</select>`;
+    if(ty==='bump')return `<label>${l}</label><textarea data-dbk="${k}" data-bump rows="3" title="Un bumper par ligne : nom ; dalles couvertes ; poids en kg" placeholder="Nom ; dalles ; kg">${esc((v||[]).map(b=>[b.n,b.span,b.kg].join(' ; ')).join('\n'))}</textarea>`;
+    return `<label>${l}</label><input type="${ty==='n'?'number':'text'}" data-dbk="${k}" value="${esc(v??'')}"${ty==='n'?' step="any"':''}>`};
+  const head=isNew?'Nouvel élément':(o.name||((o.brand||'Divers')+' '+o.model));
+  box.innerHTML=`<h3 style="margin:0 0 4px">${esc(head)}</h3>
+    <p class="hint" style="margin:0 0 10px">${isNew?'Pas encore enregistré.':orig?(mod?'Élément de la base, <b>modifié par vous</b> : votre version est conservée lors des mises à jour de RBTools.':'Élément de la base RBTools. Vos modifications seront conservées lors des mises à jour.'):'Élément créé par vous.'}
+     ${o.src==='f'?' Valeurs relevées sur une fiche technique.':o.src==='i'?' Valeurs indicatives, à vérifier sur la fiche du fabricant.':''}</p>
+    ${LDBS.note?`<div class="ldmsg warn" style="margin-bottom:10px">${LDBS.note}</div>`:''}
+    <div class="ldf">${LDB_F[t].map(fld).join('')}</div>
+    <div class="toolbar" style="margin-top:12px;justify-content:flex-end">
+      ${!isNew?'<button data-db="dup">Dupliquer</button>':''}${mod&&orig?'<button data-db="revert" title="Retire vos modifications et revient à la version de la base RBTools">Rétablir l\'original</button>':''}
+      ${!isNew&&!orig?'<button class="danger" data-db="del">Supprimer</button>':''}<span class="grow"></span>${isNew?'<button data-db="cancel">Annuler</button>':''}<button class="primary" data-db="save">Enregistrer</button></div>
+    ${t==='panels'&&!isNew?`<div class="palette" style="margin-top:16px"><div class="hd"><h3>Fichiers de configuration</h3><label class="btn small" style="cursor:pointer">Associer des fichiers…<input type="file" id="ldDbCfgIn" multiple hidden></label></div>
+      <div class="bd" id="ldDbCfg"><p class="hint">Chargement…</p></div></div>`:''}`;
+  if(t==='panels'&&!isNew)ldCfgUi(o.id)}
+// Lit le formulaire
+function ldDbRead(){const o=ldDbCur();$('#ldDbForm').querySelectorAll('[data-dbk]').forEach(el=>{const k=el.dataset.dbk;let v;
+    if(el.type==='checkbox')v=el.checked;else if(el.type==='number')v=el.value===''?0:parseFloat(el.value);
+    else if(el.hasAttribute('data-bump'))v=el.value.split(/\r?\n/).map(l=>l.split(/[;|\t]/).map(s=>s.trim())).filter(a=>a[0]).map(([n,s,kg])=>LDB(n,Math.max(1,parseInt(s)||1),parseFloat(String(kg||'0').replace(',','.'))||0));
+    else v=el.value.trim();ldPut(o,k,v)});return o}
+function ldDbSave(){const t=LDBS.t,o=ldDbRead(),isNew=!!LDBS.draft;
+  if(t==='panels'){for(const k of ['w','h','px','py','kg','pmax'])if(!(o[k]>0)){alert('Renseignez la taille, la résolution, le poids et la puissance maxi.');return}
+    o.pavg=o.pavg>0?o.pavg:Math.round(o.pmax/3);o.pitch=Math.round(o.w/o.px*100)/100;o.model=o.model||`Dalle ${o.w}×${o.h}`;
+    const p=Object.assign({},o);delete p.custom;delete p.edited;p.src='u';const i=LD.lib.findIndex(x=>x.id===p.id);if(i>=0)LD.lib[i]=p;else LD.lib.push(p);ldSaveLib()}
+  else{if(!o.name){alert('Donnez un nom.');return}
+    const e=Object.assign({},o);delete e.src;if(t==='rig'&&!e.brace?.n)e.brace=null;const L=LD.db[t],i=L.findIndex(x=>x.id===e.id);if(i>=0)L[i]=e;else L.push(e);ldDbStore();ldDbApply()}
+  LDBS.sel=o.id;LDBS.draft=null;LDBS.note='';ldDbList();ldDbForm();ldDbChanged();toast('Enregistré dans votre base : '+(o.name||((o.brand||'Divers')+' '+o.model)))}
+function ldDbChanged(){if(LD.p){ldNorm(LD.p);if(document.body.dataset.tool==='rbled'&&document.body.dataset.home!=='1')ldRender()}}
+function ldDbNew(seed){const t=LDBS.t,id=(t==='panels'?'c_':'u_')+ldUid();
+  const base={panels:{brand:'',model:'',w:500,h:500,px:192,py:192,kg:8,pmax:180,pavg:60,rig:'gen500',maxHang:0,maxPw:0,use:'Intérieur',data:'etherCON (RJ45)',power:'PowerCON TRUE1',notes:''},
+    procs:{name:'',fam:'',ports:4,cap:2600000,maxW:0,maxH:0,scaler:true,inputs:'',w:30,u:1,notes:''},cvt:{name:'',kind:'10g',mode:'opt',eth:10,groups:1,fib:'',dist:'',ip65:false,w:15,notes:''},
+    distro:{name:'',brand:'',inA:63,inConn:'P17 63 A 3P+N+T',outs:{h:[2,6],pc:6,p32:0,p63:0,p125:0},notes:''},rig:{name:'',maxHang:15,maxStack:8,brace:{n:'Jambe de force',kg:6},hang:[LDB('Bumper 1 000 mm',2,7)],ground:[LDB('Bumper de sol 1 000 mm',2,7)],notes:''}}[t];
+  LDBS.draft=ldMergeDeep(Object.assign({id},ldClone(base)),seed||{});LDBS.sel='';ldDbList();ldDbForm()}
+function ldDbClick(e){const b=e.target.closest('[data-dbt],[data-dbi],[data-db],[data-cfg]');if(!b)return;
+  if(b.dataset.dbt){LDBS.t=b.dataset.dbt;LDBS.sel='';LDBS.draft=null;LDBS.note='';ldDbOpen(LDBS.t);return}
+  if(b.dataset.dbi){LDBS.sel=b.dataset.dbi;LDBS.draft=null;LDBS.note='';ldDbList();ldDbForm();return}
+  if(b.dataset.cfg){const[a,id]=b.dataset.cfg.split(':');if(a==='get')ldCfgGet(+id);else if(a==='del')ldCfgDel(+id);return}
+  const t=LDBS.t;
+  switch(b.dataset.db){
+    case 'close':closeModal('ldDbModal');break;
+    case 'new':ldDbNew();break;
+    case 'cancel':LDBS.draft=null;LDBS.note='';ldDbList();ldDbForm();break;
+    case 'save':ldDbSave();break;
+    case 'dup':{const o=ldDbRead();delete o.custom;delete o.edited;if(o.name)o.name+=' (copie)';else o.model+=' (copie)';LDBS.draft=Object.assign(o,{id:(t==='panels'?'c_':'u_')+ldUid(),src:'u'});LDBS.sel='';ldDbList();ldDbForm();break}
+    case 'revert':if(!confirm('Retirer vos modifications et revenir à la version de la base RBTools ?'))return;
+      if(t==='panels'){LD.lib=LD.lib.filter(x=>x.id!==LDBS.sel);ldSaveLib()}else{LD.db[t]=LD.db[t].filter(x=>x.id!==LDBS.sel);ldDbStore();ldDbApply()}
+      ldDbList();ldDbForm();ldDbChanged();break;
+    case 'del':if(!confirm('Supprimer cet élément de votre base ? Les projets qui l\'utilisent reviendront à un élément par défaut.'))return;
+      if(t==='panels'){LD.lib=LD.lib.filter(x=>x.id!==LDBS.sel);ldSaveLib();ldCfgDelAll(LDBS.sel)}else{LD.db[t]=LD.db[t].filter(x=>x.id!==LDBS.sel);ldDbStore();ldDbApply()}
+      LDBS.sel='';ldDbList();ldDbForm();ldDbChanged();break;
+    case 'doc':ldDocDialog();break;
+    case 'docGo':{const txt=$('#ldDocTxt').value;if(!txt.trim()){alert('Choisissez un fichier ou collez le texte de la fiche technique.');return}ldDocApply(txt,LDBS.docName||'texte collé');break}
+    case 'export':saveFile('RBLED - mes bases de données.json',JSON.stringify({tool:'RBLED',kind:'rbled-db',version:1,savedAt:new Date().toISOString(),panels:LD.lib,procs:LD.db.procs,cvt:LD.db.cvt,distro:LD.db.distro,rig:LD.db.rig},null,1),'json');break}}
+// Import d'un export « mes bases de données » (appelé par l'ouverture de fichier)
+function ldDbImport(j,name){let n=0;
+  (Array.isArray(j.panels)?j.panels:[]).forEach(p=>{if(p&&p.id&&p.px>0&&p.py>0){const i=LD.lib.findIndex(x=>x.id===p.id);if(i>=0)LD.lib[i]=p;else LD.lib.push(p);n++}});ldSaveLib();
+  ['procs','cvt','distro','rig'].forEach(t=>(Array.isArray(j[t])?j[t]:[]).forEach(e=>{if(e&&typeof e.id==='string'){const L=LD.db[t],i=L.findIndex(x=>x.id===e.id);if(i>=0)L[i]=e;else L.push(e);n++}}));
+  ldDbStore();ldDbApply();ldDbChanged();toast(n+' élément(s) importé(s) : '+name);if($('#ldDbModal')?.classList.contains('on'))ldDbOpen(LDBS.t)}
+
+/* ---------- Fichiers de configuration des dalles (IndexedDB) ---------- */
+let ldCfgDbP=null;
+function ldCfgDb(){return ldCfgDbP||(ldCfgDbP=new Promise((ok,ko)=>{const r=indexedDB.open('rbtools-rbled',1);
+  r.onupgradeneeded=()=>{const s=r.result.createObjectStore('cfg',{keyPath:'id',autoIncrement:true});s.createIndex('panel','panel')};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)}))}
+const ldTx=(mode,fn)=>ldCfgDb().then(db=>new Promise((ok,ko)=>{const tx=db.transaction('cfg',mode),st=tx.objectStore('cfg');let res;Promise.resolve(fn(st,v=>res=v)).catch(ko);tx.oncomplete=()=>ok(res);tx.onerror=()=>ko(tx.error)}));
+const ldCfgList=panel=>ldTx('readonly',(st,set)=>{const r=st.index('panel').getAll(panel);r.onsuccess=()=>set(r.result)});
+async function ldCfgAdd(panel,files){try{for(const f of files){if(f.size>50e6){alert(f.name+' : fichier trop gros (50 Mo maxi).');continue}
+    const data=await f.arrayBuffer();await ldTx('readwrite',st=>st.add({panel,name:f.name,size:f.size,at:Date.now(),data}))}
+    ldCfgUi(panel);toast(files.length+' fichier(s) associé(s) à la dalle')}catch(e){alert('Enregistrement impossible : '+e.message)}}
+async function ldCfgGet(id){try{const r=await ldTx('readonly',(st,set)=>{const q=st.get(id);q.onsuccess=()=>set(q.result)});if(!r)return;
+  const ext=(r.name.match(/\.([\w]+)$/)||[,'bin'])[1];saveFile(r.name,new Blob([r.data]),ext)}catch(e){alert(e.message)}}
+async function ldCfgDel(id){if(!confirm('Retirer ce fichier de configuration ?'))return;try{await ldTx('readwrite',st=>st.delete(id));ldCfgUi(LDBS.sel)}catch(e){alert(e.message)}}
+async function ldCfgDelAll(panel){try{const l=await ldCfgList(panel);await ldTx('readwrite',st=>l.forEach(r=>st.delete(r.id)))}catch(e){}}
+async function ldCfgUi(panel){const box=$('#ldDbCfg');if(!box)return;let l=[];try{l=await ldCfgList(panel)}catch(e){box.innerHTML='<p class="hint">Stockage des fichiers indisponible ici.</p>';return}
+  if(LDBS.sel!==panel)return;
+  box.innerHTML=l.length?`<table class="ldt"><tbody>${l.map(r=>`<tr><td>${esc(r.name)}</td><td class="hint">${(r.size/1024).toLocaleString(RB_LOC,{maximumFractionDigits:0})} Ko · ${new Date(r.at).toLocaleDateString(RB_LOC)}</td>
+    <td style="text-align:right;white-space:nowrap"><button class="small" data-cfg="get:${r.id}">Enregistrer sous…</button> <button class="small danger" data-cfg="del:${r.id}">✕</button></td></tr>`).join('')}</tbody></table>`
+    :'<p class="hint" style="margin:0">Aucun fichier. Associez ici les fichiers de configuration de cette dalle (NovaLCT .rcfgx / .scr, calibration, firmware, fiche PDF…) pour les retrouver à chaque chantier.</p>'}
+// Nombre de fichiers de config d'une dalle (affichage dans le setup)
+async function ldCfgCount(panel){try{return (await ldCfgList(panel)).length}catch(e){return 0}}
+
+/* ---------- Import d'une doc constructeur ---------- */
+function ldDocDialog(){LDBS.docName='';$('#ldDbForm').innerHTML=`<h3 style="margin:0 0 6px">Importer une doc constructeur · ${esc(LDB_TYPES.find(x=>x[0]===LDBS.t)[1])}</h3>
+  <p class="hint">Choisissez la fiche technique (PDF, texte ou page web enregistrée) ou collez son texte. RBLED repère les caractéristiques (taille, pitch, résolution, poids, puissances, ports, capacité…), crée l'élément et vous laisse vérifier avant d'enregistrer.</p>
+  <div class="toolbar" style="margin:8px 0"><label class="btn primary" style="cursor:pointer">Choisir un fichier…<input type="file" id="ldDbDocIn" accept=".pdf,.txt,.html,.htm,.csv,.md,text/*,application/pdf" hidden></label><span class="hint" id="ldDocState"></span></div>
+  <textarea id="ldDocTxt" rows="12" style="width:100%;height:auto" placeholder="… ou collez ici le texte de la fiche technique"></textarea>
+  <div class="toolbar" style="margin-top:8px;justify-content:flex-end"><button data-db="cancel">Annuler</button><button class="primary" data-db="docGo">Analyser</button></div>`}
+async function ldDocFile(f){$('#ldDocState').textContent='Lecture de '+f.name+'…';LDBS.docName=f.name;
+  try{let txt;
+    if(/\.pdf$/i.test(f.name)||f.type==='application/pdf')txt=await ldPdfText(await f.arrayBuffer());
+    else{txt=await f.text();if(/\.html?$/i.test(f.name)){const d=new DOMParser().parseFromString(txt,'text/html');txt=d.body?d.body.innerText||d.body.textContent:txt}}
+    if(!txt||txt.replace(/\s/g,'').length<20){$('#ldDocState').textContent='Texte illisible dans ce fichier (PDF scanné ou police codée) : ouvrez la fiche, copiez son texte et collez-le ci-dessous.';$('#ldDocTxt').value='';return}
+    $('#ldDocTxt').value=txt.slice(0,200000);ldDocApply(txt,f.name)}
+  catch(e){$('#ldDocState').textContent='Lecture impossible ('+e.message+') : copiez le texte de la fiche et collez-le ci-dessous.'}}
+// Extraction du texte d'un PDF : flux FlateDecode décompressés, opérateurs Tj / TJ / ' / "
+async function ldPdfText(buf){const u8=new Uint8Array(buf),L=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return s};
+  const s=L(u8),out=[];const re=/stream\r?\n/g;let m;
+  const inflate=async d=>{for(const fmt of ['deflate','deflate-raw']){try{return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream(fmt))).arrayBuffer())}catch(e){}}
+    // flux tronqué : lecture progressive jusqu'à l'erreur
+    try{const r=new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate')).getReader(),parts=[];for(;;){let c;try{c=await r.read()}catch(e){break}if(c.done)break;parts.push(c.value)}
+      const n=parts.reduce((a,p)=>a+p.length,0),o=new Uint8Array(n);let k=0;parts.forEach(p=>{o.set(p,k);k+=p.length});return o}catch(e){return null}};
+  while((m=re.exec(s))){const st=m.index+m[0].length,end=s.indexOf('endstream',st);if(end<0)break;
+    const dict=s.slice(Math.max(0,m.index-600),m.index),dd=dict.slice(dict.lastIndexOf('<<'));re.lastIndex=end;
+    if(/\/(Image|XObject\s*\/Subtype\s*\/Image)|\/Subtype\s*\/Image|\/Length1|\/FontFile/.test(dd))continue;
+    let e2=end;while(e2>st&&(u8[e2-1]===10||u8[e2-1]===13))e2--;let data=u8.subarray(st,e2);
+    if(/FlateDecode/.test(dd)){data=await inflate(data);if(!data)continue}else if(/\/Filter/.test(dd))continue;
+    const t=L(data);if(/\bBT\b/.test(t)&&/T[jJ]/.test(t))out.push(ldPdfOps(t))}
+  return out.join('\n').replace(/[^\S\n]+/g,' ').replace(/\n{3,}/g,'\n\n')}
+function ldPdfOps(t){let o='',i=0;const n=t.length;
+  const str=()=>{let r='',d=1;i++;while(i<n&&d){const c=t[i];if(c==='\\'){const x=t[i+1];i+=2;if(/[0-7]/.test(x)){let oc=x;while(oc.length<3&&/[0-7]/.test(t[i])){oc+=t[i];i++}r+=String.fromCharCode(parseInt(oc,8))}
+        else r+={n:'\n',r:'',t:' ',b:'',f:''}[x]??x;continue}if(c==='(')d++;else if(c===')'){d--;if(!d){i++;break}}r+=c;i++}return r};
+  const hex=()=>{const e=t.indexOf('>',i);const h=t.slice(i+1,e).replace(/\s/g,'');i=e+1;let r='';for(let k=0;k<h.length;k+=2)r+=String.fromCharCode(parseInt(h.substr(k,2).padEnd(2,'0'),16));return r};
+  const ok=s=>{const p=s.replace(/[^\x20-\x7e\xa0-\xff]/g,'');return p.length>=s.length*.7?s:''};
+  while(i<n){const c=t[i];
+    if(c==='('){o+=ok(str());continue}
+    if(c==='<'&&t[i+1]!=='<'){o+=ok(hex());continue}
+    if(c==='['){i++;while(i<n&&t[i]!==']'){if(t[i]==='(')o+=ok(str());else if(t[i]==='<')o+=ok(hex());else{const mm=/^-?\d+(\.\d+)?/.exec(t.slice(i,i+12));if(mm){if(+mm[0]<-180)o+=' ';i+=mm[0].length}else i++}}i++;continue}
+    if(/[A-Za-z']/.test(c)){const mm=/^[A-Za-z'"*]+/.exec(t.slice(i,i+4))[0];i+=mm.length;
+      if(mm==='Td'||mm==='TD'||mm==='T*'||mm==="'"||mm==='"')o+='\n';else if(mm==='ET')o+='\n';else if(mm==='Tm')o+=' ';continue}
+    i++}
+  return o}
+// Repère les caractéristiques dans le texte de la fiche
+const LD_BRANDS=['ROE Visual','ROE','Absen','Unilumin','INFiLED','Leyard','Planar','Aoto','AOTO','Liantronics','Desay','Gloshine','Glux','Yestech','YES TECH','Lighthouse','Barco','Samsung','LG','Sony','Daktronics','Novastar','NovaStar','Colorlight','Brompton','Megapixel','Chauvet','Elation','ADJ','Prolight','Muxwave','Infiled','Linsn','Absenicon','Kinglight','LedFul','Ledman','Qiangli','Mileston','Pixled','Lumi','Vanguard','Dynatec','Briteq','Showtec','Harting'];
+function ldDocParse(t,txt){
+  const T=txt.replace(/ /g,' ').replace(/(\d),(\d)/g,'$1.$2').replace(/[×✕*]/g,'x').replace(/[–—]/g,'-').replace(/W\s*\/\s*(?:m2|m²|sqm|㎡)/gi,'W/m2');
+  const F={},found=[];const num=v=>parseFloat(v);
+  const near=(kw,re,span=120)=>{const k=new RegExp(kw,'gi');let m;while((m=k.exec(T))){const seg=T.slice(m.index,m.index+span),r=re.exec(seg);if(r)return r}return null};
+  const set=(k,v,lab)=>{if(v===undefined||v===null||v===''||(typeof v==='number'&&!isFinite(v)))return;F[k]=v;found.push(lab+' : '+v)};
+  const brand=LD_BRANDS.find(b=>new RegExp('\\b'+b.replace(/\s/g,'\\s*')+'\\b','i').test(T));
+  if(t==='panels'){
+    if(brand)set('brand',brand==='ROE'?'ROE Visual':brand,'Fabricant');
+    const mdl=near('(?:model|modèle|product name|produit)\\s*[:\\-]?',/[:\-]?\s*([A-Z][\w.\-+ ]{2,28}?)(?:\s{2,}|\n|$)/,60);if(mdl)set('model',mdl[1].trim(),'Modèle');
+    const p=near('pitch|pas de pixel|pixel pitch',/(\d{1,2}(?:\.\d{1,3})?)\s*mm/i,80)||/\bP\s?(\d{1,2}\.\d{1,3})\b/.exec(T);
+    const sz=near('cabinet|panel|module size|dimension|taille|size',/(\d{3,4}(?:\.\d+)?)\s*(?:mm)?\s*x\s*(\d{3,4}(?:\.\d+)?)(?:\s*x\s*\d{2,3}(?:\.\d+)?)?\s*mm/i,160)||/(\d{3,4})\s*x\s*(\d{3,4})(?:\s*x\s*\d{2,3}(?:\.\d+)?)?\s*mm/i.exec(T);
+    if(sz){set('w',Math.round(num(sz[1])),'Largeur');set('h',Math.round(num(sz[2])),'Hauteur')}
+    const pit=p?num(p[1]):0;
+    let res=near('cabinet resolution|résolution (?:du )?(?:cabinet|dalle)|resolution|résolution',/(\d{2,4})\s*x\s*(\d{2,4})/,120);
+    if(res&&F.w&&pit){const ex=F.w/pit;if(Math.abs(num(res[1])-ex)>ex*.25)res=null} // résolution du module plutôt que du cabinet
+    if(res){set('px',+res[1],'Résolution H');set('py',+res[2],'Résolution V')}
+    else if(F.w&&pit){set('px',Math.round(F.w/pit),'Résolution H (calculée)');set('py',Math.round(F.h/pit),'Résolution V (calculée)')}
+    const kg=near('weight|poids|masse',/(\d{1,3}(?:\.\d{1,2})?)\s*kg/i,80)||/(\d{1,3}(?:\.\d{1,2})?)\s*kg\b/i.exec(T);if(kg)set('kg',num(kg[1]),'Poids (kg)');
+    const area=F.w&&F.h?F.w*F.h/1e6:.25;
+    const pw=(kw)=>{const r=near(kw,/(\d{2,4}(?:\.\d+)?)\s*(W\/m2|W)\b/i,90);return r?Math.round(r[2].toLowerCase()==='w/m2'?num(r[1])*area:num(r[1])):0};
+    const pm=pw('max(?:imum)?\\.?\\s*(?:power|consumption|puissance)|puissance\\s*max|power consumption\\s*\\(?max|max\\.? power');if(pm)set('pmax',pm,'Puissance maxi (W)');
+    const pa=pw('(?:avg|average|typ(?:ical)?|moyenne)\\.?\\s*(?:power|consumption|puissance)?|puissance\\s*moy');if(pa)set('pavg',pa,'Puissance moyenne (W)');
+    if(/IP6[5-8]/i.test(T))set('use','Intérieur / extérieur (IP65)','Usage');else if(/outdoor|extérieur/i.test(T))set('use','Extérieur','Usage');
+    if(/powercon\s*true1|true1/i.test(T))set('power','PowerCON TRUE1','Power');else if(/powercon/i.test(T))set('power','PowerCON','Power');
+    if(/ethercon/i.test(T))set('data','etherCON (RJ45)','Data');
+    if(F.w)set('rig',F.w>=1000?'gen1000':F.w>=600?'gen600':'gen500','Accroche');
+    if(!F.model&&F.brand&&pit)F.model='P'+pit;
+  }
+  if(t==='procs'){
+    const nm=/\b(VX\d{3,4}\s?(?:Pro)?|VX\d+s|MCTRL\s?\w+|MX\d+(?:\s?Pro)?|NovaPro\s?\w+(?:\s?Jr)?|H\d{1,2}|KU\d+|S\d{2,3}|VS\d+\w*|X\d{2,3}(?:\s?Pro)?|Tessera\s?\w+|SX40|S4|R2\+?|Helios|LMP\s?\d+)\b/i.exec(T);if(nm)set('name',((brand&&!/novastar/i.test(brand)?brand+' ':'')+nm[1]).trim(),'Nom');
+    if(brand)set('fam',/novastar/i.test(brand)?'NovaStar':brand,'Famille');
+    const pt=/(\d{1,2})\s*x?\s*(?:gigabit\s*)?(?:ethernet|rj45|lan)/i.exec(T)||near('(?:ethernet|rj45|gigabit|output) ?(?:ports?)?\\s*[:=]',/(\d{1,2})\b/,25);if(pt)set('ports',+pt[1],'Ports Ethernet');
+    const cp=/(\d+(?:\.\d+)?)\s*(?:million|millions|M)\s*pixels?/i.exec(T)||near('(?:loading capacity|capacité|capacity)',/(\d{1,3}(?:[ ,.]\d{3}){2,})/,80);
+    if(cp)set('cap',/\d[ ,.]\d{3}/.test(cp[1])?+cp[1].replace(/[ ,.]/g,''):Math.round(num(cp[1])*1e6),'Capacité (px)');
+    const mw=near('max(?:imum)?\\.?\\s*width|largeur max',/(\d{4,5})/,40);if(mw)set('maxW',+mw[1],'Largeur maxi');
+    const mh=near('max(?:imum)?\\.?\\s*height|hauteur max',/(\d{4,5})/,40);if(mh)set('maxH',+mh[1],'Hauteur maxi');
+    const ins=['12G-SDI','6G-SDI','3G-SDI','HDMI 2.1','HDMI 2.0','HDMI 1.4','HDMI 1.3','DP 1.4','DP 1.2','DVI','VGA','CVBS','ST 2110','NDI','USB'].filter(x=>new RegExp(x.replace(/[ .\-]/g,'[\\s.\\-]?').replace('DP','(?:DP|DisplayPort)'),'i').test(T));
+    if(ins.length)set('inputs',ins.join(', '),'Entrées');
+    const u=/\b([1-8])\s?U\b/.exec(T);if(u)set('u',+u[1],'Hauteur rack');
+    const w=near('power consumption|consommation|rated power|puissance',/(\d{2,4})\s*W\b/,80);if(w)set('w',+w[1],'Consommation');
+    if(/scal(?:er|ing)|mise à l'échelle/i.test(T))set('scaler',true,'Mise à l\'échelle');
+  }
+  if(t==='cvt'){
+    const nm=/\b(CVT\s?[\w\-]+(?:\s?Pro(?:-[SM])?)?)\b/i.exec(T);if(nm)set('name',(brand?brand+' ':'')+nm[1],'Nom');
+    const mono=/single[\s\-]?mode|monomode|1310|OS[12]/i.test(T),multi=/multi[\s\-]?mode|850\s*nm|OM[34]/i.test(T);
+    if(mono||multi)set('fib',mono?'Fibre monomode':'Fibre multimode','Fibre');
+    const d=/(\d+(?:\.\d+)?)\s*km\b/i.exec(T)||near('distance|portée|transmission',/(\d{2,4})\s*m\b/,80);if(d)set('dist',d[0].replace(/\s+/,' '),'Distance');
+    const e=near('ethernet|rj45|gigabit',/(\d{1,2})\b/,30);if(e){set('eth',+e[1],'Ports Ethernet');set('kind',+e[1]>=10?'10g':+e[1]>2?'4k':'1g','Type');set('mode',+e[1]<=1?'pair':'opt','Usage')}
+    if(/IP6[5-8]/i.test(T))set('ip65',true,'IP65');
+    const w=near('power consumption|consommation|rated power',/(\d{1,3})\s*W\b/,60);if(w)set('w',+w[1],'Consommation');
+  }
+  if(t==='distro'){
+    if(brand)set('brand',brand,'Fabricant');
+    const nm=near('(?:model|modèle|référence|ref)\\s*[:\\-]?',/[:\-]?\s*([A-Z][\w.\-+ ]{2,28}?)(?:\s{2,}|\n|$)/,50);if(nm)set('name',(brand?brand+' ':'')+nm[1].trim(),'Nom');
+    const ia=near('input|entrée|alimentation|arrivée',/(\d{2,3})\s*A\b/,80)||/(\d{2,3})\s*A\b/.exec(T);if(ia)set('inA',+ia[1],'Entrée (A)');
+    const ic=/(powerlock[^\n,;]{0,20}|P17[^\n,;]{0,20}|CEE[^\n,;]{0,20})/i.exec(T);if(ic)set('inConn',ic[1].trim(),'Connecteur');
+    const cnt=re=>{const m=re.exec(T);return m?+m[1]:0};
+    const h=cnt(/(\d{1,2})\s*x?\s*(?:sorties?\s*)?harting/i);if(h)set('outs.h.0',h,'Harting');
+    const pc=cnt(/(\d{1,2})\s*x?\s*(?:prises?\s*)?(?:PC\s?16|schuko|16\s?A\s*(?:mono|1P))/i);if(pc)set('outs.pc',pc,'PC16');
+    const p32=cnt(/(\d)\s*x?\s*(?:P17|CEE)\s*32/i),p63=cnt(/(\d)\s*x?\s*(?:P17|CEE)\s*63/i),p125=cnt(/(\d)\s*x?\s*(?:P17|CEE)\s*125/i);
+    if(p32)set('outs.p32',p32,'P17 32 A');if(p63)set('outs.p63',p63,'P17 63 A');if(p125)set('outs.p125',p125,'P17 125 A');
+  }
+  if(t==='rig'){
+    const nm=near('(?:model|modèle|product|produit)\\s*[:\\-]?',/[:\-]?\s*([A-Z][\w.\-+ ]{2,30}?)(?:\s{2,}|\n|$)/,50);
+    const kg=near('weight|poids',/(\d{1,3}(?:\.\d{1,2})?)\s*kg/i,60)||/(\d{1,3}(?:\.\d{1,2})?)\s*kg\b/i.exec(T);
+    const len=near('length|longueur|width|largeur',/(\d{3,4})\s*mm/i,60);
+    const name=(brand?brand+' ':'')+(nm?nm[1].trim():'Bumper'+(len?' '+len[1]+' mm':''));set('name',name,'Nom');
+    const span=len?Math.max(1,Math.round(+len[1]/500)):1;
+    if(kg)set('hang',[LDB(name,span,num(kg[1]))],'Bumper ('+span+' dalle(s), '+num(kg[1])+' kg)');
+    const mx=near('max(?:imum)?\\.?\\s*(?:hang|cabinets?|panels?)|maxi',/(\d{1,2})\s*(?:cabinets?|panels?|dalles?|pcs)/i,80);if(mx)set('maxHang',+mx[1],'Dalles maxi accrochées');
+    const wll=near('WLL|load|charge',/(\d{2,4})\s*kg/i,60);if(wll)found.push('Charge maxi relevée : '+wll[1]+' kg (à reporter dans les notes)');
+  }
+  return {F,found}}
+function ldDocApply(txt,name){const {F,found}=ldDocParse(LDBS.t,txt);const seed={};for(const k in F)ldPut(seed,k,F[k]);
+  seed.notes='Créé depuis la doc constructeur « '+name+' » le '+new Date().toLocaleDateString(RB_LOC)+'. Valeurs à vérifier.';seed.src='u';
+  ldDbNew(seed);LDBS.note=found.length?`<b>${found.length} valeur(s) extraite(s) de « ${esc(name)} »</b> : ${found.map(esc).join(' · ')}.<br>Vérifiez et complétez avant d'enregistrer.`
+    :`Aucune caractéristique reconnue dans « ${esc(name)} ». Complétez le formulaire à la main.`;ldDbForm()}
+
+ldDbLoad();ldDbApply();if(LD.p){ldNorm(LD.p)}
+window.ldDbOpen=ldDbOpen;window.ldDbImport=ldDbImport;
 </script>
 </body>
 </html>

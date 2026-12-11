@@ -2,6 +2,52 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.4.0 (2026-12-11)
+
+**RBTools**
+- **Version anglaise complète** : messages, alertes, textes dessinés sur les mires, dossiers imprimés, affiche de la tablette et page tablette (qui suit la langue du PC).
+- **Accueil RBLED et RBPattern**, comme celui de RBMagic : nouveau projet, ouvrir, projets récents de l'outil, reprise du projet en cours (bouton « Accueil » dans la barre du haut).
+- « RB Pattern » s'écrit désormais **RBPattern**. Les notes de version s'affichent dans la langue choisie.
+
+**RBMagic**
+- **HyperDeck** : nouvelle page pour tous les HyperDeck du projet. En ONLINE : état en direct (timecode, transport, clip, slot, temps restant, format) et pilotage complet (lecture, arrêt, enregistrement, clips, vitesse, boucle, aller au timecode, aperçu de l'entrée, choix de l'entrée et du slot, liste des clips).
+- **Informations du projet** reprises de RBLED (titre, client, lieu, date, rédacteur, notes), modifiables depuis l'accueil et reprises dans le synoptique.
+- **Impression du synoptique** : une page A4 paysage par appareil, titre, client, lieu et date en bandeau. La légende colorée et la page de garde sont retirées.
+- L'accueil parle de **Workflow Blackmagic**. Les exemples de noms sont retirés des champs du projet.
+
+**RBPattern**
+- **Export vidéo** en boucle de 5 ou 10 s : HAP, ProRes LT, ProRes, H.264, H.265 (avec ffmpeg, à installer). Le poseur de dalles s'exporte sur la durée complète du mur.
+- **Banques de répliques** pour le poseur de dalles : banques de films cultes, création, import et export, lecture d'une banque ou de toute la base, chaque réplique lue une fois avant de repasser.
+
+**RBLED**
+- **Bases de données modifiables** : dalles, processeurs, CVT, armoires et bumpers. Vos modifications sont conservées lors des mises à jour.
+- **Import d'une doc constructeur** (PDF, texte, page web) pour créer une dalle, un processeur, un CVT, une armoire ou un bumper.
+- **Fichiers de configuration** associés à chaque dalle (NovaLCT, calibration, firmware, fiches).
+- La catégorie « Calculateur LED » devient **Divers**, qui regroupe aussi les dalles sans fabricant. Le bouton « Importer des dalles » est retiré.
+
+## 🇬🇧 English
+
+**RBTools**
+- **Complete English version**: messages, alerts, text drawn on the patterns, printed documents, tablet poster and tablet page (which follows the PC's language).
+- **RBLED and RBPattern home pages**, like RBMagic's: new project, open, the tool's recent projects, resume the current project ("Home" button in the title bar).
+- "RB Pattern" is now spelt **RBPattern**. Release notes are shown in the chosen language.
+
+**RBMagic**
+- **HyperDeck**: new page for all the project's HyperDecks. ONLINE: live status (timecode, transport, clip, slot, time left, format) and full control (play, stop, record, clips, speed, loop, go to timecode, input preview, input and slot selection, clip list).
+- **Project information** taken from RBLED (title, client, venue, date, author, notes), editable from the home page and shown in the block diagram.
+- **Block diagram printing**: one A4 landscape page per device, with title, client, venue and date in the header. The colour legend and the cover page are removed.
+- The home page now says **Blackmagic workflow**. Example names are removed from the project fields.
+
+**RBPattern**
+- **Video export** as a 5 or 10 s loop: HAP, ProRes LT, ProRes, H.264, H.265 (with ffmpeg, to be installed). The panel installer exports over the full time it takes to build the wall.
+- **Quote banks** for the panel installer: cult film banks, create, import and export, play one bank or the whole database, each quote played once before repeating.
+
+**RBLED**
+- **Editable databases**: panels, processors, CVTs, distros and bumpers. Your changes are kept across updates.
+- **Import a manufacturer document** (PDF, text, web page) to create a panel, processor, CVT, distro or bumper.
+- **Configuration files** attached to each panel (NovaLCT, calibration, firmware, sheets).
+- The "LED Calculator" category becomes **Miscellaneous**, which also holds panels with no manufacturer. The "Import panels" button is removed.
+
 ## 2.3.0 (2026-12-10)
 
 **RBTools**

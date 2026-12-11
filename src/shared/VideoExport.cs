@@ -1,0 +1,156 @@
+// Export vidéo de RBPattern, partagé par Windows et Mac (C# 5).
+// L'interface rend chaque image de la mire (RGBA, 1:1) et l'envoie par /api/video/frame ;
+// RBTools la passe à ffmpeg (entrée brute sur stdin), qui encode en HAP, ProRes 422 LT, ProRes 422, H.264 ou H.265.
+// ffmpeg n'est pas livré avec RBTools : il est cherché à côté de l'application, puis dans le PATH
+// et les emplacements habituels (winget, Homebrew). Sans ffmpeg, l'export vidéo est indisponible.
+using System;
+using System.Collections.Generic;
+using System.Collections.Specialized;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+
+class VideoExport
+{
+    public Func<object, string> ToJson;
+    public Func<string, string, string> AskPath;   // (nom proposé, extension) → chemin choisi, ou null si annulé
+    public string AppDir = "";
+
+    readonly object L = new object();
+    Process proc; Stream input; string outPath, tmpPath; int w, h; long frames;
+    readonly StringBuilder err = new StringBuilder();
+
+    static bool IsWindows { get { return Environment.OSVersion.Platform == PlatformID.Win32NT; } }
+
+    public string FindFfmpeg()
+    {
+        string exe = IsWindows ? "ffmpeg.exe" : "ffmpeg";
+        List<string> l = new List<string>();
+        if (AppDir != "") { l.Add(Path.Combine(AppDir, exe)); l.Add(Path.Combine(Path.Combine(AppDir, "ffmpeg"), exe)); l.Add(Path.Combine(Path.Combine(Path.Combine(AppDir, "ffmpeg"), "bin"), exe)); }
+        foreach (string d in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+            if (d.Trim() != "") try { l.Add(Path.Combine(d.Trim().Trim('"'), exe)); } catch (ArgumentException) { }
+        if (IsWindows)
+        {
+            string la = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            l.Add(Path.Combine(la, @"Microsoft\WinGet\Links\ffmpeg.exe"));
+            l.Add(@"C:\ffmpeg\bin\ffmpeg.exe");
+            l.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ffmpeg\bin\ffmpeg.exe"));
+        }
+        else { l.Add("/opt/homebrew/bin/ffmpeg"); l.Add("/usr/local/bin/ffmpeg"); l.Add("/opt/local/bin/ffmpeg"); }
+        foreach (string p in l) if (File.Exists(p)) return p;
+        return null;
+    }
+
+    public string Handle(string path, NameValueCollection q, byte[] body)
+    {
+        try
+        {
+            switch (path)
+            {
+                case "/api/video/status": { string f = FindFfmpeg(); return ToJson(new { ffmpeg = f ?? "", ok = f != null }); }
+                case "/api/video/start": return ToJson(Start(q));
+                case "/api/video/frame": Frame(body); return ToJson(new { ok = true, n = frames });
+                case "/api/video/end": return ToJson(End());
+                case "/api/video/cancel": Cancel(); return ToJson(new { ok = true });
+            }
+            throw new Exception("commande inconnue");
+        }
+        catch (Exception e) { return ToJson(new { error = e.Message }); }
+    }
+
+    static string Q(string s) { return "\"" + s.Replace("\"", "\\\"") + "\""; }
+
+    object Start(NameValueCollection q)
+    {
+        lock (L)
+        {
+            if (proc != null) Cancel();
+            string ff = FindFfmpeg();
+            if (ff == null) throw new Exception(IsWindows
+                ? "ffmpeg est introuvable. Installez-le (par exemple : winget install Gyan.FFmpeg) ou placez ffmpeg.exe à côté de RBTools.exe, puis relancez l'export."
+                : "ffmpeg est introuvable. Installez-le (par exemple : brew install ffmpeg), puis relancez l'export.");
+            int n, d;
+            if (!int.TryParse(q["w"], out w) || !int.TryParse(q["h"], out h) || w < 16 || h < 16 || w > 16384 || h > 16384) throw new Exception("taille d'image invalide");
+            if (!int.TryParse(q["n"], out n) || n <= 0) n = 50; if (!int.TryParse(q["d"], out d) || d <= 0) d = 1;
+            string codec = q["codec"] ?? "h264", matrix = q["sd"] == "1" ? "bt601" : "bt709", inRange = q["legal"] == "1" ? "pc" : "tv";
+            string tag = matrix == "bt601" ? "-colorspace smpte170m -color_primaries smpte170m -color_trc smpte170m" : "-colorspace bt709 -color_primaries bt709 -color_trc bt709";
+            // RGB → YUV : matrice 601 / 709 ; mire déjà en niveaux légaux → recopie sans recompression des niveaux
+            string yuv = "-vf scale=out_color_matrix=" + matrix + ":out_range=" + inRange + ":flags=accurate_rnd+full_chroma_int " + tag + " -color_range tv";
+            string args, ext;
+            switch (codec)
+            {
+                case "hap":
+                    if (w % 4 != 0 || h % 4 != 0) throw new Exception("HAP demande une largeur et une hauteur multiples de 4 (ici " + w + " × " + h + ").");
+                    args = "-c:v hap -format hap -chunks 4"; ext = "mov"; break;
+                case "prores_lt": args = yuv + " -c:v prores_ks -profile:v 1 -pix_fmt yuv422p10le -vendor apl0"; ext = "mov"; break;
+                case "prores": args = yuv + " -c:v prores_ks -profile:v 2 -pix_fmt yuv422p10le -vendor apl0"; ext = "mov"; break;
+                case "h265":
+                    if (w % 2 != 0 || h % 2 != 0) throw new Exception("H.265 demande une largeur et une hauteur paires.");
+                    args = yuv + " -c:v libx265 -preset medium -crf 14 -pix_fmt yuv420p -tag:v hvc1 -movflags +faststart"; ext = "mp4"; break;
+                default:
+                    if (w % 2 != 0 || h % 2 != 0) throw new Exception("H.264 demande une largeur et une hauteur paires.");
+                    args = yuv + " -c:v libx264 -preset medium -crf 12 -pix_fmt yuv420p -movflags +faststart"; ext = "mp4"; break;
+            }
+            string name = (q["name"] ?? "pattern").Trim(); if (name == "") name = "pattern";
+            foreach (char c in Path.GetInvalidFileNameChars()) name = name.Replace(c, '-');
+            string chosen = AskPath(name + "." + ext, ext);
+            if (string.IsNullOrEmpty(chosen)) return new { cancelled = true };
+            if (!chosen.EndsWith("." + ext, StringComparison.OrdinalIgnoreCase)) chosen += "." + ext;
+            outPath = chosen;
+            // encodage dans un fichier temporaire, renommé à la fin : un export annulé ne laisse pas de fichier à moitié écrit
+            tmpPath = Path.Combine(Path.GetDirectoryName(chosen), "." + Path.GetFileNameWithoutExtension(chosen) + ".rbtools-tmp." + ext);
+            ProcessStartInfo psi = new ProcessStartInfo(ff,
+                "-hide_banner -loglevel error -y -f rawvideo -pix_fmt rgba -s " + w + "x" + h + " -framerate " + n + "/" + d + " -i - -an " + args + " " + Q(tmpPath));
+            psi.UseShellExecute = false; psi.RedirectStandardInput = true; psi.RedirectStandardError = true; psi.RedirectStandardOutput = true; psi.CreateNoWindow = true;
+            err.Length = 0; frames = 0;
+            proc = new Process(); proc.StartInfo = psi;
+            proc.ErrorDataReceived += (s, e) => { if (e.Data != null) lock (err) { if (err.Length < 8000) err.AppendLine(e.Data); } };
+            proc.OutputDataReceived += (s, e) => { };
+            proc.Start(); proc.BeginErrorReadLine(); proc.BeginOutputReadLine();
+            input = proc.StandardInput.BaseStream;
+            return new { ok = true, path = outPath, ffmpeg = ff };
+        }
+    }
+
+    void Frame(byte[] body)
+    {
+        lock (L)
+        {
+            if (proc == null) throw new Exception("aucun export en cours");
+            if (body.Length != w * h * 4) throw new Exception("image incomplète (" + body.Length + " octets)");
+            if (proc.HasExited) throw new Exception("ffmpeg s'est arrêté : " + ErrText());
+            try { input.Write(body, 0, body.Length); frames++; }
+            catch (IOException) { throw new Exception("ffmpeg s'est arrêté : " + ErrText()); }
+        }
+    }
+
+    object End()
+    {
+        lock (L)
+        {
+            if (proc == null) throw new Exception("aucun export en cours");
+            try { input.Flush(); input.Close(); } catch (IOException) { }
+            bool done = proc.WaitForExit(15 * 60 * 1000);
+            int code = done ? proc.ExitCode : -1;
+            if (!done) try { proc.Kill(); } catch (Exception) { }
+            proc.Dispose(); proc = null;
+            if (code != 0) { TryDelete(tmpPath); throw new Exception("échec de l'encodage ffmpeg : " + ErrText()); }
+            if (File.Exists(outPath)) File.Delete(outPath);
+            File.Move(tmpPath, outPath);
+            return new { ok = true, path = outPath, frames = frames, size = new FileInfo(outPath).Length };
+        }
+    }
+
+    public void Cancel()
+    {
+        lock (L)
+        {
+            if (proc == null) return;
+            try { if (!proc.HasExited) proc.Kill(); proc.WaitForExit(5000); } catch (Exception) { }
+            proc.Dispose(); proc = null; TryDelete(tmpPath);
+        }
+    }
+
+    string ErrText() { lock (err) { string s = err.ToString().Trim(); return s == "" ? "erreur inconnue" : (s.Length > 600 ? s.Substring(s.Length - 600) : s); } }
+    static void TryDelete(string p) { try { if (p != null && File.Exists(p)) File.Delete(p); } catch (Exception) { } }
+}

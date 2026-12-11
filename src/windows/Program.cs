@@ -29,6 +29,8 @@ static class Program
     static TabletServer Tab;
     static LiveHub Live;
     static NdiHub Ndi;
+    static VideoExport Video;
+    static HdHub Hd;
     static string DataDir, Resume;
     static volatile bool PageServed;
     static int Port;
@@ -61,6 +63,8 @@ static class Program
         Tab = new TabletServer { ToJson = o => Json.Serialize(o), Videohub = Videohub, AtemLock = AtemLock, Page = Res("tablet.html"), Icon = Res("logo.svg"), KeyFile = Path.Combine(dataDir, "tablet-key.txt") };
         Live = new LiveHub { ToJson = o => Json.Serialize(o) };
         Ndi = new NdiHub { ToJson = o => Json.Serialize(o) };
+        Hd = new HdHub { ToJson = o => Json.Serialize(o) };
+        Video = new VideoExport { ToJson = o => Json.Serialize(o), AskPath = AskSavePath, AppDir = Path.GetDirectoryName(Application.ExecutablePath) };
 
         HttpListener listener = null;
         int port = 0;
@@ -92,6 +96,8 @@ static class Program
         try { listener.Stop(); } catch { }
         Live.StopAll();
         Ndi.Stop();
+        Video.Cancel();
+        Hd.StopAll();
         GC.KeepAlive(mutex);
     }
 
@@ -188,6 +194,8 @@ static class Program
             if (path.StartsWith("/api/tab/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Tab.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/live/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Live.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/ndi/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Ndi.HandlePc(path, req.QueryString, body))); return; }
+            if (path.StartsWith("/api/video/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Video.Handle(path, req.QueryString, body))); return; }
+            if (path.StartsWith("/api/hd/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Hd.Handle(path, req.QueryString, body))); return; }
 
             object result;
             switch (path)
@@ -327,8 +335,8 @@ static class Program
         {
             using (OpenFileDialog d = new OpenFileDialog())
             {
-                d.Title = "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RB Pattern";
-                d.Filter = "Fichiers RBTools (*.xml;*.json)|*.xml;*.json|XML ATEM (*.xml)|*.xml|Projet RBMagic, RBLED ou RB Pattern (*.json)|*.json|Tous les fichiers (*.*)|*.*";
+                d.Title = "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RBPattern";
+                d.Filter = "Fichiers RBTools (*.xml;*.json)|*.xml;*.json|XML ATEM (*.xml)|*.xml|Projet RBMagic, RBLED ou RBPattern (*.json)|*.json|Tous les fichiers (*.*)|*.*";
                 if (LastDir != null && Directory.Exists(LastDir)) d.InitialDirectory = LastDir;
                 return d.ShowDialog(owner) == DialogResult.OK ? d.FileName : null;
             }
@@ -356,6 +364,15 @@ static class Program
 
     static object SaveFile(string name, string ext, byte[] data)
     {
+        string file = AskSavePath(name, ext);
+        if (file == null) return null;
+        File.WriteAllBytes(file, data);
+        return new { path = file };
+    }
+
+    // Fenêtre Enregistrer : chemin choisi (dossier mémorisé), ou null si annulé
+    static string AskSavePath(string name, string ext)
+    {
         string file = OnSta<string>(owner =>
         {
             using (SaveFileDialog d = new SaveFileDialog())
@@ -371,10 +388,8 @@ static class Program
                 return d.ShowDialog(owner) == DialogResult.OK ? d.FileName : null;
             }
         });
-        if (file == null) return null;
-        File.WriteAllBytes(file, data);
-        RememberDir(file);
-        return new { path = file };
+        if (file != null) RememberDir(file);
+        return file;
     }
 
     // ---------- Videohub (protocole Ethernet Blackmagic, TCP 9990) ----------

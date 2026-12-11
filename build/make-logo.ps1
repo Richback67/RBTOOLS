@@ -156,7 +156,7 @@ foreach ($ch in 'RBTOOLS'.ToCharArray()) {
 }
 $g.FillRectangle((New-Object System.Drawing.SolidBrush (C 255 139 124 246)), ($x0 + 6), 352, 72, 7)
 $g.DrawString('Utilitaires pour la régie vidéo', $f2, (New-Object System.Drawing.SolidBrush (C 255 154 154 154)), ($x0 + 2), 380)
-$g.DrawString('RBMagic · RB Pattern · RBLED', $f3, (New-Object System.Drawing.SolidBrush (C 255 139 124 246)), ($x0 + 2), 428)
+$g.DrawString('RBMagic · RBPattern · RBLED', $f3, (New-Object System.Drawing.SolidBrush (C 255 139 124 246)), ($x0 + 2), 428)
 $g.Dispose()
 $bmp.Save((Join-Path $assets 'social-preview.png'), [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
 

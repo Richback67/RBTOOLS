@@ -2,23 +2,25 @@
 
 # RBTools
 
+🇫🇷 Français · 🇬🇧 [English version](README.en.md)
+
 Suite d'utilitaires pour la régie vidéo, pour **Windows** et **macOS**.
 
 | Outil | État | Rôle |
 |---|---|---|
-| **RBMagic** | Disponible | Configuration hors ligne des mélangeurs **ATEM**, des grilles **Videohub**, des **MultiView** et des **Web Presenter** Blackmagic Design, synoptique, labels et commutation depuis une tablette |
-| **RB Pattern** | Disponible | Mires de test aux normes vidéo pour mélangeurs, moniteurs, vidéoprojecteurs, murs LED et médias serveurs |
-| **RBLED** | Disponible | Préparation de chantiers de murs LED : câblage data et électrique, layer, processeurs NovaStar et CVT, armoires, poids et accroche, matériel, dossier technique |
+| **RBMagic** | Disponible | Workflow Blackmagic : configuration des mélangeurs **ATEM**, des grilles **Videohub**, des **MultiView**, des **Web Presenter** et des **HyperDeck**, synoptique, labels et commutation depuis une tablette |
+| **RBPattern** | Disponible | Mires de test aux normes vidéo pour mélangeurs, moniteurs, vidéoprojecteurs, murs LED et médias serveurs, avec export en boucle vidéo |
+| **RBLED** | Disponible | Préparation de chantiers de murs LED : câblage data et électrique, layer, processeurs NovaStar et CVT, armoires, poids et accroche, matériel, dossier technique, bases de données modifiables |
 
-Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo **RBTOOLS**, en haut à gauche, y ramène à tout moment.
+Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo **RBTOOLS**, en haut à gauche, y ramène à tout moment. Chaque outil a son propre accueil : nouveau projet, ouvrir, projets récents de l'outil et reprise du projet en cours (bouton **Accueil** dans la barre du haut de RBLED et RBPattern).
 
-**Langue** : français ou anglais, avec les drapeaux en haut de la fenêtre. Par défaut, RBTools prend la langue de l'ordinateur (français si le système est en français, anglais sinon) ; le choix fait avec les drapeaux est mémorisé. Les traductions anglaises sont dans la table `rbI18nEn` en tête de `src/app/app.html` (une ligne `texte français¦texte anglais` par texte affiché). La page tablette reste en français pour l'instant.
+**Langue** : français ou anglais, avec les drapeaux en haut de la fenêtre. Par défaut, RBTools prend la langue de l'ordinateur (français si le système est en français, anglais sinon) ; le choix fait avec les drapeaux est mémorisé. Tout est traduit : interface, messages, textes dessinés sur les mires, dossiers imprimés, affiche de la tablette, et la page tablette elle-même (qui suit la langue du PC, transmise par le QR code). Les traductions anglaises sont dans la table `rbI18nEn` en tête de `src/app/app.html` et de `src/app/tablet.html` (une ligne `texte français¦texte anglais` par texte affiché).
 
 **Suggestions** : en bas de l'écran d'accueil, le bouton **Suggestions** envoie une idée ou un signalement de bug directement par e-mail à l'auteur (nom et adresse facultatifs). L'envoi passe par le service FormSubmit, sans mot de passe embarqué dans l'application ; dans la version navigateur, ou si l'envoi échoue, la messagerie de l'ordinateur s'ouvre avec le message prêt.
 
 **Départ à zéro** : chaque lancement de RBTools repart d'un état neutre (aucun projet rouvert automatiquement). Seul un rechargement de la fenêtre (Ctrl+R / Cmd+R) retrouve le travail en cours. Pensez à enregistrer vos projets.
 
-**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RB Pattern, RBLED), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
+**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RBPattern, RBLED), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
 
 **Version et mises à jour** : le numéro de version s'affiche sur l'écran d'accueil. RBTools vérifie sur GitHub au lancement, puis toutes les 6 heures. Quand une nouvelle version est publiée, un petit message apparaît en bas à droite, quel que soit l'outil ouvert, avec les nouveautés principales (celles de toutes les versions manquées) ; le même résumé s'affiche dans un bandeau sur l'écran d'accueil, avec le détail complet. **Télécharger et installer** la télécharge, remplace l'application, la relance et rouvre les projets en cours ; **Plus tard** masque le message jusqu'au prochain lancement. Les nouveautés principales sont les puces du CHANGELOG qui commencent par un passage **en gras**. Plus besoin de recopier le dossier. L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -81,9 +83,14 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
 - Paramètres de streaming : format vidéo, plateforme, serveur, qualité, clé, mot de passe SRT, URL personnalisée ; préparés OFFLINE dans le projet, envoyés en mode direct (protocole Blackmagic, TCP 9977)
 - Diffusion : démarrer / arrêter le stream, état, durée, débit, cache
 
+**HyperDeck** (Studio HD Mini / Plus / Pro, Studio 4K Pro, Studio Mini / Plus / Pro / 12G, Extreme 4K / 8K HDR, Shuttle HD)
+- OFFLINE : appareils du projet (nom, modèle, adresse IP, source enregistrée, sortie), repris dans le synoptique.
+- ONLINE (protocole Ethernet HyperDeck, TCP 9993) : **état en direct** de chaque appareil (grand **timecode**, transport, clip en cours, slot et média, temps d'enregistrement restant, format vidéo, entrée) et **pilotage complet** : lecture, arrêt, enregistrement (avec nom de clip, confirmation demandée), clip précédent / suivant, avance et retour rapides, image par image, vitesse de lecture, boucle, clip seul, aller au timecode, début / fin de clip, aperçu de l'entrée, choix de l'entrée vidéo et du slot, liste des clips avec accès direct, journal des commandes. Vue d'ensemble de tous les HyperDeck du projet.
+
 **Synoptique**
-- Sources → mélangeur → destinations, multiviews, grille et MultiView Blackmagic, avec les liaisons entre eux.
-- Export PDF (A3), SVG ou PNG.
+- Sources → mélangeur → destinations, multiviews, grille, MultiView Blackmagic, Web Presenter et HyperDeck, avec les liaisons entre eux.
+- Cartouche du projet : titre, client, lieu, date, rédacteur (les mêmes informations que l'accueil de RBLED, modifiables depuis l'accueil RBMagic).
+- **Impression** : une page A4 paysage par appareil, avec titre, client, lieu et date en bandeau. Export SVG ou PNG.
 
 **Interface** : thème sombre (façon console), clair ou automatique.
 
@@ -125,7 +132,7 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 **Pourquoi pas d'application à installer ?** Un navigateur ne sait pas parler directement à l'ATEM (UDP 9910) ni au Videohub (TCP 9990). C'est donc RBTools sur le PC qui sert l'interface et relaie vers le matériel : un seul projet, synchronisé, et rien à installer sur la tablette ou le téléphone.
 ---
 
-## RB Pattern : fonctionnalités
+## RBPattern : fonctionnalités
 
 **Format**
 - Broadcast : SD 576 / 486 (ITU-R BT.601, pixels non carrés), HD 720 (SMPTE ST 296), HD 1080 (SMPTE ST 274), UHD 4K / 8K (SMPTE ST 2036-1).
@@ -136,6 +143,8 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 **Mires** : barres SMPTE RP 219 (avec PLUGE), barres EBU 75 % / 100 %, PLUGE ITU-R BT.814, échelle de gris (paliers ou rampe), rampes R/V/B/gris, couleur unie, grille de géométrie, convergence de vidéoprojecteurs (quadrillage fin, points, réticules ou damier de pixels, en blanc, jaune R+V ou une couleur seule, avec 9 zones de mesure), balles rebondissantes (mire animée : saccades, tearing, images perdues), calage labial (flash image et bip 1 kHz synchronisés, période, niveau en dBFS, canaux G / D / alternés, correction de latence, échelle de décalage en images), damier ANSI, multiburst, carte de mur LED (cabinets numérotés, câblage par port en serpentin, alerte de surcharge de port), identification de sortie.
 
 **Pour rire : le poseur de dalles** (modèle « Pour rire · le poseur de dalles ») : un petit technicien en gilet et casque apporte chaque dalle, monte à l'échelle pour les rangées du haut, la clipse (« CLAC ! »), repart en courant chercher la suivante, glisse de temps en temps et commente son travail. Mur terminé : « MUR OK ! », puis on recommence. Taille du mur réglable (ou celle du mur LED), écran posé ou accroché au pont, coin de départ, rythme de « Pause syndicale » à « Ouverture des portes dans 5 min », répliques perso (une par ligne).
+
+**Banques de répliques** du poseur : blagues de plateau RBTools et banques de films cultes (Les Bronzés, Les Bronzés font du ski, La Cité de la peur, Astérix & Obélix : Mission Cléopâtre, La Classe américaine…, certaines à compléter : Dikkenek, RRRrrrr!!!, La Stratégie de l'échec). On crée, modifie, importe (`.json` ou texte, une réplique par ligne) et exporte ses banques. On lit une banque ou **toute la base** ; chaque réplique n'est lue qu'une fois tant que toute la banque n'a pas été lue.
 
 **Position & départ** : point d'ancrage de la mire (9 points) et décalage X / Y. **Plusieurs mires sur un même départ** : taille de la sortie, mires de la bibliothèque placées chacune à son offset (une seule sortie pour plusieurs écrans LED).
 
@@ -148,6 +157,8 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 
 **Export** : PNG sans perte à la résolution exacte, pattern `.json` (à rouvrir et modifier), bibliothèque de patterns exportable / importable.
 
+**Export vidéo** (application Windows / Mac) : boucle de **5 ou 10 s** en **HAP**, **Apple ProRes 422 LT**, **ProRes 422**, **H.264** ou **H.265**, à la taille et à la cadence du pattern, rendue image par image exactement comme la sortie 1:1. Les mires non bouclables (poseur de dalles) sont exportées sur la durée complète du montage du mur. L'encodage utilise **ffmpeg**, non livré avec RBTools : installez-le (Windows : `winget install Gyan.FFmpeg` ; Mac : `brew install ffmpeg`) ou placez `ffmpeg` à côté de RBTools.
+
 ---
 
 ## RBLED : fonctionnalités
@@ -157,7 +168,14 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 **Écrans & dalles**
 - Base de dalles courantes en France et pays voisins (ROE Visual, Absen, Unilumin, INFiLED) : taille, résolution, poids, puissance maxi / moyenne, famille d'accroche.
 - Chaque valeur est marquée **fiche** (relevée sur une fiche technique) ou **indicatif** (à vérifier sur la dernière fiche du fabricant).
-- Dalles personnalisées, ou copie modifiée d'une dalle de la base. La bibliothèque personnelle s'exporte et s'importe.
+- Dalles personnalisées, ou copie modifiée d'une dalle de la base. Les dalles sans fabricant sont rangées dans **Divers**.
+
+**Bases de données** (accueil RBLED › Bases de données, ou bouton « Base de données… » du Setup)
+- Dalles, processeurs, CVT, armoires électriques et bumpers : on ouvre, modifie, duplique, crée ou supprime chaque élément.
+- **Vos modifications sont conservées lors des mises à jour** de RBTools (rangées à part ; « Rétablir l'original » revient à la version fournie).
+- **Importer une doc constructeur** (PDF, texte ou page web enregistrée, ou texte collé) : RBLED repère les caractéristiques (taille, pitch, résolution, poids, puissances, ports, capacité…) et crée l'élément, à vérifier avant d'enregistrer.
+- **Fichiers de configuration par dalle** (NovaLCT `.rcfgx` / `.scr`, calibration, firmware, fiche PDF…) associés à la dalle et retrouvés à chaque chantier.
+- Export / import de toutes vos données en `.json` (pour passer d'un ordinateur à l'autre).
 
 **Signal & layer** (dernière étape) : signal du client (média serveur ou captation), ratio du média, modes adapter / remplir / étirer / pixel pour pixel / échelle libre, alignement. RBLED donne la position et la taille du layer, et le recadrage d'entrée quand l'image dépasse du mur.
 
@@ -173,7 +191,7 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 - Feuille de préparation matériel (dalles, spares, bumpers, palans, élingues, manilles, processeurs, CVT, fibres, first / link data, multis et fouets Harting mâle / femelle, first / link power, armoires…) : impression / PDF, CSV, HTML.
 - Dossier technique complet : impression / PDF ou HTML.
 - Configuration NovaStar : position de chaque dalle par port (ordre, colonne, ligne, X, Y), layer et recadrage, en CSV ou JSON, à reporter dans NovaLCT ou VMP. Les fichiers natifs NovaLCT (`.scr`) et VMP (`.ncp` / `.rcfgx`) sont propriétaires et non documentés : RBLED ne les écrit pas.
-- Carte du mur envoyée directement dans RB Pattern.
+- Carte du mur envoyée directement dans RBPattern.
 
 ---
 
@@ -215,6 +233,9 @@ RBTools/
 │  ├─ shared/Updater.cs     Mise à jour depuis les Releases GitHub (téléchargement, remplacement, relance)
 │  ├─ shared/Tablet.cs      Accès tablette : serveur réseau local, appairage, synchronisation
 │  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic HTTP, Sony VISCA over IP) : réglages caméra du mélangeur traduits
+│  ├─ shared/HyperDeck.cs   Connexions HyperDeck (TCP 9993) : état en direct et commandes de transport
+│  ├─ shared/VideoExport.cs Export vidéo RBPattern : images envoyées à ffmpeg (HAP, ProRes, H.264, H.265)
+│  ├─ shared/Ndi.cs         Sortie NDI de RBPattern
 │  ├─ windows/Program.cs    Lanceur Windows (.NET Framework 4.x, fourni avec Windows)
 │  ├─ mac/                  Lanceur macOS (.NET 8) : ProgramMac.cs, RBToolsMac.csproj
 │  └─ assets/               Logo : logo.svg (source), logo-wordmark.svg (bandeau),

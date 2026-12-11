@@ -19,9 +19,14 @@ Copy-Item (Join-Path $root 'dist\windows\RBMagic (navigateur).html') $out
 
 # Texte de la release : section de cette version dans CHANGELOG.md
 $log = Get-Content (Join-Path $root 'CHANGELOG.md') -Raw -Encoding UTF8
-$m = [regex]::Match($log, "(?ms)^## $([regex]::Escape($ver))\b.*?(?=^## |\z)")
+# (section bilingue : la partie anglaise commence par « ## 🇬🇧 English » ; l'application n'affiche que la langue choisie)
+$m = [regex]::Match($log, "(?ms)^## $([regex]::Escape($ver))\b.*?(?=^## \d|\z)")
 $notes = if ($m.Success) { $m.Value.Trim() } else { "## $ver" }
-$notes += "`n`n**Installation** : Windows : RBTools.exe · Mac : RBTools-mac.tar.gz. Les versions déjà installées proposent la mise à jour au lancement."
+$instFr = "**Installation** : Windows : RBTools.exe · Mac : RBTools-mac.tar.gz. Les versions déjà installées proposent la mise à jour au lancement."
+$instEn = "**Installation**: Windows: RBTools.exe · Mac: RBTools-mac.tar.gz. Installed versions offer the update at launch."
+$en = [regex]::Match($notes, "(?m)^#{2,4}\s*" + [char]::ConvertFromUtf32(0x1F1EC) + [char]::ConvertFromUtf32(0x1F1E7) + ".*$")
+if ($en.Success) { $notes = $notes.Substring(0, $en.Index).TrimEnd() + "`n`n$instFr`n`n" + $notes.Substring($en.Index).TrimEnd() + "`n`n$instEn" }
+else { $notes += "`n`n$instFr" }
 [IO.File]::WriteAllText((Join-Path $out 'NOTES.md'), $notes, (New-Object Text.UTF8Encoding $false))
 
 $hash = Get-ChildItem $out -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }

@@ -22,6 +22,8 @@ static class ProgramMac
     static TabletServer Tab;
     static LiveHub Live;
     static NdiHub Ndi;
+    static VideoExport Video;
+    static HdHub Hd;
     static string Resume;
     static volatile bool PageServed;
     static int Port;
@@ -54,6 +56,8 @@ static class ProgramMac
         Tab = new TabletServer { ToJson = o => JsonSerializer.Serialize(o), Videohub = Videohub, AtemLock = AtemLock, Page = Res("tablet.html"), Icon = Res("logo.svg"), KeyFile = Path.Combine(DataDir, "tablet-key.txt") };
         Live = new LiveHub { ToJson = o => JsonSerializer.Serialize(o) };
         Ndi = new NdiHub { ToJson = o => JsonSerializer.Serialize(o) };
+        Hd = new HdHub { ToJson = o => JsonSerializer.Serialize(o) };
+        Video = new VideoExport { ToJson = o => JsonSerializer.Serialize(o), AskPath = AskSavePath, AppDir = AppContext.BaseDirectory };
 
         HttpListener listener = null; int port = 0;
         for (int p = 47911; p < 47941; p++)
@@ -74,6 +78,8 @@ static class ProgramMac
         try { listener.Stop(); } catch { }
         Live.StopAll();
         Ndi.Stop();
+        Video.Cancel();
+        Hd.StopAll();
     }
 
     static byte[] Res(string name)
@@ -175,6 +181,8 @@ static class ProgramMac
             if (path.StartsWith("/api/tab/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Tab.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/live/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Live.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/ndi/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Ndi.HandlePc(path, req.QueryString, body))); return; }
+            if (path.StartsWith("/api/video/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Video.Handle(path, req.QueryString, body))); return; }
+            if (path.StartsWith("/api/hd/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Hd.Handle(path, req.QueryString, body))); return; }
 
             object result;
             switch (path)
@@ -280,7 +288,7 @@ static class ProgramMac
                 "on run argv", "activate",
                 "set f to choose file with prompt (item 1 of argv) of type {\"xml\", \"json\", \"public.xml\", \"public.json\"} default location (POSIX file (item 2 of argv))",
                 "return POSIX path of f", "end run" },
-                "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RB Pattern", LastDir);
+                "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RBPattern", LastDir);
         if (string.IsNullOrEmpty(file)) return null;
         RememberDir(file);
         return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
@@ -298,6 +306,15 @@ static class ProgramMac
 
     static object SaveFile(string name, string ext, byte[] data)
     {
+        string file = AskSavePath(name, ext);
+        if (file == null) return null;
+        File.WriteAllBytes(file, data);
+        return new { path = file };
+    }
+
+    // Fenêtre Enregistrer : chemin choisi (dossier mémorisé), ou null si annulé
+    static string AskSavePath(string name, string ext)
+    {
         if (!Mac) throw new Exception("Fenêtre Enregistrer disponible uniquement sur Mac");
         string file;
         lock (DialogLock)
@@ -308,9 +325,8 @@ static class ProgramMac
                 "Enregistrer", name, LastDir);
         if (string.IsNullOrEmpty(file)) return null;
         if (ext != "" && !file.EndsWith("." + ext, StringComparison.OrdinalIgnoreCase)) file += "." + ext;
-        File.WriteAllBytes(file, data);
         RememberDir(file);
-        return new { path = file };
+        return file;
     }
 
     // ---------- Videohub (protocole Ethernet Blackmagic, TCP 9990) ----------

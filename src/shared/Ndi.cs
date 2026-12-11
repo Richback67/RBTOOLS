@@ -1,4 +1,4 @@
-// Sortie NDI de RB Pattern, partagée par Windows et Mac (C# 5).
+// Sortie NDI de RBPattern, partagée par Windows et Mac (C# 5).
 // Le runtime NDI n'est pas livré avec RBTools : il est chargé à la demande depuis l'installation de NDI Tools
 // (Windows : NDI_RUNTIME_DIR_V6 / V5 ; Mac : libndi.dylib). Sans runtime, la sortie NDI est simplement indisponible.
 // L'interface envoie les images de la mire (RGBX, 1:1) par /api/ndi/frame ; un fil d'envoi les passe à NDI à la cadence
@@ -179,7 +179,7 @@ class NdiHub
     {
         if (!Load()) throw new Exception(loadError);
         Stop();
-        if (n == "") n = "RB Pattern";
+        if (n == "") n = "RBPattern";
         IntPtr pName = Marshal.StringToHGlobalAnsi(n);
         IntPtr settings = Marshal.AllocHGlobal(24);
         try
