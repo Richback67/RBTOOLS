@@ -1,6 +1,7 @@
 // Export vidéo de RBPattern, partagé par Windows et Mac (C# 5).
 // L'interface rend chaque image de la mire (RGBA, 1:1) et l'envoie par /api/video/frame ;
 // RBTools la passe à ffmpeg (entrée brute sur stdin), qui encode en HAP, ProRes 422 LT, ProRes 422, H.264 ou H.265.
+// Les mires sonores (calage labial) envoient d'abord leur piste son (PCM 16 bits stéréo 48 kHz) par /api/video/audio.
 // ffmpeg n'est pas livré avec RBTools : il est cherché à côté de l'application, puis dans le PATH
 // et les emplacements habituels (winget, Homebrew). Sans ffmpeg, l'export vidéo est indisponible.
 using System;
@@ -17,7 +18,8 @@ class VideoExport
     public string AppDir = "";
 
     readonly object L = new object();
-    Process proc; Stream input; string outPath, tmpPath; int w, h; long frames;
+    Process proc; Stream input; string outPath, tmpPath, audioPath; int w, h; long frames;
+    byte[] audio;   // piste son en attente du prochain export
     readonly StringBuilder err = new StringBuilder();
 
     static bool IsWindows { get { return Environment.OSVersion.Platform == PlatformID.Win32NT; } }
@@ -48,6 +50,7 @@ class VideoExport
             switch (path)
             {
                 case "/api/video/status": { string f = FindFfmpeg(); return ToJson(new { ffmpeg = f ?? "", ok = f != null }); }
+                case "/api/video/audio": lock (L) audio = body != null && body.Length > 0 ? body : null; return ToJson(new { ok = true });
                 case "/api/video/start": return ToJson(Start(q));
                 case "/api/video/frame": Frame(body); return ToJson(new { ok = true, n = frames });
                 case "/api/video/end": return ToJson(End());
@@ -99,8 +102,19 @@ class VideoExport
             outPath = chosen;
             // encodage dans un fichier temporaire, renommé à la fin : un export annulé ne laisse pas de fichier à moitié écrit
             tmpPath = Path.Combine(Path.GetDirectoryName(chosen), "." + Path.GetFileNameWithoutExtension(chosen) + ".rbtools-tmp." + ext);
+            // piste son : PCM brut (16 bits, stéréo, 48 kHz) écrit à côté, en seconde entrée ; PCM dans le .mov, AAC dans le .mp4
+            string aIn = "", aOut = "-an";
+            TryDelete(audioPath); audioPath = null;
+            byte[] snd = audio; audio = null;
+            if (q["audio"] == "1" && snd != null)
+            {
+                audioPath = Path.Combine(Path.GetTempPath(), "rbtools-audio-" + Guid.NewGuid().ToString("N") + ".pcm");
+                File.WriteAllBytes(audioPath, snd);
+                aIn = " -f s16le -ar 48000 -ac 2 -i " + Q(audioPath);
+                aOut = "-map 0:v -map 1:a " + (ext == "mp4" ? "-c:a aac -b:a 256k" : "-c:a pcm_s16le");
+            }
             ProcessStartInfo psi = new ProcessStartInfo(ff,
-                "-hide_banner -loglevel error -y -f rawvideo -pix_fmt rgba -s " + w + "x" + h + " -framerate " + n + "/" + d + " -i - -an " + args + " " + Q(tmpPath));
+                "-hide_banner -loglevel error -y -f rawvideo -pix_fmt rgba -s " + w + "x" + h + " -framerate " + n + "/" + d + " -i -" + aIn + " " + aOut + " " + args + " " + Q(tmpPath));
             psi.UseShellExecute = false; psi.RedirectStandardInput = true; psi.RedirectStandardError = true; psi.RedirectStandardOutput = true; psi.CreateNoWindow = true;
             err.Length = 0; frames = 0;
             proc = new Process(); proc.StartInfo = psi;
@@ -133,7 +147,7 @@ class VideoExport
             bool done = proc.WaitForExit(15 * 60 * 1000);
             int code = done ? proc.ExitCode : -1;
             if (!done) try { proc.Kill(); } catch (Exception) { }
-            proc.Dispose(); proc = null;
+            proc.Dispose(); proc = null; TryDelete(audioPath); audioPath = null;
             if (code != 0) { TryDelete(tmpPath); throw new Exception("échec de l'encodage ffmpeg : " + ErrText()); }
             if (File.Exists(outPath)) File.Delete(outPath);
             File.Move(tmpPath, outPath);
@@ -147,7 +161,7 @@ class VideoExport
         {
             if (proc == null) return;
             try { if (!proc.HasExited) proc.Kill(); proc.WaitForExit(5000); } catch (Exception) { }
-            proc.Dispose(); proc = null; TryDelete(tmpPath);
+            proc.Dispose(); proc = null; TryDelete(tmpPath); TryDelete(audioPath); audioPath = null;
         }
     }
 

@@ -1055,8 +1055,8 @@ La zone du mur dans «¦The wall's area in "
 » dépasse du flux (¦" exceeds the feed (
 ) dépasse du flux (¦) exceeds the feed (
 » se chevauchent.¦" overlap.
-: les zones de «¦: the areas of "
-» et «¦" and "
+: les zones de «¦: the areas of “
+» et «¦” and “
 : les écrans qu'il alimente n'ont pas la même cadence ou profondeur de couleur.¦: the screens it feeds don't have the same frame rate or colour depth.
 Caler les sorties sur le flux¦Align outputs on the feed
 Place chaque mur dans la sortie de son processeur comme dans le flux : un seul layer suffit¦Places each wall in its processor output as in the feed: a single layer is enough
@@ -1705,7 +1705,7 @@ Choisissez un¦Choose a
 dalles câblées¦panels cabled
 dalles maxi par¦max panels per
 le coupe après elle. Cliquer une dalle d'un autre¦cuts it after that panel. Clicking a panel of another
-la déplace ici. Vue¦moves it here. View
+la déplace ici.¦moves it here.
 Cliquer une dalle déjà dans ce¦Clicking a panel already in this
 0 = valeur de la famille d'accroche¦0 = rigging family value
 Dalles maxi par ligne power selon le fabricant (0 = calcul)¦Max panels per power line according to the manufacturer (0 = calculated)
@@ -1960,6 +1960,129 @@ ffmpeg est introuvable. Installez-le (par exemple : winget install Gyan.FFmpeg) 
 ffmpeg s'est arrêté :¦ffmpeg stopped:
 image incomplète (¦incomplete frame (
 échec de l'encodage ffmpeg :¦ffmpeg encoding failed:
+# 2.5.0 · Logo DVD
+Logo DVD rebondissant (vidéo)¦Bouncing DVD logo (video)
+Mire animée : le logo des lecteurs DVD d'époque rebondit sur les bords et change de couleur à chaque rebond. Fluidité, saccades, et le fameux coin.¦Animated pattern: the logo of vintage DVD players bounces off the edges and changes colour at every bounce. Smoothness, judder, and the famous corner.
+Mire vidéo · logo DVD rebondissant¦Video pattern · bouncing DVD logo
+Logo DVD¦DVD logo
+Taille du logo¦Logo size
+Change à chaque rebond¦Changes at every bounce
+Gris 18 %¦18% grey
+Fête quand il touche un coin¦Celebrate when it hits a corner
+COIN !¦CORNER!
+Trajectoire réglée pour taper pile dans un coin environ toutes les 2 minutes.¦The path is set to hit a corner exactly about every 2 minutes.
+# 2.5.0 · Export vidéo
+ffmpeg trouvé :¦ffmpeg found:
+ffmpeg est introuvable sur cet ordinateur.¦ffmpeg was not found on this computer.
+Il est nécessaire pour l'export vidéo (gratuit, open source).¦It is needed for video export (free, open source).
+Dans le Terminal :¦In Terminal:
+(avec Homebrew), ou téléchargez-le :¦(with Homebrew), or download it:
+puis copiez le fichier ffmpeg dans /usr/local/bin.¦then copy the ffmpeg file into /usr/local/bin.
+Téléchargez-le :¦Download it:
+(gyan.dev, lien officiel de¦(gyan.dev, linked from
+), dézippez-le et copiez ffmpeg.exe (dossier bin) à côté de RBTools.exe. Ou, dans un terminal :¦), unzip it and copy ffmpeg.exe (from the bin folder) next to RBTools.exe. Or, in a terminal:
+Vérifier à nouveau¦Check again
+Calage labial : exporté avec le son (bips en PCM 48 kHz dans le .mov, AAC dans le .mp4), calé à l'image près. La correction de latence n'est pas appliquée.¦Lip sync: exported with sound (beeps as 48 kHz PCM in the .mov, AAC in the .mp4), frame-accurate. The latency correction is not applied.
+# 2.5.0 · Relecture de la version anglaise
+nom(s) trop long(s) seront tronqués.¦name(s) too long will be truncated.
+Les changements sont immédiats, y compris à l'antenne (routage AUX, multiviews).¦Changes are immediate, including on air (AUX routing, multiviews).
+paquet(s) envoyé(s),¦packet(s) sent,
+nom(s) d'entrée différent(s) après envoi : vérifiez sur le mélangeur.¦input name(s) differ after sending: check on the switcher.
+erreur(s) de nom¦name error(s)
+avertissement(s)¦warning(s)
+Facultatif. Par défaut, le réseau de chaque carte réseau de l'ordinateur est balayé (adresses .1 à .254). Ajoutez ici d'autres préfixes si le matériel est sur un autre réseau joignable.¦Optional. By default, the network of each of the computer's network adapters is scanned (addresses .1 to .254). Add other prefixes here if the equipment is on another reachable network.
+nom(s) invalide(s) à corriger dans l'onglet Labels¦invalid name(s) to fix in the Labels tab
+preset(s) importé(s)¦preset(s) imported
+ON : toujours dans le master. AFV : suit la vidéo (audio follow video, à l'antenne quand la source est au programme). OFF : coupé. Vu-mètres : non disponibles dans cette version.¦ON: always in the master. AFV: follows the video (audio follow video, on air when the source is on program). OFF: muted. VU meters: not available in this version.
+Le mélangeur relaie les réglages aux caméras Blackmagic reliées par leur retour SDI (ID caméra = numéro d'entrée). Les valeurs affichées sont celles renvoyées par la caméra, ou à défaut les dernières envoyées.¦The switcher relays the settings to Blackmagic cameras connected through their SDI return (camera ID = input number). The values shown are those returned by the camera, or else the last ones sent.
+Label ; Destination ; Note ; N° entrée routée¦Label ; Destination ; Note ; Routed input no.
+ligne(s) appliquée(s)¦line(s) applied
+Utilisé¦Used
+Pilotage USB (Blackmagic MultiView Setup) : chaque fenêtre affiche l'entrée de même numéro. RBMagic pilote ce qui arrive sur chaque entrée par la grille (colonne « Alimentée par »). Choisissez « Réseau » ci-dessus pour piloter ce multiview en IP.¦USB control (Blackmagic MultiView Setup): each window shows the input with the same number. RBMagic controls what reaches each input through the router (“Fed by” column). Choose “Network” above to control this MultiView over IP.
+Multiview réglé en USB : changer la source d'une fenêtre modifie le routage de la grille (sortie qui alimente l'entrée du multiview).¦MultiView set to USB: changing a window's source changes the router's routing (the output feeding the MultiView input).
+réplique(s) importée(s)¦quote(s) imported
+banque(s),¦bank(s),
+écran(s) détecté(s)¦screen(s) detected
+pattern(s) importé(s) :¦pattern(s) imported:
+dalle(s) importée(s) :¦panel(s) imported:
+élément(s) importé(s) :¦item(s) imported:
+fichier(s) associé(s) à la dalle¦file(s) attached to the panel
+valeur(s) extraite(s) de «¦value(s) extracted from “
+Valeur RVB 8 bits plein écran (convertie en plage légale si elle est choisie).¦Full-screen 8-bit RGB value (converted to legal range if selected).
+Résolution de la sortie (largeur × hauteur).¦Output resolution (width × height).
+Brochure ROE nov. 2024 (celle de sept. 2024 indique 300 / 150 W).¦ROE brochure, Nov. 2024 (the Sept. 2024 one states 300 / 150 W).
+Poids d'après fiche loueur (4Wall). Tolérance de puissance Absen : ±15 %.¦Weight from the rental company's sheet (4Wall). Absen power tolerance: ±15%.
+Écran mixte : les dalles n'ont pas toutes le même pitch, la carte des pixels n'est pas continue (à vérifier dans NovaLCT).¦Mixed screen: the panels do not all have the same pitch, so the pixel map is not continuous (check in NovaLCT).
+Écran mixte : certaines zones de la grille ne sont pas couvertes par une dalle (bandes de longueurs différentes).¦Mixed screen: some areas of the grid are not covered by a panel (bands of different lengths).
+dalle(s) sans port.¦panel(s) without a port.
+liaison(s) entre dalles non voisines (link data plus long à prévoir).¦link(s) between non-adjacent panels (plan a longer data link).
+dalle(s) sans circuit.¦panel(s) without a circuit.
+se recouvrent dans la sortie (réglez leur position X / Y dans Signal & layer).¦overlap in the output (set their X / Y position in Signal & layer).
+se recouvrent (même image sur les deux murs).¦overlap (same image on both walls).
+n'a pas de sortie optique compatible avec le¦has no optical output compatible with the
+. Choisissez un CVT310 / CVT320 (en paire) ou une sortie RJ45.¦. Choose a CVT310 / CVT320 (as a pair) or an RJ45 output.
+ne met pas l'image à l'échelle : la zone dans le flux doit faire¦does not scale the image: the area in the feed must be
+(taille du mur).¦(wall size).
+ne met pas l'image à l'échelle : envoyez un signal au format du mur ou passez en pixel pour pixel (ou ajoutez un scaler en amont).¦does not scale the image: send a signal in the wall's format or switch to pixel for pixel (or add a scaler upstream).
+Carte de sortie 16 × RJ45 (1G)¦Output card 16 × RJ45 (1G)
+Carte de sortie 4 × 10G optique (40 RJ45 via CVT10)¦Output card 4 × 10G optical (40 RJ45 via CVT10)
+Fibre de copie / secours¦Copy / backup fibre
+coin haut gauche du flux ; point d'ancrage = coin haut gauche de la zone du mur¦top-left corner of the feed; anchor point = top-left corner of the wall area
+Quantités calculées : à valider par le chef d'équipe LED.¦Calculated quantities: to be validated by the LED crew chief.
+Les caractéristiques des dalles, accroches, processeurs et armoires viennent des fiches des fabricants ou sont indicatives : vérifiez-les sur les dernières fiches avant le chantier.¦Panel, rigging, processor and distro specifications come from the manufacturers' sheets or are indicative: check them against the latest sheets before the job.
+, puis cliquez les dalles dans l'ordre du chaînage (ou glissez la souris pour en enchaîner plusieurs). Cliquer une dalle déjà dans ce¦, then click the panels in chaining order (or drag the mouse to chain several). Clicking a panel already in this
+ajourée¦mesh
+Vue de face (réglable dans Synoptique).¦Front view (can be changed in Block diagram).
+Vue de dos (réglable dans Synoptique).¦Rear view (can be changed in Block diagram).
+Installer RBTools¦Install RBTools
+Aucun pattern récent. Les fichiers que vous enregistrez ou ouvrez apparaîtront ici.¦No recent pattern. Files you save or open will appear here.
+Aucun projet récent. Les fichiers que vous enregistrez ou ouvrez apparaîtront ici.¦No recent project. Files you save or open will appear here.
+Ajoutées à la banque choisie. {n} = nombre de dalles restantes.¦Added to the chosen bank. {n} = number of panels left.
+Niveau d'alignement : −18 dBFS (EBU R 68) ou −20 dBFS (SMPTE RP 155).¦Alignment level: −18 dBFS (EBU R 68) or −20 dBFS (SMPTE RP 155).
+Décale le son pour compenser la latence de la sortie audio de l'ordinateur (positif = son plus tard).¦Shifts the sound to make up for the latency of the computer's audio output (positive = sound later).
+Coller AUX…¦Paste AUX…
+refus (NAK). Une sortie verrouillée (lock) refuse le routage.¦rejection(s) (NAK). A locked output refuses routing.
+nom(s) invalide(s) (trop long ou vide). L'ATEM risque de les tronquer ou de refuser l'import. Exporter quand même ?¦invalid name(s) (too long or empty). The ATEM may truncate them or refuse the import. Export anyway?
+» du projet ? Ses noms, routages et notes seront perdus (pensez à enregistrer le projet avant).¦” from the project? Its names, routing and notes will be lost (remember to save the project first).
+» du projet ? Ses labels, routages et presets seront perdus (pensez à enregistrer le projet avant).¦” from the project? Its labels, routing and presets will be lost (remember to save the project first).
+Sorties à inclure (ex : 1-4, 7, 9). Leur routage actuel est mémorisé :¦Outputs to include (e.g. 1-4, 7, 9). Their current routing is stored:
+Le multiview a refusé une partie des commandes (NAK).¦The MultiView rejected some of the commands (NAK).
+RBTools télécharge la nouvelle version, se ferme puis se relance tout seul (quelques secondes). Les projets ouverts sont repris automatiquement ; pensez quand même à enregistrer ceux qui comptent.¦RBTools downloads the new version, closes and restarts on its own (a few seconds). Open projects are restored automatically; still, remember to save the ones that matter.
+Videz d'abord le dernier¦First empty the last
+en hauteur accroché,¦high when flown,
+au sol¦ground-stacked
+charge maxi¦max load
+maxi¦max
+point(s) par bumper¦point(s) per bumper
+# 2.5.0 · Punchlines (répliques de films étrangers : la réplique originale)
+Punchlines cultes (ciné & pop culture)¦Cult punchlines (film & pop culture)
+Que la Force soit avec toi.¦May the Force be with you.
+Je suis ton père.¦I am your father.
+C'est un piège !¦It's a trap!
+Fais-le, ou ne le fais pas. Il n'y a pas d'essai.¦Do. Or do not. There is no try.
+Je reviendrai.¦I'll be back.
+Hasta la vista, baby.¦Hasta la vista, baby.
+Houston, nous avons un problème.¦Houston, we have a problem.
+Il va nous falloir un plus gros bateau.¦You're gonna need a bigger boat.
+Je vais lui faire une offre qu'il ne pourra pas refuser.¦I'm gonna make him an offer he can't refuse.
+C'est à moi que tu parles ?¦You talkin' to me?
+Vous ne passerez pas !¦You shall not pass!
+Mon précieux…¦My precious…
+Vers l'infini et au-delà !¦To infinity and beyond!
+Maman disait toujours : la vie, c'est comme une boîte de chocolats.¦Mama always said life was like a box of chocolates.
+E.T. téléphone maison.¦E.T. phone home.
+Je vois des gens qui sont morts.¦I see dead people.
+Pourquoi tant de sérieux ?¦Why so serious?
+Je suis Batman.¦I'm Batman.
+Avec un grand pouvoir vient une grande responsabilité.¦With great power comes great responsibility.
+Je s'appelle Groot.¦I am Groot.
+Je suis le roi du monde !¦I'm the king of the world!
+Personne n'est parfait.¦Nobody's perfect.
+Bond. James Bond.¦Bond. James Bond.
+Élémentaire, mon cher Watson.¦Elementary, my dear Watson.
+L'hiver vient.¦Winter is coming.
+Tu ne sais rien, Jon Snow.¦You know nothing, Jon Snow.
+Le gâteau est un mensonge.¦The cake is a lie.
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -1998,6 +2121,8 @@ const rbTr=(()=>{
   const one=s=>{if(!/\p{L}/u.test(s))return s;
     const core=s.trim().replace(/\s+/g,' ');if(!core)return s;
     let r=exact.get(core);if(r===undefined){const m=/^([^\p{L}\p{N}]*?)(\p{L}[\s\S]*?)([\s:.…?!)]*)$/u.exec(core);const x=m&&(m[1]||m[3])?exact.get(m[2]):undefined;r=x!==undefined?m[1]+x+m[3]:frag(core)}if(r===core)return s;
+    // typographie anglaise : guillemets “ ” et pas d'espace avant : ; ? ! (restes des morceaux français)
+    r=r.replace(/«\s*/g,'“').replace(/\s*»/g,'”').replace(/“\s+/g,'“').replace(/\s+”/g,'”').replace(/(\S)\s+([:;?!])(?=\s|$)/g,'$1$2');
     return /^\s*/.exec(s)[0]+r+/\s*$/.exec(s)[0]};
   const f=s=>{if(typeof s!=='string'||!s)return s;let r=cache.get(s);if(r!==undefined)return r;
     r=s.includes('\n')?s.split('\n').map(one).join('\n'):one(s);
@@ -2150,9 +2275,6 @@ body[data-tool="launcher"] .titlebar button.logo{cursor:default}
 .upd-notes{white-space:pre-wrap;font-size:12.5px;line-height:1.5;max-height:220px;overflow:auto;color:var(--muted)}
 .upd-hl{margin:0;padding-left:18px;font-size:13px;line-height:1.5}.upd-hl li{margin:2px 0}.upd-hl .tool{color:var(--accent);font-weight:600}
 .upd-more{margin-top:6px;font-size:12.5px}.upd-more summary{cursor:pointer;color:var(--muted)}
-#rbUpdPop{position:fixed;right:18px;bottom:18px;z-index:40;width:min(430px,calc(100vw - 36px));background:var(--panel);color:var(--ink);border:1px solid var(--accent);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.45);padding:12px 14px}
-#rbUpdPop h4{margin:0 0 2px;font-size:14px}#rbUpdPop .hint{margin:0 0 8px}#rbUpdPop .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
-#rbUpdPop .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer;padding:2px 6px}
 #rbVer a{color:var(--accent)}
 .ledph{max-width:520px;margin:9vh auto;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:34px 28px;box-shadow:var(--shadow)}
 .ledph svg{width:96px;height:96px;stroke:var(--accent);fill:none;stroke-width:2}
@@ -5778,24 +5900,13 @@ function updUi(){
   const v=$('#rbVer');if(v)v.innerHTML=APP_VER?`Version ${esc(APP_VER)}${NATIVE.stage?' '+esc(NATIVE.stage):''}${NATIVE.updates?` · <a href="#" id="rbUpdChk">${UPD.state==='busy'?'recherche…':'rechercher une mise à jour'}</a>`:''}`:'Version navigateur (sans liaison réseau)';
   const l=$('#rbUpdChk');if(l)l.onclick=e=>{e.preventDefault();if(UPD.state!=='busy')updCheck(true)};
   let b=$('#rbUpd');
-  let pop=$('#rbUpdPop');
-  if(UPD.state!=='avail'&&UPD.state!=='inst'){if(b)b.remove();if(pop)pop.remove();return}
+  if(UPD.state!=='avail'&&UPD.state!=='inst'){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='rbUpd';b.className='palette upd-pal';$('.launch').insertBefore(b,$('.launch-grid'))}
   const r=UPD.rel,inst=UPD.state==='inst',hl=updHighlights(UPD.newer||[r],6),hlHtml=updHlHtml(hl),full=updFullHtml(UPD.newer||[r]);
   const btn=id=>`<button class="primary" id="${id}"${inst?' disabled':''}>${inst?'Installation…':'Télécharger et installer'}</button>`;
   b.innerHTML=`<div class="hd"><h3>Nouvelle version disponible · ${esc(r.name||r.tag_name)}</h3><span class="hint">vous avez la ${esc(APP_VER)}</span>${btn('rbUpdGo')}</div>
     <div class="bd">${hlHtml}${full}</div>`;
   $('#rbUpdGo').onclick=updApply;
-  // Petit message visible partout (dans les outils aussi), tant qu'il n'a pas été repoussé pour cette version
-  let later='';try{later=sessionStorage.getItem('rbtools.updLater')||''}catch(e){}
-  if(later===r.tag_name&&!inst){if(pop)pop.remove();return}
-  if(!pop){pop=document.createElement('div');pop.id='rbUpdPop';pop.setAttribute('role','dialog');document.body.appendChild(pop)}
-  const n=(UPD.newer||[]).length;
-  pop.innerHTML=`<button class="x" id="rbUpdX" title="Plus tard">✕</button><h4>RBTools ${esc(r.tag_name.replace(/^v/i,''))} est disponible</h4>
-    <p class="hint">Vous avez la ${esc(APP_VER)}${n>1?` · ${n} versions de nouveautés`:''}. Les nouveautés principales :</p>${hlHtml}
-    <div class="row"><button id="rbUpdLater">Plus tard</button>${btn('rbUpdPopGo')}</div>`;
-  $('#rbUpdPopGo').onclick=updApply;
-  $('#rbUpdLater').onclick=$('#rbUpdX').onclick=()=>{try{sessionStorage.setItem('rbtools.updLater',r.tag_name)}catch(e){}pop.remove()};
 }
 // Nouveautés principales tirées du texte des releases (sections **Outil** et puces du CHANGELOG) :
 // d'abord les puces dont le début est en gras (les nouveautés mises en avant), puis les autres, la version la plus récente d'abord.
@@ -5890,6 +6001,7 @@ const PT_BASES=[
  ['grid','Grille de géométrie','Vidéoprojecteurs : trapèze, mise au point, convergence, warping.'],
  ['conv','Convergence (vidéoprojecteurs)','Alignement des panneaux R / V / B : quadrillage fin, points, réticules ou damier de pixels.'],
  ['balls','Balles rebondissantes (vidéo)','Mire animée : balles qui rebondissent sur les bords. Saccades, tearing, images perdues, latence.'],
+ ['dvd','Logo DVD rebondissant (vidéo)','Mire animée : le logo des lecteurs DVD d\'époque rebondit sur les bords et change de couleur à chaque rebond. Fluidité, saccades, et le fameux coin.'],
  ['lipsync','Calage labial (son + image)','Mire animée : flash image et bip audio au même instant. Mesure du décalage son / image en images.'],
  ['checker','Damier (contraste ANSI)','Damier 4 × 4 du contraste ANSI, mise au point.'],
  ['burst','Multiburst / résolution','Lignes de 1 à 8 px : mise à l\'échelle, netteté, sous-échantillonnage.'],
@@ -5919,6 +6031,7 @@ const ptDef=()=>({name:'Nouveau pattern',fmt:'hd1080',w:1920,h:1080,fps:'50',sca
  bp:{smpte2:'w75',bars:75,steps:11,grayMode:'steps',grayLabels:true,solid:'w100',solidHex:'#808080',gridCell:120,gridLw:1,gridSub:true,gridDiag:false,gridBg:'black',gridColor:'#ffffff',chkCols:4,chkRows:4,
    convMode:'hatch',convColor:'w',convStep:60,convLw:1,convZones:true,
    ballN:6,ballSize:8,ballSpeed:4,ballBg:'grid',ballFrame:true,ballNums:true,
+   dvdSize:14,dvdSpeed:4,dvdColor:'cycle',dvdBg:'black',dvdFrame:false,dvdCorner:true,
    lsPeriod:2,lsFlash:2,lsFreq:1000,lsLevel:-18,lsChan:'both',lsOffset:0,instCols:8,instRows:4,instTw:240,instTh:270,instAnc:'tl',instX:0,instY:0,instSpeed:3,instMount:'ground',instStart:'bl',instQuotes:'',instOwn:false,instBank:'rb',instAvatar:'guy'},
  pos:{anc:'tl',x:0,y:0},
  cv:{on:false,w:3840,h:2160,items:[]},
@@ -5936,6 +6049,7 @@ const PT_TPL=[
  ['Vidéoprojecteur · convergence jaune (R + V), réticules',{name:'Convergence R+V',fmt:'wuxga',fps:'60',base:'conv',bp:{convMode:'cross',convColor:'y'},ov:{border:false,info:false}}],
  ['Vidéoprojecteur · convergence damier de pixels',{name:'Convergence pixels',fmt:'wuxga',fps:'60',base:'conv',bp:{convMode:'pixel',convColor:'w'},ov:{border:false,info:false}}],
  ['Mire vidéo · balles rebondissantes',{name:'Balles',base:'balls',ov:{border:false,info:false,motion:false}}],
+ ['Mire vidéo · logo DVD rebondissant',{name:'Logo DVD',base:'dvd',ov:{border:false,info:false,motion:false}}],
  ['Mire vidéo · calage labial (son + image)',{name:'Calage labial',base:'lipsync',range:'legal',ov:{border:false,info:false,motion:false}}],
  ['Vidéoprojecteurs · recouvrement 2 VP',{name:'Blending 2 VP',fmt:'custom',w:3600,h:1080,fps:'50',base:'grid',ov:{border:true,blend:true,info:false},op:{blendN:2,blendOv:240,blendPw:1920}}],
  ['Mur LED · cabinets et câblage',{name:'Mur LED',fmt:'led',fps:'50',base:'led',ov:{border:true,info:false}}],
@@ -5977,12 +6091,13 @@ function ptNorm(){
   if(!['hatch','dots','cross','pixel'].includes(b.convMode))b.convMode='hatch';if(!PT_CONVC[b.convColor])b.convColor='w';
   b.convStep=ptInt(b.convStep,4,4096,60);b.convLw=ptInt(b.convLw,1,8,1);
   b.ballN=ptInt(b.ballN,1,60,6);b.ballSize=ptInt(b.ballSize,1,50,8);b.ballSpeed=ptInt(b.ballSpeed,1,60,4);if(!['black','grid','gray'].includes(b.ballBg))b.ballBg='grid';
+  b.dvdSize=ptInt(b.dvdSize,3,60,14);b.dvdSpeed=ptInt(b.dvdSpeed,1,60,4);if(!['cycle','white'].includes(b.dvdColor))b.dvdColor='cycle';if(!['black','grid','gray'].includes(b.dvdBg))b.dvdBg='black';
   b.lsPeriod=ptClamp(Math.round((+b.lsPeriod||2)*10)/10,.5,10);b.lsFlash=ptInt(b.lsFlash,1,10,2);b.lsFreq=ptInt(b.lsFreq,100,10000,1000);b.lsLevel=ptInt(b.lsLevel,-60,0,-18);
   if(!PT_LSCH[b.lsChan])b.lsChan='both';b.lsOffset=ptInt(b.lsOffset,-1000,1000,0);
   b.instCols=ptInt(b.instCols,1,64,8);b.instRows=ptInt(b.instRows,1,32,4);b.instSpeed=ptInt(b.instSpeed,1,5,3);
   b.instTw=ptInt(b.instTw,4,4096,240);b.instTh=ptInt(b.instTh,4,4096,270);if(!PT_ANC[b.instAnc])b.instAnc='tl';b.instX=ptInt(b.instX,-16384,16384,0);b.instY=ptInt(b.instY,-16384,16384,0);
   if(b.instMount!=='hang')b.instMount='ground';if(!['tl','tr','bl','br'].includes(b.instStart))b.instStart=b.instMount==='hang'?'tl':'bl';
-  if(!PT_INST_AV[b.instAvatar])b.instAvatar='guy';if(b.instBank!=='all'&&!ptQBanks().some(q=>q.id===b.instBank))b.instBank='rb';
+  if(!PT_INST_AV[b.instAvatar])b.instAvatar='guy';if(b.instBank!=='all'&&!ptQBanks().some(q=>q.id===b.instBank))b.instBank=PT_QB_OLD.includes(b.instBank)?'punch':'rb';
   const A=P.pos;if(!PT_ANC[A.anc])A.anc='tl';A.x=ptInt(A.x,-16384,16384,0);A.y=ptInt(A.y,-16384,16384,0);
   const V=P.cv;V.on=!!V.on;V.w=ptInt(V.w,16,16384,3840);V.h=ptInt(V.h,16,16384,2160);if(V.w*V.h>200e6)V.h=Math.floor(200e6/V.w);
   if(!ptNormSub)V.items=(Array.isArray(V.items)?V.items:[]).filter(x=>x&&x.cfg&&typeof x.cfg==='object').slice(0,32).map(ptNormItem);
@@ -6135,6 +6250,35 @@ function dBalls(c,W,H,t){const b=PAT.bp,fps=ptFps(),fr=Math.floor(t*fps),sc=Math
     c.fillStyle=col;c.beginPath();c.arc(x+r,y+r,r,0,Math.PI*2);c.fill();
     c.fillStyle=ptG(1);c.beginPath();c.arc(x+r*.7,y+r*.7,r*.22,0,Math.PI*2);c.fill();
     if(b.ballNums&&r>=8)pTxt(c,String(i+1),x+r,y+r*1.05,r*.9,ptG(0),{out:false,w:700})})}
+// Logo DVD rebondissant (économiseur d'écran des lecteurs DVD) : trajectoire déterministe comme les balles,
+// couleur changée à chaque rebond, et petite fête quand le logo tape pile dans un coin.
+const PT_DVD_PAL=[[.62,.3,1],[.2,.55,1],[.15,.85,.4],[1,.85,.1],[1,.5,.1],[1,.2,.25],[1,.35,.75],[.1,.85,.9]];
+// Trajectoire réglée pour taper pile dans un coin toutes les ~2 min : sur P images, nx allers en largeur et ny en hauteur
+// (nx et ny premiers entre eux : les deux bords ne sont touchés ensemble qu'une fois par période).
+function ptDvd(W,H){const b=PAT.bp,h0=Math.max(8,Math.round(H*b.dvdSize/100)),w=Math.min(W-2,Math.round(h0*1.8)),h=Math.min(h0,H-2),v=b.dvdSpeed*H/1080,a=.62;
+  const Lx=Math.max(1,W-w),Ly=Math.max(1,H-h),P=Math.max(60,Math.round(ptFps()*120)),gcd=(p,q)=>q?gcd(q,p%q):p;
+  const nx=Math.max(1,Math.round(Math.cos(a)*v*P/Lx)),n0=Math.max(1,Math.round(Math.sin(a)*v*P/Ly));let ny=n0;
+  for(let d=0;d<50;d++){if(gcd(nx,n0+d)===1){ny=n0+d;break}if(n0-d>0&&gcd(nx,n0-d)===1){ny=n0-d;break}}
+  const vx=nx*Lx/P,vy=ny*Ly/P,S=P*.37;
+  return {w,h,Lx,Ly,x0:vx*S,y0:vy*S,vx,vy}}
+function ptDvdLogo(c,x,y,w,h,col,bg){c.save();
+  const th=h*.62;c.font=`italic 900 ${th}px "Arial Black","Segoe UI Black",Arial,sans-serif`;c.textAlign='left';c.textBaseline='alphabetic';
+  const tw=c.measureText('DVD').width||1;c.translate(x+w*.02,y+th*.84);c.scale(w*.96/tw,1);c.fillStyle=col;c.fillText('DVD',0,0);c.restore();
+  const cx=x+w/2,cy=y+h*.82,rx=w*.49,ry=h*.17;c.save();c.fillStyle=col;c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.fill();
+  const ls=Math.round(ry*.45);c.fillStyle=bg;c.font=`700 ${ry*1.15}px Arial,sans-serif`;c.textAlign='center';c.textBaseline='middle';try{c.letterSpacing=ls+'px'}catch(e){}
+  c.fillText('VIDEO',cx+ls/2,cy+ry*.06);c.restore()}
+function bDvd(c,W,H){const b=PAT.bp,sc=Math.min(W,H)/1080;pR(c,0,0,W,H,ptG(b.dvdBg==='gray'?.18:0));
+  if(b.dvdBg==='grid'){const s=Math.round(H/12),col=ptG(.2);for(let x=(W/2)%s;x<=W;x+=s)pR(c,x,0,x+1,H,col);for(let y=(H/2)%s;y<=H;y+=s)pR(c,0,y,W,y+1,col)}
+  if(b.dvdFrame)pFrame(c,0,0,W,H,Math.max(2,Math.round(3*sc)),ptG(.6))}
+function dDvd(c,W,H,t){const b=PAT.bp,fps=ptFps(),fr=Math.max(0,Math.floor(t*fps)),o=ptDvd(W,H),sc=Math.min(W,H)/1080;
+  const px=o.x0+o.vx*fr,py=o.y0+o.vy*fr,bx=Math.floor(px/o.Lx),by=Math.floor(py/o.Ly),x=ptReflect(px,o.Lx),y=ptReflect(py,o.Ly);
+  const col=b.dvdColor==='white'?ptG(1):ptRgb(...PT_DVD_PAL[(bx+by)%PT_DVD_PAL.length]),bg=ptG(b.dvdBg==='gray'?.18:0);
+  // Dernier rebond sur chaque axe : image où le bord a été franchi ; les deux à une image près = coin
+  const fx=bx>0?Math.ceil((bx*o.Lx-o.x0)/o.vx):-1e9,fy=by>0?Math.ceil((by*o.Ly-o.y0)/o.vy):-1e9,last=Math.max(fx,fy);
+  if(b.dvdCorner&&Math.abs(fx-fy)<=1&&fr-last<fps*2){const k=fr-last,on=Math.floor(k/Math.max(1,Math.round(fps/6)))%2===0;
+    if(on)pFrame(c,0,0,W,H,Math.max(6,Math.round(16*sc)),col);
+    pTxt(c,'COIN !',W/2,H/2,Math.min(W,H)*.16,col,{out:false,w:900})}
+  ptDvdLogo(c,x,y,o.w,o.h,col,bg)}
 // Calage labial : flash image + bip 1 kHz au même instant, toutes les N secondes
 const ptLsN=()=>Math.max(2,Math.round(PAT.bp.lsPeriod*ptFps()));
 function bLip(c,W,H){const b=PAT.bp,s=Math.min(W,H)/1080,cx=W/2,cy=H*.44,R=Math.min(W,H)*.25,cell=Math.min(W*.9/25,70*s),ry=H*.83;
@@ -6172,15 +6316,34 @@ const ptInstMult=()=>[.5,.75,1,1.5,2][PAT.bp.instSpeed-1]||1;
 const PT_QB_KEY='rbtools.quotes.v1';
 const PT_QBANKS=[
  {id:'rb',name:'Blagues de plateau (RBTools)',lines:PT_INST_SAY},
- {id:'dikkenek',name:'Dikkenek',lines:[]},
- {id:'bronzes',name:'Les Bronzés',lines:['Je sens que je vais conclure.','Oublie que t\'as aucune chance, vas-y, fonce ! On sait jamais !']},
- {id:'bronzesski',name:'Les Bronzés font du ski',lines:['Sur un malentendu, ça peut marcher.','Tu vois le planté du bâton ?','Tu veux un whisky ? — Juste un doigt. — Tu veux pas un whisky d\'abord ?']},
- {id:'rrrrrr',name:'RRRrrrr!!!',lines:[]},
- {id:'citepeur',name:'La Cité de la peur',lines:['Barrez-vous, cons de mimes !']},
- {id:'cleopatre',name:'Astérix & Obélix : Mission Cléopâtre',lines:['Vous savez, moi je ne crois pas qu\'il y ait de bonne ou de mauvaise situation.','Si je devais résumer ma vie aujourd\'hui avec vous, je dirais que c\'est d\'abord des rencontres.','C\'est une bonne situation, ça, scribe ?','Ils sont fous, ces Romains !']},
- {id:'classeam',name:'La Classe américaine',lines:['Monde de merde !','Je suis George Abitbol, l\'homme le plus classe du monde.','Le train de tes injures roule sur le rail de mon indifférence.','Ça, c\'est vraiment toi !']},
- {id:'strategie',name:'La Stratégie de l\'échec',lines:[]}];
-function ptQbStore(){try{const d=JSON.parse(localStorage.getItem(PT_QB_KEY)||'{}')||{};return{banks:Array.isArray(d.banks)?d.banks:[],edits:d.edits&&typeof d.edits==='object'?d.edits:{}}}catch(e){return{banks:[],edits:{}}}}
+ // Punchlines cultes : cinéma français, films et séries du monde entier (en VF ; la version anglaise affiche la réplique originale quand elle existe), pop culture
+ {id:'punch',name:'Punchlines cultes (ciné & pop culture)',lines:[
+  'Je sens que je vais conclure.','Oublie que t\'as aucune chance, vas-y, fonce ! On sait jamais !',
+  'Sur un malentendu, ça peut marcher.','Tu vois le planté du bâton ?','Tu veux un whisky ? — Juste un doigt. — Tu veux pas un whisky d\'abord ?',
+  'Barrez-vous, cons de mimes !',
+  'Vous savez, moi je ne crois pas qu\'il y ait de bonne ou de mauvaise situation.','C\'est une bonne situation, ça, scribe ?','Ils sont fous, ces Romains !',
+  'Monde de merde !','Je suis George Abitbol, l\'homme le plus classe du monde.','Le train de tes injures roule sur le rail de mon indifférence.',
+  'Les cons, ça ose tout. C\'est même à ça qu\'on les reconnaît.','Il n\'y a pas d\'hélice, hélas. — C\'est là qu\'est l\'os.',
+  'Ah ben forcément, elle va marcher beaucoup moins bien, forcément !','Il s\'appelle Juste Leblanc. — Ah bon, il n\'a pas de prénom ?',
+  'Je ne vous jette pas la pierre, Pierre.','C\'est cela, oui…','Que trépasse si je faiblis !','Okaaaay !',
+  'Jusqu\'ici tout va bien.','Comment est votre blanquette ?','Faut pas respirer la compote, ça fait tousser.',
+  'C\'est pas faux.','Le gras, c\'est la vie !','On en a gros !','Cassé !','Pas de bras, pas de chocolat !',
+  'Quand un étranger vient vivre dans le Nord, il pleure deux fois : quand il arrive et quand il repart.',
+  'Que la Force soit avec toi.','Je suis ton père.','C\'est un piège !','Fais-le, ou ne le fais pas. Il n\'y a pas d\'essai.',
+  'Je reviendrai.','Hasta la vista, baby.','Houston, nous avons un problème.','Il va nous falloir un plus gros bateau.',
+  'Je vais lui faire une offre qu\'il ne pourra pas refuser.','C\'est à moi que tu parles ?','Vous ne passerez pas !','Mon précieux…',
+  'Vers l\'infini et au-delà !','Maman disait toujours : la vie, c\'est comme une boîte de chocolats.','E.T. téléphone maison.',
+  'Je vois des gens qui sont morts.','Pourquoi tant de sérieux ?','Je suis Batman.','Avec un grand pouvoir vient une grande responsabilité.',
+  'Je s\'appelle Groot.','Je suis le roi du monde !','Personne n\'est parfait.','Bond. James Bond.','Élémentaire, mon cher Watson.',
+  'L\'hiver vient.','Tu ne sais rien, Jon Snow.','Bazinga !','D\'oh !','Hakuna Matata !','Le gâteau est un mensonge.',
+  'Allô ! Non mais allô, quoi !']}];
+// Anciennes banques par film (jusqu'à 2.4.0), regroupées dans les punchlines : les versions modifiées deviennent des banques perso
+const PT_QB_OLD=['dikkenek','bronzes','bronzesski','rrrrrr','citepeur','cleopatre','classeam','strategie'];
+function ptQbStore(){try{const d=JSON.parse(localStorage.getItem(PT_QB_KEY)||'{}')||{},r={banks:Array.isArray(d.banks)?d.banks:[],edits:d.edits&&typeof d.edits==='object'?d.edits:{}};
+    let moved=false;PT_QB_OLD.forEach(id=>{const e=r.edits[id];if(!e)return;delete r.edits[id];moved=true;
+      if(Array.isArray(e.lines)&&e.lines.length&&!r.banks.some(b=>b.id===id))r.banks.push({id,name:String(e.name||id),lines:e.lines})});
+    if(moved)try{localStorage.setItem(PT_QB_KEY,JSON.stringify(r))}catch(e){}
+    return r}catch(e){return{banks:[],edits:{}}}}
 function ptQbSave(d){try{localStorage.setItem(PT_QB_KEY,JSON.stringify(d))}catch(e){alert('Enregistrement impossible : '+e.message)}PT_QB_CACHE=null}
 let PT_QB_CACHE=null;
 // Toutes les banques : fournies (avec les modifications de l'utilisateur) puis perso
@@ -6421,12 +6584,33 @@ function ptInstBubble(c,x,y,txt,s,W,H){txt=rbTr.exact(txt);
   }
   c.fillStyle=ptG(0);c.textAlign='center';c.textBaseline='middle';c.fillText(txt,bx+w/2,by+h/2);
 }
+// Temps de lecture d'une bulle, en secondes réelles : selon la longueur de la réplique (environ 13 signes par seconde)
+const ptInstReadT=txt=>Math.min(10,Math.max(2.2,1.2+String(txt).length/13));
+// Texte dit après la pose de la dalle k pendant le cycle cyc (un cycle = un mur complet)
+function ptInstSay(G,lines,cyc,k){const N=G.trips.length;if(G.odd&&k<2)return G.hang?'On accroche par le bas ? Bon…':'Ça tient comment, là-haut ?';
+  return ptQuotePick(lines,cyc*N+k).replace('{n}',String(N-k-1))}
+// Déroulé d'un cycle : le technicien reste sur son échelle le temps qu'on lise sa réplique, donc chaque cycle a sa durée.
+// Débuts des cycles mémorisés (sortie qui tourne des jours : chaque cycle n'est calculé qu'une fois).
+const PT_IPL=new Map();   // géométrie + réglages + répliques → {starts, plans, lines}
+function ptInstMemo(G){const lines=ptInstLines();let h=lines.length;for(const l of lines)h=(Math.imul(h,31)+l.length*7+l.charCodeAt(0))|0;
+  const key=G.key+'|'+ptInstMult()+'|'+h+'|'+G.odd+'|'+RB_LANG;let M=PT_IPL.get(key);
+  if(!M){if(PT_IPL.size>8)PT_IPL.clear();M={starts:[0],plans:new Map(),lines};PT_IPL.set(key,M)}return M}
+function ptInstPlan(G,cyc){const M=ptInstMemo(G);let p=M.plans.get(cyc);if(p)return p;
+  const m=ptInstMult();let T=0;
+  const trips=G.trips.map((tr,k)=>{const say=ptInstSay(G,M.lines,cyc,k),place=Math.max(tr.place,ptInstReadT(rbTr.exact(say))*m+.5);
+    const t={...tr,start:T,place,say};t.dur=tr.dur-tr.place+place;T+=t.dur;return t});
+  p={trips,work:T,total:T+6.5};if(M.plans.size>12)M.plans.clear();M.plans.set(cyc,p);return p}
+// Cycle en cours au temps d'animation A (secondes depuis le début du premier cycle)
+function ptInstAt(G,A){const st=ptInstMemo(G).starts;A=Math.max(0,A);
+  while(st[st.length-1]<=A){const c=st.length-1;st.push(st[c]+ptInstPlan(G,c).total)}
+  let lo=0,hi=st.length-2;while(lo<hi){const mid=(lo+hi+1)>>1;if(st[mid]<=A)lo=mid;else hi=mid-1}
+  return {cyc:lo,T:A-st[lo],P:ptInstPlan(G,lo)}}
 function dInstall(c,W,H,t){
   const G=ptInstGeo(W,H),s=G.s,hh=G.hh,N=G.trips.length;
-  const T0=G.trips[0].dIn*.55,T=((t*ptInstMult()+T0)%G.total+G.total)%G.total;
+  const T0=G.trips[0].dIn*.55,{T,P}=ptInstAt(G,t*ptInstMult()+T0);
   const cell=k=>{const tr=G.trips[k];return[G.x0+tr.col*G.cw,G.y0+tr.row*G.ch]},sd=G.sd;
   // finale : le mur est complet, il fait la fête, puis on recommence
-  if(T>=G.work){const f=T-G.work;
+  if(T>=P.work){const f=T-P.work;
     for(let k=0;k<N;k++){const[x,y]=cell(k),col=PT_PAL[(k+Math.floor(f*4))%PT_PAL.length];
       if(f>5.6&&k<N*Math.min(1,(f-5.6)/.8)){ptInstPanel(c,x,y,G.cw,G.ch,k,s,false);continue}
       pR(c,x,y,x+G.cw,y+G.ch,ptRgb(col[0],col[1],col[2]))}
@@ -6435,12 +6619,10 @@ function dInstall(c,W,H,t){
     ptInstGuy(c,gx,G.floor-jump,hh,{dir:sd,cheer:true,jump:jump>hh*.05,ph:f*14});
     ptInstBubble(c,gx+hh*.15*sd,G.floor-hh*1.25-jump,f<4.2?'Terminé ! Pixel parfait !':'Bon… on démonte ?',s,W,H);
     return}
-  let k=0;while(k<N-1&&G.trips[k+1].start<=T)k++;
-  const tr=G.trips[k],[cx0,cy0]=cell(k);let tl=T-tr.start;
+  let k=0;while(k<N-1&&P.trips[k+1].start<=T)k++;
+  const tr=P.trips[k],[cx0,cy0]=cell(k);let tl=T-tr.start;
   for(let j=0;j<k;j++){const[x,y]=cell(j);ptInstPanel(c,x,y,G.cw,G.ch,j,s,true)}
-  const lines=ptInstLines();
-  let say=ptQuotePick(lines,Math.floor((t*ptInstMult()+T0)/G.total)*N+k).replace('{n}',String(N-k-1));
-  if(G.odd&&k<2)say=G.hang?'On accroche par le bas ? Bon…':'Ça tient comment, là-haut ?';
+  const say=tr.say;
   const climbH=tr.climbH;
   const pw=Math.min(G.cw,hh*1.1),ph=pw*G.ch/G.cw;
   const carried=(x,y)=>ptInstPanel(c,x-pw/2,y-hh*1.02-ph,pw,ph,k,s,false);
@@ -6481,8 +6663,8 @@ function dInstall(c,W,H,t){
   if(tl<tr.out){const x=tr.cx-sd*tr.dist*(tl/tr.out);ptInstGuy(c,x,G.floor,hh,{dir:-sd,walk:true,ph:tl*15,bob:-Math.abs(Math.sin(tl*15))*hh*.04,blink});
     if(climbH<=1&&tl<.6)ptInstBubble(c,x,G.floor-hh*1.2,say,s,W,H)}
 }
-const PT_BASEFN={smpte:bSmpte,ebu:bEbu,pluge:bPluge,gray:bGray,ramp:bRamp,solid:bSolid,grid:bGrid,conv:bConv,balls:bBalls,lipsync:bLip,checker:bChecker,burst:bBurst,led:bLed,id:bId,install:bInstall};
-const PT_DYNFN={balls:dBalls,lipsync:dLip,install:dInstall};
+const PT_BASEFN={smpte:bSmpte,ebu:bEbu,pluge:bPluge,gray:bGray,ramp:bRamp,solid:bSolid,grid:bGrid,conv:bConv,balls:bBalls,lipsync:bLip,checker:bChecker,burst:bBurst,led:bLed,id:bId,install:bInstall,dvd:bDvd};
+const PT_DYNFN={balls:dBalls,lipsync:dLip,install:dInstall,dvd:dDvd};
 const ptAnim1=()=>PAT.ov.motion||!!PT_DYNFN[PAT.base];
 const ptAnim=()=>PAT.cv.on?ptZones().some(z=>ptWith(z.cfg,ptAnim1)):ptAnim1();
 
@@ -6683,9 +6865,9 @@ const PTN={on:false,loop:false,st:null,err:'',fail:'',fly:0,n:0,key:'',rate:'',q
 try{PTN.name=localStorage.getItem('rbpattern.ndiName')||''}catch(e){}
 const ptSleep=ms=>new Promise(r=>setTimeout(r,ms));
 function ptNdiRate(){const x=PT_FPSX[String(PAT.fps)];return x?[Math.round(x*1001),1001]:[Math.round(ptFps()*1000),1000]}
-function ptNdiAudio(n){ // PCM float 48 kHz, stéréo planaire (G puis D), de l'image n
+function ptNdiAudio(n,noOff){ // PCM float 48 kHz, stéréo planaire (G puis D), de l'image n
   const fps=ptFps(),R=48000,s0=Math.floor(n*R/fps),ns=Math.floor((n+1)*R/fps)-s0,out=new Float32Array(ns*2),b=PAT.bp,per=ptLsN()/fps;
-  const dur=Math.max(.005,b.lsFlash/fps),amp=Math.pow(10,b.lsLevel/20),off=b.lsOffset/1000,rp=.001;
+  const dur=Math.max(.005,b.lsFlash/fps),amp=Math.pow(10,b.lsLevel/20),off=noOff?0:b.lsOffset/1000,rp=.001;
   for(let j=0;j<ns;j++){const ts=(s0+j)/R-off,k=Math.floor(ts/per),u=ts-k*per;if(u<0||u>=dur)continue;
     const v=amp*Math.min(1,u/rp,(dur-u)/rp)*Math.sin(2*Math.PI*b.lsFreq*u),ch=b.lsChan==='alt'?(k%2?'right':'left'):b.lsChan;
     if(ch!=='right')out[j]=v;if(ch!=='left')out[ns+j]=v}
@@ -6771,30 +6953,44 @@ function ptExportPng(){if(PT.dirty)ptRender();const W=ptOW(),H=ptOH();toast(`Cr�
 const PT_VCODECS=[['hap','HAP (.mov) · médias serveurs'],['prores_lt','Apple ProRes 422 LT (.mov)'],['prores','Apple ProRes 422 (.mov)'],['h264','H.264 (.mp4)'],['h265','H.265 / HEVC (.mp4)']];
 const PTV={run:false,cancel:false,codec:'prores_lt',secs:10};
 // Poseur de dalles : durée d'un mur complet (pose + finale), départ au début du cycle
-function ptVidFixed(){const one=(cfg,w,h)=>ptWith(cfg,()=>{if(PAT.base!=='install')return null;const G=ptInstGeo(w,h),m=ptInstMult();return{dur:G.total/m,t0:-G.trips[0].dIn*.55/m}});
+function ptVidFixed(){const one=(cfg,w,h)=>ptWith(cfg,()=>{if(PAT.base!=='install')return null;const G=ptInstGeo(w,h),m=ptInstMult();return{dur:ptInstPlan(G,0).total/m,t0:-G.trips[0].dIn*.55/m}});
   if(!PAT.cv.on)return one(PAT,PAT.w,PAT.h);let r=null;for(const z of ptZones()){const x=one(z.cfg,z.w,z.h);if(x&&(!r||x.dur>r.dur))r=x}return r}
 function ptVidOpen(){let m=$('#ptVidModal');
   if(!m){m=document.createElement('div');m.className='modal';m.id='ptVidModal';
     m.innerHTML=`<div class="palette" style="width:min(560px,100%)"><div class="hd"><h3>Exporter en vidéo</h3></div><div class="bd" id="ptVidBd"></div></div>`;document.body.appendChild(m);
-    m.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='go')ptVidRun();else if(b.dataset.v==='stop')PTV.cancel=true;else if(!PTV.run)closeModal('ptVidModal')});
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='go')ptVidRun();else if(b.dataset.v==='stop')PTV.cancel=true;else if(b.dataset.v==='ff')ptVidFf(true);else if(!PTV.run)closeModal('ptVidModal')});
     m.addEventListener('change',e=>{if(e.target.id==='ptVidCodec')PTV.codec=e.target.value;if(e.target.name==='ptVidSecs')PTV.secs=+e.target.value;ptVidUi()})}
-  ptVidUi();m.classList.add('on');
-  if(NATIVE)api('/api/video/status').then(s=>{PTV.ff=s.ok?s.ffmpeg:'';ptVidUi()}).catch(()=>{})}
+  ptVidUi();m.classList.add('on');ptVidFf(false)}
+// Recherche de ffmpeg (au début, puis sur « Vérifier à nouveau » une fois installé)
+function ptVidFf(manual){if(!NATIVE)return;api('/api/video/status').then(s=>{PTV.ff=s.ok?s.ffmpeg:'';ptVidUi();if(manual&&s.ok)toast('ffmpeg trouvé : '+s.ffmpeg)}).catch(()=>{})}
+// Mire sonore exportée avec sa piste son (calage labial, hors canevas)
+const ptVidHasAudio=()=>!PAT.cv.on&&PAT.base==='lipsync';
+// Piste son de l'export : PCM 16 bits stéréo entrelacé, 48 kHz, image par image comme pour NDI (sans la correction de latence, propre à la sortie son de l'ordinateur)
+function ptVidAudio(N){const parts=[];let len=0;for(let i=0;i<N;i++){const p=ptNdiAudio(i,true);parts.push(p);len+=p.length}
+  const out=new Int16Array(len);let o=0;
+  parts.forEach(p=>{const ns=p.length/2;for(let j=0;j<ns;j++){out[o++]=Math.max(-32768,Math.min(32767,Math.round(p[j]*32767)));out[o++]=Math.max(-32768,Math.min(32767,Math.round(p[ns+j]*32767)))}});
+  return out}
+function ptFfHelp(){const mac=NATIVE&&NATIVE.platform==='mac';
+  return `<div class="ldmsg warn"><b>ffmpeg est introuvable sur cet ordinateur.</b> Il est nécessaire pour l'export vidéo (gratuit, open source).<br>
+    ${mac?`<span>Dans le Terminal :</span> <code>brew install ffmpeg</code> <span>(avec Homebrew), ou téléchargez-le :</span> <a href="https://ffmpeg.org/download.html#build-mac" target="_blank" rel="noopener">ffmpeg.org/download</a> <span>puis copiez le fichier ffmpeg dans /usr/local/bin.</span>`
+      :`<span>Téléchargez-le :</span> <a href="https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" target="_blank" rel="noopener">ffmpeg-release-essentials.zip</a> <span>(gyan.dev, lien officiel de</span> <a href="https://ffmpeg.org/download.html#build-windows" target="_blank" rel="noopener">ffmpeg.org</a><span>), dézippez-le et copiez ffmpeg.exe (dossier bin) à côté de RBTools.exe. Ou, dans un terminal :</span> <code>winget install Gyan.FFmpeg</code>`}
+    <div class="toolbar" style="margin-top:8px"><button class="small" data-v="ff">Vérifier à nouveau</button></div></div>`}
 function ptVidUi(p){const bd=$('#ptVidBd');if(!bd)return;const fx=ptVidFixed(),[n,d]=ptNdiRate(),fps=n/d,dur=fx?fx.dur:PTV.secs,W=ptOW(),H=ptOH();
   if(p!=null){const st=$('#ptVidProg');if(st){st.value=p;$('#ptVidPct').textContent=Math.round(p*100)+' %'}return}
   bd.innerHTML=`<div class="ldf"><label>Format</label><select id="ptVidCodec"${PTV.run?' disabled':''}>${PT_VCODECS.map(([k,l])=>`<option value="${k}"${k===PTV.codec?' selected':''}>${l}</option>`).join('')}</select>
     <label>Durée</label><div>${fx?`<b>${(Math.round(dur*10)/10).toLocaleString(RB_LOC)} s</b> <span class="hint">: le temps que met le poseur pour monter tout le mur (mire non bouclable)</span>`
       :[5,10].map(s=>`<label class="chk" style="display:inline-flex;margin-right:14px"><input type="radio" name="ptVidSecs" value="${s}"${PTV.secs===s?' checked':''}${PTV.run?' disabled':''}> ${s} s en boucle</label>`).join('')}</div>
     <label>Image</label><div class="hint">${W} × ${H} · ${(Math.round(fps*1000)/1000).toLocaleString(RB_LOC)} images/s · ${Math.round(dur*fps)} images${PAT.scan==='i'?' · exportée en progressif':''}</div></div>
-    ${PAT.base==='lipsync'?'<p class="hint">Calage labial : seule l\'image est exportée (sans le son).</p>':''}
+    ${ptVidHasAudio()?'<p class="hint">Calage labial : exporté avec le son (bips en PCM 48 kHz dans le .mov, AAC dans le .mp4), calé à l\'image près. La correction de latence n\'est pas appliquée.</p>':''}
     ${!NATIVE?'<div class="ldmsg warn">L\'export vidéo est disponible dans l\'application RBTools (Windows ou Mac), pas dans la version navigateur.</div>'
-      :PTV.ff===''?'<div class="ldmsg warn">ffmpeg est introuvable sur cet ordinateur : il faut l\'installer pour l\'export vidéo (Windows : <code>winget install Gyan.FFmpeg</code> · Mac : <code>brew install ffmpeg</code>), ou placer ffmpeg à côté de RBTools.</div>'
+      :PTV.ff===''?ptFfHelp()
       :PTV.ff?`<p class="hint">Encodage par ffmpeg : ${esc(PTV.ff)}</p>`:''}
     ${PTV.run?`<div class="row" style="gap:10px;margin-top:10px"><progress id="ptVidProg" max="1" value="0" style="flex:1"></progress><span id="ptVidPct" class="hint">0 %</span></div>`:''}
     <div class="toolbar" style="justify-content:flex-end;margin-top:12px">${PTV.run?'<button class="danger" data-v="stop">Annuler l\'export</button>':`<button data-v="close">Fermer</button><button class="primary" data-v="go"${NATIVE?'':' disabled'}>Exporter…</button>`}</div>`}
 async function ptVidRun(){if(!NATIVE||PTV.run)return;const fx=ptVidFixed(),[n,d]=ptNdiRate(),fps=n/d,dur=fx?fx.dur:PTV.secs,t0=fx?fx.t0:0,N=Math.max(1,Math.round(dur*fps));
-  if(PT.dirty)ptRender();const W=ptOW(),H=ptOH(),anim=ptAnim();
-  let st;try{st=await api(`/api/video/start?w=${W}&h=${H}&n=${n}&d=${d}&codec=${PTV.codec}&sd=${H<=576?1:0}&legal=${PAT.range==='legal'?1:0}&name=${encodeURIComponent(ptSafeName(PAT.name)+' - '+W+'x'+H+(fx?'':' - '+PTV.secs+'s'))}`)}
+  if(PT.dirty)ptRender();const W=ptOW(),H=ptOH(),anim=ptAnim(),snd=ptVidHasAudio();
+  let st;try{if(snd)await api('/api/video/audio',ptVidAudio(N));
+    st=await api(`/api/video/start?w=${W}&h=${H}&n=${n}&d=${d}&codec=${PTV.codec}&sd=${H<=576?1:0}&legal=${PAT.range==='legal'?1:0}&audio=${snd?1:0}&name=${encodeURIComponent(ptSafeName(PAT.name)+' - '+W+'x'+H+(fx?'':' - '+PTV.secs+'s'))}`)}
   catch(e){alert('Export vidéo impossible : '+e.message);return}
   if(!st||st.cancelled)return;
   PTV.run=true;PTV.cancel=false;ptVidUi();
@@ -6845,6 +7041,11 @@ function ptBaseOpts(){const b=PAT.bp;switch(PAT.base){
     +ptF('Vitesse',ptNumI('bp.ballSpeed',b.ballSpeed,1,60)+' <span class="hint">px par image (en 1080)</span>','Mouvement calculé image par image à la cadence choisie : une saccade régulière trahit une cadence d\'affichage différente.')
     +ptF('Fond',ptSel('bp.ballBg',b.ballBg,[['grid','Noir quadrillé'],['black','Noir'],['gray','Gris 18 %']]))
     +ptF('',ptChk('bp.ballFrame',b.ballFrame,'Cadre')+ptChk('bp.ballNums',b.ballNums,'Numéros'));
+  case 'dvd':return ptF('Taille du logo',ptNumI('bp.dvdSize',b.dvdSize,3,60)+' <span class="hint">% de la hauteur</span>')
+    +ptF('Vitesse',ptNumI('bp.dvdSpeed',b.dvdSpeed,1,60)+' <span class="hint">px par image (en 1080)</span>','Mouvement calculé image par image à la cadence choisie : une saccade régulière trahit une cadence d\'affichage différente.')
+    +ptF('Couleur',ptSel('bp.dvdColor',b.dvdColor,[['cycle','Change à chaque rebond'],['white','Blanc']]))
+    +ptF('Fond',ptSel('bp.dvdBg',b.dvdBg,[['black','Noir'],['grid','Noir quadrillé'],['gray','Gris 18 %']]))
+    +ptF('',ptChk('bp.dvdFrame',b.dvdFrame,'Cadre')+ptChk('bp.dvdCorner',b.dvdCorner,'Fête quand il touche un coin'),'Trajectoire réglée pour taper pile dans un coin environ toutes les 2 minutes.');
   case 'lipsync':return ptF('Son',`<button id="ptAudioBtn" class="${PTA.on?'':'primary'}" onclick="ptAudioToggle()">${PTA.on?'■ Couper le son':'▶ Activer le son'}</button>`,'Sortie audio par défaut du système : choisissez la sortie HDMI / SDI dans les réglages son de l\'ordinateur.')
     +ptF('Période',ptNumI('bp.lsPeriod',b.lsPeriod,.5,10,.5)+' <span class="hint">s · '+ptLsN()+' images</span>')
     +ptF('Flash / bip',ptNumI('bp.lsFlash',b.lsFlash,1,10)+' <span class="hint">image(s) · '+ptNum(Math.round(b.lsFlash/ptFps()*10000)/10)+' ms</span>')
@@ -6865,7 +7066,7 @@ function ptBaseOpts(){const b=PAT.bp;switch(PAT.base){
     +ptF('Répliques',`<div class="pf2">${ptSel('bp.instBank',b.instBank,[['all','Toute la base de répliques'],...ptQBanks().map(q=>[q.id,q.name+' ('+q.lines.length+')'])])}<button class="small" onclick="ptQbOpen()" title="Créer, modifier, importer ou exporter des banques de répliques">Banques…</button></div>`,'Banque lue par le poseur. Chaque réplique n\'est lue qu\'une fois tant que toute la banque n\'a pas été lue.')
     +ptF('Répliques perso',`<textarea data-k="bp.instQuotes" rows="3" style="width:100%;resize:vertical" placeholder="Une réplique par ligne">${esc(b.instQuotes)}</textarea>`,'Ajoutées à la banque choisie. {n} = nombre de dalles restantes.')
     +ptF('',ptChk('bp.instOwn',b.instOwn,'Seulement mes répliques'))
-    +`<p class="hint" style="margin:2px 0 0">Un mur complet de ${PAT.fmt==='led'?PAT.led.cols*PAT.led.rows:b.instCols*b.instRows} dalles prend environ ${Math.round(ptInstGeo(PAT.w,PAT.h).total/ptInstMult()/60*10)/10} min, puis tout recommence.</p>`}
+    +`<p class="hint" style="margin:2px 0 0">Un mur complet de ${PAT.fmt==='led'?PAT.led.cols*PAT.led.rows:b.instCols*b.instRows} dalles prend environ ${Math.round(ptInstPlan(ptInstGeo(PAT.w,PAT.h),0).total/ptInstMult()/60*10)/10} min, puis tout recommence.</p>`}
   case 'checker':return ptF('Cases',`<div class="pf2">${ptNumI('bp.chkCols',b.chkCols,1,64)}${ptNumI('bp.chkRows',b.chkRows,1,64)}</div>`,'Colonnes × lignes. Contraste ANSI : 4 × 4.');
   default:return ''}}
 function ptLedPal(){const L=PAT.led,Ly=ptLed(),isF=PAT.fmt==='led',ppx=L.perPort*L.cw*L.ch;
@@ -7420,10 +7621,10 @@ function ldLayer(sc,o){
   const bars={l:Math.max(0,med.x-s.ox),r:Math.max(0,s.ox+W-med.x-med.w),t:Math.max(0,med.y-s.oy),b:Math.max(0,s.oy+H-med.y-med.h)};
   const r={Sw,Sh,mx,my,mw,mh,kx,ky,L,med,inter,crop,bars,over,feed:F||null,scaled:Math.abs(kx-1)>1e-6||Math.abs(ky-1)>1e-6,distort:Math.abs(kx-ky)>1e-4,warn:[]};
   if(F){if(mx+mw>Sw||my+mh>Sh)r.warn.push(['e',`La zone du mur dans « ${F.name} » (${mx}, ${my}, ${mw} × ${mh}) dépasse du flux (${Sw} × ${Sh}).`]);
-    if(r.scaled&&!proc.scaler)r.warn.push(['e',`Le ${proc.name} ne met pas l'image à l'échelle : la zone dans le flux doit faire ${W} × ${H} (taille du mur).`]);
+    if(r.scaled&&!proc.scaler)r.warn.push(['e',`${proc.name} ne met pas l'image à l'échelle : la zone dans le flux doit faire ${W} × ${H} (taille du mur).`]);
     else if(r.distort)r.warn.push(['w',`La zone dans le flux n'a pas le ratio du mur : image déformée (×${ldF(kx,3)} en largeur, ×${ldF(ky,3)} en hauteur).`]);
     return r}
-  if(r.scaled&&!proc.scaler)r.warn.push(['e',`Le ${proc.name} ne met pas l'image à l'échelle : envoyez un signal au format du mur ou passez en pixel pour pixel (ou ajoutez un scaler en amont).`]);
+  if(r.scaled&&!proc.scaler)r.warn.push(['e',`${proc.name} ne met pas l'image à l'échelle : envoyez un signal au format du mur ou passez en pixel pour pixel (ou ajoutez un scaler en amont).`]);
   if(r.distort)r.warn.push(['w',`Mode « étirer » : l'image est déformée (×${ldF(kx,3)} en largeur, ×${ldF(ky,3)} en hauteur).`]);
   if(s.fit==='fill'&&crop)r.warn.push(['i',`Mode « remplir » : ${ldF(100-100*(crop.w*crop.h)/(Sw*Sh),1)} % de la source est recadré.`]);
   if(!inter)r.warn.push(['e','Le layer ne recouvre pas le mur.']);

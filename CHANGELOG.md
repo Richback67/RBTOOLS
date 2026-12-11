@@ -2,6 +2,32 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.5.0 (2026-12-11)
+
+**RBPattern**
+- **Logo DVD rebondissant** : nouvelle mire animée, comme les balles, avec le logo des lecteurs DVD d'époque. Il change de couleur à chaque rebond et tape pile dans un coin toutes les 2 minutes environ (petite fête à l'écran, désactivable).
+- **Punchlines cultes** : les banques par film du poseur de dalles sont regroupées dans une seule banque, enrichie de répliques cultes du cinéma et de la pop culture. Vos banques de films modifiées sont conservées comme banques perso.
+- **Temps de lecture** : le poseur de dalles reste sur son échelle le temps qu'on lise sa réplique (selon sa longueur).
+- **Export vidéo avec le son** : le calage labial est exporté avec ses bips (PCM 48 kHz en .mov, AAC en .mp4), calés à l'image près.
+- Si ffmpeg n'est pas installé, la fenêtre d'export donne le lien de téléchargement et un bouton « Vérifier à nouveau ».
+
+**RBTools**
+- Le message de mise à jour en bas à droite est retiré : le bandeau de l'écran d'accueil suffit.
+- Relecture de la version anglaise : textes restés en français (RBLED, RBMagic, imports, messages), guillemets et ponctuation à l'anglaise.
+
+## 🇬🇧 English
+
+**RBPattern**
+- **Bouncing DVD logo**: new animated pattern, like the balls, with the logo of vintage DVD players. It changes colour at every bounce and hits a corner exactly about every 2 minutes (a little on-screen celebration, can be turned off).
+- **Cult punchlines**: the installer's per-film banks are merged into a single bank, extended with cult quotes from film and pop culture. Your edited film banks are kept as custom banks.
+- **Reading time**: the panel installer stays on his ladder long enough to read his line (depending on its length).
+- **Video export with sound**: lip sync is exported with its beeps (48 kHz PCM in .mov, AAC in .mp4), frame-accurate.
+- If ffmpeg is not installed, the export window gives the download link and a "Check again" button.
+
+**RBTools**
+- The update message at the bottom right is removed: the banner on the home screen is enough.
+- English version reviewed: texts left in French (RBLED, RBMagic, imports, messages), English quotation marks and punctuation.
+
 ## 2.4.0 (2026-12-11)
 
 **RBTools**

@@ -22,7 +22,7 @@ On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo,
 
 **Recent projects**: the home screen lists saved or opened projects (RBMagic, RBPattern, RBLED), with a per-tool filter and search. A click reopens the file where it was; ✕ removes it from the list without deleting the file.
 
-**Version and updates**: the version number is shown on the home screen. RBTools checks GitHub at launch, then every 6 hours. When a new version is published, a small message appears bottom right in any tool, with the main new features (of every missed version); the same summary appears in a banner on the home screen, with full details. **Download and install** downloads it, replaces the application, restarts it and reopens the current projects; **Later** hides the message until the next launch. Version history: [CHANGELOG.md](CHANGELOG.md) (in French).
+**Version and updates**: the version number is shown on the home screen. RBTools checks GitHub at launch, then every 6 hours. When a new version is published, a banner appears at the top of the home screen with the main new features (of every missed version) and full details. **Download and install** downloads it, replaces the application, restarts it and reopens the current projects. Version history: [CHANGELOG.md](CHANGELOG.md) (in French).
 
 ---
 
@@ -114,11 +114,11 @@ During cabling, rename ATEM and Videohub inputs and outputs from a tablet, witho
 - Frame rate (23.98 → 120, including 1000/1001 rates), p / i / PsF scan.
 - **Legal range 16–235** or **full range 0–255**.
 
-**Patterns**: SMPTE RP 219 bars (with PLUGE), EBU 75 % / 100 % bars, ITU-R BT.814 PLUGE, grey scale, R/G/B/grey ramps, solid colour, geometry grid, projector convergence, bouncing balls, lip sync (synchronised flash and beep), ANSI checkerboard, multiburst, LED wall map, output identification.
+**Patterns**: SMPTE RP 219 bars (with PLUGE), EBU 75 % / 100 % bars, ITU-R BT.814 PLUGE, grey scale, R/G/B/grey ramps, solid colour, geometry grid, projector convergence, bouncing balls, bouncing DVD logo (the vintage DVD player logo changes colour at every bounce and hits a corner exactly about every 2 min), lip sync (synchronised flash and beep), ANSI checkerboard, multiburst, LED wall map, output identification.
 
 **Just for fun: the panel installer**: a little technician brings each LED panel, climbs the ladder, clips it in, runs off for the next one and comments on his work. Wall size, ground-stacked or flown, starting corner and pace are adjustable.
 
-**Quote banks** for the installer: RBTools stage jokes and cult French film banks (Les Bronzés, La Cité de la peur, Astérix & Obélix: Mission Cléopâtre, La Classe américaine…; some still to be filled: Dikkenek, RRRrrrr!!!, La Stratégie de l'échec). Create, edit, import (`.json` or text, one quote per line) and export banks. Play one bank or **the whole database**; each quote is played only once until the whole bank has been played. Film quotes stay in French.
+**Quote banks** for the installer: RBTools stage jokes and **cult punchlines** from film and pop culture (Les Bronzés, OSS 117, Kaamelott, Star Wars, The Godfather…). Each quote stays on screen long enough to read it, depending on its length. Create, edit, import (`.json` or text, one quote per line) and export banks. Play one bank or **the whole database**; each quote is played only once until the whole bank has been played. French film quotes stay in French; English-language ones are shown in their original version.
 
 **Position & canvas**: pattern anchor point (9 points) and X / Y offset. **Several patterns on one canvas**, each at its own offset.
 
@@ -131,7 +131,7 @@ During cabling, rename ATEM and Videohub inputs and outputs from a tablet, witho
 
 **Export**: lossless PNG at the exact resolution, `.json` pattern, exportable / importable pattern library.
 
-**Video export** (Windows / Mac application): a **5 or 10 s loop** in **HAP**, **Apple ProRes 422 LT**, **ProRes 422**, **H.264** or **H.265**, at the pattern's size and frame rate, rendered frame by frame exactly like the 1:1 output. Non-looping patterns (panel installer) are exported over the full time it takes to build the wall. Encoding uses **ffmpeg**, not shipped with RBTools: install it (Windows: `winget install Gyan.FFmpeg`; Mac: `brew install ffmpeg`) or place `ffmpeg` next to RBTools.
+**Video export** (Windows / Mac application): a **5 or 10 s loop** in **HAP**, **Apple ProRes 422 LT**, **ProRes 422**, **H.264** or **H.265**, at the pattern's size and frame rate, rendered frame by frame exactly like the 1:1 output. Non-looping patterns (panel installer) are exported over the full time it takes to build the wall. Lip sync is exported **with its sound** (48 kHz PCM in .mov, AAC in .mp4). Encoding uses **ffmpeg**, not shipped with RBTools: the export window gives the download link if it is missing ([ffmpeg.org](https://ffmpeg.org/download.html); Windows: `winget install Gyan.FFmpeg`; Mac: `brew install ffmpeg`), or place `ffmpeg` next to RBTools.
 
 ---
 
