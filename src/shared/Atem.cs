@@ -284,3 +284,29 @@ static class NetScan
         return found;
     }
 }
+
+// Déports Videohub (Smart Control Pro, Master Control Pro) : ils ne répondent à aucun protocole documenté,
+// RBMagic vérifie seulement qu'ils sont joignables (ping ICMP). Adresse IPv4 littérale uniquement.
+static class Reach
+{
+    public static object Ping(string host)
+    {
+        IPAddress ip;
+        host = (host ?? "").Trim();
+        if (!IPAddress.TryParse(host, out ip) || ip.AddressFamily != AddressFamily.InterNetwork)
+            return new { ok = false, error = "adresse IP invalide" };
+        try
+        {
+            using (System.Net.NetworkInformation.Ping p = new System.Net.NetworkInformation.Ping())
+            {
+                for (int i = 0; i < 2; i++)
+                {
+                    System.Net.NetworkInformation.PingReply r = p.Send(ip, 1000);
+                    if (r.Status == System.Net.NetworkInformation.IPStatus.Success) return new { ok = true, ms = r.RoundtripTime };
+                }
+            }
+            return new { ok = false, error = "pas de réponse" };
+        }
+        catch (Exception e) { return new { ok = false, error = e.Message }; }
+    }
+}

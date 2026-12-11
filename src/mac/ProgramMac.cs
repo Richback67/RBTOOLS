@@ -206,6 +206,7 @@ static class ProgramMac
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
                 case "/api/read": result = ReadProject(req.QueryString["path"] ?? ""); break;
                 case "/api/scan": result = NetScan.Run(req.QueryString["subnets"] ?? ""); break;
+                case "/api/reach": result = Reach.Ping(req.QueryString["host"] ?? ""); break;
                 case "/api/quit":
                     SendJson(c, new { ok = true });
                     new Thread(() => { Thread.Sleep(300); Environment.Exit(0); }).Start();

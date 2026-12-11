@@ -2,6 +2,18 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.6.0 (en préparation)
+
+**RBMagic**
+- **Déports de grille Videohub Smart Control Pro et Master Control Pro** : nouvelle page Déports. Réseau du déport (DHCP ou IP fixe, masque, passerelle, IP du Videohub distant), boutons sur une face avant cliquable (Cut-Bus ou XY jusqu'à 24 destinations, macros, Take, dual et quad link, RS-422), vérification des règles de Hardware Panel Setup et des adresses, mode Essai, test de connexion en ONLINE.
+- **Fiche de paramétrage et étiquettes des boutons** : tout ce qu'il faut recopier dans Blackmagic Videohub Hardware Panel Setup, et les étiquettes à glisser sous les capuchons. Les déports apparaissent dans le synoptique.
+
+## 🇬🇧 English
+
+**RBMagic**
+- **Videohub Smart Control Pro and Master Control Pro router panels**: new Panels page. Panel network (DHCP or static IP, subnet mask, gateway, remote Videohub IP), buttons on a clickable front panel (Cut-Bus or XY up to 24 destinations, macros, Take, dual and quad link, RS-422), checks against the Hardware Panel Setup rules and addresses, Test mode, connection test in ONLINE.
+- **Setup sheet and button labels**: everything to copy into Blackmagic Videohub Hardware Panel Setup, and the labels to slip under the keycaps. Panels appear in the block diagram.
+
 ## 2.5.0 (2026-12-11)
 
 **RBPattern**

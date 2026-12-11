@@ -218,6 +218,7 @@ static class Program
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
                 case "/api/read": result = ReadProject(req.QueryString["path"] ?? ""); break;
                 case "/api/scan": result = NetScan.Run(req.QueryString["subnets"] ?? ""); break;
+                case "/api/reach": result = Reach.Ping(req.QueryString["host"] ?? ""); break;
                 case "/api/videohub":
                     int vport; if (!int.TryParse(req.QueryString["port"], out vport)) vport = 9990;
                     result = Videohub(req.QueryString["host"] ?? "", vport, body.Length > 0 ? Encoding.UTF8.GetString(body) : null);

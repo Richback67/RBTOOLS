@@ -8,7 +8,7 @@ Suite d'utilitaires pour la régie vidéo, pour **Windows** et **macOS**.
 
 | Outil | État | Rôle |
 |---|---|---|
-| **RBMagic** | Disponible | Workflow Blackmagic : configuration des mélangeurs **ATEM**, des grilles **Videohub**, des **MultiView**, des **Web Presenter** et des **HyperDeck**, synoptique, labels et commutation depuis une tablette |
+| **RBMagic** | Disponible | Workflow Blackmagic : configuration des mélangeurs **ATEM**, des grilles **Videohub**, des **MultiView**, des **Web Presenter**, des **HyperDeck** et des déports **Smart Control Pro / Master Control Pro**, synoptique, labels et commutation depuis une tablette |
 | **RBPattern** | Disponible | Mires de test aux normes vidéo pour mélangeurs, moniteurs, vidéoprojecteurs, murs LED et médias serveurs, avec export en boucle vidéo |
 | **RBLED** | Disponible | Préparation de chantiers de murs LED : câblage data et électrique, layer, processeurs NovaStar et CVT, armoires, poids et accroche, matériel, dossier technique, bases de données modifiables |
 
@@ -87,8 +87,15 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
 - OFFLINE : appareils du projet (nom, modèle, adresse IP, source enregistrée, sortie), repris dans le synoptique.
 - ONLINE (protocole Ethernet HyperDeck, TCP 9993) : **état en direct** de chaque appareil (grand **timecode**, transport, clip en cours, slot et média, temps d'enregistrement restant, format vidéo, entrée) et **pilotage complet** : lecture, arrêt, enregistrement (avec nom de clip, confirmation demandée), clip précédent / suivant, avance et retour rapides, image par image, vitesse de lecture, boucle, clip seul, aller au timecode, début / fin de clip, aperçu de l'entrée, choix de l'entrée vidéo et du slot, liste des clips avec accès direct, journal des commandes. Vue d'ensemble de tous les HyperDeck du projet.
 
+**Déports de grille** (Videohub Smart Control Pro, Videohub Master Control Pro)
+- Blackmagic ne publie pas le protocole de réglage des déports : RBMagic prépare leurs réglages à partir des ports de la grille, les vérifie et les imprime pour les saisir dans **Blackmagic Videohub Hardware Panel Setup**.
+- **Réseau** (réglable uniquement en USB) : DHCP ou IP fixe, masque, passerelle, et **IP du Videohub distant** (par défaut celle de la grille pilotée). Contrôles : IP en double avec un autre appareil du projet, Videohub hors du sous-réseau sans passerelle, adresse réseau ou de diffusion, IP fixe obligatoire en branchement direct sans switch. En ONLINE, bouton **Tester la connexion** (ping).
+- **Smart Control Pro** (48 boutons sur 2 rangées de 24) : face avant cliquable, 1 destination = **Cut-Bus**, 2 à 24 = **XY** (destinations dorées), **macros** (0 à 10, 16 routages chacune), bouton **Take**, liaison simple, dual ou quad link (Router SDI A à D), Router Remote RS-422, rétroéclairage. Les règles de Hardware Panel Setup sont vérifiées (chaque destination, macro ou Take prend la place d'une source, ports absents de la grille…). Mode **Essai** : les boutons commutent la grille comme le vrai déport.
+- **Master Control Pro** (36 boutons, dont 21 assignables) : étiquette de chaque bouton, avec la liste des ports de la grille qu'elle sélectionne, ou macro de 16 routages.
+- **Impressions** : fiche de paramétrage par déport (tous les réglages à recopier), **étiquettes des boutons** à glisser sous les capuchons (taille réglable). Les déports apparaissent dans le synoptique.
+
 **Synoptique**
-- Sources → mélangeur → destinations, multiviews, grille, MultiView Blackmagic, Web Presenter et HyperDeck, avec les liaisons entre eux.
+- Sources → mélangeur → destinations, multiviews, grille, MultiView Blackmagic, Web Presenter et HyperDeck, déports de grille, avec les liaisons entre eux.
 - Cartouche du projet : titre, client, lieu, date, rédacteur (les mêmes informations que l'accueil de RBLED, modifiables depuis l'accueil RBMagic).
 - **Impression** : une page A4 paysage par appareil, avec titre, client, lieu et date en bandeau. Export SVG ou PNG.
 

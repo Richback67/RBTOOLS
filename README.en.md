@@ -8,7 +8,7 @@ A suite of utilities for video control rooms, for **Windows** and **macOS**.
 
 | Tool | Status | Purpose |
 |---|---|---|
-| **RBMagic** | Available | Blackmagic workflow: configuration of **ATEM** switchers, **Videohub** routers, **MultiView**, **Web Presenter** and **HyperDeck** units, block diagram, labels and switching from a tablet |
+| **RBMagic** | Available | Blackmagic workflow: configuration of **ATEM** switchers, **Videohub** routers, **MultiView**, **Web Presenter** and **HyperDeck** units, **Smart Control Pro / Master Control Pro** panels, block diagram, labels and switching from a tablet |
 | **RBPattern** | Available | Standards-compliant test patterns for switchers, monitors, projectors, LED walls and media servers, with video loop export |
 | **RBLED** | Available | LED wall job preparation: data and power cabling, layer, NovaStar processors and CVTs, power distros, weight and rigging, equipment list, technical file, editable databases |
 
@@ -82,8 +82,15 @@ On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo,
 - OFFLINE: the project's devices (name, model, IP address, recorded source, output), shown in the block diagram.
 - ONLINE (HyperDeck Ethernet protocol, TCP 9993): **live status** of each unit (large **timecode**, transport, current clip, slot and media, recording time left, video format, input) and **full control**: play, stop, record (with clip name, confirmation required), previous / next clip, fast forward and rewind, frame by frame, playback speed, loop, single clip, go to timecode, clip start / end, input preview, video input and slot selection, clip list with direct access, command log. Overview of all the project's HyperDecks.
 
+**Router panels** (Videohub Smart Control Pro, Videohub Master Control Pro)
+- Blackmagic does not publish the panels' setup protocol: RBMagic prepares their settings from the router ports, checks them and prints them to enter in **Blackmagic Videohub Hardware Panel Setup**.
+- **Network** (USB setup only): DHCP or static IP, subnet mask, gateway, and **remote Videohub IP** (by default the controlled router's). Checks: IP already used by another project device, Videohub outside the subnet with no gateway, network or broadcast address, static IP required when plugged directly without a switch. In ONLINE, a **Test the connection** button (ping).
+- **Smart Control Pro** (48 buttons in 2 rows of 24): clickable front panel, 1 destination = **Cut-Bus**, 2 to 24 = **XY** (gold destinations), **macros** (0 to 10, 16 routes each), **Take** button, single, dual or quad link (Router SDI A to D), RS-422 Router Remote, backlight. Hardware Panel Setup rules are checked (each destination, macro or Take replaces a source, ports missing from the router…). **Test** mode: the buttons switch the router like the real panel.
+- **Master Control Pro** (36 buttons, 21 assignable): label of each button, with the router ports it selects, or a 16-route macro.
+- **Printing**: a setup sheet per panel (every setting to copy), **button labels** to slip under the keycaps (adjustable size). Panels appear in the block diagram.
+
 **Block diagram**
-- Sources → switcher → destinations, multiviews, router, Blackmagic MultiViews, Web Presenters and HyperDecks, with the links between them.
+- Sources → switcher → destinations, multiviews, router, Blackmagic MultiViews, Web Presenters and HyperDecks, router panels, with the links between them.
 - Title block: title, client, venue, date, author.
 - **Printing**: one A4 landscape page per device, with title, client, venue and date in the header. SVG or PNG export.
 
