@@ -2250,6 +2250,21 @@ Toutes les sorties de la grille¦All router outputs
 Sélection au LCD et à la molette¦Selection with the LCD and scroll wheel
 21 boutons assignables¦21 assignable buttons
 Équipement affiché¦Displayed device
+# 2.6.1 · ffmpeg fourni par RBTools
+Il est nécessaire pour l'export vidéo (gratuit, open source). RBTools peut l'installer pour vous.¦It is needed for video export (free, open source). RBTools can install it for you.
+Installer ffmpeg¦Install ffmpeg
+Installation…¦Installing…
+Recherche du fichier…¦Looking for the file…
+Installation impossible :¦Installation failed:
+Ou l'installer vous-même¦Or install it yourself
+), décompressez-le et copiez ffmpeg.exe (dossier bin) à côté de RBTools.exe. Ou, dans un terminal :¦), extract it and copy ffmpeg.exe (from the bin folder) next to RBTools.exe. Or, in a terminal:
+ffmpeg installé :¦ffmpeg installed:
+pas encore sur la page des versions de RBTools. Installez ffmpeg vous-même (ci-dessous).¦not on the RBTools releases page yet. Install ffmpeg yourself (below).
+fichier ffmpeg inattendu pour cet ordinateur¦unexpected ffmpeg file for this computer
+le zip ne contient pas¦the zip does not contain
+ffmpeg installé mais il ne démarre pas sur cet ordinateur¦ffmpeg was installed but does not start on this computer
+Adresse de téléchargement refusée¦Download address refused
+Fichier téléchargé incomplet¦Downloaded file incomplete
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -6371,7 +6386,7 @@ const APP_VER=NATIVE?NATIVE.version||'':'';
 const UPD={state:'',rel:null,err:''};
 const verNum=s=>String(s||'').replace(/^v/i,'').split(/[.\-+]/).slice(0,3).map(x=>parseInt(x)||0);
 const verCmp=(a,b)=>{const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)-(y[i]||0);return 0};
-const updAsset=rel=>{const mac=NATIVE&&NATIVE.platform==='mac';return(rel.assets||[]).find(a=>mac?/mac.*\.tar\.gz$/i.test(a.name):/\.exe$/i.test(a.name))};
+const updAsset=rel=>{const mac=NATIVE&&NATIVE.platform==='mac';return(rel.assets||[]).find(a=>mac?/^RBTools.*mac.*\.tar\.gz$/i.test(a.name):/^RBTools.*\.exe$/i.test(a.name))};
 async function updCheck(manual){
   if(!NATIVE||!NATIVE.updates){if(manual)toast('Mises à jour automatiques non configurées pour cette version');return}
   UPD.state='busy';updUi();
@@ -7445,7 +7460,7 @@ function ptVidFixed(){const one=(cfg,w,h)=>ptWith(cfg,()=>{if(PAT.base!=='instal
 function ptVidOpen(){let m=$('#ptVidModal');
   if(!m){m=document.createElement('div');m.className='modal';m.id='ptVidModal';
     m.innerHTML=`<div class="palette" style="width:min(560px,100%)"><div class="hd"><h3>Exporter en vidéo</h3></div><div class="bd" id="ptVidBd"></div></div>`;document.body.appendChild(m);
-    m.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='go')ptVidRun();else if(b.dataset.v==='stop')PTV.cancel=true;else if(b.dataset.v==='ff')ptVidFf(true);else if(!PTV.run)closeModal('ptVidModal')});
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(b.dataset.v==='go')ptVidRun();else if(b.dataset.v==='stop')PTV.cancel=true;else if(b.dataset.v==='ff')ptVidFf(true);else if(b.dataset.v==='ffi')ptFfInstall();else if(!PTV.run)closeModal('ptVidModal')});
     m.addEventListener('change',e=>{if(e.target.id==='ptVidCodec')PTV.codec=e.target.value;if(e.target.name==='ptVidSecs')PTV.secs=+e.target.value;ptVidUi()})}
   ptVidUi();m.classList.add('on');ptVidFf(false)}
 // Recherche de ffmpeg (au début, puis sur « Vérifier à nouveau » une fois installé)
@@ -7457,11 +7472,27 @@ function ptVidAudio(N){const parts=[];let len=0;for(let i=0;i<N;i++){const p=ptN
   const out=new Int16Array(len);let o=0;
   parts.forEach(p=>{const ns=p.length/2;for(let j=0;j<ns;j++){out[o++]=Math.max(-32768,Math.min(32767,Math.round(p[j]*32767)));out[o++]=Math.max(-32768,Math.min(32767,Math.round(p[ns+j]*32767)))}});
   return out}
-function ptFfHelp(){const mac=NATIVE&&NATIVE.platform==='mac';
-  return `<div class="ldmsg warn"><b>ffmpeg est introuvable sur cet ordinateur.</b> Il est nécessaire pour l'export vidéo (gratuit, open source).<br>
+function ptFfHelp(){const mac=NATIVE&&NATIVE.platform==='mac',I=PTV.inst,mo=x=>Math.round(x/1048576).toLocaleString(RB_LOC);
+  return `<div class="ldmsg warn"><b>ffmpeg est introuvable sur cet ordinateur.</b> Il est nécessaire pour l'export vidéo (gratuit, open source). RBTools peut l'installer pour vous.
+    <div class="toolbar" style="margin-top:8px"><button class="primary small" data-v="ffi"${I?' disabled':''}>${I?'Installation…':'Installer ffmpeg'}</button><button class="small" data-v="ff"${I?' disabled':''}>Vérifier à nouveau</button>
+      ${I?`<span class="hint">${I.total>0?`${mo(I.got)} / ${mo(I.total)} Mo`:I.got?`${mo(I.got)} Mo`:'Recherche du fichier…'}</span>`:''}</div>
+    ${PTV.ffErr?`<p style="margin:6px 0 0"><b>Installation impossible :</b> ${esc(PTV.ffErr)}</p>`:''}
+    <details style="margin-top:8px"><summary>Ou l'installer vous-même</summary>
     ${mac?`<span>Dans le Terminal :</span> <code>brew install ffmpeg</code> <span>(avec Homebrew), ou téléchargez-le :</span> <a href="https://ffmpeg.org/download.html#build-mac" target="_blank" rel="noopener">ffmpeg.org/download</a> <span>puis copiez le fichier ffmpeg dans /usr/local/bin.</span>`
-      :`<span>Téléchargez-le :</span> <a href="https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" target="_blank" rel="noopener">ffmpeg-release-essentials.zip</a> <span>(gyan.dev, lien officiel de</span> <a href="https://ffmpeg.org/download.html#build-windows" target="_blank" rel="noopener">ffmpeg.org</a><span>), dézippez-le et copiez ffmpeg.exe (dossier bin) à côté de RBTools.exe. Ou, dans un terminal :</span> <code>winget install Gyan.FFmpeg</code>`}
-    <div class="toolbar" style="margin-top:8px"><button class="small" data-v="ff">Vérifier à nouveau</button></div></div>`}
+      :`<span>Téléchargez-le :</span> <a href="https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-full.7z" target="_blank" rel="noopener">ffmpeg-release-full.7z</a> <span>(gyan.dev, lien officiel de</span> <a href="https://ffmpeg.org/download.html#build-windows" target="_blank" rel="noopener">ffmpeg.org</a><span>), décompressez-le et copiez ffmpeg.exe (dossier bin) à côté de RBTools.exe. Ou, dans un terminal :</span> <code>winget install Gyan.FFmpeg</code>`}
+    </details></div>`}
+// Installation de ffmpeg : zip de la plateforme pris dans la release GitHub la plus récente qui le contient
+async function ptFfInstall(){if(!NATIVE||PTV.inst)return;PTV.inst={got:0,total:0};PTV.ffErr='';ptVidUi();
+  try{const st=await api('/api/video/status'),j=await api('/api/update/check');let list=[];try{list=JSON.parse(j.text)}catch(e){}
+    const rel=(Array.isArray(list)?list:[]).filter(r=>r&&!r.draft&&r.tag_name&&(r.assets||[]).some(a=>a.name===st.asset)).sort((a,b)=>verCmp(b.tag_name,a.tag_name))[0];
+    if(!rel)throw new Error(`${st.asset} : pas encore sur la page des versions de RBTools. Installez ffmpeg vous-même (ci-dessous).`);
+    const a=rel.assets.find(x=>x.name===st.asset);
+    await api('/api/video/install?url='+encodeURIComponent(a.browser_download_url)+'&sha='+encodeURIComponent(a.digest||''));
+    for(;;){await liveSleep(500);const s=await api('/api/video/status');PTV.inst={got:s.inst.got,total:s.inst.total};ptVidUi();
+      if(!s.inst.run){if(s.inst.err)throw new Error(s.inst.err);PTV.inst=null;PTV.ff=s.ok?s.ffmpeg:'';if(s.ok)toast('ffmpeg installé : '+s.ffmpeg);break}}
+  }catch(e){PTV.ffErr=e.message}
+  PTV.inst=null;ptVidUi()}
+
 function ptVidUi(p){const bd=$('#ptVidBd');if(!bd)return;const fx=ptVidFixed(),[n,d]=ptNdiRate(),fps=n/d,dur=fx?fx.dur:PTV.secs,W=ptOW(),H=ptOH();
   if(p!=null){const st=$('#ptVidProg');if(st){st.value=p;$('#ptVidPct').textContent=Math.round(p*100)+' %'}return}
   bd.innerHTML=`<div class="ldf"><label>Format</label><select id="ptVidCodec"${PTV.run?' disabled':''}>${PT_VCODECS.map(([k,l])=>`<option value="${k}"${k===PTV.codec?' selected':''}>${l}</option>`).join('')}</select>

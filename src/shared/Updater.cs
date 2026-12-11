@@ -33,14 +33,22 @@ static class Updater
         using (StreamReader sr = new StreamReader(w.GetResponseStream(), Encoding.UTF8)) return sr.ReadToEnd();
     }
 
-    static byte[] Download(string url, string sha256)
+    static byte[] Download(string url, string sha256) { return Fetch(url, sha256, null); }
+
+    // Fichier joint à une release du dépôt (et seulement de lui), avec la progression (octets reçus, taille totale ou -1)
+    public static byte[] Fetch(string url, string sha256, Action<long, long> progress)
     {
         string allowed = "https://github.com/" + Repo + "/releases/download/";
         if (Repo == "" || !url.StartsWith(allowed, StringComparison.Ordinal)) throw new Exception("Adresse de téléchargement refusée");
         byte[] data;
         using (WebResponse w = Req(url).GetResponse())
         using (Stream s = w.GetResponseStream())
-        using (MemoryStream ms = new MemoryStream()) { s.CopyTo(ms); data = ms.ToArray(); }
+        using (MemoryStream ms = new MemoryStream())
+        {
+            long total = w.ContentLength; byte[] buf = new byte[81920]; int n;
+            while ((n = s.Read(buf, 0, buf.Length)) > 0) { ms.Write(buf, 0, n); if (progress != null) progress(ms.Length, total); }
+            data = ms.ToArray();
+        }
         if (data.Length < 100000) throw new Exception("Fichier téléchargé incomplet");
         if (!string.IsNullOrEmpty(sha256))
         {
@@ -101,7 +109,7 @@ static class Updater
         try { if (!string.IsNullOrEmpty(resume)) File.WriteAllText(file, resume, new UTF8Encoding(false)); } catch { }
     }
 
-    static void Run(string exe, params string[] args)
+    public static void Run(string exe, params string[] args)
     {
         StringBuilder a = new StringBuilder();
         foreach (string x in args) a.Append('"').Append(x.Replace("\"", "\\\"")).Append("\" ");

@@ -2,13 +2,15 @@
 // L'interface rend chaque image de la mire (RGBA, 1:1) et l'envoie par /api/video/frame ;
 // RBTools la passe à ffmpeg (entrée brute sur stdin), qui encode en HAP, ProRes 422 LT, ProRes 422, H.264 ou H.265.
 // Les mires sonores (calage labial) envoient d'abord leur piste son (PCM 16 bits stéréo 48 kHz) par /api/video/audio.
-// ffmpeg n'est pas livré avec RBTools : il est cherché à côté de l'application, puis dans le PATH
-// et les emplacements habituels (winget, Homebrew). Sans ffmpeg, l'export vidéo est indisponible.
+// ffmpeg est fourni à part : un zip par plateforme joint aux releases GitHub (ffmpeg-windows.zip, ffmpeg-mac-x64.zip,
+// ffmpeg-mac-arm64.zip), que le bouton « Installer ffmpeg » télécharge dans le dossier utilisateur de RBTools.
+// Il est cherché à côté de l'application, dans ce dossier, puis dans le PATH et les emplacements habituels (winget, Homebrew).
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Compression;
 using System.Text;
 
 class VideoExport
@@ -29,6 +31,7 @@ class VideoExport
         string exe = IsWindows ? "ffmpeg.exe" : "ffmpeg";
         List<string> l = new List<string>();
         if (AppDir != "") { l.Add(Path.Combine(AppDir, exe)); l.Add(Path.Combine(Path.Combine(AppDir, "ffmpeg"), exe)); l.Add(Path.Combine(Path.Combine(Path.Combine(AppDir, "ffmpeg"), "bin"), exe)); }
+        l.Add(Path.Combine(FfDir, exe));
         foreach (string d in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
             if (d.Trim() != "") try { l.Add(Path.Combine(d.Trim().Trim('"'), exe)); } catch (ArgumentException) { }
         if (IsWindows)
@@ -49,7 +52,8 @@ class VideoExport
         {
             switch (path)
             {
-                case "/api/video/status": { string f = FindFfmpeg(); return ToJson(new { ffmpeg = f ?? "", ok = f != null }); }
+                case "/api/video/status": { string f = FindFfmpeg(); return ToJson(new { ffmpeg = f ?? "", ok = f != null, asset = Asset, inst = new { run = instRun, got = instGot, total = instTotal, err = instErr ?? "" } }); }
+                case "/api/video/install": Install(q["url"] ?? "", q["sha"] ?? ""); return ToJson(new { ok = true });
                 case "/api/video/audio": lock (L) audio = body != null && body.Length > 0 ? body : null; return ToJson(new { ok = true });
                 case "/api/video/start": return ToJson(Start(q));
                 case "/api/video/frame": Frame(body); return ToJson(new { ok = true, n = frames });
@@ -167,4 +171,84 @@ class VideoExport
 
     string ErrText() { lock (err) { string s = err.ToString().Trim(); return s == "" ? "erreur inconnue" : (s.Length > 600 ? s.Substring(s.Length - 600) : s); } }
     static void TryDelete(string p) { try { if (p != null && File.Exists(p)) File.Delete(p); } catch (Exception) { } }
+    // ---- ffmpeg fourni par RBTools ----
+    // Dossier utilisateur : %LOCALAPPDATA%\RBTools\ffmpeg (Windows), ~/Library/Application Support/RBTools/ffmpeg (Mac).
+    // Hors du paquet de l'application : la mise à jour de RBTools.app ne l'efface pas, et RBTools.exe peut être déplacé.
+    static string FfDir
+    {
+        get
+        {
+            string b = IsWindows ? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)
+                : Path.Combine(Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "", "Library"), "Application Support");
+            return Path.Combine(Path.Combine(b, "RBTools"), "ffmpeg");
+        }
+    }
+
+    // Nom du zip de la release pour cet ordinateur (Mac : version native Apple Silicon, même si RBTools tourne sous Rosetta)
+    static string asset;
+    static string Asset
+    {
+        get
+        {
+            if (asset != null) return asset;
+            if (IsWindows) return asset = "ffmpeg-windows.zip";
+            bool arm = false;
+            try
+            {
+                ProcessStartInfo psi = new ProcessStartInfo("/usr/sbin/sysctl", "-n hw.optional.arm64") { UseShellExecute = false, RedirectStandardOutput = true, CreateNoWindow = true };
+                using (Process p = Process.Start(psi)) { arm = p.StandardOutput.ReadToEnd().Trim() == "1"; p.WaitForExit(5000); }
+            }
+            catch (Exception) { }
+            return asset = arm ? "ffmpeg-mac-arm64.zip" : "ffmpeg-mac-x64.zip";
+        }
+    }
+
+    volatile bool instRun; long instGot, instTotal; string instErr;
+
+    // Téléchargement en arrière-plan ; l'interface suit la progression par /api/video/status
+    void Install(string url, string sha)
+    {
+        lock (L)
+        {
+            if (instRun) return;
+            if (!url.EndsWith("/" + Asset, StringComparison.Ordinal)) throw new Exception("fichier ffmpeg inattendu pour cet ordinateur");
+            instRun = true; instGot = 0; instTotal = -1; instErr = null;
+        }
+        new System.Threading.Thread(() =>
+        {
+            try { InstallZip(Updater.Fetch(url, sha, (g, t) => { instGot = g; instTotal = t; })); }
+            catch (Exception e) { instErr = e.Message; }
+            finally { instRun = false; }
+        }) { IsBackground = true }.Start();
+    }
+
+    void InstallZip(byte[] data)
+    {
+        string exe = IsWindows ? "ffmpeg.exe" : "ffmpeg", dir = FfDir, bin = Path.Combine(dir, exe);
+        Directory.CreateDirectory(dir);
+        bool found = false;
+        using (MemoryStream ms = new MemoryStream(data))
+        using (ZipArchive z = new ZipArchive(ms, ZipArchiveMode.Read))
+            foreach (ZipArchiveEntry e in z.Entries)
+            {
+                // nom seul (jamais de chemin) : le programme et les textes de licence
+                string n = e.FullName.Substring(e.FullName.LastIndexOfAny(new[] { '/', '\\' }) + 1);
+                bool isExe = n.Equals(exe, StringComparison.OrdinalIgnoreCase);
+                if (!isExe && !n.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) continue;
+                string dst = Path.Combine(dir, isExe ? exe : n), part = dst + ".part";
+                using (Stream s = e.Open()) using (FileStream f = File.Create(part)) s.CopyTo(f);
+                if (File.Exists(dst)) File.Delete(dst);
+                File.Move(part, dst);
+                if (isExe) found = true;
+            }
+        if (!found) throw new Exception("le zip ne contient pas " + exe);
+        if (!IsWindows) { Updater.Run("/bin/chmod", "755", bin); try { Updater.Run("/usr/bin/xattr", "-c", bin); } catch (Exception) { } }
+        // contrôle : ffmpeg doit démarrer sur cet ordinateur
+        ProcessStartInfo psi = new ProcessStartInfo(bin, "-hide_banner -version") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
+        using (Process p = Process.Start(psi))
+        {
+            p.StandardOutput.ReadToEnd();
+            if (!p.WaitForExit(20000) || p.ExitCode != 0) throw new Exception("ffmpeg installé mais il ne démarre pas sur cet ordinateur");
+        }
+    }
 }

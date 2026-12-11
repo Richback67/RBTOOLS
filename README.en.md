@@ -138,7 +138,7 @@ During cabling, rename ATEM and Videohub inputs and outputs from a tablet, witho
 
 **Export**: lossless PNG at the exact resolution, `.json` pattern, exportable / importable pattern library.
 
-**Video export** (Windows / Mac application): a **5 or 10 s loop** in **HAP**, **Apple ProRes 422 LT**, **ProRes 422**, **H.264** or **H.265**, at the pattern's size and frame rate, rendered frame by frame exactly like the 1:1 output. Non-looping patterns (panel installer) are exported over the full time it takes to build the wall. Lip sync is exported **with its sound** (48 kHz PCM in .mov, AAC in .mp4). Encoding uses **ffmpeg**, not shipped with RBTools: the export window gives the download link if it is missing ([ffmpeg.org](https://ffmpeg.org/download.html); Windows: `winget install Gyan.FFmpeg`; Mac: `brew install ffmpeg`), or place `ffmpeg` next to RBTools.
+**Video export** (Windows / Mac application): a **5 or 10 s loop** in **HAP**, **Apple ProRes 422 LT**, **ProRes 422**, **H.264** or **H.265**, at the pattern's size and frame rate, rendered frame by frame exactly like the 1:1 output. Non-looping patterns (panel installer) are exported over the full time it takes to build the wall. Lip sync is exported **with its sound** (48 kHz PCM in .mov, AAC in .mp4). Encoding uses **ffmpeg**, provided with RBTools: if it is missing, the **Install ffmpeg** button in the export window downloads it from the releases page (`ffmpeg-windows.zip`, `ffmpeg-mac-x64.zip`, `ffmpeg-mac-arm64.zip`, free software under the GPL v3, shipped unmodified). You can also use your own ffmpeg ([ffmpeg.org](https://ffmpeg.org/download.html); Windows: `winget install Gyan.FFmpeg`; Mac: `brew install ffmpeg`), or place `ffmpeg` next to RBTools.
 
 ---
 

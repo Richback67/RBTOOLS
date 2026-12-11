@@ -16,7 +16,7 @@ $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $exe = Join-Path $out 'RBTools.exe'
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 "/out:$exe" "/win32icon:$ico" "/resource:$(Join-Path $src 'app\app.html'),app.html" `
   "/resource:$(Join-Path $src 'app\tablet.html'),tablet.html" "/resource:$(Join-Path $src 'assets\logo.svg'),logo.svg" `
-  /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+  /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll `
   (Join-Path $src 'windows\Program.cs') (Join-Path $src 'shared\AppInfo.cs') (Join-Path $src 'shared\Atem.cs') `
   (Join-Path $src 'shared\Live.cs') (Join-Path $src 'shared\Updater.cs') (Join-Path $src 'shared\Tablet.cs') `
   (Join-Path $src 'shared\Ptz.cs') (Join-Path $src 'shared\Ndi.cs') (Join-Path $src 'shared\Feedback.cs') (Join-Path $src 'shared\VideoExport.cs') (Join-Path $src 'shared\HyperDeck.cs')

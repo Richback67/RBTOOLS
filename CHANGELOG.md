@@ -2,6 +2,24 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.6.1 (2026-12-11)
+
+**RBPattern**
+- **ffmpeg fourni avec RBTools** : s'il manque, le bouton **Installer ffmpeg** de la fenêtre d'export vidéo le télécharge depuis la page des versions et l'installe (Windows, Mac Intel et Apple Silicon). Plus besoin de le chercher soi-même. ffmpeg est un logiciel libre sous licence GPL v3, livré tel quel.
+- Le lien d'installation manuelle de ffmpeg pour Windows pointe vers la version complète (la version « essentials » ne sait pas faire le HAP).
+
+**RBTools**
+- La mise à jour automatique ne prend que les fichiers RBTools de la release.
+
+## 🇬🇧 English
+
+**RBPattern**
+- **ffmpeg provided with RBTools**: if it is missing, the **Install ffmpeg** button in the video export window downloads it from the releases page and installs it (Windows, Intel and Apple Silicon Macs). No need to find it yourself. ffmpeg is free software under the GPL v3, shipped unmodified.
+- The manual ffmpeg install link for Windows points to the full build (the "essentials" build cannot encode HAP).
+
+**RBTools**
+- Automatic updates only pick the RBTools files of the release.
+
 ## 2.6.0 (2026-12-11)
 
 **RBMagic**
