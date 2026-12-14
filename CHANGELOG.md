@@ -6,11 +6,13 @@ Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les
 
 **RBLED**
 - **Nouvel export : fiche de câblage data.** Dans l'étape Exports, une page par écran : processeur, capacité et nombre de ports, mode de câblage, longueur de first data, le dessin du câblage data (vue de face ou de dos selon le réglage du Synoptique), puis un tableau port par port avec le port de backup, le nombre de dalles, les pixels, la charge, le chaînage dalle par dalle (C = colonne, L = ligne) et une case « Fait » à cocher pendant le montage. Impression / PDF ou HTML.
+- **Le dossier technique complet imprimé (PDF) montre bien le dessin « Câblage data » de chaque écran.** Le dessin était écrasé à quelques millimètres de haut à l'impression et n'apparaissait pas ; il a maintenant sa propre page, suivi du câblage électrique. La nouvelle fiche de câblage data imprime aussi correctement chaque écran sur sa page.
 
 ## 🇬🇧 English
 
 **RBLED**
 - **New export: data cabling sheet.** In the Exports step, one page per screen: processor, capacity and number of ports, cabling mode, first data length, the data cabling drawing (front or rear view, as set in Block diagram), then a port-by-port table with backup port, panel count, pixels, load, panel-by-panel chaining (C = column, L = row) and a "Done" box to tick during the build. Print / PDF or HTML.
+- **The printed complete technical file (PDF) now shows each screen's "Data wiring" drawing.** The drawing was squashed to a few millimetres when printing and did not show; it now has its own page, followed by the power wiring. The new data cabling sheet also prints each screen correctly on its own page.
 
 ## 2.6.3 (2026-12-11)
 

@@ -8454,7 +8454,7 @@ const LD_REP_CSS=`.ldrep{font:11px/1.45 "Segoe UI",Arial,sans-serif;color:#111;b
 .ldrep th,.ldrep td{border:1px solid #bbb!important;padding:3px 6px!important;font-size:10.5px;text-align:left;position:static!important;background:#fff!important;color:#111!important;text-transform:none!important;letter-spacing:0!important}
 .ldrep th{background:#eee!important;font-weight:700}.ldrep td.r{text-align:right;font-family:Consolas,monospace}
 .ldrep .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}.ldrep .kpi div{border:1px solid #bbb;padding:5px 7px;font-size:10px;color:#555}.ldrep .kpi b{display:block;font-size:15px;color:#111}
-.ldrep svg{width:100%;height:auto;break-inside:avoid;border:1px solid #ddd;margin:4px 0}.ldrep .pb{break-before:page}.ldrep .e{color:#b00}.ldrep .w{color:#a35a00}.ldrep .i{color:#555}
+.ldrep svg{width:100%;height:auto;break-inside:avoid;border:1px solid #ddd;margin:4px 0}.ldrep .ldpb{break-before:page}.ldrep .e{color:#b00}.ldrep .w{color:#a35a00}.ldrep .i{color:#555}
 .ldrep .cover{border-left:6px solid #8b7cf6;padding:6px 14px;margin-bottom:10px}.ldrep .small{font-size:9.5px;color:#555}`;
 function ldWarnList(list){return list.length?'<ul>'+list.map(([t,m])=>`<li class="${t}">${esc(m)}</li>`).join('')+'</ul>':''}
 function ldReport(kind){
@@ -8471,12 +8471,12 @@ function ldReport(kind){
     calcs.map(c=>`<tr><td>${esc(c.sc.name)}</td><td>${esc(c.pan.brand+' '+c.pan.model)} (${ldF(c.pan.pitch,2)} mm)</td><td class="r">${esc(c.lay.mixed?c.dims:c.C+' × '+c.R)} = ${c.n}</td><td class="r">${ldF(c.mmW/1000,2)} × ${ldF(c.mmH/1000,2)} m</td><td class="r">${c.W} × ${c.H}</td><td class="r">${ldF(c.rig.total,0)} kg</td><td class="r">${ldF(c.pMax/1000,2)} / ${ldF(c.pAvg/1000,2)} kW</td><td>${{hang:'Accroché',ground:'Posé au sol',none:'Autre'}[c.sc.mount]}</td></tr>`).join('')+'</tbody></table>';
   const allW=[...calcs.flatMap(c=>[...c.warn,...c.layer.warn].map(w=>[w[0],c.sc.name+' : '+w[1]])),...LD.cache.feeds.flatMap(f=>f.warn),...pwr.warn];
   if(allW.length)h+=`<h3>Points d'attention</h3>${ldWarnList(allW)}`;
-  h+=`<h2 class="pb">Puissance électrique</h2><p>Base de calcul : ${P.power.v} V mono par circuit, facteur de puissance ${ldF(P.power.pf,2)}, disjoncteurs ${P.power.breaker} A chargés au plus à ${P.power.util} %, armoires : ${pwr.dist.map(d=>esc(d.name+' · '+d.D.name)).join(' ; ')}.</p>
+  h+=`<h2 class="ldpb">Puissance électrique</h2><p>Base de calcul : ${P.power.v} V mono par circuit, facteur de puissance ${ldF(P.power.pf,2)}, disjoncteurs ${P.power.breaker} A chargés au plus à ${P.power.util} %, armoires : ${pwr.dist.map(d=>esc(d.name+' · '+d.D.name)).join(' ; ')}.</p>
     <table><thead><tr><th>Armoire</th><th>L1 maxi / moy.</th><th>L2 maxi / moy.</th><th>L3 maxi / moy.</th><th>P maxi</th><th>Circuits</th></tr></thead><tbody>`+
     pwr.dist.map(d=>`<tr><td>${esc(d.name)} (${d.D.inA} A)</td>${d.ph.map((a,p)=>`<td class="r">${ldF(a)} / ${ldF(d.phAvg[p])} A</td>`).join('')}<td class="r">${ldF(d.pmax/1000,2)} kW</td><td class="r">${d.circ.length}</td></tr>`).join('')+'</tbody></table>'+
     `<table><thead><tr><th>Circuit</th><th>Dalles</th><th>P maxi</th><th>I maxi</th><th>I moy.</th><th>Armoire</th><th>Sortie</th><th>Phase</th></tr></thead><tbody>`+
     pwr.circ.map(c=>`<tr><td>${esc(c.label)}</td><td class="r">${c.n||'—'}</td><td class="r">${ldF(c.pmax,0)} W</td><td class="r">${ldF(c.imax)} A</td><td class="r">${ldF(c.iavg)} A</td><td>${c.d+1}</td><td>${esc(c.slot?c.slot.out+(c.slot.voie?' · voie '+c.slot.voie:''):'')}</td><td>${['L1','L2','L3'][c.ph]}</td></tr>`).join('')+'</tbody></table>';
-  h+=`<h2 class="pb">Poids et accroche</h2>`+calcs.map(c=>{const r=c.rig;return `<h3>${esc(c.sc.name)} · ${{hang:'accroché',ground:'posé au sol',none:'sans structure'}[c.sc.mount]}</h3><table><tbody>
+  h+=`<h2 class="ldpb">Poids et accroche</h2>`+calcs.map(c=>{const r=c.rig;return `<h3>${esc(c.sc.name)} · ${{hang:'accroché',ground:'posé au sol',none:'sans structure'}[c.sc.mount]}</h3><table><tbody>
     <tr><td>Dalles</td><td class="r">${c.n} × ${ldF(c.pan.kg,2)} kg = ${ldF(c.kgPanels,1)} kg</td></tr>
     ${r.bars.map(b=>`<tr><td>${esc(b.n)}</td><td class="r">${b.count} × ${ldF(b.kg,1)} kg = ${ldF(b.count*b.kg,1)} kg</td></tr>`).join('')}
     <tr><td>Câbles de liaison (estimation)</td><td class="r">${ldF(r.kgCables,1)} kg</td></tr>
@@ -8484,7 +8484,7 @@ function ldReport(kind){
     <tr><th>Total</th><th class="r">${ldF(r.total,1)} kg</th></tr>
     ${c.sc.mount==='hang'?`<tr><td>Points d'accroche</td><td class="r">${r.points} points · ${ldF(r.maxPoint,1)} kg maxi par point (statique) · palans ${ldF(c.sc.rig.wll,0)} kg</td></tr>`:''}
     </tbody></table>`}).join('')+`<p class="small">Charges statiques, sans coefficient dynamique. Les poids des bumpers et les hauteurs maximales sont indicatifs : la note de calcul de structure et la validation de l'accroche restent à la charge du rigger / bureau de contrôle, d'après les documents du fabricant.</p>`;
-  h+=`<h2 class="pb">Data, processeurs et layer</h2>`+calcs.map(c=>{const d=c.data,L=c.layer;return `<h3>${esc(c.sc.name)}</h3><table><tbody>
+  h+=`<h2 class="ldpb">Data, processeurs et layer</h2>`+calcs.map(c=>{const d=c.data,L=c.layer;return `<h3>${esc(c.sc.name)}</h3><table><tbody>
     <tr><td>Processeur</td><td>${esc(d.inst.name)} · ${d.nProc} × ${esc(d.proc.name)}${d.procBackup?' + '+d.nProc+' en secours':''}${d.card?' · '+d.cards+' × '+esc(d.card.n):''}</td></tr>
     <tr><td>Capacité par port</td><td>${ldF(d.cap,0)} px (${c.sc.sig.bit} bits, ${ldF(c.sc.sig.fps,2)} Hz) · ${d.per} dalles de ${c.pan.px} × ${c.pan.py} px maxi</td></tr>
     <tr><td>Ports utilisés</td><td>${d.chains.length}${d.loop?' + '+d.chains.length+' en backup':''}</td></tr>
@@ -8495,10 +8495,10 @@ function ldReport(kind){
     <tr><td>Bandes noires</td><td>gauche ${L.bars.l} · droite ${L.bars.r} · haut ${L.bars.t} · bas ${L.bars.b} px</td></tr>
     <tr><td>Média conseillé</td><td>${c.W} × ${c.H} px (pixel pour pixel, ${ldAspect(c.W,c.H)})</td></tr></tbody></table>
     <table><thead><tr><th>Port</th><th>Backup</th><th>Dalles</th><th>Pixels</th><th>Charge</th></tr></thead><tbody>${d.assign.map((a,k)=>`<tr><td>${d.nProc>1?'#'+(a.pi+1)+' ':''}${esc(a.label)}</td><td>${esc(a.labelB)}</td><td class="r">${d.chains[k].length}</td><td class="r">${ldF(a.px,0)}</td><td class="r">${ldF(a.load*100,1)} %</td></tr>`).join('')}</tbody></table>`}).join('');
-  LD.cache.feeds.filter(fm=>fm.items.length).forEach(fm=>{h+=`<h2 class="pb">Flux partagé · ${esc(fm.F.name)}</h2><p>${fm.F.w} × ${fm.F.h} px · ${ldF(fm.F.fps,2)} Hz · ${fm.F.bit} bits. Point d'ancrage = coin haut gauche de la zone du mur dans le flux.</p>${ldSvgFeed(fm,false)}
+  LD.cache.feeds.filter(fm=>fm.items.length).forEach(fm=>{h+=`<h2 class="ldpb">Flux partagé · ${esc(fm.F.name)}</h2><p>${fm.F.w} × ${fm.F.h} px · ${ldF(fm.F.fps,2)} Hz · ${fm.F.bit} bits. Point d'ancrage = coin haut gauche de la zone du mur dans le flux.</p>${ldSvgFeed(fm,false)}
     <table><thead><tr>${LD_FEED_HEAD.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${ldFeedRows(fm).map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`});
-  h+=`<h2 class="pb">Synoptiques</h2>${ldSvgPrinciple()}`+calcs.map(c=>`<div class="pb">${ldSvgWall(c,'data')}</div><div>${ldSvgWall(c,'power')}</div>`).join('');
-  h+=`<h2 class="pb">Matériel</h2>${matTable}`;
+  h+=`<h2 class="ldpb">Synoptiques</h2>${ldSvgPrinciple()}`+calcs.map(c=>`<div class="ldpb">${ldSvgWall(c,'data')}</div><div>${ldSvgWall(c,'power')}</div>`).join('');
+  h+=`<h2 class="ldpb">Matériel</h2>${matTable}`;
   if(P.meta.notes)h+=`<h2>Notes</h2><p>${esc(P.meta.notes).replace(/\n/g,'<br>')}</p>`;
   h+=`<p class="small">Dossier généré par RBLED (RBTools) le ${new Date().toLocaleString(RB_LOC)}. Les caractéristiques des dalles, accroches, processeurs et armoires viennent des fiches des fabricants ou sont indicatives : vérifiez-les sur les dernières fiches avant le chantier.</p></div>`;
   return h}
@@ -8517,7 +8517,7 @@ function ldReportData(c,i){const d=c.data,L=LD.p.len||{},cell=p=>'<span style="w
   const rows=d.chains.map((ch,k)=>{const a=d.assign[k]||{label:'P'+(k+1),labelB:'',px:d.px[k],load:d.px[k]/d.cap,pi:0};
     return `<tr><td><span style="display:inline-block;width:9px;height:9px;margin-right:5px;background:${ldColD(a.slot!=null?a.slot:k)}"></span>${d.nProc>1?'#'+(a.pi+1)+' ':''}${esc(a.label)}</td><td>${esc(a.labelB||'')}</td><td class="r">${ch.length}</td><td class="r">${ldF(a.px,0)}</td><td class="r" style="white-space:nowrap">${ldF(a.load*100,1)} %</td><td class="notr" style="font-family:Consolas,monospace;font-size:9.5px">${ch.map(cell).join(' → ')}</td><td>☐</td></tr>`}).join('');
   const W=[...c.warn].filter(w=>/data|port/i.test(w[1]));
-  return `<div${i?' class="pb"':''}><h2>Câblage data · ${esc(c.sc.name)}</h2>${info}${ldWarnList(W)}${ldSvgWall(c,'data')}
+  return `<div${i?' class="ldpb"':''}><h2>Câblage data · ${esc(c.sc.name)}</h2>${info}${ldWarnList(W)}${ldSvgWall(c,'data')}
     <table><thead><tr><th style="width:90px">Port</th><th style="width:70px">Backup</th><th style="width:44px">Dalles</th><th style="width:70px">Pixels</th><th style="width:56px">Charge</th><th>Chaînage (colonne-ligne, de la première à la dernière dalle)</th><th style="width:34px">Fait</th></tr></thead><tbody>${rows}</tbody></table></div>`}
 function ldPrint(kind){ldAll();const el=$('#ldPrint');el.innerHTML=`<style>${LD_REP_CSS}</style>`+ldReport(kind);document.body.classList.add('ldprinting');
   const done=()=>{document.body.classList.remove('ldprinting');el.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);
