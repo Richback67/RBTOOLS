@@ -196,6 +196,7 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 
 **Exports**
 - Feuille de préparation matériel (dalles, spares, bumpers, palans, élingues, manilles, processeurs, CVT, fibres, first / link data, multis et fouets Harting mâle / femelle, first / link power, armoires…) : impression / PDF, CSV, HTML.
+- Fiche de câblage data : une page par écran avec le dessin du câblage, puis le chaînage dalle par dalle de chaque port (colonne-ligne), port de backup, charge et case « Fait » à cocher au montage : impression / PDF ou HTML.
 - Dossier technique complet : impression / PDF ou HTML.
 - Configuration NovaStar : position de chaque dalle par port (ordre, colonne, ligne, X, Y), layer et recadrage, en CSV ou JSON, à reporter dans NovaLCT ou VMP. Les fichiers natifs NovaLCT (`.scr`) et VMP (`.ncp` / `.rcfgx`) sont propriétaires et non documentés : RBLED ne les écrit pas.
 - Carte du mur envoyée directement dans RBPattern.

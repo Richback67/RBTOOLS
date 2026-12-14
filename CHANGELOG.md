@@ -2,6 +2,16 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 2.6.4 (2026-12-14)
+
+**RBLED**
+- **Nouvel export : fiche de câblage data.** Dans l'étape Exports, une page par écran : processeur, capacité et nombre de ports, mode de câblage, longueur de first data, le dessin du câblage data (vue de face ou de dos selon le réglage du Synoptique), puis un tableau port par port avec le port de backup, le nombre de dalles, les pixels, la charge, le chaînage dalle par dalle (C = colonne, L = ligne) et une case « Fait » à cocher pendant le montage. Impression / PDF ou HTML.
+
+## 🇬🇧 English
+
+**RBLED**
+- **New export: data cabling sheet.** In the Exports step, one page per screen: processor, capacity and number of ports, cabling mode, first data length, the data cabling drawing (front or rear view, as set in Block diagram), then a port-by-port table with backup port, panel count, pixels, load, panel-by-panel chaining (C = column, L = row) and a "Done" box to tick during the build. Print / PDF or HTML.
+
 ## 2.6.3 (2026-12-11)
 
 **RBTools**

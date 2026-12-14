@@ -167,7 +167,7 @@ During cabling, rename ATEM and Videohub inputs and outputs from a tablet, witho
 
 **Block diagrams**: principle diagram, data and power cabling of each wall, front or rear view.
 
-**Exports**: equipment prep sheet (print / PDF, CSV, HTML), full technical file, NovaStar configuration (CSV or JSON), wall map sent to RBPattern.
+**Exports**: equipment prep sheet (print / PDF, CSV, HTML), data cabling sheet (one page per screen: drawing and panel-by-panel chaining of each port, to tick off during the build; print / PDF, HTML), full technical file, NovaStar configuration (CSV or JSON), wall map sent to RBPattern.
 
 ---
 
