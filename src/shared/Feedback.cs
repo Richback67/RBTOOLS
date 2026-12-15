@@ -24,8 +24,11 @@ static class Feedback
         return s.Length > max ? s.Substring(0, max) : s;
     }
 
-    public static void Send(string name, string email, string tool, string message, string version, string platform, string lang)
+    public static void Send(string name, string email, string tool, string message, string version, string platform, string lang, string fiche = "")
     {
+        // Proposition d'équipement : code « RBT1.… » produit par la base (src/cablage/proposition.js)
+        fiche = (fiche ?? "").Trim();
+        if (fiche != "" && !Regex.IsMatch(fiche, @"^RBT[01]\.[A-Za-z0-9_\-]{1,60000}\.$")) throw new Exception("Fiche d'équipement illisible.");
         message = Clean(message, 5000);
         name = Clean(name, 80).Replace("\n", " ");
         email = Clean(email, 120);
@@ -41,7 +44,7 @@ static class Feedback
 
         StringBuilder f = new StringBuilder();
         Action<string, string> add = (k, v) => { if (f.Length > 0) f.Append('&'); f.Append(Uri.EscapeDataString(k)).Append('=').Append(Uri.EscapeDataString(v ?? "")); };
-        add("_subject", "RBTools · Suggestion (" + (tool == "" ? "RBTools" : tool) + ")");
+        add("_subject", fiche != "" ? "RBTools · Proposition d'équipement" : "RBTools · Suggestion (" + (tool == "" ? "RBTools" : tool) + ")");
         add("_template", "table");
         add("_captcha", "false");
         add("Nom", name == "" ? "(anonyme)" : name);
@@ -49,6 +52,7 @@ static class Feedback
         add("Outil", tool);
         add("Version", "RBTools " + Clean(version, 20) + " · " + Clean(platform, 10) + " · " + Clean(lang, 5));
         add("Message", message);
+        if (fiche != "") add("Fiche", fiche);
         byte[] body = Encoding.UTF8.GetBytes(f.ToString());
 
         string text;

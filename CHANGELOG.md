@@ -2,6 +2,32 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 3.0.0 (2026-12-15)
+
+**RBWire, un nouvel outil**
+- **RBWire : les synoptiques de câblage.** Placez les appareils, tracez les liaisons port à port : le connecteur, le signal et le sens sont contrôlés en direct, et ce qui ne va pas est listé dans « À revoir ». Zones, textes, numéros de câbles, adresses IP, cartouche, impression de A4 à A0, PDF, SVG et PNG, avec une version pour le client.
+- **Plans de baies.** L'onglet Rack montre les baies de face, de côté et de l'arrière : près de 200 modèles de racks (19 pouces et autres largeurs), vos propres baies, bandeaux de patch et de prises réglables, accessoires, contrôle de la place et de la charge.
+- **Rapport technique.** Adresses IP classées par réseau avec les doublons signalés, matériel, liaisons, câbles à prévoir et contenu des baies.
+- **Import d'un devis.** PDF, Excel, CSV ou texte collé : les équipements reconnus sont posés dans le synoptique avec leurs quantités, sans liaison. Chaque ligne se vérifie avant la pose.
+- **Base d'équipements de près de 390 appareils** vidéo, audio, intercom, réseau, lumière et électrique, avec leurs ports. Elle se complète et se corrige, s'importe depuis Excel ou CSV, et un équipement peut être proposé pour la base commune. Les fiches incertaines sont marquées « à vérifier ».
+- **Équipement absent de la base.** RBWire ouvre la recherche dans votre navigateur, puis lit la page ou la fiche PDF choisie et propose dimensions, poids et ports, à relire avant l'ajout. Seuls la marque et le modèle sont envoyés au moteur de recherche. Certains sites refusent la lecture automatique : il reste le copier-coller.
+
+**RBTools**
+- RBWire a son accueil, ses projets récents et sa reprise du projet en cours, comme les autres outils. Il est en français et en anglais.
+
+## 🇬🇧 English
+
+**RBWire, a new tool**
+- **RBWire: wiring diagrams.** Place devices and draw port-to-port links: connector, signal and direction are checked live, and anything wrong is listed under "To review". Areas, texts, cable numbers, IP addresses, title block, printing from A4 to A0, PDF, SVG and PNG, with a client version.
+- **Rack plans.** The Rack tab shows racks from the front, side and rear: nearly 200 rack models (19-inch and other widths), your own racks, adjustable patch and power strips, accessories, space and load checks.
+- **Technical report.** IP addresses sorted by network with duplicates flagged, equipment, links, cables to prepare and rack contents.
+- **Quote import.** PDF, Excel, CSV or pasted text: recognised equipment is placed in the diagram with its quantities, without links. Each line can be checked before placing.
+- **Equipment database with nearly 390 devices** for video, audio, intercom, network, lighting and power, with their ports. You can extend and correct it, import from Excel or CSV, and submit equipment for the shared database. Uncertain entries are marked "to check".
+- **Equipment missing from the database.** RBWire opens the search in your browser, then reads the page or PDF datasheet you choose and suggests dimensions, weight and ports, to review before adding. Only the brand and model are sent to the search engine. Some sites refuse automatic reading: copy and paste still works.
+
+**RBTools**
+- RBWire has its own home page, recent projects and resume of the current project, like the other tools. It is available in French and English.
+
 ## 2.6.4 (2026-12-14)
 
 **RBLED**

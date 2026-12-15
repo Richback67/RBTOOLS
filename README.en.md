@@ -11,16 +11,17 @@ A suite of utilities for video control rooms, for **Windows** and **macOS**.
 | **RBMagic** | Available | Blackmagic workflow: configuration of **ATEM** switchers, **Videohub** routers, **MultiView**, **Web Presenter** and **HyperDeck** units, **Smart Control Pro / Master Control Pro** panels, block diagram, labels and switching from a tablet |
 | **RBPattern** | Available | Standards-compliant test patterns for switchers, monitors, projectors, LED walls and media servers, with video loop export |
 | **RBLED** | Available | LED wall job preparation: data and power cabling, layer, NovaStar processors and CVTs, power distros, weight and rigging, equipment list, technical file, editable databases |
+| **RBWire** | New | Wiring diagrams: devices from an equipment database, port-to-port links checked live, areas, title block, A4 to A0 printing and PDF; rack plans: database of 19-inch and other racks, front, side and rear views; quote import (PDF, Excel, CSV); technical report (IP addresses, equipment, cables) |
 
-On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo, top left, brings you back to it at any time. Each tool has its own home page: new project, open, the tool's recent projects and resume the current project (**Home** button in the RBLED and RBPattern title bar).
+On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo, top left, brings you back to it at any time. Each tool has its own home page: new project, open, the tool's recent projects and resume the current project (**Home** button in the RBLED, RBPattern and RBWire title bar).
 
 **Language**: French or English, with the flags at the top of the window. By default RBTools follows the computer's language (French if the system is in French, English otherwise); the choice made with the flags is remembered. Everything is translated: interface, messages, text drawn on the patterns, printed documents, the tablet poster, and the tablet page itself (which follows the PC's language, passed through the QR code). English translations live in the `rbI18nEn` table at the top of `src/app/app.html` and `src/app/tablet.html` (one `French text¦English text` line per displayed text).
 
 **Suggestions**: at the bottom of the home screen, the **Suggestions** button sends an idea or a bug report straight to the author by e-mail (name and address optional). Sending goes through the FormSubmit service, with no password embedded in the application; in the browser version, or if sending fails, the computer's mail client opens with the message ready.
 
-**Clean start**: each launch of RBTools starts from a neutral state (no project reopened automatically). Only reloading the window (Ctrl+R / Cmd+R) brings back the work in progress. Remember to save your projects.
+**Clean start**: each launch of RBTools starts from a neutral state (no project reopened automatically). Only reloading the window (Ctrl+R / Cmd+R) brings back the work in progress. Remember to save your projects. Exception: RBWire keeps a copy of the current project, offered on its home page (**Resume**).
 
-**Recent projects**: the home screen lists saved or opened projects (RBMagic, RBPattern, RBLED), with a per-tool filter and search. A click reopens the file where it was; ✕ removes it from the list without deleting the file.
+**Recent projects**: the home screen lists saved or opened projects (RBMagic, RBPattern, RBLED, RBWire), with a per-tool filter and search. A click reopens the file where it was; ✕ removes it from the list without deleting the file.
 
 **Version and updates**: the version number is shown on the home screen. RBTools checks GitHub at launch, then every 6 hours. When a new version is published, a banner appears at the top of the home screen with the main new features (of every missed version) and full details. **Download and install** downloads it, replaces the application, restarts it and reopens the current projects. Version history: [CHANGELOG.md](CHANGELOG.md) (in French).
 

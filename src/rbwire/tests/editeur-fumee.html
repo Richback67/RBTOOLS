@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RBWire : essai de fumée de l'éditeur</title>
+<style>
+  body{background:#16181d;color:#d8dce4;font:14px/1.5 system-ui,sans-serif;margin:24px}
+  #resultat{font-size:20px;font-weight:700}
+  #resultat.ok{color:#4cc38a} #resultat.ko{color:#ff6b6b}
+  #details li{margin:4px 0} #details li.ko{color:#ff9a9a}
+  iframe{width:1600px;height:1000px;border:1px solid #444}
+</style>
+</head>
+<body>
+<div id="resultat">En cours…</div>
+<ul id="details"></ul>
+<iframe id="cadre"></iframe>
+<script src="fixtures/charge.js"></script>
+<script>
+"use strict";
+// Charge ../index.html dans un cadre et pilote RBW.editeur : pose, zone, déplacement, ports, copier / coller,
+// annuler / rétablir, zoom, mise à jour depuis la base, gestes à la souris simulés, temps de rendu du projet « charge ».
+// Lancé par lancer-fumee.ps1 (Chrome sans fenêtre, --allow-file-access-from-files). Avec ?mesure : mesures seules
+// (exécutées sans attente, donc mesurables hors temps virtuel).
+(function(){
+  const details = document.getElementById("details"), echecs = [];
+  const note = (txt, ok) => { const li = document.createElement("li"); li.textContent = txt; if(!ok) li.className = "ko"; details.append(li); if(!ok) echecs.push(txt); };
+  const verifier = (cond, txt) => note((cond ? "ok : " : "ÉCHEC : ") + txt, !!cond);
+  const cadre = document.getElementById("cadre");
+  const erreursCadre = [];
+  const conclure = () => {
+    if(erreursCadre.length) note("ÉCHEC : erreurs dans la page : " + erreursCadre.join(" | "), false);
+    const res = document.getElementById("resultat");
+    res.textContent = echecs.length ? "ECHEC : " + echecs.length + " problème(s)" : "OK : essai de fumée";
+    res.className = echecs.length ? "ko" : "ok";
+  };
+  cadre.addEventListener("load", async () => {
+    try{
+      const w = cadre.contentWindow;
+      w.addEventListener("error", (e) => erreursCadre.push(e.message));
+      mesurer(w);
+      if(location.search.includes("mesure")){ conclure(); return; }
+      await lancer(w);
+    }catch(e){ note("ÉCHEC : exception " + (e && e.stack || e), false); }
+    conclure();
+  });
+  cadre.src = "../index.html?lang=fr";
+
+  // Mesures de fluidité, sans attente.
+  const BUDGET_INFO = "tracé A* limité à 40 ms, le reste en tâche de fond";
+  function mesurer(w){
+    const RBW = w.RBW, E = RBW.editeur, S = E.etat(), svg = w.document.getElementById("dessin");
+    const pc = window.RBW_CHARGE(S.base, RBW);
+    let t0 = w.performance.now();
+    E.charger(pc);
+    const tCharge = w.performance.now() - t0;
+    verifier(svg.querySelectorAll("g.liaison").length === pc.liaisons.length, "projet charge : " + pc.appareils.length + " appareils, " + pc.liaisons.length + " liaisons dessinées");
+    note("info : premier rendu complet (" + BUDGET_INFO + ") " + tCharge.toFixed(0) + " ms", true);
+    t0 = w.performance.now(); E.redessiner(); const tCache = w.performance.now() - t0;
+    note("info : nouveau rendu immédiat, géométrie inchangée " + tCache.toFixed(0) + " ms", true);
+    const grille = pc.appareils[0].id;
+    const mob = new Set(RBW.projet.mobiles(S.projet, [grille]));
+    const temps = [];
+    for(let i = 1; i <= 10; i++){ t0 = w.performance.now(); RBW.rendu.glisser(svg, mob, 16 * i, 16 * (i % 3)); temps.push(w.performance.now() - t0); }
+    temps.sort((a, b) => a - b);
+    note("info : aperçu de déplacement de la grille (rendu partiel, une image), médiane " + temps[5].toFixed(1) + " ms, max " + temps[9].toFixed(1) + " ms", true);
+    verifier(temps[9] < 100, "aperçu de déplacement < 100 ms");
+    t0 = w.performance.now();
+    S.selection = [grille]; E.deplacerSelection(32, 0);
+    note("info : dépôt de la grille (déplacement, historique, rendu ; tracés restants en tâche de fond) " + (w.performance.now() - t0).toFixed(0) + " ms", true);
+    t0 = w.performance.now();
+    S.selection = [pc.appareils[5].id]; E.deplacerSelection(0, 16);
+    note("info : dépôt d'un petit appareil " + (w.performance.now() - t0).toFixed(0) + " ms", true);
+    t0 = w.performance.now();
+    E.selectionner([grille]);
+    note("info : panneau de la grille (" + pc.appareils[0].ports.length + " ports) " + (w.performance.now() - t0).toFixed(0) + " ms", true);
+    verifier(w.document.querySelectorAll("#proprietes table.ports tr[data-port]").length === pc.appareils[0].ports.length, "panneau : tableau des " + pc.appareils[0].ports.length + " ports de la grille");
+    E.charger(RBW.projet.nouveau());
+  }
+
+  const attendre = (ms) => new Promise(r => setTimeout(r, ms));
+  function pointeur(w, cible, type, x, y, opts){
+    const e = new w.PointerEvent(type, Object.assign({ bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, buttons: type === "pointerup" ? 0 : 1, pointerId: 1, isPrimary: true }, opts || {}));
+    cible.dispatchEvent(e);
+  }
+
+  async function lancer(w){
+    const RBW = w.RBW, E = RBW && RBW.editeur, doc = w.document;
+    verifier(E && RBW.rendu && RBW.panneaux, "RBW.editeur, RBW.rendu, RBW.panneaux existent");
+    const S = E.etat(), svg = doc.getElementById("dessin");
+    verifier(S.base.appareils.length > 100, "bibliothèque chargée (" + S.base.appareils.length + " fiches)");
+    verifier(doc.querySelectorAll("#fiches .fiche").length > 0 && doc.querySelectorAll("#fiches .fiche").length < 60, "liste virtuelle : seules les lignes visibles existent");
+
+    // poser 3 appareils dont un QL5
+    const a1 = E.poser("yamaha.ql5", 0, 0);
+    const a2 = E.poser("blackmagic.videohub-40x40-12g", 400, 0);
+    const a3 = E.poser(S.base.appareils.find(a => a.ports && a.ports.length > 3 && a.id !== "yamaha.ql5").id, 800, 0);
+    verifier(a3 && S.projet.appareils.length === 3 && svg.querySelectorAll("g.appareil").length === 3, "3 appareils posés et dessinés");
+    const gQL = svg.querySelector('g.appareil[data-id="' + a1 + '"]');
+    verifier(gQL && gQL.querySelector(".nom-app").textContent === "QL5", "bloc QL5 : nom en gras");
+    verifier(gQL.querySelectorAll("circle.point").length === S.projet.appareils[0].ports.length, "un point par port visible");
+    verifier(doc.querySelector("#proprietes table.ports"), "panneau Appareil affiché après la pose");
+
+    // zone autour des appareils
+    const r = RBW.projet.ajouterZone(S.projet, { nom: "Régie", x: -32, y: -32, l: 1400, h: 1600 });
+    E.appliquer(r.projet, { selection: [r.id] });
+    verifier(S.projet.appareils.every(a => a.zone === r.id), "la zone contient les appareils (champ zone)");
+    const avant = S.projet.appareils.map(a => [a.x, a.y]);
+    E.deplacerSelection(32, 16);
+    verifier(S.projet.appareils.every((a, i) => a.x === avant[i][0] + 32 && a.y === avant[i][1] + 16), "déplacer la zone déplace son contenu");
+    E.annuler();
+    verifier(S.projet.appareils.every((a, i) => a.x === avant[i][0]), "annuler le déplacement");
+    E.retablir();
+    verifier(S.projet.appareils[0].x === avant[0][0] + 32, "rétablir le déplacement");
+
+    // masquer un port, éditer une IP
+    const ql = () => S.projet.appareils.find(a => a.id === a1);
+    const nPoints = svg.querySelectorAll('g.appareil[data-id="' + a1 + '"] circle.point').length;
+    E.appliquer(RBW.projet.modifierPort(S.projet, a1, ql().ports[0].id, { masque: true }));
+    verifier(svg.querySelectorAll('g.appareil[data-id="' + a1 + '"] circle.point').length === nPoints - 1, "port masqué : retiré du bloc");
+    const net = ql().ports.find(q => /network/i.test(q.nom));
+    E.selectionner([a1]);
+    const ligneIp = doc.querySelector('#proprietes tr[data-reseau="' + net.id + '"] input[data-p="ip"]');
+    verifier(ligneIp, "panneau : champs IP sous le port réseau");
+    ligneIp.value = "10.1.2.3"; ligneIp.dispatchEvent(new w.Event("change", { bubbles: true }));
+    verifier(ql().ports.find(q => q.id === net.id).reseau.ip === "10.1.2.3", "IP enregistrée dans le port");
+    verifier(Array.from(svg.querySelectorAll('g.appareil[data-id="' + a1 + '"] .ip-txt')).some(t => t.textContent === "10.1.2.3"), "IP affichée sous le nom du port");
+    const cb = doc.querySelector('#proprietes tr[data-port="' + ql().ports[1].id + '"] input[data-p="masque"]');
+    cb.checked = true; cb.dispatchEvent(new w.Event("change", { bubbles: true }));
+    verifier(ql().ports[1].masque === true, "case Masqué du panneau");
+
+    // copier / coller / dupliquer / supprimer / annuler
+    E.selectionner([a1]);
+    E.copier(); E.coller();
+    verifier(S.projet.appareils.length === 4 && S.selection.length === 1 && S.selection[0] !== a1, "copier / coller : copie sélectionnée");
+    E.dupliquer();
+    verifier(S.projet.appareils.length === 5, "dupliquer");
+    E.annuler(); E.annuler();
+    verifier(S.projet.appareils.length === 3, "annuler deux fois");
+    E.retablir();
+    verifier(S.projet.appareils.length === 4, "rétablir");
+    E.selectionner([S.projet.appareils[3].id]);
+    E.supprimerSelection();
+    verifier(S.projet.appareils.length === 3, "supprimer la sélection");
+
+    // textes
+    const t = RBW.projet.ajouterTexte(S.projet, { texte: "Note\nligne 2", x: 0, y: -100 });
+    E.appliquer(t.projet, { selection: [t.id] });
+    verifier(svg.querySelectorAll('g.texte-libre[data-id="' + t.id + '"] tspan').length === 2, "texte libre sur deux lignes");
+
+    // zoom
+    E.zoomer(2);
+    verifier(S.vue.z === 2 && doc.getElementById("btnZoomVal").textContent === "200 %", "zoom à 200 %");
+    E.zoomer(10);
+    verifier(S.vue.z === 4, "zoom plafonné à 400 %");
+    E.zoomer(0.01);
+    verifier(S.vue.z === 0.1, "zoom plancher à 10 %");
+    E.toutAfficher();
+    verifier(S.vue.z > 0.1 && S.vue.z <= 1, "tout afficher (z = " + S.vue.z.toFixed(2) + ")");
+
+    // geste souris : glisser un appareil (aimanté à la grille), clic Maj
+    E.zoomer(1); E.selectionner([]);
+    const g2 = svg.querySelector('g.appareil[data-id="' + a2 + '"] .corps');
+    const rc = g2.getBoundingClientRect();
+    const x0 = rc.left + 20, y0 = rc.top + 20;
+    const a2avant = S.projet.appareils.find(a => a.id === a2);
+    const pos0 = [a2avant.x, a2avant.y];
+    pointeur(w, g2, "pointerdown", x0, y0);
+    pointeur(w, svg, "pointermove", x0 + 40, y0 + 7);
+    await attendre(50);
+    pointeur(w, svg, "pointermove", x0 + 41, y0 + 9);
+    await attendre(50);
+    pointeur(w, svg, "pointerup", x0 + 41, y0 + 9);
+    const a2apres = S.projet.appareils.find(a => a.id === a2);
+    verifier(a2apres.x === pos0[0] + 48 && a2apres.y === pos0[1] + 16, "glisser : déplacement aimanté (" + (a2apres.x - pos0[0]) + ", " + (a2apres.y - pos0[1]) + ")");
+    const c1 = svg.querySelector('g.appareil[data-id="' + a1 + '"] .corps'), g1 = c1.getBoundingClientRect();
+    pointeur(w, c1, "pointerdown", g1.left + 10, g1.top + 10, { shiftKey: true });
+    pointeur(w, svg, "pointerup", g1.left + 10, g1.top + 10, { shiftKey: true });
+    verifier(S.selection.length === 2, "Maj + clic ajoute à la sélection");
+    E.selectionner([]);
+
+    // fond : glisser = défiler ; Maj + glisser = rectangle de sélection ; Ctrl + molette = zoom centré
+    const rs = svg.getBoundingClientRect();
+    const fond = svg.querySelector('rect[data-role="fond"]');
+    const vx = S.vue.x;
+    pointeur(w, fond, "pointerdown", rs.left + 5, rs.top + 5);
+    pointeur(w, svg, "pointermove", rs.left + 105, rs.top + 5);
+    pointeur(w, svg, "pointerup", rs.left + 105, rs.top + 5);
+    verifier(S.vue.x === vx + 100, "glisser le fond fait défiler la feuille");
+    E.toutAfficher();
+    pointeur(w, fond, "pointerdown", rs.left + 2, rs.top + 2, { shiftKey: true });
+    pointeur(w, svg, "pointermove", rs.right - 2, rs.bottom - 2, { shiftKey: true });
+    await attendre(50);
+    pointeur(w, svg, "pointerup", rs.right - 2, rs.bottom - 2, { shiftKey: true });
+    verifier(S.selection.length === S.projet.appareils.length + S.projet.zones.length + S.projet.textes.length, "Maj + glisser sur le fond : rectangle de sélection (" + S.selection.length + ")");
+    const z0 = S.vue.z;
+    svg.dispatchEvent(new w.WheelEvent("wheel", { bubbles: true, cancelable: true, ctrlKey: true, deltaY: -200, clientX: rs.left + 200, clientY: rs.top + 200 }));
+    verifier(S.vue.z > z0, "Ctrl + molette : zoom avant");
+    const y1 = S.vue.y;
+    svg.dispatchEvent(new w.WheelEvent("wheel", { bubbles: true, cancelable: true, deltaY: 100, clientX: rs.left + 200, clientY: rs.top + 200 }));
+    verifier(S.vue.y === y1 - 100, "molette : défilement vertical");
+
+    // clavier : flèches, Suppr, Ctrl+Z
+    const touche = (key, opts) => doc.dispatchEvent(new w.KeyboardEvent("keydown", Object.assign({ key, bubbles: true, cancelable: true }, opts || {})));
+    E.selectionner([a1]);
+    const xa = S.projet.appareils.find(a => a.id === a1).x;
+    touche("ArrowRight");
+    verifier(S.projet.appareils.find(a => a.id === a1).x === xa + 16, "flèche : une case");
+    touche("Delete");
+    verifier(!S.projet.appareils.some(a => a.id === a1), "Suppr supprime la sélection");
+    touche("z", { ctrlKey: true });
+    verifier(S.projet.appareils.some(a => a.id === a1), "Ctrl+Z annule la suppression");
+    touche("y", { ctrlKey: true }); touche("z", { ctrlKey: true });
+    verifier(S.projet.appareils.some(a => a.id === a1), "Ctrl+Y puis Ctrl+Z");
+
+    // outil Zone : glisser trace une zone ; poignée : redimensionner ; outil Texte : clic + saisie en place
+    E.zoomer(1);
+    const nz = S.projet.zones.length;
+    doc.getElementById("outilZone").click();
+    pointeur(w, fond, "pointerdown", rs.left + 300, rs.top + 300);
+    pointeur(w, svg, "pointermove", rs.left + 500, rs.top + 420);
+    await attendre(50);
+    pointeur(w, svg, "pointerup", rs.left + 500, rs.top + 420);
+    const zn = S.projet.zones[S.projet.zones.length - 1];
+    verifier(S.projet.zones.length === nz + 1 && Math.abs(zn.l - 200) <= 8 && Math.abs(zn.h - 120) <= 8, "outil Zone : zone tracée (" + (zn && zn.l) + " × " + (zn && zn.h) + ")");
+    verifier(S.outil === "selection" && S.selection[0] === zn.id, "après la zone : outil Sélection, zone sélectionnée");
+    const poignee = svg.querySelector('g.zone[data-id="' + zn.id + '"] [data-role="poignee"]'), rp = poignee.getBoundingClientRect();
+    const l0 = zn.l;
+    pointeur(w, poignee, "pointerdown", rp.left + 4, rp.top + 4);
+    pointeur(w, svg, "pointermove", rp.left + 68, rp.top + 36);
+    await attendre(50);
+    pointeur(w, svg, "pointerup", rp.left + 68, rp.top + 36);
+    verifier(S.projet.zones.find(z => z.id === zn.id).l === l0 + 64, "poignée : zone élargie de 64 px");
+    doc.getElementById("outilTexte").click();
+    pointeur(w, fond, "pointerdown", rs.left + 600, rs.top + 100);
+    const champ = doc.querySelector(".edition-texte");
+    verifier(champ, "outil Texte : saisie en place ouverte");
+    champ.value = "Bonjour";
+    champ.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+    verifier(S.projet.textes.some(t => t.texte === "Bonjour") && !doc.querySelector(".edition-texte"), "texte saisi et validé par Entrée");
+    const nt = S.projet.textes.length;
+    E.annuler();
+    verifier(S.projet.textes.length === nt - 1, "un seul Ctrl+Z retire le texte créé et saisi (un seul pas d'historique)");
+    E.retablir();
+    doc.getElementById("outilTexte").click();
+    pointeur(w, fond, "pointerdown", rs.left + 640, rs.top + 140);
+    const champ2 = doc.querySelector(".edition-texte");
+    champ2.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    verifier(S.projet.textes.length === nt && !S.projet.textes.some(t => t.texte === RBW.TXT.ui.nouveauTexte) && !doc.querySelector(".edition-texte"), "outil Texte puis Échap : aucun texte « Texte » laissé");
+    // panneau Texte vidé : le texte est supprimé, comme en place
+    const tb = S.projet.textes.find(t => t.texte === "Bonjour");
+    E.selectionner([tb.id]);
+    const pt = doc.getElementById("p-texte"); pt.value = "  "; pt.dispatchEvent(new w.Event("change", { bubbles: true }));
+    verifier(!S.projet.textes.some(t => t.id === tb.id) && !S.selection.length, "panneau Texte vidé : texte supprimé");
+    E.annuler();
+    // Ctrl+Z pendant un glisser : le geste est abandonné, le dépôt ne s'applique pas au projet annulé
+    E.selectionner([]);
+    const g3 = svg.querySelector('g.appareil[data-id="' + a2 + '"] .corps'), r3 = g3.getBoundingClientRect();
+    pointeur(w, g3, "pointerdown", r3.left + 20, r3.top + 20);
+    pointeur(w, svg, "pointermove", r3.left + 100, r3.top + 60);
+    await attendre(50);
+    const histAvant = JSON.stringify(S.projet);
+    touche("z", { ctrlKey: true });
+    const annule = JSON.stringify(S.projet);
+    pointeur(w, svg, "pointerup", r3.left + 100, r3.top + 60);
+    await attendre(20);
+    verifier(annule !== histAvant && JSON.stringify(S.projet) === annule && !S.geste, "Ctrl+Z pendant un glisser : geste abandonné, dépôt ignoré");
+    E.retablir();
+
+    // reprise 1 : Suppr sur un bouton ne supprime pas ; signal Ethernet coché => ligne IP sans resélection ;
+    // glisser revenu au départ => rendu propre ; zone dupliquée indépendante.
+    E.selectionner([a2]);
+    const btn = doc.getElementById("btnZoomPlus");
+    btn.focus();
+    btn.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Delete", bubbles: true, cancelable: true }));
+    verifier(S.projet.appareils.some(a => a.id === a2), "Suppr avec le focus sur un bouton : rien n'est supprimé");
+    svg.focus();
+    E.selectionner([a1]);
+    const pAjout = ql().ports.find(q => q.sens === "in" && !(q.signaux || []).some(s => /^eth|dante/.test(s)));
+    const nbAv = doc.querySelectorAll("#proprietes tr.reseau").length;
+    const det = doc.querySelector('#proprietes tr[data-port="' + pAjout.id + '"] details.multi');
+    det.open = true; det.dispatchEvent(new w.Event("toggle"));
+    const caseEth = Array.from(det.querySelectorAll("input[type=checkbox]")).find(c => c.value === "eth-1g");
+    caseEth.checked = true; caseEth.dispatchEvent(new w.Event("change", { bubbles: true }));
+    verifier(doc.querySelectorAll("#proprietes tr.reseau").length === nbAv + 1, "signal Ethernet coché : la ligne IP apparaît sans resélection");
+    const cg = svg.querySelector('g.appareil[data-id="' + a2 + '"] .corps'), rg = cg.getBoundingClientRect();
+    pointeur(w, cg, "pointerdown", rg.left + 20, rg.top + 20);
+    pointeur(w, svg, "pointermove", rg.left + 120, rg.top + 20);
+    await attendre(50);
+    pointeur(w, svg, "pointermove", rg.left + 20, rg.top + 20);
+    await attendre(50);
+    pointeur(w, svg, "pointerup", rg.left + 20, rg.top + 20);
+    verifier(Array.from(svg.querySelectorAll("g.liaison")).every(g => !g.hasAttribute("transform")) && Array.from(RBW.rendu.etat(svg).routes.values()).every(r => !r.provisoire), "glisser revenu au départ : tracés normaux");
+    const zr = RBW.projet.ajouterZone(S.projet, { nom: "Copie", x: 3000, y: 0, l: 400, h: 400 });
+    E.appliquer(zr.projet, { selection: [] });
+    E.appliquer(RBW.projet.appareilLibre(S.projet, { nom: "Dans Z", x: 3100, y: 100 }).projet);
+    E.selectionner([zr.id]); E.dupliquer();
+    const zCopie = S.selection.find(id => id.startsWith("z")), dedans = S.projet.appareils.find(a => a.nom === "Dans Z" && a.zone === zr.id);
+    E.selectionner([zCopie]); E.deplacerSelection(160, 0);
+    verifier(dedans && S.projet.appareils.find(a => a.id === dedans.id).x === 3100, "zone dupliquée déplacée : l'appareil de l'original reste en place");
+
+    // mise à jour depuis la base (QL5) : aperçu puis confirmation
+    E.selectionner([a1]);
+    const promesse = RBW.panneaux.majDepuisBase({ projet: () => S.projet, base: S.base, selection: () => S.selection, appliquer: (p, o) => E.appliquer(p, o), statut: () => {} }, a1);
+    await attendre(10);
+    const bouton = doc.querySelector(".voile .modale button.primaire, .voile .modale button.danger");
+    verifier(bouton && doc.getElementById("majCorps"), "fenêtre de confirmation de la mise à jour");
+    bouton.click();
+    verifier(await promesse, "mise à jour confirmée");
+    verifier(ql().ports.find(q => q.id === net.id).reseau.ip === "10.1.2.3", "mise à jour : l'IP du port retrouvé est gardée");
+
+    // projet « charge » : les tracés provisoires sont tous terminés en tâche de fond
+    E.charger(window.RBW_CHARGE(S.base, RBW));
+    S.selection = [S.projet.appareils[0].id]; E.deplacerSelection(32, 0);
+    for(let i = 0; i < 100 && RBW.rendu.enAttente(svg); i++) await attendre(20);
+    verifier(RBW.rendu.enAttente(svg) === 0, "tracés de fond terminés après un dépôt");
+    const routes = RBW.rendu.etat(svg).routes;
+    verifier(Array.from(routes.values()).every(r => !r.provisoire), "aucun tracé provisoire restant");
+    const reference = RBW.trace.liaisons(S.projet);
+    const ecarts = S.projet.liaisons.filter(l => JSON.stringify(reference[l.id]) !== JSON.stringify(routes.get(l.id).pts)).length;
+    note("info : tracé incrémental : " + ecarts + " liaison(s) sur " + S.projet.liaisons.length + " diffèrent d'un tracé complet à neuf", true);
+
+    // démonstration externe synthétique : badge « à vérifier »
+    await new Promise((ok, ko) => { const s = doc.createElement("script"); s.src = "tests/fixtures/externe-synthetique.js"; s.onload = ok; s.onerror = ko; doc.body.append(s); });
+    const imp = RBW.importExterne.importer(w.EXTERNE_SYNTHETIQUE, S.base);
+    E.charger(imp.projet);
+    verifier(svg.querySelectorAll("g.appareil").length === imp.projet.appareils.length && svg.querySelectorAll("g.zone").length === imp.projet.zones.length, "projet importé dessiné");
+    verifier(svg.querySelectorAll("g.appareil .badge").length > 0, "badge « à vérifier » sur les appareils importés");
+
+    // thème clair / sombre
+    for(const th of ["light", "dark"]){
+      doc.documentElement.setAttribute("data-theme", th);
+      const fond = w.getComputedStyle(doc.body).backgroundColor;
+      verifier(fond && fond !== "rgba(0, 0, 0, 0)", "thème " + th + " : fond " + fond);
+    }
+
+    await liaisonsEtFichiers(w);
+  }
+
+  // ---- tâche 6 : liaisons, contrôle visible, À revoir, fichiers, copie automatique, cartouche ----------
+  async function liaisonsEtFichiers(w){
+    const RBW = w.RBW, E = RBW.editeur, S = E.etat(), doc = w.document, svg = doc.getElementById("dessin"), P = RBW.projet;
+    const modaleOuverte = () => doc.querySelector(".voile .modale");
+    const fermerModale = (selecteur) => { const b = doc.querySelector(".voile .modale " + (selecteur || "button.primaire")); if(b) b.click(); return !!b; };
+    while(modaleOuverte()) fermerModale("button");
+
+    // deux appareils libres aux ports connus
+    let p = P.nouveau();
+    const A = P.appareilLibre(p, { nom: "Source", x: 0, y: 0 }); p = A.projet;
+    const B = P.appareilLibre(p, { nom: "Destination", x: 480, y: 0 }); p = B.projet;
+    const pa = {}, pb = {};
+    const port = (app, ids, cle, def) => { const r = P.ajouterPort(p, app, def); p = r.projet; ids[cle] = r.id; };
+    port(A.id, pa, "out12g", { nom: "SDI 12G", sens: "out", connecteur: "bnc", signaux: ["sdi-hd", "sdi-3g", "sdi-12g"] });
+    port(A.id, pa, "out3g", { nom: "SDI 3G", sens: "out", connecteur: "bnc", signaux: ["sdi-3g"] });
+    port(A.id, pa, "outO", { nom: "Out O", sens: "out", connecteur: "bnc", signaux: ["sdi-3g"] });
+    port(A.id, pa, "schuko", { nom: "Secteur", sens: "out", connecteur: "schuko", signaux: ["alim-230-16a"] });
+    port(A.id, pa, "inR", { nom: "Entrée retour", sens: "in", connecteur: "bnc", signaux: ["sdi-3g"] });
+    port(B.id, pb, "in3g", { nom: "In 1", sens: "in", connecteur: "bnc", signaux: ["sdi-hd", "sdi-3g"] });
+    port(B.id, pb, "in3g2", { nom: "In 2", sens: "in", connecteur: "bnc", signaux: ["sdi-hd", "sdi-3g"] });
+    port(B.id, pb, "outX", { nom: "Out X", sens: "out", connecteur: "bnc", signaux: ["sdi-3g"] });
+    port(B.id, pb, "c14", { nom: "IEC", sens: "in", connecteur: "iec-c14", signaux: ["alim-230-10a"] });
+    port(B.id, pb, "outR", { nom: "Sortie retour", sens: "out", connecteur: "bnc", signaux: ["sdi-3g"] });
+    E.charger(p);
+    S.vue.x = 40; S.vue.y = 40; S.vue.z = 1; E.zoomer(1);
+    const ancre = (app, port) => {
+      const b = RBW.rendu.etat(svg).blocs.get(app), q = b.ports.find(x => x.id === port), r = svg.getBoundingClientRect();
+      return { x: r.left + S.vue.x + q.x * S.vue.z, y: r.top + S.vue.y + q.y * S.vue.z };
+    };
+    const tirer = async (de, vers, detour) => {
+      const a = ancre(de[0], de[1]), b = ancre(vers[0], vers[1]);
+      const c = svg.querySelector('g.appareil[data-id="' + de[0] + '"] circle[data-port="' + de[1] + '"]') || svg;
+      pointeur(w, c, "pointerdown", a.x, a.y);
+      pointeur(w, svg, "pointermove", a.x + 60, a.y + 40);
+      await attendre(40);
+      if(detour){ pointeur(w, svg, "pointermove", a.x + 120, a.y + 80); await attendre(40); }
+      pointeur(w, svg, "pointermove", b.x, b.y);
+      await attendre(40);
+      pointeur(w, svg, "pointerup", b.x, b.y);
+    };
+    const lien = (de, vers) => S.projet.liaisons.find(l => l.de.port === de && l.vers.port === vers);
+    const groupe = (l) => svg.querySelector('g.liaison[data-id="' + (l && l.id) + '"]');
+
+    await tirer([A.id, pa.out12g], [B.id, pb.in3g]);
+    const l1 = lien(pa.out12g, pb.in3g);
+    verifier(l1 && l1.cable === "S001" && l1.signal === "sdi-3g", "geste : liaison 12G -> entrée 3G créée, S001, signal 3G par défaut");
+    verifier(groupe(l1) && groupe(l1).querySelector(".num-cable").textContent === "S001", "numéro de câble affiché au milieu du trait");
+    verifier(S.selection[0] === l1.id && doc.getElementById("p-signal"), "liaison créée sélectionnée, panneau Liaison affiché");
+    const sel = doc.getElementById("p-signal");
+    sel.value = "sdi-12g"; sel.dispatchEvent(new w.Event("change", { bubbles: true }));
+    verifier(S.projet.liaisons.find(l => l.id === l1.id).signal === "sdi-12g" && groupe(l1).classList.contains("avertissement"), "signal 12G choisi : trait orange (avertissement)");
+    verifier(doc.getElementById("p-etat").textContent === RBW.TXT.controle.raisons.debit, "panneau : raison débit");
+    verifier(groupe(l1).querySelector("title").textContent.includes(RBW.TXT.controle.raisons.debit), "survol : message du contrôle");
+    E.annuler();
+    verifier(S.projet.liaisons.find(l => l.id === l1.id).signal === "sdi-3g", "annuler le choix du signal");
+    E.retablir();
+
+    await tirer([A.id, pa.out3g], [B.id, pb.in3g2]);
+    verifier(lien(pa.out3g, pb.in3g2) && lien(pa.out3g, pb.in3g2).cable === "S002", "deuxième liaison SDI : S002");
+    await tirer([A.id, pa.outO], [B.id, pb.outX]);
+    const lo = lien(pa.outO, pb.outX);
+    verifier(lo && groupe(lo).classList.contains("incompatible"), "sortie vers sortie : trait rouge (incompatible)");
+    await tirer([A.id, pa.schuko], [B.id, pb.c14]);
+    const ls = lien(pa.schuko, pb.c14);
+    verifier(ls && RBW.rendu.controles(svg).get(ls.id).etat === "ok" && /^P\d{3}$/.test(ls.cable), "Schuko vers IEC C14 : ok (" + (ls && ls.cable) + ")");
+    verifier(Array.from(doc.querySelectorAll("#p-cableRef optgroup:first-of-type option")).some(o => o.value === "iec-c13-schuko-2m"), "panneau : câble IEC C13 / Schuko proposé");
+    const cr = doc.getElementById("p-cableRef"); cr.value = "iec-c13-schuko-2m"; cr.dispatchEvent(new w.Event("change", { bubbles: true }));
+    const lg = doc.getElementById("p-longueur"); lg.value = "2"; lg.dispatchEvent(new w.Event("change", { bubbles: true }));
+    const lsN = S.projet.liaisons.find(l => l.id === ls.id);
+    verifier(lsN.cableRef === "iec-c13-schuko-2m" && lsN.longueur === 2, "câble du catalogue et longueur enregistrés");
+    await tirer([A.id, pa.inR], [B.id, pb.outR]);
+    const lr = lien(pb.outR, pa.inR);
+    verifier(lr, "tracée depuis une entrée vers une sortie : la liaison part de la sortie");
+    const n0 = S.projet.liaisons.length;
+    await tirer([A.id, pa.out12g], [B.id, pb.c14]);
+    const bulle = doc.querySelector("#feuille .bulle");
+    verifier(S.projet.liaisons.length === n0 && bulle && bulle.textContent === RBW.TXT.codes["port-occupe"], "port occupé : refusé, bulle affichée");
+    await tirer([B.id, pb.in3g2], [B.id, pb.in3g2], true);
+    verifier(S.projet.liaisons.length === n0 && doc.querySelector("#feuille .bulle").textContent === RBW.TXT.codes["meme-port"], "même port : refusé, bulle affichée");
+
+    // points de passage : double-clic sur le trait, glisser la poignée, double-clic sur la poignée, retracer
+    E.selectionner([l1.id]);
+    const route = RBW.rendu.route(svg, l1.id), m0 = RBW.liaisons.milieu(route), r0 = svg.getBoundingClientRect();
+    const trait = groupe(l1).querySelector(".zone-clic");
+    trait.dispatchEvent(new w.MouseEvent("dblclick", { bubbles: true, cancelable: true, clientX: r0.left + S.vue.x + m0.x * S.vue.z, clientY: r0.top + S.vue.y + m0.y * S.vue.z }));
+    const lp = () => S.projet.liaisons.find(l => l.id === l1.id);
+    verifier(lp().points.length === 1 && svg.querySelectorAll(".poignee-point").length === 1, "double-clic sur le trait : point de passage ajouté, poignée affichée");
+    const pt0 = Object.assign({}, lp().points[0]);
+    const po = svg.querySelector(".poignee-point"), rpo = po.getBoundingClientRect();
+    pointeur(w, po, "pointerdown", rpo.left + 5, rpo.top + 5);
+    pointeur(w, svg, "pointermove", rpo.left + 37, rpo.top + 69);
+    await attendre(40);
+    pointeur(w, svg, "pointerup", rpo.left + 37, rpo.top + 69);
+    verifier(lp().points[0].x === pt0.x + 32 && lp().points[0].y === pt0.y + 64, "poignée glissée : point déplacé (aimanté)");
+    verifier(RBW.rendu.route(svg, l1.id).some(q => q.x === pt0.x + 32 && q.y === pt0.y + 64), "le tracé passe par le point déplacé");
+    const po2 = svg.querySelector(".poignee-point"), rpo2 = po2.getBoundingClientRect();
+    po2.dispatchEvent(new w.MouseEvent("dblclick", { bubbles: true, cancelable: true, clientX: rpo2.left + 5, clientY: rpo2.top + 5 }));
+    verifier(lp().points.length === 0 && !svg.querySelector(".poignee-point"), "double-clic sur la poignée : point retiré");
+    E.ajouterPoint(l1.id, { x: m0.x, y: m0.y + 48 });
+    doc.getElementById("btnRetracer").click();
+    verifier(lp().points.length === 0, "Retracer automatiquement efface les points");
+
+    // À revoir : compteur, liste, clic = sélectionner et centrer
+    const nonOk = Array.from(RBW.rendu.controles(svg).values()).filter(r => r.etat !== "ok").length;
+    verifier(doc.getElementById("btnRevoir").textContent === RBW.TXT.ui.revoir.compteur(nonOk) && nonOk === RBW.controle.aRevoir(S.base, S.projet).length, "compteur À revoir (" + nonOk + ")");
+    doc.getElementById("btnRevoir").click();
+    const items = doc.querySelectorAll("#revoirListe .revoir-item");
+    verifier(!doc.getElementById("vueRevoir").hidden && doc.getElementById("vueBiblio").hidden && items.length === nonOk, "onglet À revoir : " + items.length + " liaison(s)");
+    S.vue.x = -5000; E.zoomer(1);
+    const cible = items[0].getAttribute("data-liaison");
+    items[0].click();
+    verifier(S.selection[0] === cible && S.vue.x > -5000, "clic dans À revoir : liaison sélectionnée et centrée");
+    doc.getElementById("ongletBiblio").click();
+    verifier(!doc.getElementById("vueBiblio").hidden && doc.querySelectorAll("#fiches .fiche").length > 0, "retour à la bibliothèque");
+
+    // cartouche
+    doc.getElementById("btnInfos").click();
+    const ch = doc.querySelectorAll("#cartoucheCorps input[data-c]");
+    verifier(ch.length === 8, "fenêtre Informations du projet : 8 champs");
+    doc.querySelector('#cartoucheCorps input[data-c="titreShow"]').value = "Show : essai";
+    doc.querySelector('#cartoucheCorps input[data-c="technicien"]').value = "Tech";
+    fermerModale(); await attendre(10);
+    verifier(S.projet.cartouche.titreShow === "Show : essai" && S.projet.cartouche.technicien === "Tech" && doc.getElementById("nomProjet").textContent === "Show : essai", "cartouche enregistré, titre dans la barre");
+
+    // enregistrer / ouvrir (adaptateur d'hôte simulé)
+    const ecrits = [];
+    RBW.fichiers.hote = { enregistrer: async (nom, texte) => { ecrits.push({ nom, texte }); return { nom }; } };
+    verifier(S.modifie, "modifications non enregistrées notées");
+    await E.enregistrer();
+    verifier(ecrits.length === 1 && ecrits[0].nom === "Show essai - RBWire.json" && !S.modifie, "Enregistrer : « Show essai - RBWire.json », plus de modification en attente");
+    const enregistre = ecrits[0].texte;
+    // refus : fichier non RBWire, fichier tronqué -> message, projet en cours intact
+    const avant = P.serialiser(S.projet);
+    await E.ouvrirTexte("rbmagic.json", JSON.stringify({ format: "rbtools.rbmagic", version: 1 }));
+    verifier(doc.getElementById("refusMessage") && doc.getElementById("refusMessage").textContent === RBW.TXT.codes["format-inconnu"] && P.serialiser(S.projet) === avant, "fichier non RBWire : message clair, projet intact");
+    fermerModale();
+    await E.ouvrirTexte("tronque.json", enregistre.slice(0, 200));
+    verifier(doc.getElementById("refusMessage") && doc.getElementById("refusMessage").textContent === RBW.TXT.codes["json-invalide"] && P.serialiser(S.projet) === avant, "fichier tronqué : message clair, projet intact");
+    fermerModale();
+    E.charger(P.nouveau());
+    await E.ouvrirTexte("Show essai - RBWire.json", enregistre);
+    verifier(P.serialiser(S.projet) === enregistre && S.nomFichier === "Show essai - RBWire.json" && !S.modifie, "ouvrir le fichier enregistré : projet identique");
+    // fichier aux champs de port abîmés : ouvert, valeurs remplacées et signalées, panneaux sans exception
+    const abime = JSON.parse(enregistre);
+    for(const a of abime.appareils) for(const q of a.ports){ q.signaux = "x"; q.nom = 5; q.sens = 3; q.reseau = "ip"; }
+    for(const l of abime.liaisons) l.longueur = "deux";
+    await E.ouvrirTexte("abime.json", JSON.stringify(abime));
+    let panneauxOk = true;
+    try{ for(const x of S.projet.appareils.concat(S.projet.liaisons)) E.selectionner([x.id]); }catch(e){ panneauxOk = false; }
+    verifier(S.nomFichier === "abime.json" && panneauxOk && doc.getElementById("statut").textContent.includes("illisible"), "fichier aux ports abîmés : ouvert, corrections signalées, panneaux sans exception");
+    E.charger(P.nouveau());
+    await E.ouvrirTexte("Show essai - RBWire.json", enregistre);
+    RBW.fichiers.hote = null;
+
+    // copie automatique : stockage plein / indisponible -> bandeau ; reprise au chargement
+    const memoire = () => { const d = {}; return { d, getItem: (k) => k in d ? d[k] : null, setItem: (k, v) => { d[k] = String(v); } }; };
+    const plein = { getItem: () => null, setItem: () => { const e = new Error("plein"); e.name = "QuotaExceededError"; throw e; } };
+    const stockageReel = S.stockage;
+    S.stockage = plein;
+    verifier(E.copieMaintenant() === "stockage-plein" && !doc.getElementById("bandeauCopie").hidden
+      && doc.getElementById("bandeauCopie").textContent.startsWith("Copie automatique impossible : enregistrez le fichier"), "stockage plein : bandeau permanent affiché");
+    S.stockage = null;
+    verifier(E.copieMaintenant() === "stockage-indisponible" && !doc.getElementById("bandeauCopie").hidden, "stockage indisponible : bandeau");
+    const mem = memoire();
+    S.stockage = mem;
+    E.selectionner([A.id]); E.deplacerSelection(16, 0);
+    verifier(!mem.d["rbtools.rbwire.encours"], "copie différée (2 s après la modification)");
+    await attendre(2300);
+    verifier(typeof mem.d["rbtools.rbwire.encours"] === "string" && doc.getElementById("bandeauCopie").hidden, "copie écrite 2 s après la modification, bandeau retiré");
+    const encours = P.serialiser(S.projet);
+    E.charger(P.nouveau());
+    const reprise = E.proposerReprise();
+    await attendre(10);
+    verifier(doc.getElementById("repriseCorps"), "au chargement : « Reprendre le projet en cours / Nouveau projet » proposé");
+    fermerModale();
+    verifier(await reprise && P.serialiser(S.projet) === encours && S.modifie, "projet en cours repris (modifications toujours signalées)");
+
+    // reprise 1 de la tâche 6 : dépôt de fichier pendant « Reprendre ? », copie figée tant que le choix n'est pas fait
+    const deposer = (texte) => {
+      const dt = new w.DataTransfer();
+      dt.items.add(new w.File([texte], "depot.json", { type: "application/json" }));
+      doc.body.dispatchEvent(new w.DragEvent("drop", { bubbles: true, cancelable: true, dataTransfer: dt }));
+    };
+    await attendre(2300);
+    const copieAvant = mem.d["rbtools.rbwire.encours"];
+    E.charger(P.nouveau());
+    const reprise2 = E.proposerReprise();
+    await attendre(10);
+    verifier(doc.getElementById("repriseCorps"), "reprise proposée (copie modifiée)");
+    deposer(enregistre);
+    await attendre(200);
+    verifier(!S.projet.appareils.length && doc.getElementById("statut").textContent === RBW.TXT.ui.fichiers.occupe, "fichier déposé pendant « Reprendre ? » : ignoré, message");
+    verifier(await E.ouvrirTexte("x.json", enregistre) === false && !S.projet.appareils.length, "ouverture refusée tant que la question est posée");
+    E.appliquer(P.ajouterTexte(S.projet, { texte: "pendant", x: 0, y: 0 }).projet);
+    await attendre(2300);
+    verifier(mem.d["rbtools.rbwire.encours"] === copieAvant, "pas de copie automatique avant le choix (copie intacte)");
+    fermerModale();
+    verifier(await reprise2 && P.serialiser(S.projet) === encours, "« Reprendre » rend bien la copie d'origine");
+    E.charger(P.nouveau());
+    deposer(enregistre);
+    for(let i = 0; i < 100 && S.nomFichier !== "depot.json"; i++) await attendre(20);
+    verifier(P.serialiser(S.projet) === enregistre && S.nomFichier === "depot.json", "sans fenêtre ouverte, un fichier déposé est ouvert");
+    await attendre(2300);
+    const copieOuvert = JSON.parse(mem.d["rbtools.rbwire.encours"]);
+    verifier(copieOuvert.modifie === false && copieOuvert.nom === "depot.json" && JSON.stringify(copieOuvert.projet) === JSON.stringify(JSON.parse(enregistre)),
+      "fichier ouvert sans modification : copie remplacée par le fichier (modifie:false), l'ancien projet n'est plus proposé");
+    mem.d["rbtools.rbwire.encours"] = JSON.stringify(Object.assign(JSON.parse(copieAvant), { modifie: false }));
+    E.charger(P.nouveau());
+    verifier(await E.proposerReprise() === false && !modaleOuverte(), "copie identique au fichier enregistré (modifie:false) : rien n'est proposé");
+    // « Nouveau projet » à la reprise garde la copie jusqu'à la prochaine modification, même si un fichier est ouvert
+    mem.d["rbtools.rbwire.encours"] = copieAvant;
+    const reprise3 = E.proposerReprise();
+    await attendre(10);
+    fermerModale("button");   // « Nouveau projet »
+    await reprise3;
+    await E.ouvrirTexte("autre.json", enregistre);
+    verifier(mem.d["rbtools.rbwire.encours"] === copieAvant && S.nomFichier === "autre.json", "copie gardée par « Nouveau projet » : pas écrasée par l'ouverture d'un fichier");
+    // téléchargement (annulable par le navigateur) : le projet reste signalé non enregistré, la copie aussi
+    E.appliquer(P.ajouterTexte(S.projet, { texte: "dl", x: 0, y: 0 }).projet);
+    RBW.fichiers.hote = { enregistrer: async (nom) => ({ nom, telecharge: true }) };
+    await E.enregistrer();
+    RBW.fichiers.hote = null;
+    const copieDl = JSON.parse(mem.d["rbtools.rbwire.encours"]);
+    verifier(S.modifie && copieDl.modifie === true && doc.getElementById("statut").textContent.startsWith("Fichier téléchargé : vérifiez qu'il est bien enregistré"),
+      "téléchargement : toujours signalé non enregistré, copie modifie:true, message « vérifiez »");
+    // enregistrement : une modification faite pendant l'écriture reste à enregistrer
+    E.charger(JSON.parse(enregistre), { nom: "a.json" });
+    RBW.fichiers.hote = { enregistrer: async (nom) => { E.appliquer(P.ajouterTexte(S.projet, { texte: "tard", x: 0, y: 0 }).projet); return { nom }; } };
+    await E.enregistrer();
+    verifier(S.modifie, "modification pendant l'enregistrement : toujours signalée non enregistrée");
+    RBW.fichiers.hote = null;
+    // Ctrl+S avec une fenêtre ouverte : pas de « Enregistrer la page » du navigateur
+    doc.getElementById("btnInfos").click();
+    const ks = new w.KeyboardEvent("keydown", { key: "s", ctrlKey: true, bubbles: true, cancelable: true });
+    (doc.querySelector('#cartoucheCorps input[data-c="titreShow"]') || doc.body).dispatchEvent(ks);
+    verifier(ks.defaultPrevented, "Ctrl+S avec une fenêtre ouverte : sans effet, comportement du navigateur empêché");
+    fermerModale("button");
+    S.stockage = stockageReel;
+
+    // import externe : confirmation (modifications en cours), rapport, préciser le débit par appareil
+    S.modifie = true;
+    const imp = E.ouvrirTexte("es.json", JSON.stringify(w.EXTERNE_SYNTHETIQUE));
+    await attendre(10);
+    verifier(modaleOuverte() && fermerModale("button.danger"), "import par-dessus des modifications : confirmation demandée");
+    verifier(await imp, "projet externe reconnu par Ouvrir et importé");
+    const rap = doc.getElementById("rapportImport");
+    verifier(rap && rap.querySelectorAll("details").length === 4, "rapport d'import : non repris, non vérifiables, déduits, reconnus");
+    fermerModale();
+    const aPrec = () => Array.from(RBW.rendu.controles(svg).values()).filter(r => r.etat === "a-preciser").length;
+    const n1 = aPrec();
+    verifier(n1 > 0 && svg.querySelectorAll("g.liaison.a-preciser .pastille-q").length === n1, "liaisons à préciser : pastille « ? » (" + n1 + ")");
+    const app = S.projet.appareils.find(a => RBW.liaisons.signauxPossibles(S.base, S.projet, a.id).length);
+    if(app){
+      E.selectionner([app.id]);
+      const bloc = doc.querySelector('#proprietes .preciser[data-appareil="' + app.id + '"]');
+      verifier(bloc && bloc.querySelector("select"), "panneau Appareil : « Préciser le débit »");
+      bloc.querySelector('button[data-p="preciser-ok"]').click();
+      const n2 = aPrec();
+      verifier(n2 < n1, "débit précisé pour l'appareil (" + n1 + " -> " + n2 + ")");
+      E.annuler();
+      verifier(aPrec() === n1, "un seul Ctrl+Z annule la précision groupée");
+    }else note("info : aucune liaison à préciser applicable dans le projet synthétique", true);
+    await baies(w, modaleOuverte, fermerModale);
+    await impression(w, modaleOuverte, fermerModale);
+  }
+
+  // Fenêtre « Imprimer / PDF », exports SVG et PNG (hôte simulé), impression (window.print simulé).
+  // Onglet Rack : bascule, baie, montage, gestes à la souris, impression en plusieurs pages, retour au câblage.
+  async function baies(w, modaleOuverte, fermerModale){
+    const RBW = w.RBW, E = RBW.editeur, S = E.etat(), EB = RBW.editeurBaies, doc = w.document, $ = (id) => doc.getElementById(id), svg = $("dessinRack");
+    E.charger(RBW.importExterne.importer(w.EXTERNE_SYNTHETIQUE, S.base).projet);
+    $("modeRack").click();
+    verifier(!$("espaceRack").hidden && $("espaceCablage").hidden && svg.querySelectorAll(".b-baie").length === 2 && svg.querySelectorAll(".b-vue").length === 6, "onglet Rack : 2 baies importées, 3 vues chacune");
+    $("rkOnglet-modeles").click();
+    verifier($("rkModeles").querySelectorAll(".rk-item").length === S.base.racks.length, "liste des modèles : " + S.base.racks.length + " racks");
+    $("rkModeles").querySelector('[data-modele]').dispatchEvent(new w.MouseEvent("dblclick", { bubbles: true }));
+    const b = S.projet.baies[2];
+    verifier(S.projet.baies.length === 3 && EB.etat().sel === b.id, "double-clic sur un modèle : baie « " + (b && b.nom) + " » ajoutée et sélectionnée");
+    E.appliquer(RBW.baies.modifierBaie(S.projet, S.base, b.id, { u: 8, hauteur: null }));
+    $("rkOnglet-materiel").click();
+    const n = S.projet.appareils.length;
+    $("rkCherche").value = "videohub 40x40"; $("rkCherche").dispatchEvent(new w.Event("input"));
+    $("rkMateriel").querySelector("[data-fiche]").dispatchEvent(new w.MouseEvent("dblclick", { bubbles: true }));
+    const m = S.projet.montages[S.projet.montages.length - 1];
+    verifier(S.projet.appareils.length === n + 1 && m.baie === b.id && m.u + m.haut - 1 === 8, "équipement de la base : ajouté au câblage et monté en haut de la baie (U" + m.u + ", " + m.haut + " U)");
+    // glisser de la vue de face vers la vue arrière
+    const ech = (p) => { const r = svg.getBoundingClientRect(), v = EB.etat().vue; return { clientX: r.left + p.x * v.z + v.x, clientY: r.top + p.y * v.z + v.y }; };
+    const bloc = () => EB.plan().baies.find(x => x.id === b.id), centre = (vue, u) => { const k = bloc(), v = k.vues.find(x => x.vue === vue); return { x: v.x + v.l / 2, y: RBW.renduBaies.basU(k.cotes, v) - (u - .5) * k.cotes.pas }; };
+    const ev = (type, p, cible) => cible.dispatchEvent(new w.PointerEvent(type, Object.assign({ bubbles: true, button: 0, pointerId: 1 }, ech(p))));
+    const dep = centre("face", m.u), arr = centre("arriere", 2);
+    ev("pointerdown", dep, svg.querySelector('[data-montage="' + m.id + '"][data-vue="face"]')); ev("pointermove", arr, svg);
+    verifier(svg.querySelector(".b-fantome") && !svg.querySelector(".b-fantome.refuse"), "aperçu du dépôt affiché");
+    ev("pointerup", arr, svg);
+    const m2 = S.projet.montages.find(x => x.id === m.id);
+    verifier(m2.face === "arriere" && m2.u === 2, "glissé vers la vue arrière : monté à l'arrière, U" + m2.u);
+    E.annuler();
+    verifier(S.projet.montages.find(x => x.id === m.id).face === "avant", "Ctrl+Z : revenu à l'avant");
+    EB.selectionner(m.id);
+    const touche = (k) => doc.body.dispatchEvent(new w.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+    touche("ArrowDown");
+    verifier(S.projet.montages.find(x => x.id === m.id).u === m.u - 1, "flèche bas : descend d'une unité");
+    touche("Delete");
+    verifier(!S.projet.montages.some(x => x.id === m.id) && S.projet.appareils.length === n + 1, "Suppr : retiré de la baie, gardé dans le câblage");
+    E.annuler();
+    // impression : une page par baie, tout monté, au bon format
+    const T = RBW.TXT.ui.impression;
+    let vu = null; const pr = w.print;
+    w.print = () => { vu = { pages: doc.querySelectorAll("#rbwImpression .rbw-page svg.rbw-imp").length, page: $("rbwPage").textContent, titre: doc.title }; };
+    const p = E.imprimer(); await attendre(10);
+    const choisir = (id, v) => { $(id).value = v; $(id).dispatchEvent(new w.Event("change")); };
+    choisir("impFormat", "A4"); choisir("impPages", "baie");
+    verifier(/1 sur 3/.test($("impPage").textContent) && $("impPrecedente").disabled && !$("impSuivante").disabled, "aperçu : " + $("impPage").textContent);
+    Array.from(doc.querySelectorAll(".voile .modale .barre button")).find(x => x.textContent === T.imprimer).click();
+    await p;
+    verifier(vu && vu.pages === 3 && /size:297mm 210mm/.test(vu.page) && /baies$/.test(vu.titre), "impression : " + JSON.stringify(vu));
+    w.dispatchEvent(new w.Event("afterprint")); w.print = pr;
+    verifier(S.projet.cartouche.impression.baies.pages === "baie" && S.projet.cartouche.impression.format === "ARCH-D", "réglages des baies gardés à part de ceux du synoptique");
+    $("modeCablage").click();
+    verifier(!$("espaceCablage").hidden && $("dessin").querySelectorAll(".appareil").length === n + 1, "retour au câblage : appareil ajouté dessiné");
+  }
+  async function impression(w, modaleOuverte, fermerModale){
+    const RBW = w.RBW, E = RBW.editeur, S = E.etat(), doc = w.document;
+    // projet importé du fichier externe : ARCH-D « landscape » lu comme ARCH-D paysage
+    E.charger(RBW.importExterne.importer(w.EXTERNE_SYNTHETIQUE, S.base).projet);
+    const avant = JSON.stringify(S.projet.cartouche.impression);
+    verifier(!doc.getElementById("btnImprimer").disabled, "bouton Imprimer actif");
+    for(let i = 0; i < 200 && RBW.rendu.enAttente(doc.getElementById("dessin")); i++) await attendre(20);
+    const tracerOrig = RBW.trace.liaisons;
+    let tracesComplets = 0;
+    RBW.trace.liaisons = function(){ tracesComplets++; return tracerOrig.apply(this, arguments); };
+    doc.getElementById("btnImprimer").click();
+    await attendre(10);
+    RBW.trace.liaisons = tracerOrig;
+    verifier(tracesComplets === 0, "fenêtre Imprimer : tracés de l'éditeur réutilisés, rien n'est retracé");
+    const fmt = doc.getElementById("impFormat"), ori = doc.getElementById("impOrientation");
+    verifier(modaleOuverte() && fmt && fmt.value === "ARCH-D" && ori.value === "paysage", "fenêtre Imprimer : ARCH-D paysage repris de l'import");
+    const ap = () => doc.querySelector("#impApercu svg");
+    verifier(ap() && ap().querySelector(".cartouche") && ap().querySelector(".legende") && ap().querySelectorAll(".appareil").length === S.projet.appareils.length, "aperçu : appareils, légende, cartouche");
+    fmt.value = "A3"; fmt.dispatchEvent(new w.Event("change"));
+    verifier(ap().getAttribute("viewBox") === "0 0 420 297", "aperçu mis à jour en A3 paysage");
+    fermerModale("button:first-of-type");   // Fermer : rien n'est gardé
+    await attendre(10);
+    verifier(!modaleOuverte() && JSON.stringify(S.projet.cartouche.impression) === avant, "Fermer : réglages du projet inchangés");
+
+    // export SVG : choix gardé dans le cartouche (annulable), fichier SVG valide
+    const recus = [];
+    RBW.fichiers.hote = { enregistrer: async (nom, contenu, type) => { recus.push({ nom, contenu, type }); return { nom }; } };
+    const ouvrirEt = async (format, orientation, bouton) => {
+      const p = E.imprimer(); await attendre(10);
+      const f = doc.getElementById("impFormat"), o = doc.getElementById("impOrientation");
+      f.value = format; f.dispatchEvent(new w.Event("change")); o.value = orientation; o.dispatchEvent(new w.Event("change"));
+      const b = Array.from(doc.querySelectorAll(".voile .modale .barre button")).find(x => x.textContent === bouton);
+      b.click();
+      return p;
+    };
+    const T = RBW.TXT.ui.impression;
+    await ouvrirEt("A3", "paysage", T.exporterSvg);
+    egal2(S.projet.cartouche.impression, { format: "A3", orientation: "paysage", client: false }, "choix gardé dans cartouche.impression");
+    const svgR = recus[0];
+    const d = svgR && new w.DOMParser().parseFromString(svgR.contenu, "image/svg+xml");
+    verifier(svgR && /\.svg$/.test(svgR.nom) && svgR.type.mime === "image/svg+xml" && d && !d.querySelector("parsererror") && d.documentElement.getAttribute("width") === "420mm",
+      "export SVG : « " + (svgR && svgR.nom) + " », XML valide, 420 mm");
+    E.annuler();
+    verifier(JSON.stringify(S.projet.cartouche.impression) === avant, "Ctrl+Z rend les réglages d'impression d'origine");
+
+    // export PNG : × 2 en A3, PNG décodable aux bonnes dimensions
+    await ouvrirEt("A3", "paysage", T.exporterPng);
+    const png = recus[1];
+    let dims = null;
+    // dimensions lues dans l'en-tête IHDR (createImageBitmap ne se termine pas sous --virtual-time-budget)
+    try{ if(png && png.contenu){ const v = new DataView(await png.contenu.arrayBuffer()); dims = v.getUint32(0) === 0x89504e47 ? [v.getUint32(16), v.getUint32(20)] : "signature"; } }catch(e){ dims = String(e); }
+    const att = RBW.impression.facteurPng(420, 297);
+    verifier(png && png.type.mime === "image/png" && png.contenu.type === "image/png" && /\.png$/.test(png.nom) && JSON.stringify(dims) === JSON.stringify([att.largeur, att.hauteur]),
+      "export PNG : image " + JSON.stringify(dims) + " (attendu " + att.largeur + " × " + att.hauteur + ", × 2)");
+    RBW.fichiers.hote = null;
+
+    // impression : page montée seule, @page au format, titre = nom du PDF ; démontée après l'impression
+    let vu = null;
+    const printOrig = w.print;
+    w.print = () => {
+      const c = doc.getElementById("rbwImpression"), st = doc.getElementById("rbwPage");
+      vu = { c: !!(c && c.querySelector("svg.rbw-imp")), page: st && st.textContent, classe: doc.body.classList.contains("rbw-imprime"), titre: doc.title };
+    };
+    await ouvrirEt("A4", "portrait", T.imprimer);
+    verifier(vu && vu.c && vu.classe && /size:210mm 297mm/.test(vu.page) && /RBWire$/.test(vu.titre), "imprimer : page A4 portrait montée, @page " + (vu && vu.page) + ", titre « " + (vu && vu.titre) + " »");
+    w.dispatchEvent(new w.Event("afterprint"));
+    verifier(!doc.getElementById("rbwImpression") && !doc.getElementById("rbwPage") && !doc.body.classList.contains("rbw-imprime") && !/RBWire$/.test(doc.title), "après l'impression : page démontée");
+    w.print = printOrig;
+
+    // Ctrl+P : la fenêtre RBWire, pas l'impression de l'écran
+    const kp = new w.KeyboardEvent("keydown", { key: "p", ctrlKey: true, bubbles: true, cancelable: true });
+    doc.body.dispatchEvent(kp);
+    await attendre(10);
+    verifier(kp.defaultPrevented && doc.getElementById("impFormat"), "Ctrl+P ouvre la fenêtre Imprimer / PDF");
+    // Ctrl+P dans une fenêtre ouverte : ni impression du voile, ni nouvelle fenêtre
+    const kp2 = new w.KeyboardEvent("keydown", { key: "p", ctrlKey: true, bubbles: true, cancelable: true });
+    doc.getElementById("impFormat").dispatchEvent(kp2);
+    await attendre(10);
+    verifier(kp2.defaultPrevented && doc.querySelectorAll(".voile").length === 1, "Ctrl+P dans une fenêtre : sans effet (impression du navigateur empêchée)");
+    fermerModale("button:first-of-type");
+    await attendre(10);
+
+    // devis : fichier -> vérification -> pose groupée sans liaison, annulable d'un coup
+    const nA = S.projet.appareils.length, nL = S.projet.liaisons.length;
+    const devis = E.importerDevis(new w.File(["Désignation;Qté\nBlackmagic ATEM Mini Pro;2\nAppareil Inventé;1\nTechnicien;1\n"], "devis.csv"));
+    for(let i = 0; i < 100 && !doc.getElementById("devisCorps"); i++) await attendre(10);
+    verifier(doc.querySelectorAll("#devisCorps tbody tr").length === 3 && /^3 /.test(doc.getElementById("devisBilan").textContent), "devis : 3 lignes, 3 appareils à placer");
+    // ligne hors base : fiche lue dans un texte collé, ajoutée à la base, ligne reconnue
+    [...doc.querySelectorAll(".devis-trouver")].find(b => !b.hidden).click();
+    for(let i = 0; i < 100 && !doc.getElementById("rechCorps"); i++) await attendre(10);
+    doc.getElementById("rechMarque").value = "Essai"; doc.getElementById("rechModele").value = "ZX-1"; doc.getElementById("rechCategorie").value = "camera";
+    doc.getElementById("rechTexte").value = "SDI Out\t2 x BNC\nWeight\t3 kg"; doc.getElementById("rechLireTexte").click();
+    for(let i = 0; i < 100 && !doc.querySelector("#rechPorts tr"); i++) await attendre(10);
+    doc.getElementById("rechCorps").closest(".modale").querySelector(".barre .primaire").click();
+    for(let i = 0; i < 100 && doc.getElementById("rechCorps"); i++) await attendre(10);
+    await attendre(50);
+    const fiche = S.base.appareils.find(a => a.id === "essai.zx-1");
+    verifier(/^Rechercher/.test(doc.getElementById("recherche").placeholder), "bibliothèque : invite du champ de recherche");
+    verifier(!!fiche && fiche.ports.length === 2 && fiche.poids === 3 && fiche.verifie === false && [...doc.querySelectorAll("#devisCorps td input[type=text]")].some(x => x.value === "Essai ZX-1"), "devis : équipement hors base trouvé, ajouté à la base et choisi");
+    fermerModale("button.primaire");
+    await devis;
+    verifier(S.projet.appareils.length === nA + 3 && S.projet.liaisons.length === nL, "devis : 3 appareils posés, aucune liaison ajoutée");
+    E.annuler();
+    verifier(S.projet.appareils.length === nA, "devis : un seul Ctrl+Z retire tout");
+
+    // version client : case cochée -> aperçu sans badge ni « ? », gardée dans cartouche.impression, annulable
+    RBW.fichiers.hote = { enregistrer: async (nom) => ({ nom }) };
+    const p0 = E.imprimer(); await attendre(10);
+    const cc = doc.getElementById("impClient");
+    verifier(cc && !cc.checked && doc.querySelector("#impApercu svg .badge"), "« Version client » décochée par défaut, aperçu avec marques du contrôle");
+    cc.checked = true; cc.dispatchEvent(new w.Event("change"));
+    const apc = doc.querySelector("#impApercu svg");
+    verifier(!apc.querySelector(".badge") && !apc.querySelector(".pastille-q") && !apc.querySelector(".liaison.a-preciser"), "aperçu version client : ni badge, ni « ? », ni état");
+    Array.from(doc.querySelectorAll(".voile .modale .barre button")).find(x => x.textContent === T.exporterSvg).click();
+    await p0;
+    verifier(S.projet.cartouche.impression && S.projet.cartouche.impression.client === true, "version client gardée dans cartouche.impression");
+    RBW.fichiers.hote = null;
+
+    // impression par le menu du navigateur : « beforeprint » monte la page du projet (réglages enregistrés)
+    w.dispatchEvent(new w.Event("beforeprint"));
+    const mc = doc.querySelector("#rbwImpression svg.rbw-imp");
+    verifier(mc && !mc.querySelector(".badge") && /RBWire$/.test(doc.title) && doc.body.classList.contains("rbw-imprime"), "beforeprint : page du projet montée (version client, titre du PDF)");
+    w.dispatchEvent(new w.Event("afterprint"));
+    verifier(!doc.getElementById("rbwImpression") && !doc.body.classList.contains("rbw-imprime") && !/RBWire$/.test(doc.title), "afterprint : page démontée, titre rendu");
+    E.annuler();
+    verifier(!(S.projet.cartouche.impression && S.projet.cartouche.impression.client), "Ctrl+Z retire la version client");
+    w.dispatchEvent(new w.Event("beforeprint"));
+    verifier(doc.querySelector("#rbwImpression svg .badge"), "beforeprint après Ctrl+Z : version équipe");
+    w.dispatchEvent(new w.Event("afterprint"));
+
+    // page restée d'une impression dont « afterprint » n'est jamais venu : remontée, pas réimprimée telle quelle
+    const pr0 = w.print; w.print = () => {};
+    RBW.impression.imprimer(S.projet, S.base, { format: "A4", orientation: "portrait" });
+    w.dispatchEvent(new w.Event("beforeprint"));   // celui de window.print : garde la page choisie
+    verifier(/size:210mm 297mm/.test((doc.getElementById("rbwPage") || {}).textContent || ""), "beforeprint de l'impression RBWire : page choisie gardée (A4 portrait)");
+    const ancienne = doc.getElementById("rbwImpression");
+    w.dispatchEvent(new w.Event("beforeprint"));   // cycle suivant sans afterprint : page du projet remontée
+    verifier(doc.querySelectorAll("#rbwImpression").length === 1 && doc.getElementById("rbwImpression") !== ancienne && !ancienne.isConnected, "page périmée remplacée par la page du projet");
+    w.dispatchEvent(new w.Event("afterprint"));
+    w.print = pr0;
+    // page impossible à préparer : message, rien de monté, pas d'exception
+    const src0 = RBW.impression.source;
+    RBW.impression.source = () => ({ projet: { get appareils(){ throw new Error("essai"); }, liaisons: [], zones: [], textes: [], cartouche: {} }, base: S.base, statut: (t, c) => { doc.getElementById("statut").textContent = t; } });
+    w.dispatchEvent(new w.Event("beforeprint"));
+    verifier(!doc.getElementById("rbwImpression") && !doc.body.classList.contains("rbw-imprime") && doc.getElementById("statut").textContent.includes("essai"), "beforeprint en échec : message, rien de monté");
+    RBW.impression.source = src0;
+    w.dispatchEvent(new w.Event("afterprint"));
+  }
+  const egal2 = (a, b, txt) => verifier(JSON.stringify(a) === JSON.stringify(b), txt + " (" + JSON.stringify(a) + ")");
+})();
+</script>
+</body>
+</html>

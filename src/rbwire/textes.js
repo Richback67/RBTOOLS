@@ -1,0 +1,313 @@
+"use strict";
+// Textes affichés par RBWire (français) : messages des codes renvoyés par le moteur.
+window.RBW = window.RBW || {};
+(function(RBW){
+  RBW.LANG = window.CB && CB.LANG || "fr"; RBW.LOC = window.CB && CB.LOC || "fr-FR";   // cablage/langue.js
+  RBW.TEXTES = RBW.TEXTES || {};
+  RBW.TXT = RBW.TEXTES.fr = {   // textes.en.js met la version anglaise à la place si l'interface est en anglais
+    deuxPoints: (nom) => nom + " : ",
+    codes: {
+      "port-inconnu": "Ce port n'existe pas (ou plus).",
+      "meme-port": "Impossible de relier un port à lui-même.",
+      "port-occupe": "Ce port est déjà relié. Cochez « Multiple » sur le port pour accepter plusieurs liaisons.",
+      "fiche-inconnue": "Cet appareil n'existe pas dans la base.",
+      "json-invalide": "Ce fichier n'est pas du JSON lisible (fichier tronqué ou abîmé ?). Le projet en cours est conservé.",
+      "format-inconnu": "Ce fichier n'est pas un projet RBWire. Le projet en cours est conservé.",
+      "version-future": "Ce projet a été enregistré par une version plus récente de RBWire. Mettez l'outil à jour pour l'ouvrir ; le fichier n'a pas été modifié.",
+      "contenu-invalide": "Ce projet RBWire est incomplet ou incohérent (appareils, liaisons ou identifiants invalides). Le projet en cours est conservé.",
+      "sans-reference": "Cet appareil n'a pas de fiche d'origine dans la base.",
+      "appareil-inconnu": "Cet appareil n'existe pas (ou plus) dans le projet.",
+      "valeur-invalide": "Valeur refusée : elle rendrait le projet impossible à rouvrir. Rien n'a été modifié.",
+      "baie-inconnue": "Cette baie n'existe pas (ou plus).",
+      "baie-invalide": "Cette baie est incomplète : donnez-lui un nom, un type, une largeur normalisée et de 1 à 100 unités.",
+      "baie-occupee": "Refusé : du matériel monté dans la baie n'y tiendrait plus. Déplacez-le d'abord.",
+      "montage-inconnu": "Ce matériel n'est pas (ou plus) dans une baie.",
+      "connectique-invalide": "Connectique refusée : de 1 à 192 connecteurs, sur 1 à 8 rangées, et jamais plus de rangées que de connecteurs.",
+      "hors-baie": "Ce matériel dépasse du haut ou du bas de la baie.",
+      "sans-montants-arriere": "Cette baie n'a pas de montants arrière : impossible d'y monter du matériel par l'arrière.",
+      "trop-large": "Ce matériel est trop large pour cette baie, ou dépasse sur le côté.",
+      "place-occupee": "Cette place est déjà occupée.",
+      "norme-invalide": "Cette largeur normalisée n'existe pas.",
+      "genre-invalide": "Ce type de baie n'existe pas.",
+      "u-invalide": "La hauteur doit être un nombre entier d'unités, de 1 à 100.",
+      "rack-largeur": "La largeur extérieure est plus petite que les façades.",
+      "rack-hauteur": "La hauteur extérieure est plus petite que la hauteur utile.",
+      "rack-profondeur": "La profondeur utile dépasse la profondeur extérieure."
+    },
+    ui: {
+      titre: "RBWire", sousTitre: "Synoptique", sansTitre: "Projet sans titre",
+      nouveau: "Nouveau", ouvrir: "Ouvrir", enregistrer: "Enregistrer", imprimer: "Imprimer",
+      aVenir: "Disponible dans une prochaine version.",
+      annuler: "Annuler", retablir: "Rétablir", annulerTitre: "Annuler (Ctrl+Z)", retablirTitre: "Rétablir (Ctrl+Y)",
+      zoomMoins: "Zoom arrière", zoomPlus: "Zoom avant", zoom100: "Zoom à 100 %", toutAfficher: "Tout afficher",
+      outils: { selection: "Sélection", zone: "Zone", texte: "Texte" },
+      outilsAide: {
+        selection: "Sélectionner et déplacer (glisser le fond : défiler ; Maj + glisser le fond : sélection par rectangle)",
+        zone: "Tracer une zone : glisser sur la feuille", texte: "Poser un texte : cliquer sur la feuille"
+      },
+      appareilLibre: "Appareil libre", appareilLibreNom: "Appareil",
+      nouvelleZone: "Zone", nouveauTexte: "Texte",
+      bibliotheque: "Bibliothèque",
+      recherche: "Rechercher (marque, modèle)…",
+      tous: { domaine: "Tous les domaines", categorie: "Toutes les catégories", marque: "Toutes les marques" },
+      compteur: (n, total) => n === total ? n + (n > 1 ? " fiches" : " fiche") : n + " sur " + total + " fiches",
+      nPorts: (n) => n + (n > 1 ? " ports" : " port"), feuille: "Feuille de dessin",
+      biblioVide:"Aucune fiche ne correspond.",
+      biblioAide: "Glissez une fiche sur la feuille (ou double-cliquez).",
+      domaines: { video: "Vidéo", audio: "Audio", reseau: "Réseau", intercom: "Intercom", lumiere: "Lumière", electrique: "Électrique", controle: "Contrôle" },
+      familles: { sdi: "SDI", hdmi: "HDMI", dp: "DisplayPort", "audio-analog": "Audio analogique", aes: "AES", dante: "Dante", madi: "MADI", avb: "AVB / Milan",
+        ethernet: "Ethernet", "fibre-video": "Fibre vidéo", dmx: "DMX", "intercom-2w": "Intercom 2 fils", "intercom-4w": "Intercom 4 fils",
+        "alim-230": "Alimentation 230 V", "alim-dc": "Alimentation DC", timecode: "Timecode", genlock: "Genlock", usb: "USB", serie: "Série", vga: "VGA (analogique)" },
+      aVerifier: "à vérifier",
+      aVerifierRaisons: {
+        ref: "Appareil sans fiche d'origine dans la base.",
+        nonVerifiable: (n) => n + (n > 1 ? " ports non vérifiables (connecteur ou signal inconnu)." : " port non vérifiable (connecteur ou signal inconnu)."),
+        precision: (n) => n + (n > 1 ? " ports au débit / niveau non précisé." : " port au débit / niveau non précisé.")
+      },
+      panneau: {
+        vide: "Sélectionnez un appareil, une liaison, une zone ou un texte pour voir ses propriétés.",
+        multiple: (n) => n + " éléments sélectionnés.",
+        appareil: "Appareil", zone: "Zone", texte: "Texte", liaison: "Liaison",
+        nom: "Nom", marque: "Marque", modele: "Modèle", fiche: "Fiche d'origine", sansFiche: "aucune (appareil libre ou importé)",
+        ports: "Ports", ajouterPort: "Ajouter un port", supprimerPort: "Supprimer ce port", aucunPort: "Aucun port.",
+        nouveauPort: "Port", majBase: "Mettre à jour depuis la base",
+        majAide: "Remplace les ports par ceux de la fiche ; les liaisons des ports retrouvés sont gardées.",
+        texteLibre: "Texte", dimensions: (l, h) => l + " × " + h + " px",
+        liaisonDe: "De", liaisonVers: "Vers", cable: "Câble", supprimer: "Supprimer"
+      },
+      port: { nom: "Nom", connecteur: "Connecteur", signaux: "Signaux", sens: "Sens", cote: "Côté", masque: "Masqué", multiple: "Multiple",
+        section: "Section", ip: "IP", masqueReseau: "Masque", passerelle: "Passerelle", faces: (av, ar) => "avant " + av + " / arrière " + ar,
+        filtre: "Filtrer…", signauxN: (n) => n === 0 ? "Aucun" : n === 1 ? "1 signal" : n + " signaux", choisir: "(aucun)" },
+      sens: { in: "Entrée", out: "Sortie", io: "E / S", passage: "Passage" },
+      cotes: { g: "Gauche", d: "Droite", b: "Bas" },
+      maj: {
+        titre: "Mettre à jour depuis la base ?",
+        resume: (c, a) => c + (c > 1 ? " ports retrouvés" : " port retrouvé") + " (liaisons gardées), " + a + (a > 1 ? " nouveaux ports." : " nouveau port."),
+        perte: (n) => n + (n > 1 ? " liaisons seront supprimées :" : " liaison sera supprimée :"),
+        aucunePerte: "Aucune liaison ne sera supprimée.",
+        plus: (n) => "… et " + n + " autre(s).",
+        confirmer: "Mettre à jour", fait: (nom) => "« " + nom + " » mis à jour depuis la base."
+      },
+      nouveauTitre: "Nouveau projet ?", nouveauCorps: "Le dessin en cours sera effacé (Ctrl+Z ne pourra pas le faire revenir). Continuer ?",
+      continuer: "Continuer", fermer: "Fermer", annulerBouton: "Annuler",
+      msg: {
+        pose: (nom) => "« " + nom + " » posé.", colle: (n) => n + (n > 1 ? " éléments collés." : " élément collé."),
+        supprime: (n) => n + (n > 1 ? " éléments supprimés." : " élément supprimé."), rien: "Rien à annuler.", rienRetablir: "Rien à rétablir.",
+        presseVide: "Rien à coller : copiez d'abord une sélection (Ctrl+C).", copie: (n) => n + (n > 1 ? " éléments copiés." : " élément copié."),
+        cree: "Projet créé. Glissez des appareils de la bibliothèque sur la feuille.",
+        demo: "Projet de démonstration (données synthétiques).",
+        relie: (cable) => "Liaison " + (cable || "") + " créée.",
+        relieEtat: (cable, message) => "Liaison " + (cable || "") + " créée : " + message,
+        pointAjoute: "Point de passage ajouté.", pointRetire: "Point de passage retiré."
+      },
+      infos: "Informations du projet", infosBouton: "Informations", infosTitre: "Informations du projet (cartouche : titre, client, lieu, date…)",
+      onglets: { biblio: "Bibliothèque", revoir: "À revoir" },
+      revoir: {
+        compteur: (n) => "À revoir : " + n, titre: "Liaisons à revoir : cliquer pour afficher la liste",
+        vide: "Aucune liaison à revoir.",
+        resume: (n, total) => n + " liaison" + (n > 1 ? "s" : "") + " à revoir sur " + total + ". Cliquez pour la sélectionner.",
+        etats: { incompatible: "Incompatible", avertissement: "À vérifier", "a-preciser": "Débit à préciser", "non-verifiable": "Non vérifiable" },
+        sansNumero: "(sans numéro)"
+      },
+      liaison: {
+        etat: "Contrôle", signal: "Signal transporté", aPreciser: "(à préciser)", signalES: (s) => "Signal d'origine : " + s,
+        numero: "Numéro de câble", cable: "Câble du catalogue", aucunCable: "(aucun)", correspondants: "Câbles adaptés à ces connecteurs",
+        autres: "Autres câbles du catalogue", longueur: "Longueur (m)", etiquette: "Étiquette",
+        points: "Points de passage", aucunPoint: "Aucun : tracé automatique.",
+        pointsAide: "Double-cliquez sur le trait pour ajouter un point ; glissez un point pour le déplacer ; double-cliquez sur un point pour le retirer.",
+        retracer: "Retracer automatiquement", retirerPoint: "Retirer ce point", inconnu: (id) => id + " (absent de la base)"
+      },
+      preciser: {
+        titre: "Préciser le débit",
+        aide: (n, nom) => n + (n > 1 ? " liaisons à préciser" : " liaison à préciser") + " sur « " + nom + " ».",
+        choix: (nom, n) => nom + " (" + n + (n > 1 ? " liaisons)" : " liaison)"),
+        bouton: "Préciser le débit de toutes les liaisons à préciser de cet appareil",
+        aucun: "Aucun signal n'est porté par les deux ports de ces liaisons : précisez-les une à une ou complétez les ports.",
+        fait: (n, i) => n + (n > 1 ? " liaisons précisées" : " liaison précisée") + (i ? " ; " + i + (i > 1 ? " restent" : " reste") + " à préciser (signal absent d'un des ports)." : ".")
+      },
+      fichiers: {
+        enregistre: (nom) => "Enregistré : " + nom,
+        telecharge: (nom) => "Fichier téléchargé : vérifiez qu'il est bien enregistré (« " + nom + " », dossier des téléchargements).",
+        telechargeProjet: " Le projet reste signalé non enregistré (alerte à la fermeture, copie de secours gardée).",
+        erreur: (m) => "Enregistrement impossible : " + m,
+        lecture: "Ce fichier n'a pas pu être lu. Le projet en cours est conservé.",
+        ouvert: (nom) => "« " + nom + " » ouvert.",
+        corrige: (c) => c.length + (c.length > 1 ? " valeurs illisibles ont été remplacées" : " valeur illisible a été remplacée") + " (ex. " + c.slice(0, 3).map(x => (x.id ? x.id + " : " : "") + x.champ).join(", ") + ") ; les ports concernés sont non vérifiables. Vérifiez puis enregistrez.", importe: (nom) => "« " + nom + " » importé.",
+        refusTitre: "Ouverture impossible",
+        remplacerTitre: "Remplacer le projet en cours ?",
+        remplacerCorps: "Le projet en cours a des modifications qui ne sont pas enregistrées dans un fichier. Elles seront perdues (Ctrl+Z ne pourra pas les faire revenir).",
+        remplacer: "Ouvrir quand même",
+        quitter: "Des modifications ne sont pas enregistrées dans un fichier.",
+        typeFichier: "Projet RBWire (.json)",
+        occupe: "Fichier ignoré : terminez d'abord la fenêtre ouverte."
+      },
+      copie: {
+        bandeau: "Copie automatique impossible : enregistrez le fichier",
+        raisons: { "stockage-plein": "Le stockage du navigateur est plein.", "stockage-indisponible": "Le stockage du navigateur est indisponible (désactivé, ou navigation privée)." }
+      },
+      reprise: {
+        titre: "Reprendre le projet en cours ?",
+        corps: (titre, date) => "Un projet a été laissé en cours dans ce navigateur : « " + titre + " »" + (date ? ", copie du " + date : "") + ".",
+        nonEnregistre: "Il contient des modifications qui n'ont pas été enregistrées dans un fichier.",
+        nouveauAide: "« Nouveau projet » garde cette copie jusqu'à la prochaine modification.",
+        reprendre: "Reprendre le projet en cours", nouveau: "Nouveau projet", repris: "Projet en cours repris."
+      },
+      ficheWeb: {
+        bouton: "Équipement absent ?", boutonAide: "Cherche un équipement sur internet, lit ses connecteurs et ses dimensions, et l'ajoute à votre base",
+        titre: "Trouver un équipement sur internet", marque: "Marque", modele: "Modèle", categorie: "Catégorie", choisirCategorie: "Choisir…", chercher: "Rechercher sur internet",
+        adresse: "Adresse de la page du produit ou de sa fiche PDF", adresseExemple: "https://…", lire: "Lire la page",
+        autrement: "Fiche PDF enregistrée ou texte copié", pdf: "Choisir un PDF…", coller: "Texte de la page (Ctrl+A puis Ctrl+C sur la page)", collerExemple: "SDI In\t2 x BNC\nWeight\t3.2 kg", lireTexte: "Lire ce texte",
+        depart: "Lancez la recherche, ouvrez la page du fabricant, puis copiez son adresse ici. Seuls la marque et le modèle sont envoyés.", ouverte: "Recherche ouverte dans votre navigateur. Copiez ici l'adresse de la page « Specifications » du fabricant.",
+        lecture: "Lecture en cours…", rien: "Aucune caractéristique lisible ici. Essayez la page « Specifications » ou la fiche PDF du fabricant, ou collez le texte de la page.",
+        lu: (p, m) => (p === 0 ? "Aucun port lu" : p === 1 ? "1 port lu" : p + " ports lus") + (m ? ", dimensions ou poids trouvés." : ", sans dimensions.") + " Comparez avec la page avant d'ajouter.",
+        u: "Hauteur (U)", largeur: "Largeur (mm)", profondeur: "Profondeur (mm)", poids: "Poids (kg)",
+        port: "Port", nombre: "Nombre", connecteur: "Connecteur", sens: "Sens", signaux: "Signaux", sensNoms: { in: "entrée", out: "sortie", io: "entrée / sortie" }, retirer: "Retirer ce port", ajouterPort: "Ajouter un port",
+        relire: "La fiche est enregistrée dans votre base, « à vérifier », avec l'adresse de la page. Vous pourrez la compléter dans la base d'équipements.", enregistrer: "Ajouter à la base",
+        sansModele: "Indiquez la marque et le modèle.", sansCategorie: "Choisissez une catégorie.", refus: "Cette fiche est incomplète : vérifiez la marque, le modèle et les ports.", stockage: "La base n'a pas pu être enregistrée (stockage plein ou illisible).",
+        ajoute: (n) => n + " ajouté à votre base."
+      },
+      devis: {
+        bouton: "Importer un devis…", boutonAide: "Place dans le synoptique les équipements d'un devis (PDF, Excel, CSV ou texte), sans les relier",
+        titre: "Importer un devis", titreDe: (n) => "Importer un devis : " + n, aide: "Les équipements du devis sont ajoutés au projet ouvert, sans être reliés. Vous vérifiez la liste avant.",
+        choisir: "Choisir un fichier…", formats: "PDF, Excel (.xlsx, .xls) ou CSV", coller: "Ou collez le texte du devis", collerExemple: "2 x Blackmagic ATEM Mini Pro\n1 x Yamaha QL5", analyser: "Continuer",
+        verifier: "Vérifiez les quantités et les équipements. Une ligne sans équipement de la base devient un appareil libre, dont vous ajouterez les ports.",
+        placer: "Placer", quantite: "Qté", ligne: "Ligne du devis", equipement: "Équipement de la base", etat: "État", libre: "Appareil libre (chercher dans la base…)",
+        etats: { reconnu: "reconnu", confirmer: "à confirmer", libre: "hors base", ecarte: "écarté" },
+        ecartes: (n) => n === 1 ? "1 ligne écartée (prestation, câble, total…)" : n + " lignes écartées (prestations, câbles, totaux…)", aucunReconnu: "Aucun équipement reconnu.",
+        total: (n) => n === 0 ? "Aucun appareil à placer." : n === 1 ? "1 appareil à placer." : n + " appareils à placer.", poser: "Placer dans le synoptique",
+        trouver: "Trouver…", trouverAide: "Cherche cet équipement sur internet, lit ses connecteurs et ses dimensions, et l'ajoute à votre base",
+        fait: (n) => (n === 1 ? "1 appareil placé" : n + " appareils placés") + ", sans liaison. Ctrl+Z pour annuler.",
+        erreurs: { "fichier-abime": "Ce fichier est abîmé ou illisible.", "pdf-protege": "Ce PDF est protégé : ouvrez-le, copiez son texte et collez-le dans « Importer un devis ».",
+          "pdf-sans-texte": "Ce PDF ne contient pas de texte lisible (document scanné ?). Copiez les lignes à la main, ou utilisez la version Excel.",
+          "pas-un-tableau": "Ce fichier n'est ni un PDF, ni un tableau Excel ou CSV.", "tableau-vide": "Ce tableau est vide.", "tableau-trop-grand": "Ce tableau est trop grand (20 000 lignes au maximum).",
+          "tableau-protege": "Ce classeur est protégé par un mot de passe : enregistrez-en une copie sans mot de passe.", "xls-trop-ancien": "Ce fichier .xls est trop ancien : enregistrez-le en .xlsx ou en .csv avec Excel.",
+          "devis-sans-ligne": "Aucune ligne de matériel trouvée dans ce devis.", "devis-vide": "Aucune ligne cochée : rien n'a été placé.", "devis-trop-grand": "Trop d'appareils d'un coup (400 au maximum) : réduisez les quantités." }
+      },
+      rapport: {
+        titre: "Rapport d'import",
+        compteurs: (a, l, z) => a + (a > 1 ? " appareils, " : " appareil, ") + l + (l > 1 ? " liaisons, " : " liaison, ") + z + (z > 1 ? " zones importés." : " zone importés."),
+        echelle: (x, y) => { const f = (v) => Number(v).toLocaleString("fr-FR", { maximumFractionDigits: 2 }); return "Positions mises à l'échelle (× " + f(x) + " horizontalement, × " + f(y) + " verticalement)."; },
+        reconnus: "Appareils reconnus dans la base", deduits: "Déduit (à vérifier)", nonVerifiables: "Ports non vérifiables", perdus: "Non repris",
+        aucun: "Aucun.", projet: "Projet", plus: (n) => "… et " + n + " autre(s).", fois: (n) => n + " fois", exemples: "ex. ",
+        signal: "signal ", connecteur: "connecteur ",
+        champs: { echelle: "mises à l'échelle", zone: (nom, id) => "taille de la zone « " + nom + " » (" + id + ", absente dans le fichier)", cable: (id) => "liaison " + id + " : numéro de câble", hauteur: "hauteur dans la baie (U)" },
+        raisons: {
+          "non-repris": "non repris", "noeud-illisible": "nœud illisible", "port-illisible": "port illisible", "liaison-illisible": "liaison illisible",
+          "id-en-double": "identifiant en double", "extremite-introuvable": "extrémité introuvable", "poignee-introuvable": "port introuvable",
+          "face-patch-inconnue": "face de patch inconnue", "non-tableau": "n'est pas une liste", "conserve-en-signalES": "gardé comme information (signalES)",
+          "conserve-en-infos": "gardé comme information (infos.modeleES)", "valeur-nulle": "valeur vide (null) dans le fichier", "valeur-illisible": "valeur illisible (pas un texte)", "type-noeud-inconnu": "type de nœud non repris"
+        },
+        types: { champ: "Champ", noeud: "Nœud", port: "Port", liaison: "Liaison", room: "Zone", device: "Appareil", annotation: "Annotation", baie: "Baie", montage: "Matériel en baie" },
+        baies: (b, m) => b + (b > 1 ? " baies" : " baie") + " et " + m + (m > 1 ? " matériels montés repris" : " matériel monté repris") + " dans l'onglet Rack. Vérifiez les hauteurs et le sens de numérotation des unités (1 en bas)."
+      },
+      valider: "Valider",
+      modes: { cablage: "Câblage", rack: "Rack", rapport: "Rapport", aide: { cablage: "Synoptique de câblage", rack: "Plans des baies : face, côté, arrière", rapport: "Condensé technique : adresses IP, équipements, liaisons, câbles, baies" } },
+      bilan: {
+        titre: "Rapport technique", contenu: "Contenu du rapport", suffixe: " - rapport", voir: "Voir dans le projet", csv: "Exporter en CSV (Excel)", csvAide: "Les tableaux cochés, l'un sous l'autre, dans un fichier lisible par Excel", typeCsv: "Tableau CSV",
+        aide: "Cliquez sur une ligne pour retrouver l'appareil, la liaison ou la baie. Pour un PDF, choisissez « Enregistrer au format PDF » dans la fenêtre d'impression.", clientAide: "Sans les points à voir ni les couleurs du contrôle.",
+        sections: { points: "Points à voir", reseau: "Adresses IP", quantites: "Matériel : quantités", equipements: "Équipements et emplacements", liaisons: "Liaisons", cables: "Câbles à prévoir", baies: "Contenu des baies" },
+        vides: { points: "Rien à signaler.", reseau: "Aucune adresse IP. Elles se saisissent sur les ports réseau des appareils, dans l'onglet Câblage.", quantites: "Aucun appareil.", equipements: "Aucun appareil.", liaisons: "Aucune liaison.", cables: "Aucune liaison.", baies: "Aucune baie." },
+        colonnes: { niveau: "Niveau", sujet: "Où", detail: "Détail", appareil: "Appareil", port: "Port", ip: "Adresse IP", masque: "Masque", passerelle: "Passerelle", relieA: "Relié à", zone: "Zone", quantite: "Qté", marque: "Marque", modele: "Modèle", categorie: "Catégorie", u: "U", poids: "Poids (kg)", noms: "Noms",
+          baie: "Baie", liaisons: "Liaisons", cable: "Câble", de: "De", portDe: "Port de départ", vers: "Vers", portVers: "Port d'arrivée", signal: "Signal", typeCable: "Type de câble", longueur: "Longueur (m)", etiquette: "Étiquette", connecteurs: "Connecteurs", numeros: "Numéros", unite: "Unités", materiel: "Matériel", montage: "Montage", profondeur: "Profondeur (mm)", groupe: "Groupe" },
+        niveaux: { erreur: "Erreur", avertissement: "À vérifier", info: "Info" },
+        chiffres: { appareils: (n) => n > 1 ? "appareils" : "appareil", liaisons: (n) => n > 1 ? "liaisons" : "liaison", adresses: (n) => n > 1 ? "adresses IP" : "adresse IP", baies: (n) => n > 1 ? "baies" : "baie" },
+        reseau: { "ip-invalide": (v) => "Adresse IP « " + v + " » invalide.", "masque-invalide": (v) => "Masque « " + v + " » invalide.", "passerelle-invalide": (v) => "Passerelle « " + v + " » invalide.", "ip-double": (v, a) => "Adresse " + v + " déjà employée : " + a + ".",
+          "passerelle-ailleurs": (v) => "La passerelle " + v + " n'est pas dans le même réseau que l'appareil.", "ip-reservee": (v) => "L'adresse " + v + " est réservée (adresse du réseau ou de diffusion)." },
+        reseauN: (r) => "Réseau " + r, reseauInconnu: "Réseau inconnu (masque non renseigné)", cableN: (n) => "Câble " + n, plage: (a, b) => a + " à " + b, arriere: "(arrière)", faceAvant: "avant", faceArriere: "arrière", zoneSansNom: "Zone", baieVide: "Baie vide", nonPrecise: "(type non précisé)",
+        numeroDouble: (n) => "Numéro employé par " + n + " liaisons.", sansLongueur: (n, t) => n + " liaison" + (n > 1 ? "s" : "") + " sur " + t + " sans longueur.",
+        total: (n, kg, i) => "Total : " + n + (n > 1 ? " appareils" : " appareil") + (kg ? ", " + kg + " kg" + (i ? " (poids inconnu pour " + i + ")" : "") : "") + ".", totalCables: (n, m) => "Total : " + n + (n > 1 ? " câbles" : " câble") + (m ? ", " + m + " m" : "") + "."
+      },
+      rack: {
+        baie: "Baie", avant: "Avant", arriere: "Arrière", feuille: "Plan des baies",
+        vues: { face: "Face", cote: "Côté", arriere: "Arrière" },
+        vuesAide: { face: "Afficher la vue de face", cote: "Afficher la vue de côté (avant à gauche)", arriere: "Afficher la vue arrière" },
+        faces: { avant: "À l'avant", arriere: "À l'arrière" },
+        normes: { "19p": "19 pouces", "10p": "10 pouces", "23p": "23 pouces", etsi: "21 pouces ETSI (pas de 25 mm)", ocp: "21 pouces Open Rack (OU de 48 mm)", autre: "Autre largeur" },
+        genres: { flight: "Flight-case", meuble: "Meuble de régie", baie: "Baie fermée", ouvert: "Châssis ouvert", mural: "Coffret mural", autre: "Autre" },
+        accessoires: { plein: "Cache plein", ventile: "Cache ventilé", balai: "Passage à balais", "passe-cables": "Passe-câbles", etagere: "Étagère", tiroir: "Tiroir", prises: "Bandeau de prises", patch: "Bandeau de patch", ventilation: "Ventilation", autre: "Autre matériel" },
+        dos: (n) => n + " (dos)",
+        connectique: (k, nom) => k.nombre + " " + (k.genre === "prises" ? (k.nombre > 1 ? "prises" : "prise") : (k.nombre > 1 ? "connecteurs" : "connecteur")) + (nom ? " " + nom : "") + (k.rangees > 1 ? " sur " + k.rangees + " rangées" : "") +
+          (k.interrupteur ? ", interrupteur " + (k.interrupteur === "avant" ? "à l'avant" : "à l'arrière") : ""),
+        interrupteurs: { "": "Aucun", avant: "À l'avant", arriere: "À l'arrière" },
+        infoMontage: (m, g) => "U" + m.u + (m.haut > 1 ? " à U" + (m.u + m.haut - 1) : "") + " · " + (m.face === "arriere" ? "monté à l'arrière" : "monté à l'avant") + " · profondeur " + Math.round(g.profondeur) + " mm" + (g.estimes.includes("profondeur") ? " (estimée)" : ""),
+        resume: (b, c, s) => [RBW.TXT.ui.rack.normes[b.norme].split(" (")[0], b.u + " U", b.modele && b.modele !== b.nom ? b.modele : RBW.TXT.ui.rack.genres[b.genre], s.libres + " U libre" + (s.libres > 1 ? "s" : ""),
+          s.poids ? (s.poidsInconnus ? "≥ " : "") + s.poids.toLocaleString("fr-FR") + " kg" : ""].filter(Boolean).join(" · "),
+        dimensions: (c) => "L " + Math.round(c.largeur) + " × H " + Math.round(c.hauteur) + " × P " + Math.round(c.profondeur) + " mm (profondeur utile " + Math.round(c.profondeurUtile) + ")" + (c.deduites.length ? " · cotes en partie déduites" : ""),
+        onglets: { materiel: "Matériel", modeles: "Baies" },
+        rechercheMat: "Rechercher un équipement…", rechercheRack: "Rechercher un rack…",
+        aPlacer: (n) => "À placer (" + n + ")", rienAPlacer: "Tous les appareils du câblage sont dans une baie.", aucunAppareil: "Le câblage ne contient aucun appareil.",
+        accessoiresTitre: "Accessoires", baseTitre: "Base d'équipements", baseAide: "Ajouté aussi au câblage.", baseInvite: "Tapez au moins 2 lettres pour chercher dans la base d'équipements.", plus: (n) => "… et " + n + " autres : précisez la recherche.",
+        horsRack: "taille à préciser", uN: (n) => n + " U", aideMat: "Glissez sur une baie, ou double-cliquez : première place libre dans la baie sélectionnée.",
+        aideRack: "Glissez sur le plan, ou double-cliquez pour ajouter la baie.", creer: "Créer une baie…", ajouter: "Ajouter", compteur: (n, t) => n === t ? t + " racks" : n + " sur " + t + " racks",
+        tousNormes: "Toutes les largeurs", tousGenres: "Tous les types", perso: "perso", aucun: "Aucun rack ne correspond.",
+        videTitre: "Aucune baie dans ce projet", videAide: "Choisissez un modèle dans la liste « Baies » (double-clic ou glisser), ou créez la vôtre.",
+        choisirBaie: "Ajoutez d'abord une baie, ou sélectionnez celle à remplir.", plusDePlace: (n) => "Plus de place libre pour ce matériel dans « " + n + " ».",
+        ajoutee: (n) => "Baie « " + n + " » ajoutée.", monte: (n, b, u) => "« " + n + " » monté dans « " + b + " », U" + u + ".", retire: "Retiré de la baie. L'appareil reste dans le câblage.", retireAcc: "Accessoire retiré.", supprimee: "Baie supprimée. Ses appareils restent dans le câblage.",
+        creation: { titre: "Créer une baie", titreModele: "Enregistrer comme modèle", nom: "Nom", norme: "Largeur normalisée", genre: "Type", u: "Hauteur utile (U)", largeur: "Largeur extérieure (mm)", hauteur: "Hauteur extérieure (mm)", profondeur: "Profondeur extérieure (mm)", profondeurUtile: "Profondeur utile (mm)",
+          panneau: "Largeur des façades (mm)", pas: "Hauteur d'une unité (mm)", poids: "Poids à vide (kg)", chargeMax: "Charge maximale (kg)", marque: "Marque", arriere: "Montants arrière (montage par l'arrière)",
+          garder: "Garder ce modèle dans ma base de racks", aide: "Une cote laissée vide est déduite des autres et signalée.", valider: "Créer la baie", enregistrer: "Enregistrer le modèle", garde: (n) => "Modèle « " + n + " » enregistré dans la base de racks.", echec: "Le modèle n'a pas pu être gardé dans la base (stockage plein ou indisponible). La baie est bien dans le projet." },
+        panneau: { aucun: "Sélectionnez une baie ou un matériel pour voir ses propriétés.", baie: "Baie", materiel: "Matériel", accessoire: "Accessoire", nom: "Nom", groupe: "Groupe (emplacement)", groupeAide: "Les baies d'un même groupe sont dessinées ensemble, ex. « Racks bas ».",
+          cotes: "Dimensions", gauche: "Déplacer à gauche", droite: "Déplacer à droite", dupliquer: "Dupliquer", supprimer: "Supprimer la baie", modele: "Enregistrer comme modèle…",
+          position: "Unité du bas", hauteur: "Hauteur (U)", face: "Montage", decalage: "Décalage (mm)", decalageAide: "Depuis la gauche de l'ouverture, vue du côté du montage.", largeur: "Largeur (mm)", largeurVide: "pleine largeur", profondeur: "Profondeur (mm)", poids: "Poids (kg)",
+          retirer: "Retirer de la baie", voir: "Voir dans le câblage", type: "Type", dansBaie: "Baie", estime: (v) => v + " (estimée)", inconnu: "inconnu", confirmer: "La hauteur est juste", bandeau: { patch: "Connectique du bandeau", prises: "Prises du bandeau" }, nombre: "Nombre", rangees: "Rangées", connecteur: "Type de connecteur", connecteurVide: "(non précisé)", interrupteur: "Interrupteur",
+          nombreFixe: "Le nombre suit les ports de l'appareil dans le câblage.", hauteurDouteuse: "Hauteur à vérifier : elle n'est pas donnée par une fiche constructeur.",
+          bilan: (s) => s.libres + " U libres à l'avant" + (s.libresArriere ? ", " + s.libresArriere + " à l'arrière" : "") + ".", poidsTotal: (s) => "Poids connu : " + s.poids.toLocaleString("fr-FR") + " kg" + (s.poidsInconnus ? " (" + s.poidsInconnus + (s.poidsInconnus > 1 ? " poids manquants" : " poids manquant") + ")" : "") + ".",
+          contenu: "Contenu, de haut en bas", baies: "Baies du projet", controle: "À revoir" },
+        controles: {
+          "hors-baie": (n) => n + " : dépasse du haut ou du bas.", "sans-montants-arriere": (n) => n + " : la baie n'a pas de montants arrière.", "trop-large": (n) => n + " : trop large pour la baie.",
+          "place-occupee": (n) => n + " : chevauche un autre matériel.", "baie-inconnue": (n) => n + " : baie inconnue.",
+          "trop-profond": (n, v, e) => n + " : dépasse la profondeur utile de " + v + " mm" + (e ? " (profondeur estimée)" : "") + ".",
+          "profondeur-croisee": (n, v, e, a) => n + " et " + a + " : se touchent en profondeur (" + v + " mm de trop" + (e ? ", profondeur estimée" : "") + ").",
+          "hauteur-a-verifier": (n) => n + " : hauteur en U à vérifier.", "trop-lourd": (n, v) => "Charge maximale dépassée de " + v + " kg."
+        },
+        impression: { titre: "Imprimer les baies / PDF", echelleCourte: (n) => "Échelle 1:" + n, pages: "Pages", choixPages: { toutes: "Toutes les baies sur une page", groupe: "Une page par groupe", baie: "Une page par baie" }, vues: "Vues", page: (i, n, t) => "Page " + i + " sur " + n + (t ? " : " + t : ""), precedente: "Page précédente", suivante: "Page suivante",
+          titreDessin: "Plan des baies", echelle: (e, pt) => "Échelle 1:" + e + " ; texte des équipements ≈ " + pt + " pt.", petit: "Texte très petit : choisissez un format plus grand, moins de vues ou une page par baie.", vide: "Aucune baie dans le projet.",
+          exportPage: "Les exports SVG et PNG contiennent la page affichée.", suffixe: " - baies", legende: "Équipements", client: "Sans les marques « ? » des hauteurs à vérifier." }
+      },
+      impression: {
+        titre: "Imprimer / PDF", bouton: "Imprimer / PDF (Ctrl+P) : format, orientation, aperçu ; exports SVG et PNG",
+        format: "Format", orientation: "Orientation", orientations: { paysage: "Paysage", portrait: "Portrait" },
+        formatInconnu: (f, d) => "Format « " + f + " » du projet inconnu : remplacé par " + d + " à l'impression.",
+        client: "Version client", clientAide: "Sans les marques du contrôle : ni états des liaisons, ni « à vérifier », ni « ? » ; légende des familles seule.",
+        page: (f, o, l, h) => f + " " + o.toLowerCase() + " (" + l + " × " + h + " mm)",
+        echelle: (pc, pt) => "Dessin à " + pc + " % de sa taille à l'écran (zoom 100 %) ; texte des ports ≈ " + pt + " pt.",
+        petit: "Texte très petit sur ce format : choisissez un format plus grand pour une lecture confortable.",
+        vide: "Le projet est vide : la page ne contient que le cartouche.",
+        aide: "Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » pour un PDF. Gardez le format proposé, marges « Aucune », échelle 100 %.",
+        imprimer: "Imprimer / PDF", exporterSvg: "Exporter SVG", exporterPng: "Exporter PNG", apercu: "Aperçu de la page",
+        legende: "Légende", nonPrecise: "Signal non précisé",
+        etats: { incompatible: "Incompatible", avertissement: "À vérifier", "a-preciser": "Débit à préciser", "non-verifiable": "Non vérifiable" },
+        imprimeLe: (d) => "Imprimé le " + d, logiciel: "RBWire",
+        typeSvg: "Dessin SVG", typePng: "Image PNG",
+        pngReduit: (k) => "PNG : résolution réduite (× " + k + " au lieu de × 2) pour rester dans les limites du navigateur.",
+        pngErreur: "Le PNG n'a pas pu être produit (page trop grande pour le navigateur ?). Essayez l'export SVG.",
+        erreur: (m) => "Export impossible : " + m,
+        calcul: "Calcul des tracés de toutes les liaisons pour l'impression…",
+        erreurMontage: (m) => "Impression : la page RBWire n'a pas pu être préparée (" + m + ") ; le navigateur imprime l'écran."
+      }
+    },
+    controle: {
+      etats: {
+        ok: "Liaison compatible.",
+        "a-preciser": "Débit à préciser : choisissez le signal de la liaison.",
+        avertissement: "Liaison possible, mais à vérifier.",
+        incompatible: "Liaison incompatible.",
+        "non-verifiable": "Liaison non vérifiable : les caractéristiques d'un port sont inconnues."
+      },
+      raisons: {
+        extremite: "Une extrémité de la liaison n'existe plus.",
+        sens: "Le sens ne convient pas (sortie vers sortie ou entrée vers entrée).",
+        famille: "Les deux ports ne portent pas la même famille de signal.",
+        signal: "Le signal choisi n'est pas pris en charge par les deux ports.",
+        signalSansChoix: "Les deux ports n'ont pas de signal commun comparable : choisissez le signal de la liaison.",
+        debit: "Le débit de la source dépasse celui de la destination.",
+        debitAlim: "L'alimentation fournie par la source est inférieure à celle demandée par la destination.",
+        adaptateur: "Les connecteurs ne s'apparient pas : il faut un adaptateur."
+      }
+    },
+    cartouche: {
+      titreShow: "Titre du show", client: "Client", lieu: "Lieu", date: "Date",
+      auteur: "Auteur", technicien: "Technicien", titreDessin: "Titre du dessin", revision: "Révision"
+    }
+  };
+})(window.RBW);

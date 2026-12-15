@@ -11,16 +11,17 @@ Suite d'utilitaires pour la régie vidéo, pour **Windows** et **macOS**.
 | **RBMagic** | Disponible | Workflow Blackmagic : configuration des mélangeurs **ATEM**, des grilles **Videohub**, des **MultiView**, des **Web Presenter**, des **HyperDeck** et des déports **Smart Control Pro / Master Control Pro**, synoptique, labels et commutation depuis une tablette |
 | **RBPattern** | Disponible | Mires de test aux normes vidéo pour mélangeurs, moniteurs, vidéoprojecteurs, murs LED et médias serveurs, avec export en boucle vidéo |
 | **RBLED** | Disponible | Préparation de chantiers de murs LED : câblage data et électrique, layer, processeurs NovaStar et CVT, armoires, poids et accroche, matériel, dossier technique, bases de données modifiables |
+| **RBWire** | Nouveau | Synoptiques de câblage : appareils pris dans une base d'équipements, liaisons port à port contrôlées en direct, zones, cartouche, impression A4 à A0 et PDF ; plans de baies : base de racks 19 pouces et autres, vues de face, de côté et arrière ; import d'un devis (PDF, Excel, CSV) ; rapport technique (adresses IP, matériel, câbles) |
 
-Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo **RBTOOLS**, en haut à gauche, y ramène à tout moment. Chaque outil a son propre accueil : nouveau projet, ouvrir, projets récents de l'outil et reprise du projet en cours (bouton **Accueil** dans la barre du haut de RBLED et RBPattern).
+Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo **RBTOOLS**, en haut à gauche, y ramène à tout moment. Chaque outil a son propre accueil : nouveau projet, ouvrir, projets récents de l'outil et reprise du projet en cours (bouton **Accueil** dans la barre du haut de RBLED, RBPattern et RBWire).
 
-**Langue** : français ou anglais, avec les drapeaux en haut de la fenêtre. Par défaut, RBTools prend la langue de l'ordinateur (français si le système est en français, anglais sinon) ; le choix fait avec les drapeaux est mémorisé. Tout est traduit : interface, messages, textes dessinés sur les mires, dossiers imprimés, affiche de la tablette, et la page tablette elle-même (qui suit la langue du PC, transmise par le QR code). Les traductions anglaises sont dans la table `rbI18nEn` en tête de `src/app/app.html` et de `src/app/tablet.html` (une ligne `texte français¦texte anglais` par texte affiché).
+**Langue** : français ou anglais, avec les drapeaux en haut de la fenêtre. Par défaut, RBTools prend la langue de l'ordinateur (français si le système est en français, anglais sinon) ; le choix fait avec les drapeaux est mémorisé. Tout est traduit : interface, messages, textes dessinés sur les mires, dossiers imprimés, affiche de la tablette, et la page tablette elle-même (qui suit la langue du PC, transmise par le QR code). RBWire et sa base ont leurs propres fichiers de textes (`textes.js`, `textes.en.js`). Les autres traductions anglaises sont dans la table `rbI18nEn` en tête de `src/app/app.html` et de `src/app/tablet.html` (une ligne `texte français¦texte anglais` par texte affiché).
 
 **Suggestions** : en bas de l'écran d'accueil, le bouton **Suggestions** envoie une idée ou un signalement de bug directement par e-mail à l'auteur (nom et adresse facultatifs). L'envoi passe par le service FormSubmit, sans mot de passe embarqué dans l'application ; dans la version navigateur, ou si l'envoi échoue, la messagerie de l'ordinateur s'ouvre avec le message prêt.
 
-**Départ à zéro** : chaque lancement de RBTools repart d'un état neutre (aucun projet rouvert automatiquement). Seul un rechargement de la fenêtre (Ctrl+R / Cmd+R) retrouve le travail en cours. Pensez à enregistrer vos projets.
+**Départ à zéro** : chaque lancement de RBTools repart d'un état neutre (aucun projet rouvert automatiquement). Seul un rechargement de la fenêtre (Ctrl+R / Cmd+R) retrouve le travail en cours. Pensez à enregistrer vos projets. Exception : RBWire garde une copie du projet en cours, proposée sur son accueil (**Reprendre**).
 
-**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RBPattern, RBLED), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
+**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RBPattern, RBLED, RBWire), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
 
 **Version et mises à jour** : le numéro de version s'affiche sur l'écran d'accueil. RBTools vérifie sur GitHub au lancement, puis toutes les 6 heures. Quand une nouvelle version est publiée, un bandeau s'affiche en haut de l'écran d'accueil avec les nouveautés principales (celles de toutes les versions manquées) et le détail complet. **Télécharger et installer** la télécharge, remplace l'application, la relance et rouvre les projets en cours. Les nouveautés principales sont les puces du CHANGELOG qui commencent par un passage **en gras**. Plus besoin de recopier le dossier. L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -234,6 +235,8 @@ L'application s'ouvre dans Chrome ou Edge s'ils sont installés (conseillé), si
 RBTools/
 ├─ src/
 │  ├─ app/app.html          Interface commune (HTML/JS), embarquée dans les deux versions
+│  ├─ rbwire/               Éditeur RBWire (voir son README) ; intégré à app.html à la compilation
+│  ├─ cablage/              Base d'équipements de RBWire et son éditeur (voir son README)
 │  ├─ app/tablet.html       Interface tablette (labels RBMagic), servie sur le réseau local à la demande
 │  ├─ shared/AppInfo.cs     Version et dépôt des mises à jour (généré depuis version.json)
 │  ├─ shared/Atem.cs        Client réseau ATEM (UDP 9910) pour les lectures et envois ponctuels
@@ -250,6 +253,7 @@ RBTools/
 │                           app.ico (Windows), AppIcon.icns (Mac), logo-1024.png, social-preview.png
 ├─ build/
 │  ├─ version.ps1           lit version.json, écrit src/shared/AppInfo.cs
+│  ├─ app-page.ps1          assemble app.html + rbwire + cablage en une seule page (appelé par les deux suivants)
 │  ├─ build-windows.ps1     → dist/windows/
 │  ├─ build-mac.ps1         → dist/mac/
 │  ├─ release.ps1           compile les deux versions et prépare la release (dist/release-x.y.z/)

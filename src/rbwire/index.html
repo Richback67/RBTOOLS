@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RBWire : synoptique</title>
+<script>try{const t=localStorage.getItem('rbtools.theme')||'dark';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="titlebar">
+  <span class="titre" id="titre"></span>
+  <div class="modes" role="tablist">
+    <button id="modeCablage" role="tab" aria-selected="true" aria-controls="espaceCablage"></button>
+    <button id="modeRack" role="tab" aria-selected="false" aria-controls="espaceRack"></button>
+    <button id="modeRapport" role="tab" aria-selected="false" aria-controls="espaceRapport"></button>
+  </div>
+  <span class="nom-projet" id="nomProjet"></span>
+  <button id="btnNouveau"></button>
+  <button id="btnOuvrir"></button>
+  <button id="btnEnregistrer"></button>
+  <button id="btnImprimer"></button>
+  <button id="btnInfos"></button>
+  <span class="sep"></span>
+  <button id="btnAnnuler"></button>
+  <button id="btnRetablir"></button>
+  <span class="sep sep-outils"></span>
+  <span class="outils outils-cablage">
+    <button id="outilSelection" aria-pressed="true"></button>
+    <button id="outilZone" aria-pressed="false"></button>
+    <button id="outilTexte" aria-pressed="false"></button>
+    <button id="btnLibre"></button>
+  </span>
+  <span class="outils outils-rack">
+    <button id="vue-face" aria-pressed="true"></button>
+    <button id="vue-cote" aria-pressed="true"></button>
+    <button id="vue-arriere" aria-pressed="true"></button>
+  </span>
+  <span class="grow"></span>
+  <button id="btnRevoir" class="revoir-compteur"></button>
+  <button id="btnZoomMoins">−</button>
+  <button id="btnZoomVal" class="zoom-val">100 %</button>
+  <button id="btnZoomPlus">+</button>
+  <button id="btnToutAfficher"></button>
+</div>
+<div class="bandeau-copie" id="bandeauCopie" role="alert" hidden></div>
+<div class="statut" id="statut" role="status" aria-live="polite"></div>
+<div class="principal" id="espaceCablage">
+  <section class="biblio">
+    <div class="onglets" role="tablist">
+      <button id="ongletBiblio" role="tab" aria-selected="true" aria-controls="vueBiblio"></button>
+      <button id="ongletRevoir" role="tab" aria-selected="false" aria-controls="vueRevoir"></button>
+    </div>
+    <div class="vue-onglet" id="vueBiblio" role="tabpanel">
+      <h2 id="titreBiblio" hidden></h2>
+      <div class="filtres" id="filtres"></div>
+      <div class="compteur" id="compteur"></div>
+      <div class="fiches" id="fiches"></div>
+      <div class="pied-biblio" id="piedBiblio"></div>
+    </div>
+    <div class="vue-onglet" id="vueRevoir" role="tabpanel" hidden>
+      <div class="compteur" id="revoirResume"></div>
+      <div class="revoir-liste" id="revoirListe"></div>
+    </div>
+  </section>
+  <section class="feuille" id="feuille">
+    <svg id="dessin" xmlns="http://www.w3.org/2000/svg" tabindex="0"></svg>
+  </section>
+  <aside class="proprietes" id="proprietes"></aside>
+</div>
+<div class="principal" id="espaceRack" hidden>
+  <section class="biblio">
+    <div class="onglets" role="tablist">
+      <button id="rkOnglet-modeles" role="tab" aria-selected="true" aria-controls="rkVue-modeles"></button>
+      <button id="rkOnglet-materiel" role="tab" aria-selected="false" aria-controls="rkVue-materiel"></button>
+    </div>
+    <div class="vue-onglet" id="rkVue-modeles" role="tabpanel">
+      <div class="filtres" id="rkFiltres"></div>
+      <div class="compteur" id="rkCompteur"></div>
+      <div class="rk-liste" id="rkModeles"></div>
+      <div class="pied-biblio"><button id="rkCreer" class="primaire"></button><span id="rkAideRack"></span></div>
+    </div>
+    <div class="vue-onglet" id="rkVue-materiel" role="tabpanel" hidden>
+      <div class="filtres"><input type="text" id="rkCherche"></div>
+      <div class="rk-liste" id="rkMateriel"></div>
+      <div class="pied-biblio" id="rkAideMat"></div>
+    </div>
+  </section>
+  <section class="feuille" id="feuilleRack">
+    <svg id="dessinRack" xmlns="http://www.w3.org/2000/svg" tabindex="0"></svg>
+    <div class="rack-vide" id="rackVide" hidden></div>
+  </section>
+  <aside class="proprietes" id="rkProprietes"></aside>
+</div>
+<div class="principal rapport" id="espaceRapport" hidden>
+  <section class="biblio" id="rpCotes"></section>
+  <section class="rp-feuille" id="rpFeuille" tabindex="0"></section>
+</div>
+
+<!-- Base d'équipements (fournie + modifications de l'éditeur de la base). -->
+<script src="../cablage/langue.js"></script>
+<script src="../cablage/base.js"></script>
+<script src="../cablage/donnees/references.js"></script>
+<script src="../cablage/donnees/blackmagic.js"></script>
+<script src="../cablage/donnees/video.js"></script>
+<script src="../cablage/donnees/audio-intercom.js"></script>
+<script src="../cablage/donnees/reseau-lumiere-elec.js"></script>
+<script src="../cablage/donnees/gabarits.js"></script>
+<script src="../cablage/donnees/racks.js"></script>
+<script src="../cablage/donnees/complements.js"></script>
+<script src="../cablage/donnees/communaute.js"></script>
+<script src="../cablage/donnees/anglais.js"></script>
+<script src="../cablage/tableur.js"></script>
+<script src="../cablage/pdf.js"></script>
+<script src="../cablage/import-tableau.js"></script>
+<script src="../cablage/fiche-web.js"></script>
+<!-- RBWire -->
+<script src="textes.js"></script>
+<script src="textes.en.js"></script>
+<script src="projet.js"></script>
+<script src="baies.js"></script>
+<script src="controle.js"></script>
+<script src="import-externe.js"></script>
+<script src="geometrie.js"></script>
+<script src="trace.js"></script>
+<script src="liaisons.js"></script>
+<script src="fichiers.js"></script>
+<script src="rendu.js"></script>
+<script src="panneaux.js"></script>
+<script src="devis.js"></script>
+<script src="recherche.js"></script>
+<script src="impression.js"></script>
+<script src="rendu-baies.js"></script>
+<script src="impression-baies.js"></script>
+<script src="editeur-baies.js"></script>
+<script src="rapport.js"></script>
+<script src="editeur.js"></script>
+</body>
+</html>

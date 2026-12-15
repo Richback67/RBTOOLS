@@ -25,7 +25,9 @@
     <Compile Include="../shared/Feedback.cs" Link="Feedback.cs" />
     <Compile Include="../shared/VideoExport.cs" Link="VideoExport.cs" />
     <Compile Include="../shared/HyperDeck.cs" Link="HyperDeck.cs" />
-    <EmbeddedResource Include="../app/app.html" LogicalName="app.html" />
+    <Compile Include="../shared/PageWeb.cs" Link="PageWeb.cs" />
+    <!-- page assemblée par build/app-page.ps1 (app.html + RBWire + base Câblage) -->
+    <EmbeddedResource Include="../../.build/app.html" LogicalName="app.html" />
     <EmbeddedResource Include="../app/tablet.html" LogicalName="tablet.html" />
     <EmbeddedResource Include="../assets/logo.svg" LogicalName="logo.svg" />
   </ItemGroup>

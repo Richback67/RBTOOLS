@@ -11,6 +11,27 @@
 # Traductions anglaises : texte français¦texte anglais (une ligne par texte affiché)
 Accueil¦Home
 Accueil RBTools¦RBTools home
+Synoptiques de câblage et plans de baies¦Wiring diagrams and rack plans
+Ouvrir un projet RBWire (.json)¦Open an RBWire project (.json)
+Imprimer / PDF¦Print / PDF
+Imprimer l'onglet affiché (câblage ou baies) ou l'enregistrer en PDF, SVG ou PNG¦Print the current tab (wiring or racks) or save it as PDF, SVG or PNG
+Importer un devis…¦Import a quote…
+Placer dans le synoptique les équipements d'un devis (PDF, Excel, CSV ou texte), sans les relier¦Place the equipment of a quote (PDF, Excel, CSV or text) on the diagram, without connecting it
+Base d'équipements…¦Equipment database…
+Base d'équipements¦Equipment database
+Appareils, racks, câbles, connecteurs et signaux : consulter, modifier, ajouter¦Devices, racks, cables, connectors and signals: browse, edit, add
+Chargement de RBWire…¦Loading RBWire…
+Aucun projet ouvert. Créez-en un, ouvrez un fichier ou glissez-le ici.¦No open project. Create one, open a file or drop it here.
+Ces informations remplissent le cartouche du synoptique. Elles restent modifiables avec le bouton « Informations ».¦This information fills the diagram's title block. You can still change it with the "Informations" button.
+non enregistré¦not saved
+appareil(s)¦device(s)
+liaison(s)¦link(s)
+baie(s)¦rack(s)
+zone(s)¦area(s)
+Le projet RBWire en cours a des modifications non enregistrées. Elles seront perdues. Continuer ?¦The current RBWire project has unsaved changes. They will be lost. Continue?
+Terminez d'abord la fenêtre ouverte dans RBWire¦Finish the open window in RBWire first
+RBWire n'a pas pu se charger¦RBWire could not be loaded
+Des modifications de la base d'équipements ne sont pas enregistrées. Les abandonner ?¦Some changes to the equipment database are not saved. Discard them?
 Choisissez un outil¦Choose a tool
 Ouvrir ›¦Open ›
 Ouvrir¦Open
@@ -2277,6 +2298,17 @@ ffmpeg installé mais il ne démarre pas sur cet ordinateur¦ffmpeg was installe
 Adresse de téléchargement refusée¦Download address refused
 Fichier téléchargé incomplet¦Downloaded file incomplete
 export interrompu¦export interrupted
+Adresse refusée : elle doit commencer par http:// ou https://.¦Address refused: it must start with http:// or https://.
+Adresse refusée : elle ne mène pas à un site public.¦Address refused: it does not lead to a public site.
+Adresse illisible.¦Address not readable.
+Site introuvable : vérifiez l'adresse et la connexion Internet.¦Site not found: check the address and the Internet connection.
+Page inaccessible : vérifiez l'adresse et la connexion Internet.¦Page not reachable: check the address and the Internet connection.
+Page inaccessible : trop de redirections.¦Page not reachable: too many redirects.
+Cette page n'existe pas (erreur¦This page does not exist (error
+Ce site refuse la lecture automatique (erreur¦This site refuses automatic reading (error
+) : ouvrez la page, copiez son texte et collez-le.¦): open the page, copy its text and paste it.
+Ce document est trop lourd (12 Mo au maximum).¦This document is too large (12 MB at most).
+Cette adresse ne mène ni à une page web, ni à un PDF.¦This address leads neither to a web page nor to a PDF.
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -2399,7 +2431,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Segoe UI",sys
 body:not([data-tool="rbled"]) .rbled-only{display:none!important}
 body:not([data-tool="rbmagic"]) .rbmagic-only{display:none!important}
 body:not([data-tool="rbpattern"]) .rbpattern-only{display:none!important}
-body:not([data-tool="rbpattern"]):not([data-tool="rbled"]) .ledpat-only{display:none!important}
+body:not([data-tool="rbwire"]) .rbwire-only{display:none!important}
+body:not([data-tool="rbpattern"]):not([data-tool="rbled"]):not([data-tool="rbwire"]) .ledpat-only{display:none!important}
 body:not([data-tool="launcher"]) .launcher-only{display:none!important}
 body[data-tool="launcher"] .tool-only{display:none!important}
 body[data-tool="rbmagic"] .not-rbmagic{display:none!important}
@@ -2442,6 +2475,7 @@ body[data-tool="launcher"] .titlebar button.logo{cursor:default}
 .rc-rbmagic{color:var(--accent);border-color:var(--accent)}
 .rc-rbpattern{color:#4aa8ff;border-color:#4aa8ff}
 .rc-rbled{color:var(--ok);border-color:var(--ok)}
+.rc-rbwire{color:var(--warn);border-color:var(--warn)}
 .rc-x{opacity:0;padding:1px 7px}
 .rc:hover .rc-x{opacity:1}
 .launch-quit{display:flex;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
@@ -2674,6 +2708,14 @@ tr.unused td{opacity:.5}
 .tool-home{display:none;max-width:1200px;margin:0 auto;padding:18px}
 body[data-home="1"] .tool-home{display:block}
 body[data-home="1"] #ldBody,body[data-home="1"] #ldSteps,body[data-home="1"] #toolPattern>.pt{display:none!important}
+/* RBWire : éditeur dans un cadre, sur toute la fenêtre */
+#toolWire{padding:0;display:flex;flex-direction:column}
+body[data-home="1"] #toolWire{display:block}
+#rwBody{flex:1;min-height:0;position:relative}
+body[data-home="1"] #rwBody{display:none}
+.rwframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+#rwDbModal .palette{width:min(1400px,100%);height:90vh}
+#rwDbModal .bd{flex:1;min-height:0;padding:0;overflow:hidden}
 .th-cur{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.th-cur>div{flex:1;min-width:200px}.th-cur b{font-size:15px}
 .th-rc .rc{cursor:pointer}
 /* HyperDeck */
@@ -2977,6 +3019,10 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
   <button class="btn rbled-only" id="ldNew">Nouveau</button>
   <button class="btn rbled-only" id="ldSaveBtn">Enregistrer projet</button>
   <button class="btn primary rbled-only" id="ldDossierBtn" title="Dossier technique complet, à imprimer ou enregistrer en PDF">Dossier technique</button>
+  <button class="btn rbwire-only" onclick="openDialog()" title="Ouvrir un projet RBWire (.json)">Ouvrir…</button>
+  <button class="btn rbwire-only" id="rwNew">Nouveau</button>
+  <button class="btn rbwire-only" id="rwSave">Enregistrer projet</button>
+  <button class="btn primary rbwire-only" id="rwPrint" title="Imprimer l'onglet affiché (câblage ou baies) ou l'enregistrer en PDF, SVG ou PNG">Imprimer / PDF</button>
   <input type="file" id="fAny" accept=".xml,.json" hidden>
 </div>
 <div class="subtabs rbmagic-only" id="subtabs"></div>
@@ -3026,6 +3072,13 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
         <span class="tr" id="launchLed"></span>
         <span class="go">Ouvrir ›</span>
       </button>
+      <button class="toolcard" data-open="rbwire">
+        <span class="ti"><svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="6.5" height="6" rx="1"/><rect x="15" y="3.5" width="6.5" height="6" rx="1"/><rect x="15" y="14.5" width="6.5" height="6" rx="1"/><path d="M9 6.5h6M12 6.5v11h3"/></svg></span>
+        <span class="tn2">RBWire</span>
+        <span class="td">Synoptiques de câblage et plans de baies</span>
+        <span class="tr" id="launchWire"></span>
+        <span class="go">Ouvrir ›</span>
+      </button>
     </div>
     <footer class="launch-ft" id="launchFt">
       <span class="credit">Pensée par Richback, fait par Claude.</span>
@@ -3035,6 +3088,7 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 </main>
 <div class="subtabs rbled-only" id="ldSteps"></div>
 <main class="rbled-only" id="toolLed"><div class="tool-home" id="ldHome"></div><div class="ld" id="ldBody"></div></main>
+<main class="rbwire-only" id="toolWire"><div class="tool-home" id="rwHome"></div><div id="rwBody"></div></main>
 <main class="rbpattern-only" id="toolPattern">
   <div class="tool-home" id="ptHome"></div>
   <div class="pt">
@@ -3110,7 +3164,7 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
     <div class="sug-grid">
       <label>Votre nom (facultatif)<input type="text" id="sugName" maxlength="80" autocomplete="name"></label>
       <label>Votre e-mail (facultatif, pour recevoir une réponse)<input type="text" id="sugMail" maxlength="120" autocomplete="email" inputmode="email"></label>
-      <label>Outil concerné<select id="sugTool"><option value="RBTools">RBTools (général)</option><option value="RBMagic">RBMagic</option><option value="RBPattern">RBPattern</option><option value="RBLED">RBLED</option></select></label>
+      <label>Outil concerné<select id="sugTool"><option value="RBTools">RBTools (général)</option><option value="RBMagic">RBMagic</option><option value="RBPattern">RBPattern</option><option value="RBLED">RBLED</option><option value="RBWire">RBWire</option></select></label>
       <label class="wide">Message<textarea id="sugMsg" maxlength="5000" placeholder="Décrivez votre idée ou le problème rencontré…"></textarea></label>
     </div>
     <p class="hint" id="sugState" role="status" aria-live="polite"></p>
@@ -3193,11 +3247,12 @@ const tip=t=>t?`<span class="tip" tabindex="0" data-tip="${esc(t)}">?</span>`:''
 /* ================= Thème ================= */
 function applyTheme(t){try{localStorage.setItem('rbtools.theme',t)}catch(e){}
   if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);
-  document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))}
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.querySelectorAll('.rwframe').forEach(f=>{try{const d=f.contentDocument.documentElement;if(t==='auto')d.removeAttribute('data-theme');else d.setAttribute('data-theme',t)}catch(e){}})}
 document.querySelectorAll('#themeSeg button').forEach(b=>b.onclick=()=>applyTheme(b.dataset.t));
 
 /* ================= Outils RBTools : écran de démarrage ================= */
-const TOOLS={rbmagic:'RBMagic',rbpattern:'RBPattern',rbled:'RBLED'};
+const TOOLS={rbmagic:'RBMagic',rbpattern:'RBPattern',rbled:'RBLED',rbwire:'RBWire'};
 function setTool(t){
   if(t!=='launcher'&&!TOOLS[t])t='launcher';
   document.body.dataset.tool=t;document.body.dataset.home='';try{sessionStorage.setItem('rbtools.tool',t)}catch(e){}
@@ -3206,6 +3261,7 @@ function setTool(t){
   if(t==='launcher')launcherInfo();
   if(t==='rbpattern'&&window.ptShow)ptShow();
   if(t==='rbled'&&window.ldShow)ldShow();
+  if(t==='rbwire'&&window.rwShow)rwShow();
 }
 function launcherInfo(){
   $('#launchResume').textContent=hasProject()?'Projet ouvert : '+(S.meta.project.title||'sans titre'):'';
@@ -3226,9 +3282,13 @@ function recentInfo(name,txt){
     const j=JSON.parse(txt);if(!j||typeof j!=='object')return null;
     if(j.tool==='RBPattern')return j.pattern&&j.kind!=='library'?{tool:'rbpattern',title:j.pattern.name,kind:'Pattern'}:null;
     if(j.tool==='RBLED')return Array.isArray(j.screens)&&!j.kind?{tool:'rbled',title:j.meta&&j.meta.title,kind:'Projet'}:null;
+    if(j.format==='rbtools.rbwire')return{tool:'rbwire',title:j.cartouche&&j.cartouche.titreShow,kind:'Projet'};
+    if(rwIsExt(j))return{tool:'rbwire',title:typeof j.name==='string'?j.name:'',kind:'Importé'};
     if(j.tool==='RBMagic'||'xml' in j||j.grid)return{tool:'rbmagic',title:j.meta&&j.meta.project&&j.meta.project.title,kind:'Projet'};
   }catch(e){}
   return null}
+// Projet d'un autre logiciel de synoptique (reconnu à sa structure, importé par RBWire)
+const rwIsExt=j=>!!j&&typeof j.version==='number'&&Array.isArray(j.nodes)&&Array.isArray(j.edges);
 function recentAdd(name,txt,path){if(typeof txt!=='string')return;const inf=recentInfo(name,txt);if(!inf)return;
   const l=recentList().filter(r=>path?r.path!==path:(r.path||r.tool!==inf.tool||r.name!==name));
   const e={tool:inf.tool,kind:inf.kind,title:inf.title||name.replace(/\.(json|xml)$/i,''),name,path:path||'',at:Date.now()};
@@ -3270,14 +3330,18 @@ document.querySelectorAll('.toolcard').forEach(b=>b.onclick=()=>{
   if(b.dataset.open==='rbmagic'&&hasProject()){
     $('#rmChoiceTxt').innerHTML=`Un projet est ouvert : <b>${esc(S.meta.project.title||'sans titre')}</b>. Le reprendre ou démarrer un nouveau projet ?`;
     $('#rmChoice').classList.add('on');return}
-  setTool(b.dataset.open);if(b.dataset.open==='rbled'||b.dataset.open==='rbpattern')toolHomeShow(b.dataset.open)});
-/* ================= Accueil RBLED / RBPattern (comme RBMagic) ================= */
-const TH_DESC={rbled:'Murs LED · préparation de chantier',rbpattern:'Mires de test vidéo'};
-function toolHomeShow(t){if(t!=='rbled'&&t!=='rbpattern')return;if(document.body.dataset.tool!==t)setTool(t);
-  document.body.dataset.home='1';toolHomeUi(t);(t==='rbled'?$('#toolLed'):$('#toolPattern')).scrollTop=0}
-function toolHomeClose(){document.body.dataset.home='';const t=document.body.dataset.tool;if(t==='rbled'&&window.ldShow)ldShow();if(t==='rbpattern'&&window.ptShow)ptShow()}
-function toolHomeUi(t){const box=t==='rbled'?$('#ldHome'):$('#ptHome');if(!box)return;
-  const rc=recentList().map((r,i)=>Object.assign({i},r)).filter(r=>r.tool===t);
+  setTool(b.dataset.open);if(b.dataset.open!=='rbmagic')toolHomeShow(b.dataset.open)});
+/* ================= Accueil RBLED / RBPattern / RBWire (comme RBMagic) ================= */
+const TH_DESC={rbled:'Murs LED · préparation de chantier',rbpattern:'Mires de test vidéo',rbwire:'Synoptiques de câblage et plans de baies'};
+function toolHomeShow(t){if(t!=='rbled'&&t!=='rbpattern'&&t!=='rbwire')return;if(document.body.dataset.tool!==t)setTool(t);
+  document.body.dataset.home='1';toolHomeUi(t);({rbled:$('#toolLed'),rbpattern:$('#toolPattern'),rbwire:$('#toolWire')})[t].scrollTop=0}
+function toolHomeClose(){document.body.dataset.home='';const t=document.body.dataset.tool;if(t==='rbled'&&window.ldShow)ldShow();if(t==='rbpattern'&&window.ptShow)ptShow();if(t==='rbwire'&&window.rwShow)rwShow()}
+function thRecents(t,what){const rc=recentList().map((r,i)=>Object.assign({i},r)).filter(r=>r.tool===t);
+  return pal('Projets récents',rc.length?`<div class="th-rc">${rc.map(r=>`<div class="rc" data-ri="${r.i}" title="${esc(r.path||r.name)}">
+      <span class="rc-n"><b>${esc(r.title)}</b><span class="hint">${esc(r.path||r.name)}</span></span><span class="rc-d hint">${esc(recentWhen(r.at))}</span>
+      <button class="small rc-x" data-rdel="${r.i}" title="Retirer de la liste (le fichier n'est pas supprimé)">✕</button></div>`).join('')}</div>`
+      :`<p class="hint" style="margin:0">Aucun ${what} récent. Les fichiers que vous enregistrez ou ouvrez apparaîtront ici.</p>`)}
+function toolHomeUi(t){if(t==='rbwire'){if(window.rwHomeUi)rwHomeUi();return}const box=t==='rbled'?$('#ldHome'):$('#ptHome');if(!box)return;
   let cur='';
   if(t==='rbled'&&typeof LD!=='undefined'){if(!LD.p)ldInit();const m=LD.p.meta;
     cur=`<div class="th-cur"><div><b>${esc(m.title||'Projet sans titre')}</b><div class="hint">${esc([m.client,m.venue,synDate(m.date)].filter(Boolean).join(' · '))}</div>
@@ -3286,10 +3350,7 @@ function toolHomeUi(t){const box=t==='rbled'?$('#ldHome'):$('#ptHome');if(!box)r
     cur=`<div class="th-cur"><div><b>${esc(PAT.name||'Pattern')}</b><div class="hint">${PAT.w} × ${PAT.h} · ${esc(PAT.fps)} ${PAT.scan==='i'?'i':'p'}</div></div><button class="primary" data-th="resume">Reprendre</button></div>`}
   box.innerHTML=`<div class="hero"><h2 style="margin:0 auto 0 0">${TOOLS[t]} <span class="hint" style="font-weight:400;font-size:13px">· ${TH_DESC[t]}</span></h2>
     <button class="primary" data-th="new">${t==='rbled'?'Nouveau projet':'Nouveau pattern'}</button><button data-th="open">Ouvrir un fichier…</button>${t==='rbled'?'<button data-th="db">Bases de données…</button>':''}</div>
-   <div class="home2"><div>${pal('Projets récents',rc.length?`<div class="th-rc">${rc.map(r=>`<div class="rc" data-ri="${r.i}" title="${esc(r.path||r.name)}">
-      <span class="rc-n"><b>${esc(r.title)}</b><span class="hint">${esc(r.path||r.name)}</span></span><span class="rc-d hint">${esc(recentWhen(r.at))}</span>
-      <button class="small rc-x" data-rdel="${r.i}" title="Retirer de la liste (le fichier n'est pas supprimé)">✕</button></div>`).join('')}</div>`
-      :`<p class="hint" style="margin:0">Aucun ${t==='rbled'?'projet':'pattern'} récent. Les fichiers que vous enregistrez ou ouvrez apparaîtront ici.</p>`)}</div>
+   <div class="home2"><div>${thRecents(t,t==='rbled'?'projet':'pattern')}</div>
    <div>${pal(t==='rbled'?'Projet en cours':'Pattern en cours',cur)}</div></div>`;
   box.onclick=e=>{const x=e.target.closest('[data-rdel]');if(x){e.stopPropagation();recentDel(+x.dataset.rdel);toolHomeUi(t);return}
     const r=e.target.closest('[data-ri]');if(r){recentOpen(+r.dataset.ri);return}
@@ -3739,6 +3800,8 @@ function openText(name,txt,quiet){
       const j=JSON.parse(txt);
       if(j&&j.tool==='RBPattern'){ptOpenFile(j,name);return}
       if(j&&j.tool==='RBLED'){window.ldOpenFile(j,name);return}
+      if(j&&(j.format==='rbtools.rbwire'||rwIsExt(j))){window.rwOpenFile(name,txt);return}
+      if(j&&j.format==='rbtools.cablage.db'){window.rwDbImport(txt);return}
       if(!('xml' in j)&&!j.grid&&!j.bmvs&&!j.atems&&!j.grids&&!j.wps)throw new Error('Projet invalide');
       liveStopAll();
       const resume=[];   // équipements en direct avant un rechargement de la fenêtre : on reprend le direct
@@ -6447,7 +6510,7 @@ function updFullHtml(rels){const txt=rels.map(r=>`${r.name||r.tag_name}\n${updLa
 async function updApply(){
   const rel=UPD.rel,a=rel&&updAsset(rel);if(!a)return;
   if(!confirm(`Installer RBTools ${rel.tag_name.replace(/^v/i,'')} ?\n\nRBTools télécharge la nouvelle version, se ferme puis se relance tout seul (quelques secondes). Les projets ouverts sont repris automatiquement ; pensez quand même à enregistrer ceux qui comptent.`))return;
-  const keep={};
+  const keep={};if(window.rwFlush)rwFlush();
   try{if(hasProject())sessionStorage.setItem(LS_KEY,projectJson(true));for(let i=0;i<sessionStorage.length;i++){const k=sessionStorage.key(i);keep[k]=sessionStorage.getItem(k)}}catch(e){}
   UPD.state='inst';updUi();
   try{await api('/api/update/apply?url='+encodeURIComponent(a.browser_download_url)+'&sha='+encodeURIComponent(a.digest||''),JSON.stringify(keep))}
@@ -8899,7 +8962,7 @@ function ldInit(){
   ldInit();
 })();
 window.ldShow=ldShow;window.ldOpenFile=ldOpenFile;
-if(rbTool0&&rbTool0!=='launcher')setTool(rbTool0);
+if(rbTool0&&rbTool0!=='launcher'&&rbTool0!=='rbwire')setTool(rbTool0);   // RBWire : plus bas, une fois son script chargé
 window.RLed={LD,ldCalc,ldAll,ldMaterial,ldReport,ldNovaRows,LD_PANELS,LD_PROCS,LD_CVT,LD_DISTRO,LD_RIG};
 </script>
 <script>
@@ -9198,6 +9261,118 @@ function ldDocApply(txt,name){const {F,found}=ldDocParse(LDBS.t,txt);const seed=
 
 ldDbLoad();ldDbApply();if(LD.p){ldNorm(LD.p)}
 window.ldDbOpen=ldDbOpen;window.ldDbImport=ldDbImport;
+</script>
+<!-- Pages de RBWire et de la base d'équipements, mises ici à la compilation (build/app-page.ps1). Vides en développement :
+     les cadres chargent alors ../rbwire/index.html et ../cablage/editeur.html. -->
+<script type="text/plain" id="rbwireDoc"></script>
+<script type="text/plain" id="cablageDoc"></script>
+<script>
+"use strict";
+/* =====================================================================
+   RBWire : synoptiques de câblage
+   L'éditeur (src/rbwire) et la base d'équipements (src/cablage) tournent chacun dans un cadre, avec leurs propres styles
+   et raccourcis. RBTools fournit l'accueil, la création de projet, les fenêtres Ouvrir / Enregistrer et les projets récents.
+   ===================================================================== */
+const RW={frame:null,ready:null,np:{title:'',client:'',venue:'',date:new Date().toISOString().slice(0,10),author:''},db:null};
+// Cadre chargé, prêt à être piloté
+function rwFrame(box,docId,url){return new Promise((ok,ko)=>{const f=document.createElement('iframe');f.className='rwframe notr';
+  f.onload=()=>{f.onload=null;ok(f)};f.onerror=()=>ko(new Error('RBWire n\'a pas pu se charger'));
+  const doc=document.getElementById(docId).textContent;
+  if(doc.trim())f.srcdoc=doc.replace(/<§/g,'<').replace('<html lang="fr">','<html lang="fr" data-hote="rbtools">');else f.src=url;
+  box.appendChild(f)})}
+function rwLoad(){return RW.ready??=rwFrame($('#rwBody'),'rbwireDoc','../rbwire/index.html?hote=rbtools').then(f=>{
+  const w=f.contentWindow;if(!w.RBW||!w.RBW.editeur)throw new Error('RBWire n\'a pas pu se charger');
+  RW.frame=f;
+  w.RBW.fichiers.hote={
+    enregistrer:async(nom,contenu,type)=>{const p=await saveFile(nom,contenu,((type&&type.ext)||'.json').slice(1));
+      return p?(NATIVE?{nom:p.split(/[\\/]/).pop()}:{nom:p,telecharge:true}):null},
+    ouvrir:async()=>{openDialog();return null},   // le fichier choisi revient par openText
+    deposer:openLocal};
+  // Fiche technique d'un équipement, lue par RBTools (une page ne peut pas lire elle-même un autre site)
+  if(NATIVE)w.RBW.recherche.hote={lirePage:async a=>{const j=await api('/api/page',a).catch(e=>{throw new Error(rbTr(e.message))});return{url:j.url,type:j.type,octets:Uint8Array.from(atob(j.contenu),c=>c.charCodeAt(0))}}};
+  // Le PDF prend le titre de la fenêtre : celui du projet le temps de l'impression
+  const imprimer=w.print.bind(w);
+  w.print=()=>{const t=document.title;document.title=w.document.title;w.addEventListener('afterprint',()=>{document.title=t},{once:true});imprimer()};
+  return w.RBW.editeur}).catch(e=>{RW.ready=null;$('#rwBody').textContent='';alert(e.message);throw e})}
+const rwEd=()=>RW.frame&&RW.frame.contentWindow.RBW.editeur;
+function rwFocus(){try{RW.frame.contentWindow.focus()}catch(e){}}
+function rwShow(){rwLoad().then(()=>{if(document.body.dataset.home!=='1')rwFocus()}).catch(()=>{})}
+function rwFlush(){try{const e=rwEd();if(e&&e.resume().existe)e.copieMaintenant()}catch(x){}}
+// Une fenêtre de l'éditeur est ouverte (impression, rapport…) : la terminer d'abord
+function rwFree(e){if(!e.occupe())return true;toolHomeClose();toast('Terminez d\'abord la fenêtre ouverte dans RBWire');return false}
+function rwReplaceOk(e){const r=e.resume();return !r.existe||!r.modifie||confirm('Le projet RBWire en cours a des modifications non enregistrées. Elles seront perdues. Continuer ?')}
+async function rwOpenFile(name,txt){
+  if(document.body.dataset.tool!=='rbwire')setTool('rbwire');
+  let e;try{e=await rwLoad()}catch(x){return}
+  if(!rwFree(e)||!rwReplaceOk(e))return;
+  toolHomeClose();await e.ouvrirTexte(name,txt,true)}
+async function rwCreate(){let e;try{e=await rwLoad()}catch(x){return}
+  if(!rwFree(e)||!rwReplaceOk(e))return;
+  const n=RW.np,d=/^\d{4}-\d{2}-\d{2}$/.test(n.date)?new Date(n.date+'T12:00').toLocaleDateString(RB_LOC,{day:'numeric',month:'long',year:'numeric'}):n.date;
+  toolHomeClose();e.creer({titreShow:n.title,client:n.client,lieu:n.venue,date:d,auteur:n.author});
+  Object.assign(n,{title:'',client:'',venue:''});rwFocus()}
+async function rwQuote(){let e;try{e=await rwLoad()}catch(x){return}
+  if(!rwFree(e))return;toolHomeClose();rwFocus();e.importerDevis()}
+async function rwDo(act){let e;try{e=await rwLoad()}catch(x){return}
+  if(!rwFree(e))return;if(document.body.dataset.home==='1')toolHomeClose();
+  if(act==='save')await e.enregistrer();else if(act==='print')e.imprimer();rwFocus()}
+function rwHomeUi(){const box=$('#rwHome'),n=RW.np,e=rwEd(),r=e&&e.resume();
+  if(!e)rwLoad().then(()=>{if(document.body.dataset.tool==='rbwire'&&document.body.dataset.home==='1')rwHomeCur()}).catch(()=>{});
+  box.innerHTML=`<div class="hero"><h2 style="margin:0 auto 0 0">RBWire <span class="hint" style="font-weight:400;font-size:13px">· ${TH_DESC.rbwire}</span></h2>
+    <button data-rw="open">Ouvrir un fichier…</button><button data-rw="quote" title="Placer dans le synoptique les équipements d'un devis (PDF, Excel, CSV ou texte), sans les relier">Importer un devis…</button><button data-rw="db" title="Appareils, racks, câbles, connecteurs et signaux : consulter, modifier, ajouter">Base d'équipements…</button></div>
+   <div class="home2"><div>${pal('Nouveau projet'+tip('Ces informations remplissent le cartouche du synoptique. Elles restent modifiables avec le bouton « Informations ».'),`
+    <div class="np-meta">
+      <div><span class="lbl">Titre</span><input type="text" data-rnp="title" value="${esc(n.title)}"></div>
+      <div><span class="lbl">Client</span><input type="text" data-rnp="client" value="${esc(n.client)}"></div>
+      <div><span class="lbl">Lieu</span><input type="text" data-rnp="venue" value="${esc(n.venue)}"></div>
+      <div><span class="lbl">Date</span><input type="date" data-rnp="date" value="${esc(n.date)}"></div>
+      <div><span class="lbl">Rédigé par</span><input type="text" data-rnp="author" value="${esc(n.author)}"></div>
+    </div>
+    <div class="np-go"><span class="grow"></span><button class="primary" data-rw="new">Créer le projet</button></div>`)}
+    ${thRecents('rbwire','projet')}</div>
+   <div id="rwCur"></div></div>`;
+  rwHomeCur(r);
+  box.oninput=ev=>{const k=ev.target.dataset.rnp;if(k)n[k]=ev.target.value};
+  box.onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.dataset.rnp){ev.preventDefault();rwCreate()}};
+  box.onclick=ev=>{const x=ev.target.closest('[data-rdel]');if(x){ev.stopPropagation();recentDel(+x.dataset.rdel);rwHomeUi();return}
+    const rc=ev.target.closest('[data-ri]');if(rc){recentOpen(+rc.dataset.ri);return}
+    const b=ev.target.closest('[data-rw]');if(!b)return;
+    switch(b.dataset.rw){case 'new':rwCreate();break;case 'open':openDialog();break;case 'quote':rwQuote();break;case 'db':rwDbOpen();break;case 'resume':toolHomeClose();break}}}
+function rwHomeCur(){const c=$('#rwCur');if(!c)return;const e=rwEd(),r=e&&e.resume();
+  c.innerHTML=pal('Projet en cours',!r?'<p class="hint" style="margin:0">Chargement de RBWire…</p>'
+   :!r.existe?'<p class="hint" style="margin:0">Aucun projet ouvert. Créez-en un, ouvrez un fichier ou glissez-le ici.</p>'
+   :`<div class="th-cur"><div><b>${esc(r.titre||'Projet sans titre')}</b>${r.modifie?' <span class="badge warn">non enregistré</span>':''}
+      <div class="hint">${esc([r.client,r.lieu,r.date].filter(Boolean).join(' · '))}</div>
+      <div class="hint">${r.appareils} appareil(s) · ${r.liaisons} liaison(s) · ${r.zones} zone(s)${r.baies?` · ${r.baies} baie(s)`:''}</div></div><button class="primary" data-rw="resume">Reprendre</button></div>`)}
+/* ---------- Base d'équipements ---------- */
+function rwDbOpen(){let m=$('#rwDbModal');
+  if(!m){m=document.createElement('div');m.className='modal';m.id='rwDbModal';
+    m.innerHTML='<div class="palette"><div class="hd"><h3>Base d\'équipements</h3><span class="grow"></span><button class="small" id="rwDbClose">Fermer</button></div><div class="bd" id="rwDbBody"></div></div>';
+    document.body.appendChild(m);$('#rwDbClose').onclick=rwDbClose}
+  m.classList.add('on');
+  if(RW.db)RW.db.then(ed=>ed.relire(),()=>{});   // racks créés entre-temps dans l'onglet Rack de RBWire
+  return RW.db??=rwFrame($('#rwDbBody'),'cablageDoc','../cablage/editeur.html').then(f=>{const w=f.contentWindow;
+    if(!w.CB_EDITEUR)throw new Error('RBWire n\'a pas pu se charger');
+    w.CB_EDITEUR.hote={enregistrer:(nom,txt,ext)=>saveFile(nom,txt,ext||'json'),adresse:SUG_MAIL,
+      // proposition d'équipement : même service d'envoi que les suggestions ; absent dans un navigateur (texte à copier)
+      proposer:NATIVE?d=>api('/api/feedback',JSON.stringify({...d,tool:'Base d\'équipements',lang:RB_LANG})):null};
+    // fichier déposé sur la base : importé (après confirmation), au lieu de remplacer la page du cadre
+    w.addEventListener('dragover',ev=>ev.preventDefault());
+    w.addEventListener('drop',ev=>{ev.preventDefault();const x=ev.dataTransfer.files[0];if(x)w.CB_EDITEUR.importerFichier(x)});
+    return w.CB_EDITEUR}).catch(e=>{RW.db=null;$('#rwDbBody').textContent='';m.classList.remove('on');alert(e.message);throw e})}
+async function rwDbClose(){const ed=await RW.db;
+  if(ed&&ed.S.sale){if(!confirm('Des modifications de la base d\'équipements ne sont pas enregistrées. Les abandonner ?'))return;RW.db=null;ed.S.sale=false;$('#rwDbBody').textContent=''}
+  $('#rwDbModal').classList.remove('on');const e=rwEd();if(e)e.rechargerBase()}
+async function rwDbImport(txt){if(document.body.dataset.tool!=='rbwire')toolHomeShow('rbwire');const ed=await rwDbOpen();ed.importerTexte(txt)}
+
+$('#rwNew').onclick=()=>{toolHomeShow('rbwire');$('#rwHome [data-rnp="title"]').focus()};
+$('#rwSave').onclick=()=>rwDo('save');$('#rwPrint').onclick=()=>rwDo('print');
+// Raccourcis quand la barre de RBTools a le focus (dans le dessin, l'éditeur s'en occupe)
+document.addEventListener('keydown',ev=>{if(document.body.dataset.tool!=='rbwire'||document.body.dataset.home==='1'||!(ev.ctrlKey||ev.metaKey)||ev.altKey||document.querySelector('.modal.on'))return;
+  const k=ev.key.toLowerCase(),e=rwEd();if(!e||!'sopzy'.includes(k)||k.length!==1)return;ev.preventDefault();
+  if(k==='s')rwDo('save');else if(k==='p')rwDo('print');else if(k==='o')openDialog();else if(!e.occupe()){if(k==='y'||ev.shiftKey)e.retablir();else e.annuler()}});
+Object.assign(window,{rwShow,rwHomeUi,rwOpenFile,rwDbImport,rwFlush});
+if(rbTool0==='rbwire')setTool('rbwire');
 </script>
 </body>
 </html>

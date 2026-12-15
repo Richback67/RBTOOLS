@@ -210,8 +210,15 @@ static class Program
                     {
                         Dictionary<string, object> j = Json.Deserialize<Dictionary<string, object>>(Encoding.UTF8.GetString(body));
                         Func<string, string> g = k => { object v; return j != null && j.TryGetValue(k, out v) && v != null ? v.ToString() : ""; };
-                        Feedback.Send(g("name"), g("email"), g("tool"), g("message"), AppInfo.Version, "win", g("lang"));
+                        Feedback.Send(g("name"), g("email"), g("tool"), g("message"), AppInfo.Version, "win", g("lang"), g("fiche"));
                         result = new { ok = true };
+                    }
+                    break;
+                case "/api/page":
+                    {
+                        string finale, genre, contenu;
+                        PageWeb.Lire(Encoding.UTF8.GetString(body), out finale, out genre, out contenu);
+                        result = new { url = finale, type = genre, contenu = contenu };
                     }
                     break;
                 case "/api/open": result = OpenFile(); break;
@@ -360,8 +367,8 @@ static class Program
         {
             using (OpenFileDialog d = new OpenFileDialog())
             {
-                d.Title = "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RBPattern";
-                d.Filter = "Fichiers RBTools (*.xml;*.json)|*.xml;*.json|XML ATEM (*.xml)|*.xml|Projet RBMagic, RBLED ou RBPattern (*.json)|*.json|Tous les fichiers (*.*)|*.*";
+                d.Title = "Ouvrir un XML ATEM, un projet RBMagic, RBLED ou RBWire, ou un pattern RBPattern";
+                d.Filter = "Fichiers RBTools (*.xml;*.json)|*.xml;*.json|XML ATEM (*.xml)|*.xml|Projet RBMagic, RBLED, RBWire ou RBPattern (*.json)|*.json|Tous les fichiers (*.*)|*.*";
                 if (LastDir != null && Directory.Exists(LastDir)) d.InitialDirectory = LastDir;
                 return d.ShowDialog(owner) == DialogResult.OK ? d.FileName : null;
             }

@@ -198,8 +198,15 @@ static class ProgramMac
                     {
                         using var fb = JsonDocument.Parse(body);
                         string G(string k) => fb.RootElement.ValueKind == JsonValueKind.Object && fb.RootElement.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : "";
-                        Feedback.Send(G("name"), G("email"), G("tool"), G("message"), AppInfo.Version, Mac ? "mac" : "win", G("lang"));
+                        Feedback.Send(G("name"), G("email"), G("tool"), G("message"), AppInfo.Version, Mac ? "mac" : "win", G("lang"), G("fiche"));
                         result = new { ok = true };
+                    }
+                    break;
+                case "/api/page":
+                    {
+                        string finale, genre, contenu;
+                        PageWeb.Lire(Encoding.UTF8.GetString(body), out finale, out genre, out contenu);
+                        result = new { url = finale, type = genre, contenu = contenu };
                     }
                     break;
                 case "/api/open": result = OpenFile(); break;
@@ -299,7 +306,7 @@ static class ProgramMac
                 "on run argv", "activate",
                 "set f to choose file with prompt (item 1 of argv) of type {\"xml\", \"json\", \"public.xml\", \"public.json\"} default location (POSIX file (item 2 of argv))",
                 "return POSIX path of f", "end run" },
-                "Ouvrir un XML ATEM, un projet RBMagic ou RBLED, ou un pattern RBPattern", StartDir());
+                "Ouvrir un XML ATEM, un projet RBMagic, RBLED ou RBWire, ou un pattern RBPattern", StartDir());
         if (string.IsNullOrEmpty(file)) return null;
         RememberDir(file);
         return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };

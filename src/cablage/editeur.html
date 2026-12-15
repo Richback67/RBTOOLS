@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Câblage : éditeur de la base d'équipements</title>
+<script>try{const t=localStorage.getItem('rbtools.theme')||'dark';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style>
+:root{
+  --bg:#dddce4;--bg2:#eae9f0;--panel:#f7f6fa;--panel-hd:#e5e3ec;--ink:#201f27;--muted:#6b6879;--line:#c5c2d0;--line2:#d7d5df;
+  --field:#ffffff;--field-line:#bbb8c8;
+  --btn-a:#ffffff;--btn-b:#e4e2eb;--btn-ink:#29272f;--btn-line:#b5b1c3;--btn-hi:rgba(255,255,255,.9);
+  --accent:#6d5ce8;--accent-ink:#fff;--accent-glow:rgba(109,92,232,.35);
+  --warn:#a85a00;--warnbg:#fff1dc;--err:#c0262d;--errbg:#fde8e8;--ok:#127a3c;--okbg:#e2f5e8;
+  --bar:#24222d;--bar-ink:#ebe9f2;--bar-line:#15141b;
+  --row-alt:rgba(0,0,0,.025);--shadow:0 1px 2px rgba(0,0,0,.12);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131218;--bg2:#19181f;--panel:#211f29;--panel-hd:#2a2834;--ink:#e0dde9;--muted:#938fa3;--line:#0c0b10;--line2:#34313f;
+  --field:#111016;--field-line:#3a3648;
+  --btn-a:#46425a;--btn-b:#34313f;--btn-ink:#e6e3ef;--btn-line:#0f0e14;--btn-hi:rgba(255,255,255,.12);
+  --accent:#8b7cf6;--accent-ink:#ffffff;--accent-glow:rgba(139,124,246,.45);
+  --warn:#ffb54d;--warnbg:#3a2a10;--err:#ff7b7b;--errbg:#3a1515;--ok:#6fdc96;--okbg:#14301f;
+  --bar:#0f0e14;--bar-ink:#e0dde9;--bar-line:#08070b;--row-alt:rgba(255,255,255,.025);--shadow:0 1px 0 rgba(255,255,255,.04),0 2px 4px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{
+  --bg:#131218;--bg2:#19181f;--panel:#211f29;--panel-hd:#2a2834;--ink:#e0dde9;--muted:#938fa3;--line:#0c0b10;--line2:#34313f;
+  --field:#111016;--field-line:#3a3648;
+  --btn-a:#46425a;--btn-b:#34313f;--btn-ink:#e6e3ef;--btn-line:#0f0e14;--btn-hi:rgba(255,255,255,.12);
+  --accent:#8b7cf6;--accent-ink:#ffffff;--accent-glow:rgba(139,124,246,.45);
+  --warn:#ffb54d;--warnbg:#3a2a10;--err:#ff7b7b;--errbg:#3a1515;--ok:#6fdc96;--okbg:#14301f;
+  --bar:#0f0e14;--bar-ink:#e0dde9;--bar-line:#08070b;--row-alt:rgba(255,255,255,.025);--shadow:0 1px 0 rgba(255,255,255,.04),0 2px 4px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.4 "Segoe UI",system-ui,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+::-webkit-scrollbar{width:11px;height:11px}::-webkit-scrollbar-thumb{background:var(--btn-a);border-radius:6px;border:2px solid var(--bg)}::-webkit-scrollbar-track{background:transparent}
+
+.titlebar{background:var(--bar);color:var(--bar-ink);display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid var(--bar-line);flex-wrap:wrap}
+.titre{font-weight:700;letter-spacing:.08em;font-size:12px;margin-right:8px;text-transform:uppercase}
+.titre small{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);margin-left:8px}
+.grow{flex:1}
+button,.btn{font:inherit;color:var(--btn-ink);background:linear-gradient(var(--btn-a),var(--btn-b));border:1px solid var(--btn-line);border-radius:5px;padding:4px 11px;cursor:pointer;box-shadow:inset 0 1px 0 var(--btn-hi)}
+button:hover:not(:disabled){filter:brightness(1.12)}
+button:disabled{opacity:.45;cursor:default}
+button.primaire{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 0 8px var(--accent-glow)}
+button.danger{color:var(--err)}
+button.petit{padding:1px 7px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+.onglets{display:flex;gap:2px;padding:6px 14px 0;background:var(--bg2);border-bottom:1px solid var(--line2)}
+.onglets button{border-radius:6px 6px 0 0;border-bottom:none;background:var(--panel-hd);box-shadow:none;padding:6px 14px}
+.onglets button[aria-selected="true"]{background:var(--panel);color:var(--accent);font-weight:600}
+.onglets .n{color:var(--muted);font-weight:400;margin-left:4px;font-size:11px}
+
+.statut{padding:4px 14px;font-size:12px;min-height:25px;border-bottom:1px solid var(--line2);background:var(--bg2);color:var(--muted)}
+.statut.ok{background:var(--okbg);color:var(--ok)}
+.statut.err{background:var(--errbg);color:var(--err)}
+.bandeau{padding:6px 14px;font-weight:600;background:var(--warnbg);color:var(--warn);border-bottom:1px solid var(--line2)}
+
+.principal{flex:1;min-height:0;display:grid;grid-template-columns:360px 1fr}
+.liste{display:flex;flex-direction:column;min-height:0;background:var(--panel);border-right:1px solid var(--line2)}
+.filtres{padding:8px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--line2);background:var(--panel-hd)}
+.filtres .ligne{display:flex;gap:6px}
+.filtres select{flex:1;min-width:0}
+.compteur{padding:4px 10px;color:var(--muted);font-size:12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line2)}
+.elements{flex:1;overflow:auto}
+.el{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--line2);border-radius:0;background:none;box-shadow:none;padding:6px 10px;color:var(--ink)}
+.el:nth-child(even){background:var(--row-alt)}
+.el[aria-current="true"]{background:var(--accent);color:var(--accent-ink)}
+.el .l1{display:flex;gap:6px;align-items:center}
+.el .nom{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.el .id{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.el[aria-current="true"] .id{color:inherit;opacity:.8}
+.vide{padding:18px 14px;color:var(--muted)}
+.vide strong{display:block;color:var(--ink);margin-bottom:4px}
+.pied-liste{padding:6px 10px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.pied-liste button{margin-left:6px}
+
+.pastille{font-size:10px;line-height:1;padding:2px 6px;border-radius:9px;border:1px solid currentColor;white-space:nowrap}
+.p-fourni{color:var(--muted)}
+.p-modifie{color:var(--warn);background:var(--warnbg)}
+.p-perso{color:var(--ok);background:var(--okbg)}
+.p-verifier{color:var(--err);background:var(--errbg)}
+
+.formulaire{overflow:auto;padding:14px 18px;min-width:0}
+.formulaire h2{margin:0 0 10px;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.placeholder{color:var(--muted);padding:40px 10px;text-align:center}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px 14px;margin-bottom:12px}
+.champ{display:flex;flex-direction:column;gap:2px;min-width:0}
+.champ.large{grid-column:1/-1}
+.champ>label,.champ>.lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=number],input[type=url],select,textarea{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--field-line);border-radius:4px;padding:4px 7px;width:100%;min-width:0}
+input[readonly]{opacity:.7}
+.err-champ{color:var(--err);font-size:12px}
+.err-champ:empty{display:none}
+.champ.invalide input,.champ.invalide select,.champ.invalide .boite{border-color:var(--err)}
+.coche{display:flex;align-items:center;gap:6px;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+.coche input{width:auto}
+.boite{border:1px solid var(--field-line);border-radius:4px;background:var(--field);max-height:170px;overflow:auto;padding:4px 6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px 8px}
+.boite label{display:flex;gap:5px;align-items:center;font-size:12px;text-transform:none;letter-spacing:0;color:var(--ink);cursor:pointer}
+.boite input{width:auto}
+
+.ports{width:100%;border-collapse:collapse;margin-bottom:6px}
+.ports th{text-align:left;font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:400;padding:2px 4px}
+.ports td{padding:2px 3px;vertical-align:top}
+.ports .actions{white-space:nowrap}
+.multi{position:relative}
+.multi>summary{list-style:none;cursor:pointer;background:var(--field);border:1px solid var(--field-line);border-radius:4px;padding:4px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.multi>summary::-webkit-details-marker{display:none}
+.multi[open]>summary{border-color:var(--accent)}
+.groupe{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-top:4px;border-bottom:1px solid var(--line2)}
+.filtre-multi{margin-bottom:4px;position:sticky;top:0}
+.ports-wrap{overflow-x:auto;margin-bottom:6px}
+.ports-wrap .ports{table-layout:fixed;min-width:820px;margin-bottom:0}
+@media (max-width:1000px){.principal{grid-template-columns:250px 1fr}.formulaire{padding:12px}}
+.multi .options{position:fixed;z-index:50;min-width:280px;width:300px;max-height:240px;overflow:auto;background:var(--panel);border:1px solid var(--accent);border-radius:4px;padding:4px 8px;box-shadow:var(--shadow)}
+.multi .options label{display:flex;gap:6px;align-items:center;padding:1px 0;cursor:pointer;font-size:12px}
+.multi .options input{width:auto}
+.serie{border:1px dashed var(--field-line);border-radius:6px;padding:10px;margin:6px 0 12px;background:var(--bg2)}
+.serie .grille{margin-bottom:8px}
+.barre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.erreurs{background:var(--errbg);color:var(--err);border-radius:5px;padding:8px 12px;margin:8px 0}
+.erreurs ul{margin:4px 0 0 18px;padding:0}
+.actions-bas{position:sticky;bottom:-14px;background:var(--panel);margin:14px -18px -14px;padding:10px 18px;border-top:1px solid var(--line2);display:flex;gap:8px;flex-wrap:wrap}
+
+.testeur{border-top:2px solid var(--accent);background:var(--panel);padding:10px 14px}
+.testeur .grille{margin:6px 0}
+.resultat{padding:8px 12px;border-radius:5px;font-weight:600}
+.resultat.ok{background:var(--okbg);color:var(--ok)}
+.resultat.avertissement{background:var(--warnbg);color:var(--warn)}
+.resultat.incompatible{background:var(--errbg);color:var(--err)}
+
+.voile{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100}
+.modale{background:var(--panel);color:var(--ink);border:1px solid var(--field-line);border-radius:8px;padding:16px 18px;min-width:320px;max-width:520px;max-height:80vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.modale h3{margin:0 0 8px;font-size:15px}
+.modale ul{margin:6px 0 6px 18px;padding:0}
+.modale .barre{justify-content:flex-end;margin-top:14px}
+.cache{display:none}
+.modale.large{max-width:min(1000px,94vw);width:1000px}
+.modale textarea{min-height:110px;resize:vertical}
+.choix-import{display:grid;gap:8px;margin:10px 0}
+.choix-import button{text-align:left;padding:9px 12px;height:auto;white-space:normal}
+.choix-import small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.assoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 12px;margin:8px 0}
+.assoc .champ.vide-col select{color:var(--muted)}
+.apercu-t{overflow:auto;max-height:190px;border:1px solid var(--line2);border-radius:4px;margin:8px 0}
+.apercu-t table{border-collapse:collapse;font-size:12px;width:100%}
+.apercu-t th,.apercu-t td{padding:3px 7px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+.avis-t{max-height:120px;overflow:auto;font-size:12px;color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="titlebar">
+  <span class="titre" id="titre"></span>
+  <span class="grow"></span>
+  <button id="btnTesteur" aria-expanded="false"></button>
+  <button id="btnExport"></button>
+  <button id="btnImport"></button>
+  <input type="file" id="fichier" class="cache" accept=".json,.csv,.tsv,.txt,.xlsx,.xlsm,.xls">
+</div>
+<div class="onglets" id="onglets" role="tablist"></div>
+<div class="bandeau" id="bandeau" role="alert" hidden></div>
+<div class="statut" id="statut" role="status" aria-live="polite"></div>
+<div class="principal">
+  <section class="liste" aria-labelledby="titre">
+    <div class="filtres" id="filtres"></div>
+    <div class="compteur" id="compteur"></div>
+    <div class="elements" id="elements"></div>
+    <div class="pied-liste" id="piedListe" hidden></div>
+  </section>
+  <section class="formulaire" id="formulaire"></section>
+</div>
+<section class="testeur" id="testeur" hidden></section>
+
+<!-- Données fournies : un fichier manquant échoue simplement à charger, l'éditeur fonctionne sans. -->
+<script src="langue.js"></script>
+<script src="textes.js"></script>
+<script src="textes.en.js"></script>
+<script src="base.js"></script>
+<script src="donnees/references.js"></script>
+<script src="donnees/blackmagic.js"></script>
+<script src="donnees/video.js"></script>
+<script src="donnees/audio-intercom.js"></script>
+<script src="donnees/reseau-lumiere-elec.js"></script>
+<script src="donnees/gabarits.js"></script>
+<script src="donnees/racks.js"></script>
+<script src="donnees/complements.js"></script>
+<script src="donnees/communaute.js"></script>
+<script src="donnees/anglais.js"></script>
+<script src="tableur.js"></script>
+<script src="import-tableau.js"></script>
+<script src="proposition.js"></script>
+<script>
+// Tout le script de l'éditeur est dans une fonction : rien n'est global sauf window.CB_EDITEUR (R16).
+(function(){
+"use strict";
+const CB_TXT = CB.TEXTES[CB.LANG] || CB.TEXTES.fr;   // textes.js, textes.en.js
+
+// ---------------------------------------------------------------------------
+// Petits outils
+// ---------------------------------------------------------------------------
+function h(tag, attrs, ...enfants){
+  const e = document.createElement(tag);
+  if(attrs) for(const k of Object.keys(attrs)){
+    const v = attrs[k];
+    if(v == null || v === false) continue;
+    if(k === "class") e.className = v;
+    else if(k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if(k === "value") e.value = v;
+    else if(v === true) e.setAttribute(k, "");
+    else e.setAttribute(k, v);
+  }
+  for(const c of enfants.flat()) if(c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return e;
+}
+const $ = (id) => document.getElementById(id);
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const tri = (a, b) => String(a).localeCompare(String(b), CB.LOC, { sensitivity: "base", numeric: true });
+
+function phraseErreur(code){
+  const T = CB_TXT.erreurs;
+  if(typeof T[code] === "string") return T[code];
+  if(code.startsWith("champ-requis:")) return T["champ-requis"](code.slice(13));
+  return T.inconnue(code);
+}
+
+// ---------------------------------------------------------------------------
+// État
+// ---------------------------------------------------------------------------
+const memoire = (() => { const m = {}; return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } }; })();
+let stockage = memoire;
+try{ stockage = window.localStorage; stockage.getItem("rbtools.cablage.db.v1"); }catch(e){ stockage = memoire; }
+const lecture = CB.chargerPersoDetail(stockage);
+// Base illisible qu'on n'a pas pu copier, ou stockage illisible : on travaille en mémoire pour ne rien écraser.
+if(lecture.etat === "erreur-lecture" || (lecture.etat === "illisible" && !lecture.sauvegarde)) stockage = memoire;
+
+const ORIGINE = window.CB_ORIGINE || { connecteurs: [], signaux: [], categories: [], appareils: [], cables: [] };
+const S = {
+  perso: lecture.perso,
+  base: null,
+  type: "appareils",
+  recherche: "", fDomaine: "", fCategorie: "", fMarque: "", fFamille: "", fNorme: "", fGenre: "",
+  idSel: null,         // id de l'élément affiché (null = aucun)
+  brouillon: null,     // copie éditable
+  nouveau: false,      // brouillon pas encore enregistré
+  sale: false,         // modifications non enregistrées
+  tentative: false,    // un enregistrement a déjà été tenté (affiche les erreurs)
+  idAuto: true,        // l'id suit encore la proposition automatique
+  serieOuverte: false,
+  testeurOuvert: false,
+  test: { a: "", pa: "", b: "", pb: "", sig: "" },
+  cleFormulaire: null  // élément affiché au dernier rendu du formulaire (garde le défilement s'il ne change pas)
+};
+function recalculer(){ S.base = CB.appliquer(ORIGINE, S.perso); }
+recalculer();
+
+function statut(texte, classe){ const s = $("statut"); s.textContent = texte || ""; s.className = "statut" + (classe ? " " + classe : ""); }
+
+// Applique un nouveau perso s'il peut être stocké ; sinon laisse tout intact.
+function valider_perso(p){
+  const err = CB.enregistrerPerso(stockage, p);
+  if(err){ statut(phraseErreur(err), "err"); return false; }
+  S.perso = p; recalculer();
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Fenêtres modales
+// ---------------------------------------------------------------------------
+function modale(titre, corps, boutons, large){
+  return new Promise((resolve) => {
+    const avant = document.activeElement;
+    const fin = (v) => { document.removeEventListener("keydown", cle, true); voile.remove(); if(avant && avant.focus) avant.focus(); resolve(v); };
+    const cle = (e) => { if(e.key === "Escape"){ e.stopPropagation(); fin(null); } };
+    const bs = boutons.map((b) => h("button", { class: b.primaire ? "primaire" : b.danger ? "danger" : "", onclick: () => fin(b.valeur) }, b.texte));
+    const voile = h("div", { class: "voile", onmousedown: (e) => { if(e.target === voile) fin(null); } },
+      h("div", { class: "modale" + (large ? " large" : ""), role: "dialog", "aria-modal": "true", "aria-label": titre }, h("h3", null, titre), corps, h("div", { class: "barre" }, bs)));
+    document.body.append(voile);
+    document.addEventListener("keydown", cle, true);
+    // Le focus va sur « Annuler » quand il existe : Entrée ne déclenche jamais l'action dangereuse.
+    const i = boutons.findIndex((b) => b.annuler);
+    bs[i >= 0 ? i : bs.length - 1].focus();
+  });
+}
+async function confirmer(titre, message, texteOk, danger){
+  const r = await modale(titre, h("p", null, message), [
+    { texte: CB_TXT.annuler, valeur: false, annuler: true },
+    { texte: texteOk, valeur: true, primaire: !danger, danger: !!danger }]);
+  return r === true;
+}
+async function quitterOk(){
+  if(!S.sale) return true;
+  return confirmer(CB_TXT.confirm.quitterTitre, CB_TXT.confirm.quitter, CB_TXT.abandonner, true);
+}
+
+// ---------------------------------------------------------------------------
+// Libellés
+// ---------------------------------------------------------------------------
+function nomElement(type, o){
+  if(type === "appareils") return ((o.marque || "") + " " + (o.modele || "")).trim() || o.id;
+  return o.nom || o.id;
+}
+const liste = (type) => S.base[type] || [];
+const parId = (type, id) => liste(type).find((o) => o.id === id);
+function options(type){ return liste(type).slice().sort((a, b) => tri(nomElement(type, a), nomElement(type, b))); }
+const domaineDe = (a) => { const c = parId("categories", a.categorie); return c ? c.domaine : ""; };
+
+// ---------------------------------------------------------------------------
+// En-tête, onglets, liste
+// ---------------------------------------------------------------------------
+function rendreOnglets(){
+  const bar = $("onglets"); bar.textContent = "";
+  for(const t of ["appareils", "racks", "cables", "connecteurs", "signaux", "categories"]){
+    bar.append(h("button", { role: "tab", "aria-selected": String(t === S.type), onclick: async () => {
+      if(t === S.type || !(await quitterOk())) return;
+      S.type = t; S.recherche = S.fDomaine = S.fCategorie = S.fMarque = S.fFamille = S.fNorme = S.fGenre = "";
+      aucuneSelection(); rendreTout();
+    } }, CB_TXT.onglets[t], h("span", { class: "n" }, String(liste(t).length))));
+  }
+}
+
+function selectFiltre(valeurs, courant, tous, onchange){
+  const s = h("select", { "aria-label": tous, onchange: (e) => onchange(e.target.value) }, h("option", { value: "" }, tous),
+    valeurs.map(([v, n]) => h("option", { value: v }, n)));
+  s.value = courant;
+  return s;
+}
+
+function rendreFiltres(){
+  const f = $("filtres"); f.textContent = "";
+  const t = S.type;
+  f.append(h("input", { type: "text", id: "recherche", "aria-label": CB_TXT.recherche, placeholder: t === "appareils" ? CB_TXT.recherche : CB_TXT.rechercheNom, value: S.recherche,
+    oninput: (e) => { S.recherche = e.target.value; rendreListe(); } }));
+  const re = () => { rendreListe(); };
+  if(t === "appareils"){
+    const doms = CB.DOMAINES.map((d) => [d, CB_TXT.domaines[d]]);
+    const cats = options("categories").map((c) => [c.id, c.nom]);
+    const marques = [...new Set(liste("appareils").map((a) => a.marque).filter(Boolean))].sort(tri).map((m) => [m, m]);
+    f.append(h("div", { class: "ligne" },
+      selectFiltre(doms, S.fDomaine, CB_TXT.tous.domaine, (v) => { S.fDomaine = v; re(); }),
+      selectFiltre(cats, S.fCategorie, CB_TXT.tous.categorie, (v) => { S.fCategorie = v; re(); })));
+    f.append(selectFiltre(marques, S.fMarque, CB_TXT.tous.marque, (v) => { S.fMarque = v; re(); }));
+  }else if(t === "categories"){
+    f.append(selectFiltre(CB.DOMAINES.map((d) => [d, CB_TXT.domaines[d]]), S.fDomaine, CB_TXT.tous.domaine, (v) => { S.fDomaine = v; re(); }));
+  }else if(t === "racks"){
+    f.append(h("div", { class: "ligne" },
+      selectFiltre(Object.keys(CB.NORMES_RACK).map((n) => [n, CB_TXT.normes[n]]), S.fNorme, CB_TXT.tous.norme, (v) => { S.fNorme = v; re(); }),
+      selectFiltre(CB.GENRES_RACK.map((g) => [g, CB_TXT.genres[g]]), S.fGenre, CB_TXT.tous.genre, (v) => { S.fGenre = v; re(); })));
+  }else if(t === "signaux"){
+    f.append(selectFiltre(CB.FAMILLES.map((x) => [x, CB_TXT.familles[x]]), S.fFamille, CB_TXT.tous.famille, (v) => { S.fFamille = v; re(); }));
+  }
+}
+
+function filtrer(){
+  const t = S.type, q = CB.slug(S.recherche).replace(/-/g, "");
+  return liste(t).filter((o) => {
+    if(q){
+      const meule = CB.slug(t === "appareils" ? (o.marque || "") + " " + (o.modele || "") + " " + o.id : (o.nom || "") + " " + o.id).replace(/-/g, "");
+      if(!meule.includes(q)) return false;
+    }
+    if(t === "appareils"){
+      if(S.fDomaine && domaineDe(o) !== S.fDomaine) return false;
+      if(S.fCategorie && o.categorie !== S.fCategorie) return false;
+      if(S.fMarque && o.marque !== S.fMarque) return false;
+    }else if(t === "categories"){ if(S.fDomaine && o.domaine !== S.fDomaine) return false; }
+    else if(t === "signaux"){ if(S.fFamille && o.famille !== S.fFamille) return false; }
+    else if(t === "racks"){ if((S.fNorme && o.norme !== S.fNorme) || (S.fGenre && o.genre !== S.fGenre)) return false; }
+    return true;
+  }).sort((a, b) => tri(nomElement(t, a), nomElement(t, b)));
+}
+
+function pastilles(o, type){
+  const r = [h("span", { class: "pastille p-" + o._etat }, CB_TXT.etats[o._etat] || o._etat)];
+  if((type === "appareils" || type === "racks") && o.verifie === false) r.push(h("span", { class: "pastille p-verifier" }, CB_TXT.etats.verifier));
+  return r;
+}
+
+function rendreListe(){
+  const t = S.type, tous = liste(t), vus = filtrer(), zone = $("elements");
+  zone.textContent = "";
+  $("compteur").textContent = CB_TXT.compteur(vus.length, tous.length);
+  if(!vus.length){
+    const [a, b] = tous.length ? CB_TXT.videFiltre : t === "appareils" ? CB_TXT.videAppareils : CB_TXT.videAutre;
+    zone.append(h("div", { class: "vide" }, h("strong", null, a), b));
+  }
+  for(const o of vus){
+    const sel = !S.nouveau && o.id === S.idSel;
+    zone.append(h("button", { class: "el", "aria-current": String(sel), "data-id": o.id, onclick: async () => { if(sel || !(await quitterOk())) return; choisir(o.id); } },
+      h("div", { class: "l1" }, h("span", { class: "nom" }, nomElement(t, o)), pastilles(o, t)),
+      h("div", { class: "id" }, o.id)));
+  }
+  // Fiches fournies masquées (supprimées) : possibilité de les restaurer.
+  const masques = (S.perso.supprimes[t] || []).filter((id) => !tous.some((o) => o.id === id) && (ORIGINE[t] || []).some((o) => o.id === id));
+  const pied = $("piedListe");
+  pied.hidden = !masques.length;
+  pied.textContent = "";
+  if(masques.length) pied.append(CB_TXT.masquees(masques.length), h("button", { class: "petit", id: "btnRestaurer", onclick: async () => {
+    if(!(await quitterOk())) return;
+    let p = S.perso; for(const id of masques) p = CB.retablir(p, t, id);
+    if(valider_perso(p)){ aucuneSelection(); rendreTout(); statut(CB_TXT.restaureesMsg(masques.length), "ok"); }
+  } }, CB_TXT.restaurer));
+}
+
+function rendreTout(){ rendreOnglets(); rendreFiltres(); rendreListe(); rendreFormulaire(); rendreTesteur(); }
+
+// ---------------------------------------------------------------------------
+// Sélection
+// ---------------------------------------------------------------------------
+function aucuneSelection(){ S.idSel = null; S.brouillon = null; S.nouveau = false; S.sale = false; S.tentative = false; S.serieOuverte = false; }
+// Connecteurs : `accepte` absent = s'apparie avec lui-même seulement. Le brouillon sépare la liste des autres
+// connecteurs (_autres), la case « lui-même » (_soi), l'original (_orig) et un indicateur de modification (_touche).
+function prepAccepte(b){
+  if(S.type !== "connecteurs") return b;
+  const orig = Array.isArray(b.accepte) ? b.accepte.filter((x) => x === b.id || parId("connecteurs", x)) : undefined;
+  b._orig = orig; b._soi = orig === undefined ? true : orig.includes(b.id);
+  b._autres = (orig || []).filter((x) => x !== b.id); b._touche = false;
+  delete b.accepte;
+  return b;
+}
+function choisir(id){
+  const o = parId(S.type, id);
+  if(!o) return;
+  S.idSel = id; S.brouillon = prepAccepte(clone(o)); S.nouveau = false; S.sale = false; S.tentative = false; S.idAuto = false; S.serieOuverte = false;
+  statut("");
+  rendreListe(); rendreFormulaire();
+}
+function creer(){
+  const t = S.type;
+  // Une fiche neuve reste « à vérifier » tant que l'utilisateur ne l'a pas cochée.
+  const b = t === "appareils" ? { id: "", marque: "", modele: "", categorie: "", u: 0, poids: 0, source: "", verifie: false, ports: [] }
+    : t === "connecteurs" ? { id: "", nom: "" }
+    : t === "signaux" ? { id: "", nom: "", famille: "", niveau: 0 }
+    : t === "categories" ? { id: "", nom: "", domaine: "" }
+    : t === "racks" ? { id: "", nom: "", norme: "19p", genre: "flight", u: 12, arriere: true, verifie: false }
+    : { id: "", nom: "", connecteurA: "", connecteurB: "", longueur: 0, signaux: [] };
+  prepAccepte(b);
+  S.idSel = null; S.brouillon = b; S.nouveau = true; S.sale = false; S.tentative = false; S.idAuto = true; S.serieOuverte = false;
+  statut("");
+  rendreListe(); rendreFormulaire();
+  const p = document.querySelector("#formulaire input[data-champ]"); if(p) p.focus();
+}
+
+// ---------------------------------------------------------------------------
+// Formulaire
+// ---------------------------------------------------------------------------
+function marquerSale(){
+  if(!S.sale){ S.sale = true; majBoutons(); }
+  if(S.tentative) majErreurs();
+}
+
+function proposerId(){
+  if(!S.nouveau || !S.idAuto) return;
+  const b = S.brouillon;
+  if(S.type === "appareils"){
+    // marque.modele-en-kebab : le point sépare marque et modèle (CB.slug le remplacerait par un tiret).
+    // Marque connue des fiches fournies : même préfixe qu'elles (Blackmagic Design -> blackmagic) ; sinon son slug.
+    const m = CB.prefixeMarque(b.marque), mo = CB.slug(b.modele || "");
+    b.id = m && mo ? m + "." + mo : m || mo;
+  }else b.id = CB.slug(b.nom || "");
+  const champ = document.querySelector('#formulaire input[data-champ="id"]');
+  if(champ) champ.value = b.id;
+}
+
+function champTexte(cle, opts){
+  opts = opts || {};
+  const b = S.brouillon;
+  const type = opts.type || "text";
+  const ro = cle === "id" && !S.nouveau;
+  const inp = h("input", { type, id: "f-" + cle, "data-champ": cle, value: b[cle] == null ? "" : b[cle], readonly: ro, step: opts.step, min: opts.min,
+    oninput: (e) => {
+      const v = e.target.value;
+      if(type === "number"){ if(v === "") delete b[cle]; else b[cle] = Number(v); }
+      else b[cle] = v;
+      if(cle === "id") S.idAuto = false;
+      if(cle === "marque" || cle === "modele" || cle === "nom") proposerId();
+      marquerSale();
+    } });
+  return champ(cle, inp, ro ? null : cle === "id" && S.nouveau ? CB_TXT.idAide : null, opts.large, opts.libelle);
+}
+function champ(cle, controle, aide, large, libelle){
+  return h("div", { class: "champ" + (large ? " large" : ""), "data-slot": cle },
+    h("label", { for: "f-" + cle }, CB_TXT.champs[libelle || cle] || cle), controle,
+    aide ? h("span", { class: "aide", style: "font-size:11px;color:var(--muted)" }, aide) : null,
+    h("span", { class: "err-champ", "data-erreur": cle }));
+}
+function champSelect(cle, valeurs, large){
+  const b = S.brouillon;
+  const s = h("select", { id: "f-" + cle, "data-champ": cle, onchange: (e) => { b[cle] = e.target.value; marquerSale(); if(cle === "norme") rendreFormulaire(); } },
+    h("option", { value: "" }, CB_TXT.choisir), valeurs.map(([v, n]) => h("option", { value: v }, n)));
+  s.value = b[cle] || "";
+  return champ(cle, s, null, large);
+}
+
+// Liste de cases à cocher. `ouvert` : affichée en boîte ; sinon menu déroulant compact.
+// `valeurs` : [id, nom, groupe?]. Avec des groupes : en-têtes de groupe ; au-delà de 12 entrées : champ de filtre.
+// Menu déroulant : les cases ne sont construites qu'à la première ouverture (un Videohub a des centaines de ports).
+function choixMultiple(valeurs, selection, onchange, ouvert, id){
+  let resume = null;
+  const cases = [];
+  const construire = () => {
+    const corps = [];
+    let groupeCourant = null, entete = null;
+    const entetes = [];
+    for(const [v, n, g] of valeurs){
+      if(g && g !== groupeCourant){ groupeCourant = g; entete = h("div", { class: "groupe" }, g); corps.push(entete); entetes.push({ el: entete, labels: [] }); }
+      const c = h("input", { type: "checkbox", value: v, checked: selection.includes(v), onchange: () => {
+        const l = cases.filter((x) => x.input.checked).map((x) => x.input.value);
+        onchange(l);
+        if(resume) resume.textContent = CB_TXT.port.signauxN(l.length);
+      } });
+      const lab = h("label", { title: v + (g ? " (" + g + ")" : "") }, c, n);
+      cases.push({ input: c, label: lab, texte: (n + " " + v + " " + (g || "")).toLowerCase() });
+      if(g) entetes[entetes.length - 1].labels.push(lab);
+      corps.push(lab);
+    }
+    const contenu = [];
+    if(valeurs.length > 12){
+      contenu.push(h("input", { type: "text", class: "filtre-multi", placeholder: CB_TXT.filtre, "aria-label": CB_TXT.filtre, oninput: (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        for(const c of cases) c.label.hidden = !!q && !c.texte.includes(q);
+        for(const g of entetes) g.el.hidden = g.labels.every((l) => l.hidden);
+      } }));
+    }
+    contenu.push(...corps);
+    return contenu;
+  };
+  if(ouvert) return h("div", { class: "boite", id }, construire());
+  resume = h("summary", { id }, CB_TXT.port.signauxN(selection.length));
+  const options = h("div", { class: "options" });
+  const det = h("details", { class: "multi" }, resume, options);
+  // Menu en position fixe : il ne doit pas être rogné par le défilement horizontal du tableau.
+  det.addEventListener("toggle", () => {
+    if(!det.open) return;
+    if(!options.firstChild) options.append(...construire());
+    const r = resume.getBoundingClientRect();
+    const bas = window.innerHeight - r.bottom - 8, haut = r.top - 8;
+    const ouvreBas = bas >= 200 || bas >= haut;
+    options.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 300)) + "px";
+    options.style.maxHeight = Math.max(120, Math.min(320, ouvreBas ? bas : haut)) + "px";
+    if(ouvreBas){ options.style.top = r.bottom + 2 + "px"; options.style.bottom = "auto"; }
+    else{ options.style.bottom = window.innerHeight - r.top + 2 + "px"; options.style.top = "auto"; }
+  });
+  return det;
+}
+const signauxOptions = () => options("signaux")
+  .sort((a, b) => tri(CB_TXT.familles[a.famille] || a.famille || "", CB_TXT.familles[b.famille] || b.famille || "") || (a.niveau - b.niveau) || tri(a.nom, b.nom))
+  .map((s) => [s.id, s.nom, CB_TXT.familles[s.famille] || s.famille || ""]);
+const connecteursOptions = () => options("connecteurs").map((c) => [c.id, c.nom]);
+
+function rendreFormulaire(){
+  const z = $("formulaire");
+  // Même élément qu'au rendu précédent (ajout de port, série…) : on garde la position de défilement.
+  const cle = S.brouillon ? S.type + "|" + (S.nouveau ? "+" : S.idSel) : null;
+  const haut = cle && cle === S.cleFormulaire ? z.scrollTop : 0;
+  S.cleFormulaire = cle;
+  try{ remplirFormulaire(z); }
+  finally{ z.scrollTop = haut; }
+}
+function remplirFormulaire(z){
+  z.textContent = "";
+  const b = S.brouillon, t = S.type;
+  if(!b){ z.append(h("div", { class: "placeholder" }, CB_TXT.aucuneSelection), h("div", { class: "barre", style: "justify-content:center" }, h("button", { class: "primaire", id: "btnNouveau", onclick: async () => { if(await quitterOk()) creer(); } }, CB_TXT.nouveau))); return; }
+
+  const etat = S.nouveau ? null : (parId(t, S.idSel) || {})._etat;
+  z.append(h("h2", null, S.nouveau ? CB_TXT.titreNouveau(CB_TXT.singulier[t]) : nomElement(t, b), etat ? pastilles(parId(t, S.idSel), t) : null));
+
+  const g = h("div", { class: "grille" });
+  if(t === "appareils"){
+    g.append(champTexte("marque"), champTexte("modele"), champTexte("id"),
+      champSelect("categorie", options("categories").map((c) => [c.id, c.nom + " (" + CB_TXT.domaines[c.domaine] + ")"])),
+      champTexte("u", { type: "number", step: "1", min: "0" }), champTexte("poids", { type: "number", step: "any", min: "0" }),
+      champTexte("largeur", { type: "number", step: "any", min: "0" }), champTexte("profondeur", { type: "number", step: "any", min: "0" }),
+      champTexte("source", { type: "url", large: true }),
+      h("div", { class: "champ" }, h("label", { class: "coche" }, h("input", { type: "checkbox", id: "f-verifie", checked: b.verifie !== false, onchange: (e) => { b.verifie = e.target.checked; marquerSale(); } }), CB_TXT.champs.verifie)));
+  }else if(t === "racks"){
+    const n = { type: "number", step: "any", min: "0" };
+    g.append(champTexte("nom"), champTexte("id"),
+      champSelect("norme", Object.keys(CB.NORMES_RACK).map((k) => [k, CB_TXT.normes[k]])), champSelect("genre", CB.GENRES_RACK.map((k) => [k, CB_TXT.genres[k]])),
+      champTexte("u", { type: "number", step: "1", min: "1", max: "100", libelle: "uRack" }), champTexte("marque"),
+      champTexte("largeur", Object.assign({ libelle: "largeurExt" }, n)), champTexte("hauteur", Object.assign({ libelle: "hauteurExt" }, n)),
+      champTexte("profondeur", Object.assign({ libelle: "profondeurExt" }, n)), champTexte("profondeurUtile", n));
+    if(b.norme === "autre") g.append(champTexte("panneau", n), champTexte("pas", n));
+    g.append(champTexte("poids", Object.assign({ libelle: "poidsVide" }, n)), champTexte("chargeMax", n), champTexte("source", { type: "url", large: true }),
+      h("div", { class: "champ" }, h("label", { class: "coche" }, h("input", { type: "checkbox", id: "f-arriere", checked: !!b.arriere, onchange: (e) => { b.arriere = e.target.checked; marquerSale(); } }), CB_TXT.champs.arriere)),
+      h("div", { class: "champ" }, h("label", { class: "coche" }, h("input", { type: "checkbox", id: "f-verifie", checked: b.verifie !== false, onchange: (e) => { b.verifie = e.target.checked; marquerSale(); } }), CB_TXT.champs.verifie)),
+      h("div", { class: "champ large" }, h("span", { class: "lbl" }, CB_TXT.rackAide)));
+  }else{
+    g.append(champTexte("nom"), champTexte("id"));
+    if(t === "signaux") g.append(champSelect("famille", CB.FAMILLES.map((f) => [f, CB_TXT.familles[f]])), champTexte("niveau", { type: "number", step: "any", min: "0" }));
+    if(t === "categories") g.append(champSelect("domaine", CB.DOMAINES.map((d) => [d, CB_TXT.domaines[d]])));
+    if(t === "cables") g.append(champSelect("connecteurA", connecteursOptions()), champSelect("connecteurB", connecteursOptions()), champTexte("longueur", { type: "number", step: "any", min: "0" }));
+  }
+  z.append(g);
+  if(t === "connecteurs"){
+    z.append(champ("accepte", h("div", null,
+      choixMultiple(connecteursOptions().filter(([v]) => v !== b.id), b._autres, (l) => { b._autres = l; b._touche = true; marquerSale(); }, true, "f-accepte"),
+      h("label", { class: "coche", style: "margin-top:6px" }, h("input", { type: "checkbox", id: "f-soi", checked: b._soi, onchange: (e) => { b._soi = e.target.checked; b._touche = true; marquerSale(); } }), CB_TXT.soi)), null, true));
+  }
+  if(t === "cables"){
+    b.signaux = b.signaux || [];
+    z.append(champ("signaux", choixMultiple(signauxOptions(), b.signaux, (l) => { b.signaux = l; marquerSale(); }, true, "f-signaux"), null, true));
+  }
+  if(t === "appareils") z.append(rendrePorts());
+
+  z.append(h("div", { class: "erreurs", id: "erreursGen", hidden: true }));
+  z.append(h("div", { class: "actions-bas" },
+    h("button", { class: "primaire", id: "btnEnregistrer", onclick: enregistrer }, CB_TXT.enregistrer),
+    h("button", { id: "btnDupliquer", onclick: dupliquer }, CB_TXT.dupliquer),
+    h("button", { id: "btnRetablir", onclick: retablir }, CB_TXT.retablir),
+    h("button", { class: "danger", id: "btnSupprimer", onclick: supprimer }, CB_TXT.supprimer),
+    t === "appareils" || t === "racks" ? h("button", { id: "btnProposer", title: CB_TXT.proposer.boutonAide, onclick: proposer }, CB_TXT.proposer.bouton) : null,
+    h("button", { id: "btnNouveau", onclick: async () => { if(await quitterOk()) creer(); } }, CB_TXT.nouveau)));
+  majBoutons();
+  if(S.tentative) majErreurs();
+}
+
+const aOriginal = (type, id) => (ORIGINE[type] || []).some((o) => o.id === id);
+function majBoutons(){
+  const e = $("btnEnregistrer"); if(!e) return;
+  const etat = S.nouveau ? "perso" : (parId(S.type, S.idSel) || {})._etat;
+  e.disabled = !(S.sale || S.nouveau);
+  $("btnDupliquer").disabled = S.nouveau;
+  $("btnRetablir").hidden = !(etat === "modifie" && aOriginal(S.type, S.idSel));
+  $("btnSupprimer").disabled = S.nouveau;
+  if($("btnProposer")) $("btnProposer").disabled = S.nouveau || S.sale;   // la fiche enregistrée, pas le brouillon
+}
+
+// ----- Ports ---------------------------------------------------------------
+function rendrePorts(){
+  const b = S.brouillon; b.ports = b.ports || [];
+  const racine = h("div", { class: "champ large", "data-slot": "ports", id: "zonePorts" });
+  racine.append(h("span", { class: "lbl" }, CB_TXT.champs.ports));
+  if(!b.ports.length) racine.append(h("div", { class: "vide", style: "padding:6px 0" }, CB_TXT.port.aucun));
+  else{
+    const tb = h("tbody");
+    // Listes calculées une fois. Menus construits au premier usage : les signaux à l'ouverture du menu,
+    // les connecteurs au focus (avant, le menu ne contient que la valeur courante).
+    const sigOpts = signauxOptions();
+    const connOpts = connecteursOptions();
+    const modeleCs = h("select", null, h("option", { value: "" }, CB_TXT.choisir), connOpts.map(([v, n]) => h("option", { value: v }, n)));
+    b.ports.forEach((p, i) => {
+      const courant = connOpts.find(([v]) => v === p.connecteur);
+      const cs = h("select", { "aria-label": CB_TXT.port.connecteur, "data-p": "connecteur", onchange: (e) => { p.connecteur = e.target.value; marquerSale(); } },
+        h("option", { value: "" }, CB_TXT.choisir), courant ? h("option", { value: courant[0] }, courant[1]) : null);
+      const remplir = () => { if(cs.dataset.plein) return; cs.dataset.plein = "1"; const v = cs.value; cs.innerHTML = modeleCs.innerHTML; cs.value = v; };
+      cs.addEventListener("focus", remplir); cs.addEventListener("mousedown", remplir);
+      cs.value = p.connecteur || "";
+      const ss = h("select", { "aria-label": CB_TXT.port.sens, "data-p": "sens", onchange: (e) => { p.sens = e.target.value; marquerSale(); } },
+        h("option", { value: "" }, CB_TXT.choisir), CB.SENS.map((v) => h("option", { value: v }, CB_TXT.sens[v])));
+      ss.value = p.sens || "";
+      const cos = choixCote(p.cote, (v) => { if(v) p.cote = v; else delete p.cote; marquerSale(); });
+      const idInp = h("input", { type: "text", "aria-label": CB_TXT.port.id, "data-p": "id", value: p.id || "", oninput: (e) => { p.id = e.target.value; marquerSale(); } });
+      const nomInp = h("input", { type: "text", "aria-label": CB_TXT.port.nom, "data-p": "nom", value: p.nom || "", oninput: (e) => {
+        const ancien = CB.slug(p.nom || "");
+        p.nom = e.target.value;
+        if(!p.id || p.id === ancien){ p.id = CB.slug(p.nom); idInp.value = p.id; }
+        marquerSale();
+      } });
+      p.signaux = p.signaux || [];
+      tb.append(h("tr", { "data-port": String(i) },
+        h("td", null, nomInp), h("td", null, idInp), h("td", null, cs),
+        h("td", null, choixMultiple(sigOpts, p.signaux, (l) => { p.signaux = l; marquerSale(); }, false)),
+        h("td", null, ss), h("td", null, cos),
+        h("td", { class: "actions" },
+          h("button", { class: "petit", title: CB_TXT.port.monter, "aria-label": CB_TXT.port.monter, disabled: i === 0, onclick: () => deplacerPort(i, -1) }, "↑"),
+          h("button", { class: "petit", title: CB_TXT.port.descendre, "aria-label": CB_TXT.port.descendre, disabled: i === b.ports.length - 1, onclick: () => deplacerPort(i, 1) }, "↓"),
+          h("button", { class: "petit danger", title: CB_TXT.port.supprimer, "aria-label": CB_TXT.port.supprimer, onclick: () => { b.ports.splice(i, 1); marquerSale(); rendreFormulaire(); } }, "✕"))));
+    });
+    racine.append(h("div", { class: "ports-wrap" }, h("table", { class: "ports" }, h("colgroup", null, [["24%"], ["16%"], ["18%"], ["17%"], ["128px"], ["86px"], ["104px"]].map((c) => h("col", { style: "width:" + c[0] }))), h("thead", null, h("tr", null, [CB_TXT.port.nom, CB_TXT.port.id, CB_TXT.port.connecteur, CB_TXT.port.signaux, CB_TXT.port.sens, CB_TXT.port.cote, ""].map((x) => h("th", { title: x === CB_TXT.port.cote ? CB_TXT.port.coteAide : null }, x)))), tb)));
+  }
+  racine.append(h("span", { class: "err-champ", "data-erreur": "ports" }));
+  racine.append(h("div", { class: "barre" },
+    h("button", { id: "btnAjoutPort", onclick: () => { b.ports.push({ id: "", nom: "", connecteur: "", signaux: [], sens: "" }); marquerSale(); rendreFormulaire(); const l = document.querySelectorAll('#formulaire tr[data-port] input[data-p="nom"]'); if(l.length) l[l.length - 1].focus(); } }, "+ " + CB_TXT.port.ajouter),
+    h("button", { id: "btnSerie", onclick: () => { S.serieOuverte = !S.serieOuverte; rendreFormulaire(); } }, "+ " + CB_TXT.port.serie)));
+  if(S.serieOuverte) racine.append(rendreSerie());
+  return racine;
+}
+function choixCote(v, f, id){
+  const s = h("select", { id, "aria-label": CB_TXT.port.cote, title: CB_TXT.port.coteAide, "data-p": "cote", onchange: (e) => f(e.target.value) }, Object.keys(CB_TXT.cotes).map((k) => h("option", { value: k }, CB_TXT.cotes[k])));
+  s.value = v || "";
+  return s;
+}
+function deplacerPort(i, d){
+  const l = S.brouillon.ports, j = i + d;
+  if(j < 0 || j >= l.length) return;
+  [l[i], l[j]] = [l[j], l[i]];
+  marquerSale(); rendreFormulaire();
+}
+let serieModele = { prefixe: "", nombre: 4, debut: 1, connecteur: "", signaux: [], sens: "", cote: "" };
+function rendreSerie(){
+  const m = serieModele;
+  const cs = h("select", { id: "serie-connecteur", onchange: (e) => { m.connecteur = e.target.value; } }, h("option", { value: "" }, CB_TXT.choisir), connecteursOptions().map(([v, n]) => h("option", { value: v }, n)));
+  cs.value = m.connecteur;
+  const ss = h("select", { id: "serie-sens", onchange: (e) => { m.sens = e.target.value; } }, h("option", { value: "" }, CB_TXT.choisir), CB.SENS.map((v) => h("option", { value: v }, CB_TXT.sens[v])));
+  ss.value = m.sens;
+  const lab = (txt, ctl) => h("div", { class: "champ" }, h("span", { class: "lbl" }, txt), ctl);
+  const err = h("span", { class: "err-champ", id: "serie-err" });
+  return h("div", { class: "serie", id: "zoneSerie" }, h("strong", null, CB_TXT.serie.titre),
+    h("div", { class: "grille" },
+      lab(CB_TXT.serie.prefixe, h("input", { type: "text", id: "serie-prefixe", placeholder: CB_TXT.serie.exemple, value: m.prefixe, oninput: (e) => { m.prefixe = e.target.value; } })),
+      lab(CB_TXT.serie.nombre, h("input", { type: "number", id: "serie-nombre", min: "1", max: "64", value: m.nombre, oninput: (e) => { m.nombre = Number(e.target.value); } })),
+      lab(CB_TXT.serie.debut, h("input", { type: "number", id: "serie-debut", min: "0", value: m.debut, oninput: (e) => { m.debut = Number(e.target.value); } })),
+      lab(CB_TXT.port.connecteur, cs), lab(CB_TXT.port.signaux, choixMultiple(signauxOptions(), m.signaux, (l) => { m.signaux = l; }, true)), lab(CB_TXT.port.sens, ss), lab(CB_TXT.port.cote, choixCote(m.cote, (v) => { m.cote = v; }, "serie-cote"))),
+    err,
+    h("div", { class: "barre" }, h("button", { class: "primaire", id: "btnSerieOk", onclick: () => {
+      const n = Math.floor(m.nombre), d = Math.floor(m.debut);
+      if(!m.prefixe.trim() || !CB.slug(m.prefixe) || !(n >= 1 && n <= 64) || !(d >= 0)){ err.textContent = CB_TXT.serie.erreur; return; }
+      const ports = CB.serie(m.prefixe.trim(), n, d, { connecteur: m.connecteur, signaux: m.signaux.slice(), sens: m.sens, cote: m.cote || undefined });
+      S.brouillon.ports.push(...ports);
+      S.serieOuverte = false; marquerSale(); rendreFormulaire();
+    } }, CB_TXT.serie.ajouter), h("button", { onclick: () => { S.serieOuverte = false; rendreFormulaire(); } }, CB_TXT.fermer)));
+}
+
+// ----- Validation ----------------------------------------------------------
+function nettoyer(b){
+  const e = clone(b);
+  delete e._etat;
+  if(S.type === "connecteurs"){
+    if(e._touche) e.accepte = (e._autres || []).concat(e._soi && e.id ? [e.id] : []);
+    else if(e._orig !== undefined) e.accepte = e._orig;
+  }
+  for(const k of ["_orig", "_soi", "_autres", "_touche"]) delete e[k];
+  for(const k of ["id", "marque", "modele", "nom", "source"]) if(typeof e[k] === "string") e[k] = e[k].trim();
+  if(S.type === "appareils"){
+    if(!e.source) delete e.source;
+    for(const k of ["u", "poids"]) if(typeof e[k] !== "number" || !(e[k] >= 0)) delete e[k];
+    for(const k of ["largeur", "profondeur"]) if(!(typeof e[k] === "number" && e[k] > 0)) delete e[k];
+    const avant = parId("appareils", e.id);
+    if(avant && avant.u !== e.u) delete e.uAVerifier;   // hauteur corrigée par l'utilisateur
+    e.verifie = e.verifie !== false;
+    e.ports = (e.ports || []).map((p) => { const q = clone(p); if(typeof q.nom === "string") q.nom = q.nom.trim(); if(typeof q.id === "string") q.id = q.id.trim(); return q; });
+  }
+  if(S.type === "racks"){
+    for(const k of ["marque", "source"]) if(!e[k]) delete e[k];
+    for(const k of ["largeur", "hauteur", "profondeur", "profondeurUtile", "poids", "chargeMax", "panneau", "pas"]) if(!(typeof e[k] === "number" && e[k] > 0)) delete e[k];
+    if(e.norme !== "autre"){ delete e.panneau; delete e.pas; }
+    e.arriere = !!e.arriere; e.verifie = e.verifie !== false;
+  }
+  if(S.type === "cables" && (typeof e.longueur !== "number" || !(e.longueur >= 0))) delete e.longueur;
+  return e;
+}
+function codesDe(b){
+  const el = nettoyer(b);
+  // Un nouveau connecteur peut s'apparier avec lui-même : son id n'existe pas encore dans la base, on l'écarte pour la validation.
+  const codes = CB.valider(S.base, S.type, S.type === "connecteurs" && el.accepte ? Object.assign({}, el, { accepte: el.accepte.filter((x) => x !== el.id) }) : el);
+  if(S.nouveau && el.id && parId(S.type, el.id) && !codes.includes("id-existant")) codes.push("id-existant");
+  return codes;
+}
+function creneauDe(code){
+  const t = S.type;
+  if(code.startsWith("champ-requis:")){ const c = code.slice(13); return c === "port" || c === "ports" ? "ports" : c; }
+  if(code === "id-invalide" || code === "id-existant") return "id";
+  if(code === "categorie-inconnue") return "categorie";
+  if(code === "famille-invalide") return "famille";
+  if(code === "niveau-invalide") return "niveau";
+  if(code === "domaine-invalide") return "domaine";
+  const rack = { "norme-invalide": "norme", "genre-invalide": "genre", "u-invalide": "u", "rack-largeur": "largeur", "rack-hauteur": "hauteur", "rack-profondeur": "profondeurUtile" }[code];
+  if(rack) return rack;
+  if(code === "connecteur-inconnu") return t === "connecteurs" ? "accepte" : t === "cables" ? "connecteurA" : "ports";
+  if(code === "signal-inconnu") return t === "cables" ? "signaux" : "ports";
+  if(code === "port-double" || code === "sens-invalide") return "ports";
+  return null;
+}
+function majErreurs(){
+  const z = $("formulaire");
+  z.querySelectorAll(".err-champ").forEach((e) => { e.textContent = ""; });
+  z.querySelectorAll(".champ.invalide").forEach((e) => e.classList.remove("invalide"));
+  const gen = $("erreursGen"); gen.textContent = ""; gen.hidden = true;
+  if(!S.brouillon) return [];
+  const codes = codesDe(S.brouillon);
+  const generaux = [];
+  for(const c of codes){
+    const slot = creneauDe(c);
+    const cible = slot && z.querySelector('[data-erreur="' + slot + '"]');
+    if(cible){
+      cible.textContent += (cible.textContent ? " " : "") + phraseErreur(c);
+      const bloc = cible.closest(".champ"); if(bloc) bloc.classList.add("invalide");
+    }else generaux.push(c);
+  }
+  if(codes.length){
+    gen.hidden = false;
+    gen.append(CB_TXT.erreursTitre, h("ul", null, codes.map((c) => h("li", null, phraseErreur(c)))));
+  }
+  return codes;
+}
+
+// ----- Actions -------------------------------------------------------------
+// Appariement symétrique : le connecteur `id` passe de la liste `avant` à la liste `apres` ; ses partenaires ajoutés
+// ou retirés sont mis à jour dans le perso `p` (un simple renommage ne touche aucun partenaire). Un partenaire qui
+// redevient identique à sa fiche fournie est rétabli plutôt que gardé en « modifié ». Renvoie { p, n }.
+function symetriser(p, id, avant, apres){
+  avant = avant.filter((x) => x !== id); apres = apres.filter((x) => x !== id);
+  let n = 0;
+  for(const idAutre of [...avant.filter((x) => !apres.includes(x)), ...apres.filter((x) => !avant.includes(x))]){
+    const autre = parId("connecteurs", idAutre);
+    if(!autre) continue;
+    const a = autre.accepte || [], a_deja = a.includes(id), veut = apres.includes(idAutre);
+    if(veut === a_deja) continue;
+    const copie = clone(autre);
+    copie.accepte = veut ? a.concat(id) : a.filter((x) => x !== id);
+    const orig = (ORIGINE.connecteurs || []).find((o) => o.id === idAutre);
+    const pareil = orig && JSON.stringify((orig.accepte || []).slice().sort()) === JSON.stringify(copie.accepte.slice().sort()) &&
+      JSON.stringify(Object.assign({}, orig, { accepte: null })) === JSON.stringify(Object.assign({}, copie, { _etat: undefined, accepte: null }));
+    p = pareil ? CB.retablir(p, "connecteurs", idAutre) : CB.enregistrer(p, "connecteurs", copie);
+    n++;
+  }
+  return { p, n };
+}
+
+function enregistrer(){
+  S.tentative = true;
+  const codes = majErreurs();
+  if(codes.length){ statut(CB_TXT.erreursTitre + " " + codes.length, "err"); const e = document.querySelector(".invalide input,.invalide select"); if(e) e.focus(); return; }
+  const t = S.type, el = nettoyer(S.brouillon);
+  const ancien = S.nouveau ? null : parId(t, S.idSel);
+  if(ancien) el._etat = ancien._etat;   // ruling R6 : l'état de la fiche appliquée accompagne l'élément
+  let p;
+  try{ p = CB.enregistrer(S.perso, t, el); }
+  catch(e){ statut(phraseErreur(String(e.message || e)), "err"); return; }
+  let symetrie = 0;
+  if(t === "connecteurs") ({ p, n: symetrie } = symetriser(p, el.id, (ancien && ancien.accepte) || [], el.accepte || []));
+  if(!valider_perso(p)) return;
+  const id = el.id;
+  S.nouveau = false; S.sale = false; S.tentative = false;
+  choisir(id);
+  rendreOnglets(); rendreFiltres(); rendreListe(); rendreTesteur();
+  statut(CB_TXT.msg.enregistre(nomElement(t, el)) + (symetrie ? " " + CB_TXT.msg.symetrie(symetrie) : ""), "ok");
+}
+
+async function dupliquer(){
+  if(S.nouveau || !(await quitterOk())) return;
+  const t = S.type;
+  let c;
+  try{ c = CB.dupliquer(S.base, t, S.idSel); }
+  catch(e){ statut(phraseErreur(String(e.message || e)), "err"); return; }
+  S.idSel = null; S.brouillon = prepAccepte(c); S.nouveau = true; S.sale = true; S.tentative = false; S.idAuto = false; S.serieOuverte = false;
+  rendreListe(); rendreFormulaire();
+  statut(CB_TXT.msg.duplique, "ok");
+}
+
+async function supprimer(){
+  if(S.nouveau || !S.idSel) return;
+  const t = S.type, o = parId(t, S.idSel), nom = nomElement(t, o);
+  const ok = await confirmer(CB_TXT.confirm.supprimerTitre, o._etat === "perso" ? CB_TXT.confirm.supprimerPerso(nom) : !aOriginal(t, o.id) ? CB_TXT.supprimerSansOriginal(nom) : CB_TXT.confirm.supprimerFourni(nom), CB_TXT.supprimer, true);
+  if(!ok) return;
+  let p;
+  try{ p = CB.supprimer(S.perso, S.base, t, o.id); }
+  catch(e){
+    const code = String(e.message || e);
+    if(code === "reference-utilisee") await refus(t, o);
+    else statut(phraseErreur(code), "err");
+    return;
+  }
+  if(t === "connecteurs"){
+    // Plus de référence pendante : on retire ce connecteur des listes `accepte` des autres.
+    for(const autre of liste("connecteurs")){
+      if(autre.id === o.id || !(autre.accepte || []).includes(o.id)) continue;
+      const copie = clone(autre); copie.accepte = copie.accepte.filter((x) => x !== o.id);
+      p = CB.enregistrer(p, "connecteurs", copie);
+    }
+  }
+  if(!valider_perso(p)) return;
+  aucuneSelection(); rendreTout();
+  statut(CB_TXT.msg.supprime(nom), "ok");
+}
+async function refus(t, o){
+  const ids = CB.utilisePar(S.base, t, o.id);
+  const noms = ids.map((id) => { const x = parId("appareils", id) || parId("cables", id); return x ? nomElement(parId("appareils", id) ? "appareils" : "cables", x) + " (" + id + ")" : id; });
+  const max = 15;
+  const corps = h("div", { id: "refusCorps" }, h("p", null, phraseErreur("reference-utilisee")), h("p", null, CB_TXT.refus.corps(t)),
+    h("ul", null, noms.slice(0, max).map((n) => h("li", null, n)), noms.length > max ? h("li", null, CB_TXT.refus.plus(noms.length - max)) : null));
+  await modale(CB_TXT.refus.titre, corps, [{ texte: CB_TXT.fermer, valeur: true, primaire: true }]);
+}
+
+async function retablir(){
+  if(S.nouveau || !S.idSel) return;
+  const t = S.type, o = parId(t, S.idSel);
+  if(!o || o._etat !== "modifie") return;
+  const nom = nomElement(t, o);
+  if(!(await confirmer(CB_TXT.confirm.retablirTitre, CB_TXT.confirm.retablir(nom), CB_TXT.retablir, false))) return;
+  let p = CB.retablir(S.perso, t, o.id), symetrie = 0;
+  if(t === "connecteurs"){
+    // Les partenaires suivent : l'appariement redevient celui de la fiche fournie, des deux côtés.
+    const orig = (ORIGINE.connecteurs || []).find((x) => x.id === o.id);
+    ({ p, n: symetrie } = symetriser(p, o.id, o.accepte || [], (orig && orig.accepte) || []));
+  }
+  if(!valider_perso(p)) return;
+  S.sale = false;
+  rendreOnglets(); rendreFiltres();
+  if(parId(t, o.id)) choisir(o.id); else { aucuneSelection(); rendreListe(); rendreFormulaire(); }
+  rendreTesteur();
+  statut(CB_TXT.msg.retabli(nom) + (symetrie ? " " + CB_TXT.msg.symetrie(symetrie) : ""), "ok");
+}
+
+// ----- Export / import -----------------------------------------------------
+function exporter(){
+  const texte = CB.exporter(S.perso);
+  const d = new Date(), z = (n) => String(n).padStart(2, "0");
+  const nom = "base-cablage-" + d.getFullYear() + "-" + z(d.getMonth() + 1) + "-" + z(d.getDate()) + ".json";
+  if(telecharger(nom, texte, "json")) return;
+  const vide = CB.TYPES.every((t) => !S.perso.elements[t].length && !S.perso.supprimes[t].length);
+  statut(CB_TXT.msg.exporte(nom) + (vide ? " " + CB_TXT.msg.exportVide : ""), "ok");
+}
+// Dans RBTools : fenêtre « Enregistrer » de l'application (CB_EDITEUR.hote.enregistrer(nom, texte, ext)), et renvoie true.
+function telecharger(nom, texte, ext){
+  const hote = window.CB_EDITEUR.hote;
+  if(hote && typeof hote.enregistrer === "function"){ hote.enregistrer(nom, texte, ext); return true; }
+  const url = URL.createObjectURL(new Blob([texte], { type: ext === "json" ? "application/json" : "text/csv" }));
+  const a = h("a", { href: url, download: nom });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  return false;
+}
+// « Importer » : fichier, modèle de tableau ou proposition collée.
+async function choisirImport(){
+  const C = CB_TXT.choixImport;
+  let fermer = null;
+  const option = (id, texte, aide, f) => h("button", { id, onclick: () => { fermer.click(); f(); } }, texte, h("small", null, aide));
+  const corps = h("div", { class: "choix-import" }, option("impFichier", C.fichier, C.fichierAide, () => $("fichier").click()), option("impModele", C.modele, C.modeleAide, telechargerModele), option("impColler", C.coller, C.collerAide, collerProposition));
+  const fin = modale(C.titre, corps, [{ texte: CB_TXT.annuler, valeur: null, annuler: true }]);
+  fermer = corps.parentNode.querySelector(".barre button");
+  await fin;
+}
+function telechargerModele(){ telecharger(CB_TXT.tableau.modeleNom, CB.tableau.modele("appareils", CB_TXT.tableau.exemple[0], CB_TXT.tableau.exemple.slice(1)), "csv"); }
+async function collerProposition(){
+  const zone = h("textarea", { id: "collerTexte", "aria-label": CB_TXT.coller.titre, placeholder: "RBT1.…" });
+  const q = modale(CB_TXT.coller.titre, h("div", null, h("p", null, CB_TXT.coller.aide), zone), [{ texte: CB_TXT.annuler, valeur: false, annuler: true }, { texte: CB_TXT.coller.ajouter, valeur: true, primaire: true }]);
+  zone.focus();
+  if((await q) !== true || !(await quitterOk())) return;
+  importerTexte(zone.value);
+}
+// Fichier choisi ou déposé : base .json, ou tableau.
+async function importerFichier(f){
+  let r;
+  try{ r = CB.tableur.lire(new Uint8Array(await f.arrayBuffer())); }
+  catch(e){ statut(phraseErreur(e.name === "NotReadableError" ? "lecture-fichier" : String(e.message || e)), "err"); return false; }
+  if(!(await quitterOk())) return false;
+  return r.genre === "json" ? importerTexte(r.texte) : importerTableau(r.feuilles, f.name);
+}
+const idAppareil = CB.idAppareil;
+// Association des colonnes, avec un aperçu recalculé à chaque changement.
+async function importerTableau(feuilles, nomFichier){
+  const T = CB_TXT.tableau, o = { feuille: 0, type: S.type === "racks" ? "racks" : "appareils", mode: "garder", categorie: "", entete: -1, colonnes: {} };
+  let resultat = null;
+  const zone = h("div", { id: "importTableau" });
+  const reconnaitre = () => Object.assign(o, CB.tableau.reconnaitre(feuilles[o.feuille].lignes, o.type));
+  const liste = (id, l, v, f) => { const s = h("select", { id, onchange: (e) => { f(e.target.value); rendre(); } }, l.map(([k, n]) => h("option", { value: k }, n))); s.value = v; return s; };
+  const bloc = (nom, c, classe) => h("div", { class: "champ" + (classe || "") }, h("label", null, nom, c));
+  const nomChamp = (f) => f === "u" && o.type === "racks" ? CB_TXT.champs.uRack : ({ port: CB_TXT.port.nomPort, nombre: CB_TXT.port.nombre, connecteur: CB_TXT.port.connecteur, signaux: CB_TXT.port.signaux, sens: CB_TXT.port.sens, cote: CB_TXT.port.cote })[f] || CB_TXT.champs[f] || f;
+  function rendre(){
+    const actif = document.activeElement && document.activeElement.id, lignes = feuilles[o.feuille].lignes;
+    const titres = o.entete >= 0 ? lignes[o.entete] || [] : [], large = Math.max(...lignes.slice(0, 200).map(l => l.length), 1);
+    const colonnes = [["", T.aucune]].concat(Array.from({ length: large }, (_, i) => {
+      const ex = lignes.slice(o.entete + 1).map(l => l[i]).find(v => v !== undefined && v !== "");
+      return [String(i), (String(titres[i] || "").trim() || T.colonne(i + 1)) + (ex !== undefined ? " · " + String(ex).slice(0, 24) : "")];
+    }).filter((x, i) => lignes.some(l => l[i] !== undefined && l[i] !== "")));
+    const champs = Object.keys(CB.tableau.CHAMPS[o.type]), requis = CB.tableau.REQUIS[o.type];
+    zone.textContent = "";
+    zone.append(h("div", { class: "assoc" }, bloc(T.contenu, liste("tab-type", [["appareils", CB_TXT.onglets.appareils], ["racks", CB_TXT.onglets.racks]], o.type, (v) => { o.type = v; reconnaitre(); })),
+        feuilles.length > 1 ? bloc(T.feuille, liste("tab-feuille", feuilles.map((f, i) => [String(i), f.nom]), String(o.feuille), (v) => { o.feuille = Number(v); reconnaitre(); })) : null,
+        bloc(T.entete, h("input", { type: "number", id: "tab-entete", min: "0", max: String(lignes.length), value: o.entete + 1, onchange: (e) => { o.entete = Math.max(-1, Math.min(lignes.length - 1, Math.floor(Number(e.target.value) || 0) - 1)); rendre(); } })),
+        o.type === "appareils" ? bloc(T.categorie, liste("tab-categorie", [["", CB_TXT.choisir]].concat(options("categories").map(c => [c.id, c.nom])), o.categorie, (v) => { o.categorie = v; })) : null,
+        bloc(T.mode, liste("tab-mode", Object.keys(T.modes).map(k => [k, T.modes[k]]), o.mode, (v) => { o.mode = v; }))),
+      h("strong", null, T.associer), h("p", { style: "margin:2px 0;color:var(--muted);font-size:12px" }, T.associerAide),
+      h("div", { class: "assoc" }, champs.map(f => bloc(nomChamp(f) + (f === requis ? " *" : ""), liste("tab-c-" + f, colonnes, o.colonnes[f] === undefined ? "" : String(o.colonnes[f]), (v) => { if(v === "") delete o.colonnes[f]; else o.colonnes[f] = Number(v); }), o.colonnes[f] === undefined ? " vide-col" : ""))));
+    const bouton = zone.parentNode && zone.parentNode.querySelector(".barre button.primaire");
+    if(o.colonnes[requis] === undefined){ resultat = null; zone.append(h("p", { class: "erreurs" }, T.manque(nomChamp(requis)))); }
+    else{
+      const r = resultat = CB.tableau.convertir(S.base, lignes, Object.assign({ idAppareil }, o)), max = 8;
+      const cat = (id) => (parId("categories", id) || {}).nom || "";
+      zone.append(h("p", { id: "tab-bilan" }, h("strong", null, T.bilan(r))));
+      if(r.elements.length) zone.append(h("div", { class: "apercu-t" }, h("table", null, h("tbody", null, r.elements.slice(0, max).map(e => h("tr", null, h("td", null, nomElement(o.type, e)), h("td", null, o.type === "racks" ? CB_TXT.normes[e.norme] : cat(e.categorie)),
+        h("td", null, e.u ? e.u + " U" : ""), h("td", null, ["largeur", "profondeur"].filter(k => e[k]).map(k => CB_TXT.champs[k] + " " + e[k]).join(" · ")), h("td", null, e.ports ? T.portsN(e.ports.length) : ""))), r.elements.length > max ? h("tr", null, h("td", { colspan: "5" }, T.suite(r.elements.length - max))) : null))));
+      if(r.avis.length) zone.append(h("strong", null, T.avisTitre(r.avis.length)), h("div", { class: "avis-t", id: "tab-avis" }, r.avis.slice(0, 200).map(a => h("div", null, T.ligne(a.ligne) + (a.nom ? a.nom + " : " : "") + (a.refuse ? T.refuse(phraseErreur(a.code)) : T.avis[a.code](a.valeur))))));
+    }
+    if(bouton) bouton.disabled = !(resultat && resultat.elements.length);
+    if(actif && $(actif)) $(actif).focus();
+  }
+  reconnaitre(); rendre();
+  const q = modale(T.titre(nomFichier || ""), zone, [{ texte: CB_TXT.annuler, valeur: false, annuler: true }, { texte: CB_TXT.importer, valeur: true, primaire: true }], true);
+  rendre();
+  if((await q) !== true || !resultat){ statut(CB_TXT.msg.importAnnule); return false; }
+  const t = o.type, elements = { [t]: resultat.elements }, modifies = { [t]: resultat.elements.filter(e => aOriginal(t, e.id)).map(e => e.id) };
+  const n = resultat.avis.length;
+  if(S.type !== t){ S.type = t; S.recherche = ""; }
+  return (await importerTexte(JSON.stringify({ format: "rbtools.cablage.db", version: 1, elements, supprimes: {}, modifies }), true)) && n + 1;
+}
+
+// ----- Proposer une fiche à la base commune ----------------------------------
+async function proposer(){
+  if(S.nouveau || S.sale || !S.idSel) return;
+  const P = CB_TXT.proposer, t = S.type, o = parId(t, S.idSel), nom = nomElement(t, o), hote = window.CB_EDITEUR.hote;
+  const code = await CB.proposition.coder(CB.proposition.construire(S.base, t, o.id));
+  const iNom = h("input", { type: "text", id: "propNom", maxlength: "80" }), iMail = h("input", { type: "text", id: "propMail", maxlength: "120" }), iNote = h("textarea", { id: "propNote", maxlength: "2000" });
+  const champP = (n, c) => h("div", { class: "champ", style: "margin-bottom:8px" }, h("label", null, n, c));
+  let erreur = "";
+  const texte = () => [P.resume(CB_TXT.singulier[t], nom), o._etat === "modifie" ? P.correction : "", [o.categorie ? P.champsResume.categorie + CB.DP + ((parId("categories", o.categorie) || {}).nom || o.categorie) : "", o.u ? o.u + " U" : "", o.ports ? P.champsResume.ports + CB.DP + o.ports.length : ""].filter(Boolean).join(" · "),
+    o.source ? P.champsResume.source + CB.DP + o.source : "", iNote.value.trim() ? P.champsResume.remarque + CB.DP + iNote.value.trim() : ""].filter(Boolean).join("\n");
+  for(;;){
+    const manuel = erreur || !(hote && hote.proposer);
+    const brut = h("textarea", { readonly: true, id: "propTexte" });
+    const corps = h("div", null, h("p", null, P.aide), champP(P.nom, iNom), champP(P.email, iMail), champP(P.note, iNote), erreur ? h("p", { class: "erreurs" }, P.echec(erreur)) : null,
+      manuel ? h("div", null, h("p", null, P.manuel + " ", h("strong", null, (hote && hote.adresse) || "richardloubieres.pro@outlook.fr")), brut) : null);
+    const majTexte = () => { brut.value = [texte(), [iNom.value.trim(), iMail.value.trim()].filter(Boolean).join(" · "), code].filter(Boolean).join("\n\n"); };
+    iNom.oninput = iMail.oninput = iNote.oninput = majTexte; majTexte();
+    const boutons = [{ texte: CB_TXT.annuler, valeur: null, annuler: true }];
+    if(manuel) boutons.push({ texte: P.copier, valeur: "copier", primaire: !(hote && hote.proposer) });
+    if(hote && hote.proposer) boutons.push({ texte: P.envoyer, valeur: "envoyer", primaire: true });
+    const r = await modale(P.titre(nom), corps, boutons);
+    if(!r) return false;
+    if(r === "copier"){
+      try{ await navigator.clipboard.writeText(brut.value); }
+      catch(e){ document.body.append(brut); brut.select(); document.execCommand("copy"); brut.remove(); }
+      statut(P.copie, "ok"); return true;
+    }
+    statut(P.envoi);
+    try{ await hote.proposer({ name: iNom.value.trim(), email: iMail.value.trim(), message: texte(), fiche: code }); statut(P.merci, "ok"); return true; }
+    catch(e){ erreur = String(e.message || e); statut(P.echec(erreur), "err"); }
+  }
+}
+// Import en deux temps : CB.importer calcule un aperçu (rien n'est enregistré), puis l'utilisateur confirme.
+// `confirme` (facultatif, pour les tests) : réponse à la question, sans fenêtre.
+async function importerTexte(texte, confirme){
+  let r;
+  try{ if(CB.proposition.contient(texte)) texte = CB.proposition.decoder(texte); else if(/^\s*RBT/.test(texte) || !texte.trim()) throw new Error("proposition-absente"); r = CB.importer(S.perso, texte, ORIGINE); }
+  catch(e){ statut(phraseErreur(String(e.message || e)), "err"); return false; }
+  const ok = typeof confirme === "boolean" ? confirme
+    : await confirmer(CB_TXT.confirm.importTitre, CB_TXT.confirm.importApercu(r.ajoutes, r.remplaces, r.masques), CB_TXT.confirm.importer, false);
+  if(!ok){ statut(CB_TXT.msg.importAnnule); return false; }
+  if(!valider_perso(r.perso)) return false;
+  aucuneSelection(); rendreTout();
+  statut(CB_TXT.msg.importe(r.ajoutes, r.remplaces, r.masques), "ok");
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// Testeur de liaison
+// ---------------------------------------------------------------------------
+function rendreTesteur(){
+  const z = $("testeur");
+  z.hidden = !S.testeurOuvert;
+  $("btnTesteur").setAttribute("aria-expanded", String(S.testeurOuvert));
+  if(!S.testeurOuvert) return;
+  z.textContent = "";
+  const apps = options("appareils");
+  z.append(h("strong", null, CB_TXT.test.titre));
+  if(!apps.length){ z.append(h("div", { class: "vide", style: "padding:6px 0" }, CB_TXT.test.pasAppareil)); return; }
+  const T = S.test;
+  if(T.a && !parId("appareils", T.a)){ T.a = ""; T.pa = ""; }
+  if(T.b && !parId("appareils", T.b)){ T.b = ""; T.pb = ""; }
+  const bloc = (titre, cleA, cleP, idA, idP) => {
+    const sa = h("select", { id: idA, "aria-label": titre + CB.DP + CB_TXT.test.appareil, onchange: (e) => { T[cleA] = e.target.value; T[cleP] = ""; rendreTesteur(); } },
+      h("option", { value: "" }, CB_TXT.test.choisirAppareil), apps.map((a) => h("option", { value: a.id }, nomElement("appareils", a))));
+    sa.value = T[cleA];
+    const ap = parId("appareils", T[cleA]);
+    const sp = h("select", { id: idP, "aria-label": titre + CB.DP + CB_TXT.test.port, disabled: !ap, onchange: (e) => { T[cleP] = e.target.value; rendreTesteur(); } },
+      h("option", { value: "" }, CB_TXT.test.choisirPort), ((ap && ap.ports) || []).map((p) => h("option", { value: p.id }, p.nom || p.id)));
+    sp.value = T[cleP];
+    return h("div", { class: "champ" }, h("span", { class: "lbl" }, titre), sa, sp);
+  };
+  z.append(h("div", { class: "grille" }, bloc(CB_TXT.test.source, "a", "pa", "test-app-a", "test-port-a"), bloc(CB_TXT.test.destination, "b", "pb", "test-app-b", "test-port-b")));
+  const pa = ((parId("appareils", T.a) || {}).ports || []).find((p) => p.id === T.pa);
+  const pb = ((parId("appareils", T.b) || {}).ports || []).find((p) => p.id === T.pb);
+  // Signal transporté (facultatif) : parmi les signaux de la source ; « (tous) » juge les listes de capacités.
+  const sigSrc = ((pa && pa.signaux) || []).filter((i) => parId("signaux", i));
+  if(!sigSrc.includes(T.sig)) T.sig = "";
+  const ssig = h("select", { id: "test-signal", "aria-label": CB_TXT.test.signal, disabled: !sigSrc.length, onchange: (e) => { T.sig = e.target.value; rendreTesteur(); } },
+    h("option", { value: "" }, CB_TXT.test.tousSignaux), sigSrc.map((i) => h("option", { value: i }, parId("signaux", i).nom)));
+  ssig.value = T.sig;
+  z.append(h("div", { class: "champ", style: "max-width:320px;margin-bottom:6px" }, h("span", { class: "lbl" }, CB_TXT.test.signal), ssig));
+  const res = h("div", { id: "testResultat", class: "resultat" });
+  if(!pa || !pb){ res.className = "statut"; res.textContent = CB_TXT.test.attente; }
+  else{
+    const r = CB.compatibilite(S.base, pa, pb, T.sig || undefined);
+    // Alimentation : « debit » = capacité de la source inférieure à la demande (R13).
+    const alim = (T.sig ? [T.sig] : pa.signaux || []).every((i) => { const s = parId("signaux", i); return s && String(s.famille).startsWith("alim-"); });
+    const phrase = r.raisons.map((c) => (c === "debit" && alim ? CB_TXT.test.raisons.debitAlim : CB_TXT.test.raisons[c]) || c).join(" ; ");
+    res.className = "resultat " + r.etat;
+    res.dataset.etat = r.etat;
+    res.textContent = r.etat === "ok" ? CB_TXT.test.ok : r.etat === "avertissement" ? CB_TXT.test.avertissement(phrase) : CB_TXT.test.incompatible(phrase);
+  }
+  z.append(res);
+}
+
+// ---------------------------------------------------------------------------
+// Démarrage
+// ---------------------------------------------------------------------------
+function init(){
+  document.title = CB_TXT.titre + CB.DP + CB_TXT.sousTitre;
+  $("titre").append(CB_TXT.titre, h("small", null, CB_TXT.sousTitre));
+  $("btnTesteur").textContent = CB_TXT.testeur;
+  $("btnExport").textContent = CB_TXT.exporter;
+  $("btnImport").textContent = CB_TXT.importer;
+  $("btnTesteur").addEventListener("click", () => { S.testeurOuvert = !S.testeurOuvert; rendreTesteur(); });
+  $("btnExport").addEventListener("click", exporter);
+  $("btnImport").addEventListener("click", choisirImport);
+  $("fichier").addEventListener("change", async (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if(f) importerFichier(f);
+  });
+  // Ferme les menus déroulants de signaux quand on clique ailleurs.
+  document.addEventListener("click", (e) => { document.querySelectorAll("details.multi[open]").forEach((d) => { if(!d.contains(e.target)) d.removeAttribute("open"); }); });
+  document.addEventListener("scroll", (e) => { if(e.target.closest && e.target.closest(".options")) return; document.querySelectorAll("details.multi[open]").forEach((d) => d.removeAttribute("open")); }, true);
+  window.addEventListener("beforeunload", (e) => { if(S.sale){ e.preventDefault(); e.returnValue = ""; } });
+  rendreTout();
+  // Stockage en mémoire : bandeau permanent. Base illisible : ligne d'état (la copie brute est indiquée).
+  if(stockage === memoire){ $("bandeau").textContent = CB_TXT.stockage.memoire; $("bandeau").hidden = false; }
+  if(lecture.etat === "illisible") statut(lecture.sauvegarde ? CB_TXT.stockage.illisible(lecture.sauvegarde) : CB_TXT.stockage.illisibleSansCopie, "err");
+}
+// Seul point d'entrée global : état et actions, pour les tests et l'intégration dans RBTools.
+// Base modifiée ailleurs (onglet Rack de RBWire) pendant que cette page restait chargée : relue, sauf modification en cours.
+function relire(){
+  if(S.sale || S.nouveau) return false;
+  S.perso = CB.chargerPerso(stockage); recalculer();
+  if(S.idSel && !parId(S.type, S.idSel)) aucuneSelection(); else if(S.idSel) S.brouillon = prepAccepte(clone(parId(S.type, S.idSel)));
+  rendreTout();
+  return true;
+}
+function ouvrirOnglet(t){ if(S.type === t || S.sale || !CB.TYPES.includes(t)) return; S.type = t; S.recherche = ""; aucuneSelection(); rendreTout(); }
+window.CB_EDITEUR = { S, hote: null, relire, ouvrirOnglet, creer, choisir, enregistrer, dupliquer, supprimer, retablir, exporter, importerTexte, importerFichier, importerTableau, proposer, rendreTout, codesDe, lecture };
+init();
+})();
+</script>
+</body>
+</html>

@@ -11,6 +11,7 @@ $rid = 'osx-x64'
 $pub = Join-Path $work "mac-publish\$rid"
 New-Item -ItemType Directory -Force $out | Out-Null
 $v = & (Join-Path $PSScriptRoot 'version.ps1')
+& (Join-Path $PSScriptRoot 'app-page.ps1') | Out-Null   # .build\app.html : app.html + RBWire + base Câblage (repris par le .csproj)
 
 # 1) Publication autonome (fichier unique, moteur .NET inclus)
 & dotnet publish (Join-Path $mac 'RBToolsMac.csproj') -c Release -r $rid --self-contained true `

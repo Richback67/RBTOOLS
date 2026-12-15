@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RBWire : tests</title>
+<style>
+  body{background:#16181d;color:#d8dce4;font:14px/1.5 system-ui,sans-serif;margin:24px}
+  #resultat{font-size:20px;font-weight:700}
+  #resultat.ok{color:#4cc38a} #resultat.ko{color:#ff6b6b}
+  #details li{color:#ff9a9a;margin:4px 0}
+</style>
+</head>
+<body>
+<div id="resultat">En cours…</div>
+<ul id="details"></ul>
+<script>
+"use strict";
+window.CB = { LANG: "fr", LOC: "fr-FR" };   // la série se joue en français
+// Les navigateurs ne savent pas lister un dossier : fichiers énumérés dans l'ordre.
+// Un fichier de ATTENDUS absent, ou une exception au chargement, est noté et fait échouer la série (ECHEC) ;
+// un fichier prévu mais absent de ATTENDUS (tâche pas encore faite) est toléré.
+// moins de MINIMUM tests chargés fait aussi échouer la série. Mettre ATTENDUS et MINIMUM à jour à chaque tâche.
+const MINIMUM = 187;
+const ATTENDUS = [
+  "../../cablage/donnees/references.js", "../../cablage/donnees/blackmagic.js", "../../cablage/donnees/video.js",
+  "../../cablage/donnees/audio-intercom.js", "../../cablage/donnees/reseau-lumiere-elec.js", "../../cablage/donnees/gabarits.js", "../../cablage/donnees/racks.js", "../../cablage/donnees/complements.js", "../../cablage/donnees/communaute.js", "../../cablage/donnees/anglais.js", "../../cablage/textes.js", "../../cablage/textes.en.js",
+  "../../cablage/base.js", "../../cablage/tableur.js", "../../cablage/pdf.js", "../../cablage/import-tableau.js", "../../cablage/fiche-web.js", "../../cablage/tests/harnais.js",
+  "../textes.js", "../textes.en.js", "../projet.js", "../baies.js", "../controle.js", "../import-externe.js", "fixtures/externe-synthetique.js", "fixtures/charge.js", "../geometrie.js", "../trace.js", "../fichiers.js", "../liaisons.js", "../rendu.js", "../impression.js", "../rendu-baies.js", "../impression-baies.js", "../rapport.js", "../devis.js", "../recherche.js", "projet.test.js", "controle.test.js", "import-externe.test.js", "geometrie.test.js", "trace.test.js", "fichiers.test.js", "impression.test.js", "baies.test.js", "ports-bas.test.js", "rapport.test.js", "devis.test.js", "recherche.test.js", "langue.test.js"
+];
+const erreurs = [];
+let enCours = "";   // fichier en cours de chargement (en file://, le message d erreur est masqué : « Script error. »)
+window.addEventListener("error", function(e){
+  if(e.target && e.target.tagName === "SCRIPT") return;   // déjà noté par s.onerror
+  erreurs.push((enCours ? enCours + " : " : "") + (e.message || "erreur") + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : ""));
+});
+(function(){
+  const fichiers = [
+    "../../cablage/donnees/references.js", "../../cablage/donnees/blackmagic.js", "../../cablage/donnees/video.js",
+    "../../cablage/donnees/audio-intercom.js", "../../cablage/donnees/reseau-lumiere-elec.js", "../../cablage/donnees/gabarits.js", "../../cablage/donnees/racks.js", "../../cablage/donnees/complements.js", "../../cablage/donnees/communaute.js", "../../cablage/donnees/anglais.js", "../../cablage/textes.js", "../../cablage/textes.en.js",
+    "../../cablage/base.js", "../../cablage/tableur.js", "../../cablage/pdf.js", "../../cablage/import-tableau.js", "../../cablage/fiche-web.js", "../../cablage/tests/harnais.js",
+    "../textes.js", "../textes.en.js", "../projet.js", "../baies.js", "../controle.js", "../import-externe.js", "fixtures/externe-synthetique.js", "fixtures/charge.js", "../geometrie.js", "../trace.js", "../fichiers.js", "../liaisons.js", "../rendu.js", "../impression.js", "../rendu-baies.js", "../impression-baies.js", "../rapport.js", "../devis.js", "../recherche.js",
+    "projet.test.js", "controle.test.js", "import-externe.test.js", "geometrie.test.js", "trace.test.js", "fichiers.test.js", "impression.test.js", "baies.test.js", "ports-bas.test.js", "rapport.test.js", "devis.test.js", "recherche.test.js", "langue.test.js"
+  ];
+  let i = 0;
+  function suivant(){
+    if(i >= fichiers.length){
+      try{ window.lancerTests({ erreurs, minimum: MINIMUM }); }
+      catch(e){ document.getElementById("resultat").textContent = "ECHEC : harnais indisponible (" + e.message + ")"; }
+      return;
+    }
+    const s = document.createElement("script");
+    const nom = fichiers[i++];
+    s.src = enCours = nom;
+    s.onload = suivant;
+    s.onerror = function(){ if(ATTENDUS.includes(nom)) erreurs.push("fichier introuvable : " + nom); suivant(); };
+    document.body.appendChild(s);
+  }
+  suivant();
+})();
+</script>
+</body>
+</html>

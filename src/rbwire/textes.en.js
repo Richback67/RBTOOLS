@@ -1,0 +1,313 @@
+"use strict";
+// Textes affichés par RBWire, en anglais. Même forme que textes.js (contrôlée par tests/langue.test.js).
+window.RBW = window.RBW || {};
+(function(RBW){
+  const s = (n, un, plusieurs) => n + " " + (n === 1 ? un : plusieurs);   // « 1 port », « 2 ports »
+  const T = RBW.TEXTES.en = {
+    deuxPoints: (nom) => nom + ": ",
+    codes: {
+      "port-inconnu": "This port does not exist (any more).",
+      "meme-port": "A port cannot be connected to itself.",
+      "port-occupe": "This port is already connected. Tick “Multiple” on the port to accept several connections.",
+      "fiche-inconnue": "This device does not exist in the database.",
+      "json-invalide": "This file is not readable JSON (truncated or damaged file?). The current project is kept.",
+      "format-inconnu": "This file is not an RBWire project. The current project is kept.",
+      "version-future": "This project was saved by a newer version of RBWire. Update the tool to open it; the file was not changed.",
+      "contenu-invalide": "This RBWire project is incomplete or inconsistent (invalid devices, connections or identifiers). The current project is kept.",
+      "sans-reference": "This device has no original entry in the database.",
+      "appareil-inconnu": "This device does not exist (any more) in the project.",
+      "valeur-invalide": "Value refused: it would make the project impossible to reopen. Nothing was changed.",
+      "baie-inconnue": "This rack does not exist (any more).",
+      "baie-invalide": "This rack is incomplete: give it a name, a type, a standard width and 1 to 100 units.",
+      "baie-occupee": "Refused: equipment mounted in the rack would no longer fit. Move it first.",
+      "montage-inconnu": "This equipment is not (or no longer) in a rack.",
+      "connectique-invalide": "Connectors refused: 1 to 192 connectors, on 1 to 8 rows, and never more rows than connectors.",
+      "hors-baie": "This equipment sticks out of the top or bottom of the rack.",
+      "sans-montants-arriere": "This rack has no rear rails: equipment cannot be mounted from the rear.",
+      "trop-large": "This equipment is too wide for this rack, or sticks out on the side.",
+      "place-occupee": "This space is already taken.",
+      "norme-invalide": "This standard width does not exist.",
+      "genre-invalide": "This rack type does not exist.",
+      "u-invalide": "The height must be a whole number of units, from 1 to 100.",
+      "rack-largeur": "The outer width is smaller than the front panels.",
+      "rack-hauteur": "The outer height is smaller than the usable height.",
+      "rack-profondeur": "The usable depth is greater than the outer depth."
+    },
+    ui: {
+      titre: "RBWire", sousTitre: "Wiring diagram", sansTitre: "Untitled project",
+      nouveau: "New", ouvrir: "Open", enregistrer: "Save", imprimer: "Print",
+      aVenir: "Available in a future version.",
+      annuler: "Undo", retablir: "Redo", annulerTitre: "Undo (Ctrl+Z)", retablirTitre: "Redo (Ctrl+Y)",
+      zoomMoins: "Zoom out", zoomPlus: "Zoom in", zoom100: "Zoom to 100%", toutAfficher: "Show all",
+      outils: { selection: "Select", zone: "Area", texte: "Text" },
+      outilsAide: {
+        selection: "Select and move (drag the background: pan; Shift + drag the background: rectangle selection)",
+        zone: "Draw an area: drag on the sheet", texte: "Place a text: click on the sheet"
+      },
+      appareilLibre: "Free device", appareilLibreNom: "Device",
+      nouvelleZone: "Area", nouveauTexte: "Text",
+      bibliotheque: "Library",
+      recherche: "Search (brand, model)…",
+      tous: { domaine: "All domains", categorie: "All categories", marque: "All brands" },
+      compteur: (n, total) => n === total ? s(n, "entry", "entries") : n + " of " + total + " entries",
+      nPorts: (n) => s(n, "port", "ports"), feuille: "Drawing sheet",
+      biblioVide: "No matching entry.",
+      biblioAide: "Drag an entry onto the sheet (or double-click).",
+      domaines: { video: "Video", audio: "Audio", reseau: "Network", intercom: "Intercom", lumiere: "Lighting", electrique: "Power", controle: "Control" },
+      familles: { sdi: "SDI", hdmi: "HDMI", dp: "DisplayPort", "audio-analog": "Analogue audio", aes: "AES", dante: "Dante", madi: "MADI", avb: "AVB / Milan",
+        ethernet: "Ethernet", "fibre-video": "Video fibre", dmx: "DMX", "intercom-2w": "2-wire intercom", "intercom-4w": "4-wire intercom",
+        "alim-230": "230 V power", "alim-dc": "DC power", timecode: "Timecode", genlock: "Genlock", usb: "USB", serie: "Serial", vga: "VGA (analogue)" },
+      aVerifier: "to check",
+      aVerifierRaisons: {
+        ref: "Device without an original entry in the database.",
+        nonVerifiable: (n) => s(n, "port", "ports") + " cannot be checked (unknown connector or signal).",
+        precision: (n) => s(n, "port", "ports") + " with unspecified rate / level."
+      },
+      panneau: {
+        vide: "Select a device, a connection, an area or a text to see its properties.",
+        multiple: (n) => n + " items selected.",
+        appareil: "Device", zone: "Area", texte: "Text", liaison: "Connection",
+        nom: "Name", marque: "Brand", modele: "Model", fiche: "Original entry", sansFiche: "none (free or imported device)",
+        ports: "Ports", ajouterPort: "Add a port", supprimerPort: "Delete this port", aucunPort: "No port.",
+        nouveauPort: "Port", majBase: "Update from the database",
+        majAide: "Replaces the ports with those of the entry; connections of the matched ports are kept.",
+        texteLibre: "Text", dimensions: (l, h) => l + " × " + h + " px",
+        liaisonDe: "From", liaisonVers: "To", cable: "Cable", supprimer: "Delete"
+      },
+      port: { nom: "Name", connecteur: "Connector", signaux: "Signals", sens: "Direction", cote: "Side", masque: "Hidden", multiple: "Multiple",
+        section: "Section", ip: "IP", masqueReseau: "Mask", passerelle: "Gateway", faces: (av, ar) => "front " + av + " / rear " + ar,
+        filtre: "Filter…", signauxN: (n) => n === 0 ? "None" : s(n, "signal", "signals"), choisir: "(none)" },
+      sens: { in: "Input", out: "Output", io: "I / O", passage: "Through" },
+      cotes: { g: "Left", d: "Right", b: "Bottom" },
+      maj: {
+        titre: "Update from the database?",
+        resume: (c, a) => s(c, "port", "ports") + " matched (connections kept), " + s(a, "new port.", "new ports."),
+        perte: (n) => s(n, "connection", "connections") + " will be deleted:",
+        aucunePerte: "No connection will be deleted.",
+        plus: (n) => "… and " + n + " more.",
+        confirmer: "Update", fait: (nom) => "“" + nom + "” updated from the database."
+      },
+      nouveauTitre: "New project?", nouveauCorps: "The current drawing will be erased (Ctrl+Z will not bring it back). Continue?",
+      continuer: "Continue", fermer: "Close", annulerBouton: "Cancel",
+      msg: {
+        pose: (nom) => "“" + nom + "” placed.", colle: (n) => s(n, "item", "items") + " pasted.",
+        supprime: (n) => s(n, "item", "items") + " deleted.", rien: "Nothing to undo.", rienRetablir: "Nothing to redo.",
+        presseVide: "Nothing to paste: copy a selection first (Ctrl+C).", copie: (n) => s(n, "item", "items") + " copied.",
+        cree: "Project created. Drag devices from the library onto the sheet.",
+        demo: "Demonstration project (made-up data).",
+        relie: (cable) => "Connection " + (cable || "") + " created.",
+        relieEtat: (cable, message) => "Connection " + (cable || "") + " created: " + message,
+        pointAjoute: "Waypoint added.", pointRetire: "Waypoint removed."
+      },
+      infos: "Project information", infosBouton: "Information", infosTitre: "Project information (title block: title, client, venue, date…)",
+      onglets: { biblio: "Library", revoir: "To review" },
+      revoir: {
+        compteur: (n) => "To review: " + n, titre: "Connections to review: click to show the list",
+        vide: "No connection to review.",
+        resume: (n, total) => n + " of " + s(total, "connection", "connections") + " to review. Click one to select it.",
+        etats: { incompatible: "Incompatible", avertissement: "To check", "a-preciser": "Rate to specify", "non-verifiable": "Cannot be checked" },
+        sansNumero: "(no number)"
+      },
+      liaison: {
+        etat: "Check", signal: "Signal carried", aPreciser: "(to specify)", signalES: (x) => "Original signal: " + x,
+        numero: "Cable number", cable: "Catalogue cable", aucunCable: "(none)", correspondants: "Cables that fit these connectors",
+        autres: "Other catalogue cables", longueur: "Length (m)", etiquette: "Label",
+        points: "Waypoints", aucunPoint: "None: automatic routing.",
+        pointsAide: "Double-click the line to add a point; drag a point to move it; double-click a point to remove it.",
+        retracer: "Reroute automatically", retirerPoint: "Remove this point", inconnu: (id) => id + " (not in the database)"
+      },
+      preciser: {
+        titre: "Specify the rate",
+        aide: (n, nom) => s(n, "connection", "connections") + " to specify on “" + nom + "”.",
+        choix: (nom, n) => nom + " (" + s(n, "connection", "connections") + ")",
+        bouton: "Specify the rate of all this device's connections that need it",
+        aucun: "No signal is carried by both ports of these connections: specify them one by one or complete the ports.",
+        fait: (n, i) => s(n, "connection", "connections") + " specified" + (i ? "; " + i + " still to specify (signal missing from one of the ports)." : ".")
+      },
+      fichiers: {
+        enregistre: (nom) => "Saved: " + nom,
+        telecharge: (nom) => "File downloaded: check that it was saved (“" + nom + "”, downloads folder).",
+        telechargeProjet: " The project is still marked as unsaved (warning on close, backup copy kept).",
+        erreur: (m) => "Cannot save: " + m,
+        lecture: "This file could not be read. The current project is kept.",
+        ouvert: (nom) => "“" + nom + "” opened.",
+        corrige: (c) => s(c.length, "unreadable value was", "unreadable values were") + " replaced (e.g. " + c.slice(0, 3).map(x => (x.id ? x.id + ": " : "") + x.champ).join(", ") + "); the ports concerned cannot be checked. Review, then save.", importe: (nom) => "“" + nom + "” imported.",
+        refusTitre: "Cannot open",
+        remplacerTitre: "Replace the current project?",
+        remplacerCorps: "The current project has changes that are not saved to a file. They will be lost (Ctrl+Z will not bring them back).",
+        remplacer: "Open anyway",
+        quitter: "Some changes are not saved to a file.",
+        typeFichier: "RBWire project (.json)",
+        occupe: "File ignored: finish with the open window first."
+      },
+      copie: {
+        bandeau: "Automatic backup impossible: save the file",
+        raisons: { "stockage-plein": "The browser storage is full.", "stockage-indisponible": "The browser storage is unavailable (disabled, or private browsing)." }
+      },
+      reprise: {
+        titre: "Resume the project in progress?",
+        corps: (titre, date) => "A project was left in progress in this browser: “" + titre + "”" + (date ? ", copy from " + date : "") + ".",
+        nonEnregistre: "It contains changes that were not saved to a file.",
+        nouveauAide: "“New project” keeps this copy until the next change.",
+        reprendre: "Resume the project", nouveau: "New project", repris: "Project resumed."
+      },
+      ficheWeb: {
+        bouton: "Missing equipment?", boutonAide: "Searches equipment on the web, reads its connectors and dimensions, and adds it to your database",
+        titre: "Find equipment on the web", marque: "Brand", modele: "Model", categorie: "Category", choisirCategorie: "Choose…", chercher: "Search the web",
+        adresse: "Address of the product page or of its PDF datasheet", adresseExemple: "https://…", lire: "Read the page",
+        autrement: "Saved PDF datasheet or copied text", pdf: "Choose a PDF…", coller: "Text of the page (Ctrl+A then Ctrl+C on the page)", collerExemple: "SDI In\t2 x BNC\nWeight\t3.2 kg", lireTexte: "Read this text",
+        depart: "Start the search, open the manufacturer's page, then copy its address here. Only the brand and the model are sent.", ouverte: "Search opened in your browser. Copy here the address of the manufacturer's “Specifications” page.",
+        lecture: "Reading…", rien: "No readable specifications here. Try the manufacturer's “Specifications” page or PDF datasheet, or paste the text of the page.",
+        lu: (p, m) => (p === 0 ? "No port read" : p === 1 ? "1 port read" : p + " ports read") + (m ? ", dimensions or weight found." : ", without dimensions.") + " Compare with the page before adding.",
+        u: "Height (U)", largeur: "Width (mm)", profondeur: "Depth (mm)", poids: "Weight (kg)",
+        port: "Port", nombre: "Count", connecteur: "Connector", sens: "Direction", signaux: "Signals", sensNoms: { in: "input", out: "output", io: "input / output" }, retirer: "Remove this port", ajouterPort: "Add a port",
+        relire: "The entry is saved in your database, marked “to check”, with the address of the page. You can complete it in the equipment database.", enregistrer: "Add to the database",
+        sansModele: "Enter the brand and the model.", sansCategorie: "Choose a category.", refus: "This entry is incomplete: check the brand, the model and the ports.", stockage: "The database could not be saved (storage full or unreadable).",
+        ajoute: (n) => n + " added to your database."
+      },
+      devis: {
+        bouton: "Import a quote…", boutonAide: "Places the equipment of a quote (PDF, Excel, CSV or text) on the diagram, without connecting it",
+        titre: "Import a quote", titreDe: (n) => "Import a quote: " + n, aide: "The equipment of the quote is added to the open project, without connections. You check the list first.",
+        choisir: "Choose a file…", formats: "PDF, Excel (.xlsx, .xls) or CSV", coller: "Or paste the text of the quote", collerExemple: "2 x Blackmagic ATEM Mini Pro\n1 x Yamaha QL5", analyser: "Continue",
+        verifier: "Check the quantities and the equipment. A row without a database entry becomes a free device, to which you add the ports.",
+        placer: "Place", quantite: "Qty", ligne: "Quote line", equipement: "Database equipment", etat: "Status", libre: "Free device (search the database…)",
+        etats: { reconnu: "recognised", confirmer: "to confirm", libre: "not in database", ecarte: "left out" },
+        ecartes: (n) => n === 1 ? "1 line left out (service, cable, total…)" : n + " lines left out (services, cables, totals…)", aucunReconnu: "No equipment recognised.",
+        total: (n) => n === 0 ? "No device to place." : n === 1 ? "1 device to place." : n + " devices to place.", poser: "Place on the diagram",
+        trouver: "Find…", trouverAide: "Searches this equipment on the web, reads its connectors and dimensions, and adds it to your database",
+        fait: (n) => (n === 1 ? "1 device placed" : n + " devices placed") + ", without connections. Ctrl+Z to undo.",
+        erreurs: { "fichier-abime": "This file is damaged or unreadable.", "pdf-protege": "This PDF is protected: open it, copy its text and paste it into “Import a quote”.",
+          "pdf-sans-texte": "This PDF contains no readable text (scanned document?). Copy the lines by hand, or use the Excel version.",
+          "pas-un-tableau": "This file is neither a PDF nor an Excel or CSV spreadsheet.", "tableau-vide": "This spreadsheet is empty.", "tableau-trop-grand": "This spreadsheet is too large (20,000 rows at most).",
+          "tableau-protege": "This workbook is password protected: save a copy without a password.", "xls-trop-ancien": "This .xls file is too old: save it as .xlsx or .csv with Excel.",
+          "devis-sans-ligne": "No equipment line found in this quote.", "devis-vide": "No row ticked: nothing was placed.", "devis-trop-grand": "Too many devices at once (400 at most): reduce the quantities." }
+      },
+      rapport: {
+        titre: "Import report",
+        compteurs: (a, l, z) => s(a, "device", "devices") + ", " + s(l, "connection", "connections") + ", " + s(z, "area", "areas") + " imported.",
+        echelle: (x, y) => { const f = (v) => Number(v).toLocaleString("en-GB", { maximumFractionDigits: 2 }); return "Positions rescaled (× " + f(x) + " horizontally, × " + f(y) + " vertically)."; },
+        reconnus: "Devices recognised in the database", deduits: "Inferred (to check)", nonVerifiables: "Ports that cannot be checked", perdus: "Not imported",
+        aucun: "None.", projet: "Project", plus: (n) => "… and " + n + " more.", fois: (n) => n + " times", exemples: "e.g. ",
+        signal: "signal ", connecteur: "connector ",
+        champs: { echelle: "rescaled", zone: (nom, id) => "size of area “" + nom + "” (" + id + ", missing from the file)", cable: (id) => "connection " + id + ": cable number", hauteur: "height in the rack (U)" },
+        raisons: {
+          "non-repris": "not imported", "noeud-illisible": "unreadable node", "port-illisible": "unreadable port", "liaison-illisible": "unreadable connection",
+          "id-en-double": "duplicate identifier", "extremite-introuvable": "end not found", "poignee-introuvable": "port not found",
+          "face-patch-inconnue": "unknown patch side", "non-tableau": "is not a list", "conserve-en-signalES": "kept as information (signalES)",
+          "conserve-en-infos": "kept as information (infos.modeleES)", "valeur-nulle": "empty value (null) in the file", "valeur-illisible": "unreadable value (not a text)", "type-noeud-inconnu": "node type not imported"
+        },
+        types: { champ: "Field", noeud: "Node", port: "Port", liaison: "Connection", room: "Area", device: "Device", annotation: "Annotation", baie: "Rack", montage: "Rack equipment" },
+        baies: (b, m) => s(b, "rack", "racks") + " and " + s(m, "mounted item", "mounted items") + " imported into the Rack tab. Check the heights and the unit numbering (1 at the bottom)."
+      },
+      valider: "OK",
+      modes: { cablage: "Wiring", rack: "Rack", rapport: "Report", aide: { cablage: "Wiring diagram", rack: "Rack layouts: front, side, rear", rapport: "Technical summary: IP addresses, equipment, connections, cables, racks" } },
+      bilan: {
+        titre: "Technical report", contenu: "Report content", suffixe: " - report", voir: "Show in the project", csv: "Export to CSV (Excel)", csvAide: "The ticked tables, one below the other, in a file Excel can read", typeCsv: "CSV table",
+        aide: "Click a row to find the device, the connection or the rack. For a PDF, choose “Save as PDF” in the print window.", clientAide: "Without the points to review or the check colours.",
+        sections: { points: "Points to review", reseau: "IP addresses", quantites: "Equipment: quantities", equipements: "Equipment and locations", liaisons: "Connections", cables: "Cables to prepare", baies: "Rack contents" },
+        vides: { points: "Nothing to report.", reseau: "No IP address. They are entered on the devices' network ports, in the Wiring tab.", quantites: "No device.", equipements: "No device.", liaisons: "No connection.", cables: "No connection.", baies: "No rack." },
+        colonnes: { niveau: "Level", sujet: "Where", detail: "Detail", appareil: "Device", port: "Port", ip: "IP address", masque: "Mask", passerelle: "Gateway", relieA: "Connected to", zone: "Area", quantite: "Qty", marque: "Brand", modele: "Model", categorie: "Category", u: "U", poids: "Weight (kg)", noms: "Names",
+          baie: "Rack", liaisons: "Connections", cable: "Cable", de: "From", portDe: "From port", vers: "To", portVers: "To port", signal: "Signal", typeCable: "Cable type", longueur: "Length (m)", etiquette: "Label", connecteurs: "Connectors", numeros: "Numbers", unite: "Units", materiel: "Equipment", montage: "Mounting", profondeur: "Depth (mm)", groupe: "Group" },
+        niveaux: { erreur: "Error", avertissement: "To check", info: "Info" },
+        chiffres: { appareils: (n) => n === 1 ? "device" : "devices", liaisons: (n) => n === 1 ? "connection" : "connections", adresses: (n) => n === 1 ? "IP address" : "IP addresses", baies: (n) => n === 1 ? "rack" : "racks" },
+        reseau: { "ip-invalide": (v) => "Invalid IP address “" + v + "”.", "masque-invalide": (v) => "Invalid mask “" + v + "”.", "passerelle-invalide": (v) => "Invalid gateway “" + v + "”.", "ip-double": (v, a) => "Address " + v + " already used: " + a + ".",
+          "passerelle-ailleurs": (v) => "The gateway " + v + " is not in the same network as the device.", "ip-reservee": (v) => "The address " + v + " is reserved (network or broadcast address)." },
+        reseauN: (r) => "Network " + r, reseauInconnu: "Unknown network (mask not filled in)", cableN: (n) => "Cable " + n, plage: (a, b) => a + " to " + b, arriere: "(rear)", faceAvant: "front", faceArriere: "rear", zoneSansNom: "Area", baieVide: "Empty rack", nonPrecise: "(type not specified)",
+        numeroDouble: (n) => "Number used by " + n + " connections.", sansLongueur: (n, t) => n + " of " + s(t, "connection", "connections") + " without a length.",
+        total: (n, kg, i) => "Total: " + s(n, "device", "devices") + (kg ? ", " + kg + " kg" + (i ? " (weight unknown for " + i + ")" : "") : "") + ".", totalCables: (n, m) => "Total: " + s(n, "cable", "cables") + (m ? ", " + m + " m" : "") + "."
+      },
+      rack: {
+        baie: "Rack", avant: "Front", arriere: "Rear", feuille: "Rack layout",
+        vues: { face: "Front", cote: "Side", arriere: "Rear" },
+        vuesAide: { face: "Show the front view", cote: "Show the side view (front on the left)", arriere: "Show the rear view" },
+        faces: { avant: "Front", arriere: "Rear" },
+        normes: { "19p": "19 inches", "10p": "10 inches", "23p": "23 inches", etsi: "21 inches ETSI (25 mm pitch)", ocp: "21 inches Open Rack (48 mm OU)", autre: "Other width" },
+        genres: { flight: "Flight case", meuble: "Control room desk", baie: "Enclosed rack", ouvert: "Open frame", mural: "Wall cabinet", autre: "Other" },
+        accessoires: { plein: "Blank panel", ventile: "Vented panel", balai: "Brush panel", "passe-cables": "Cable manager", etagere: "Shelf", tiroir: "Drawer", prises: "Power strip", patch: "Patch panel", ventilation: "Fan unit", autre: "Other equipment" },
+        dos: (n) => n + " (back)",
+        connectique: (k, nom) => k.nombre + " " + (nom ? nom + " " : "") + (k.genre === "prises" ? (k.nombre === 1 ? "outlet" : "outlets") : (k.nombre === 1 ? "connector" : "connectors")) + (k.rangees > 1 ? " on " + k.rangees + " rows" : "") +
+          (k.interrupteur ? ", switch at the " + (k.interrupteur === "avant" ? "front" : "rear") : ""),
+        interrupteurs: { "": "None", avant: "Front", arriere: "Rear" },
+        infoMontage: (m, g) => "U" + m.u + (m.haut > 1 ? " to U" + (m.u + m.haut - 1) : "") + " · " + (m.face === "arriere" ? "rear mounted" : "front mounted") + " · depth " + Math.round(g.profondeur) + " mm" + (g.estimes.includes("profondeur") ? " (estimated)" : ""),
+        resume: (b, c, x) => [T.ui.rack.normes[b.norme].split(" (")[0], b.u + " U", b.modele && b.modele !== b.nom ? b.modele : T.ui.rack.genres[b.genre], x.libres + " U free",
+          x.poids ? (x.poidsInconnus ? "≥ " : "") + x.poids.toLocaleString("en-GB") + " kg" : ""].filter(Boolean).join(" · "),
+        dimensions: (c) => "W " + Math.round(c.largeur) + " × H " + Math.round(c.hauteur) + " × D " + Math.round(c.profondeur) + " mm (usable depth " + Math.round(c.profondeurUtile) + ")" + (c.deduites.length ? " · some dimensions inferred" : ""),
+        onglets: { materiel: "Equipment", modeles: "Racks" },
+        rechercheMat: "Search for equipment…", rechercheRack: "Search for a rack…",
+        aPlacer: (n) => "To place (" + n + ")", rienAPlacer: "All the devices of the wiring diagram are in a rack.", aucunAppareil: "The wiring diagram contains no device.",
+        accessoiresTitre: "Accessories", baseTitre: "Equipment database", baseAide: "Also added to the wiring.", baseInvite: "Type at least 2 letters to search the equipment database.", plus: (n) => "… and " + n + " more: refine the search.",
+        horsRack: "size to specify", uN: (n) => n + " U", aideMat: "Drag onto a rack, or double-click: first free space in the selected rack.",
+        aideRack: "Drag onto the layout, or double-click to add the rack.", creer: "Create a rack…", ajouter: "Add", compteur: (n, t) => n === t ? s(t, "rack", "racks") : n + " of " + t + " racks",
+        tousNormes: "All widths", tousGenres: "All types", perso: "custom", aucun: "No matching rack.",
+        videTitre: "No rack in this project", videAide: "Choose a model in the “Racks” list (double-click or drag), or create your own.",
+        choisirBaie: "Add a rack first, or select the one to fill.", plusDePlace: (n) => "No free space left for this equipment in “" + n + "”.",
+        ajoutee: (n) => "Rack “" + n + "” added.", monte: (n, b, u) => "“" + n + "” mounted in “" + b + "”, U" + u + ".", retire: "Removed from the rack. The device stays in the wiring diagram.", retireAcc: "Accessory removed.", supprimee: "Rack deleted. Its devices stay in the wiring diagram.",
+        creation: { titre: "Create a rack", titreModele: "Save as a model", nom: "Name", norme: "Standard width", genre: "Type", u: "Usable height (U)", largeur: "Outer width (mm)", hauteur: "Outer height (mm)", profondeur: "Outer depth (mm)", profondeurUtile: "Usable depth (mm)",
+          panneau: "Front panel width (mm)", pas: "Height of one unit (mm)", poids: "Empty weight (kg)", chargeMax: "Maximum load (kg)", marque: "Brand", arriere: "Rear rails (rear mounting)",
+          garder: "Keep this model in my rack database", aide: "A dimension left empty is inferred from the others and flagged.", valider: "Create the rack", enregistrer: "Save the model", garde: (n) => "Model “" + n + "” saved in the rack database.", echec: "The model could not be kept in the database (storage full or unavailable). The rack is in the project." },
+        panneau: { aucun: "Select a rack or an item of equipment to see its properties.", baie: "Rack", materiel: "Equipment", accessoire: "Accessory", nom: "Name", groupe: "Group (location)", groupeAide: "Racks of the same group are drawn together, e.g. “Lower racks”.",
+          cotes: "Dimensions", gauche: "Move left", droite: "Move right", dupliquer: "Duplicate", supprimer: "Delete the rack", modele: "Save as a model…",
+          position: "Bottom unit", hauteur: "Height (U)", face: "Mounting", decalage: "Offset (mm)", decalageAide: "From the left of the opening, seen from the mounting side.", largeur: "Width (mm)", largeurVide: "full width", profondeur: "Depth (mm)", poids: "Weight (kg)",
+          retirer: "Remove from the rack", voir: "Show in the wiring", type: "Type", dansBaie: "Rack", estime: (v) => v + " (estimated)", inconnu: "unknown", confirmer: "The height is right", bandeau: { patch: "Patch panel connectors", prises: "Power strip outlets" }, nombre: "Count", rangees: "Rows", connecteur: "Connector type", connecteurVide: "(not specified)", interrupteur: "Switch",
+          nombreFixe: "The count follows the device's ports in the wiring diagram.", hauteurDouteuse: "Height to check: it does not come from a manufacturer's data sheet.",
+          bilan: (x) => x.libres + " U free at the front" + (x.libresArriere ? ", " + x.libresArriere + " at the rear" : "") + ".", poidsTotal: (x) => "Known weight: " + x.poids.toLocaleString("en-GB") + " kg" + (x.poidsInconnus ? " (" + s(x.poidsInconnus, "weight", "weights") + " missing)" : "") + ".",
+          contenu: "Contents, top to bottom", baies: "Racks in the project", controle: "To review" },
+        controles: {
+          "hors-baie": (n) => n + ": sticks out of the top or bottom.", "sans-montants-arriere": (n) => n + ": the rack has no rear rails.", "trop-large": (n) => n + ": too wide for the rack.",
+          "place-occupee": (n) => n + ": overlaps another item.", "baie-inconnue": (n) => n + ": unknown rack.",
+          "trop-profond": (n, v, e) => n + ": exceeds the usable depth by " + v + " mm" + (e ? " (estimated depth)" : "") + ".",
+          "profondeur-croisee": (n, v, e, a) => n + " and " + a + ": touch each other in depth (" + v + " mm too much" + (e ? ", estimated depth" : "") + ").",
+          "hauteur-a-verifier": (n) => n + ": height in U to check.", "trop-lourd": (n, v) => "Maximum load exceeded by " + v + " kg."
+        },
+        impression: { titre: "Print the racks / PDF", echelleCourte: (n) => "Scale 1:" + n, pages: "Pages", choixPages: { toutes: "All racks on one page", groupe: "One page per group", baie: "One page per rack" }, vues: "Views", page: (i, n, t) => "Page " + i + " of " + n + (t ? ": " + t : ""), precedente: "Previous page", suivante: "Next page",
+          titreDessin: "Rack layout", echelle: (e, pt) => "Scale 1:" + e + "; equipment text ≈ " + pt + " pt.", petit: "Very small text: choose a larger format, fewer views or one page per rack.", vide: "No rack in the project.",
+          exportPage: "SVG and PNG exports contain the page shown.", suffixe: " - racks", legende: "Equipment", client: "Without the “?” marks on heights to check." }
+      },
+      impression: {
+        titre: "Print / PDF", bouton: "Print / PDF (Ctrl+P): format, orientation, preview; SVG and PNG exports",
+        format: "Format", orientation: "Orientation", orientations: { paysage: "Landscape", portrait: "Portrait" },
+        formatInconnu: (f, d) => "The project's format “" + f + "” is unknown: replaced by " + d + " for printing.",
+        client: "Client version", clientAide: "Without the check marks: no connection states, no “to check”, no “?”; legend of families only.",
+        page: (f, o, l, h) => f + " " + o.toLowerCase() + " (" + l + " × " + h + " mm)",
+        echelle: (pc, pt) => "Drawing at " + pc + "% of its on-screen size (100% zoom); port text ≈ " + pt + " pt.",
+        petit: "Very small text on this format: choose a larger one for comfortable reading.",
+        vide: "The project is empty: the page only contains the title block.",
+        aide: "In the print window, choose “Save as PDF” for a PDF. Keep the suggested format, “None” margins, 100% scale.",
+        imprimer: "Print / PDF", exporterSvg: "Export SVG", exporterPng: "Export PNG", apercu: "Page preview",
+        legende: "Legend", nonPrecise: "Signal not specified",
+        etats: { incompatible: "Incompatible", avertissement: "To check", "a-preciser": "Rate to specify", "non-verifiable": "Cannot be checked" },
+        imprimeLe: (d) => "Printed on " + d, logiciel: "RBWire",
+        typeSvg: "SVG drawing", typePng: "PNG image",
+        pngReduit: (k) => "PNG: reduced resolution (× " + k + " instead of × 2) to stay within the browser's limits.",
+        pngErreur: "The PNG could not be produced (page too large for the browser?). Try the SVG export.",
+        erreur: (m) => "Cannot export: " + m,
+        calcul: "Routing all the connections for printing…",
+        erreurMontage: (m) => "Printing: the RBWire page could not be prepared (" + m + "); the browser prints the screen."
+      }
+    },
+    controle: {
+      etats: {
+        ok: "Compatible connection.",
+        "a-preciser": "Rate to specify: choose the signal of the connection.",
+        avertissement: "Connection possible, but to be checked.",
+        incompatible: "Incompatible connection.",
+        "non-verifiable": "Connection cannot be checked: the characteristics of a port are unknown."
+      },
+      raisons: {
+        extremite: "One end of the connection no longer exists.",
+        sens: "Wrong direction (output to output or input to input).",
+        famille: "The two ports do not carry the same signal family.",
+        signal: "The selected signal is not supported by both ports.",
+        signalSansChoix: "The two ports have no comparable signal in common: choose the signal of the connection.",
+        debit: "The source's rate exceeds the destination's.",
+        debitAlim: "The power supplied by the source is lower than what the destination needs.",
+        adaptateur: "The connectors do not mate: an adapter is needed."
+      }
+    },
+    cartouche: {
+      titreShow: "Show title", client: "Client", lieu: "Venue", date: "Date",
+      auteur: "Author", technicien: "Technician", titreDessin: "Drawing title", revision: "Revision"
+    }
+  };
+  if(RBW.LANG === "en") RBW.TXT = T;
+})(window.RBW);

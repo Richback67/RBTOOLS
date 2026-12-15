@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Câblage : tests</title>
+<style>
+  body{background:#16181d;color:#d8dce4;font:14px/1.5 system-ui,sans-serif;margin:24px}
+  #resultat{font-size:20px;font-weight:700}
+  #resultat.ok{color:#4cc38a} #resultat.ko{color:#ff6b6b}
+  #details li{color:#ff9a9a;margin:4px 0}
+</style>
+</head>
+<body>
+<div id="resultat">En cours…</div>
+<ul id="details"></ul>
+<script>
+"use strict";
+window.CB = { LANG: "fr", LOC: "fr-FR" };   // la série se joue en français
+// Les navigateurs ne savent pas lister un dossier : fichiers énumérés dans l'ordre.
+// Un fichier absent ou une exception au chargement est noté et fait échouer la série (ECHEC) ;
+// moins de MINIMUM tests chargés aussi.
+const MINIMUM = 84;
+const erreurs = [];
+let enCours = "";   // fichier en cours de chargement (en file://, le message d erreur est masqué : « Script error. »)
+window.addEventListener("error", function(e){
+  if(e.target && e.target.tagName === "SCRIPT") return;   // déjà noté par s.onerror
+  erreurs.push((enCours ? enCours + " : " : "") + (e.message || "erreur") + (e.filename ? " (" + e.filename.split("/").pop() + ":" + e.lineno + ")" : ""));
+});
+(function(){
+  const fichiers = [
+    "../donnees/references.js", "../donnees/blackmagic.js", "../donnees/video.js",
+    "../donnees/audio-intercom.js", "../donnees/reseau-lumiere-elec.js", "../donnees/gabarits.js", "../donnees/racks.js", "../donnees/complements.js", "../donnees/communaute.js", "../donnees/anglais.js",
+    "../base.js", "../tableur.js", "../import-tableau.js", "../proposition.js", "harnais.js", "fixtures/classeurs.js",
+    "donnees.test.js", "base.test.js", "compat.test.js", "echange.test.js", "tableau.test.js"
+  ];
+  let i = 0;
+  function suivant(){
+    if(i >= fichiers.length){
+      try{ window.lancerTests({ erreurs, minimum: MINIMUM }); }
+      catch(e){ document.getElementById("resultat").textContent = "ECHEC : harnais indisponible (" + e.message + ")"; }
+      return;
+    }
+    const s = document.createElement("script");
+    const nom = fichiers[i++];
+    s.src = enCours = nom;
+    s.onload = suivant;
+    s.onerror = function(){ erreurs.push("fichier introuvable : " + nom); suivant(); };
+    document.body.appendChild(s);
+  }
+  suivant();
+})();
+</script>
+</body>
+</html>
