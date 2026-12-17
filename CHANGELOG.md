@@ -2,6 +2,30 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 3.0.2 (2026-12-17)
+
+**RBTools**
+- **Anciens projets absents de la liste.** La liste des projets récents, les bibliothèques et les réglages étaient gardés uniquement dans le stockage du navigateur, qu'un nettoyage du PC peut effacer. RBTools en garde maintenant une copie sur le disque et la reprend tout seul.
+- **Nouveau bouton « Retrouver mes projets »** sur l'accueil : il cherche les projets RBTools dans Documents, Bureau, Téléchargements et le dernier dossier utilisé, puis les remet dans la liste.
+
+**RBLED**
+- **Câblage data et élec au clavier**, en mode Manuel. Flèches : tracer de dalle en dalle, revenir en arrière annule. Maj + flèches : déplacer le repère. Espace : prendre ou couper. Retour arrière : enlever la dernière dalle. Entrée : port ou circuit suivant.
+
+**RBPattern**
+- **Poseur de dalles** : ses bulles restent dans les pixels du mur, sur plusieurs lignes si le mur est étroit. Il passe devant le bloc d'information et les autres superpositions, et fête la fin du montage sur le mur.
+
+## 🇬🇧 English
+
+**RBTools**
+- **Old projects missing from the list.** The recent projects list, libraries and settings were kept only in the browser's storage, which a PC clean-up can erase. RBTools now keeps a copy on disk and restores it by itself.
+- **New "Find my projects" button** on the home screen: it looks for RBTools projects in Documents, Desktop, Downloads and the last folder used, then puts them back in the list.
+
+**RBLED**
+- **Data and power cabling from the keyboard**, in Manual mode. Arrows: trace from panel to panel, going back undoes. Shift + arrows: move the marker. Space: take or cut. Backspace: remove the last panel. Enter: next port or circuit.
+
+**RBPattern**
+- **Panel installer**: his speech bubbles stay within the wall's pixels, on several lines if the wall is narrow. He passes in front of the info block and the other overlays, and celebrates the end of the build on the wall.
+
 ## 3.0.1 (2026-12-17)
 
 **RBMagic**

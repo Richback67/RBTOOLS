@@ -21,7 +21,7 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
 
 **Départ à zéro** : chaque lancement de RBTools repart d'un état neutre (aucun projet rouvert automatiquement). Seul un rechargement de la fenêtre (Ctrl+R / Cmd+R) retrouve le travail en cours. Pensez à enregistrer vos projets. Exception : RBWire garde une copie du projet en cours, proposée sur son accueil (**Reprendre**).
 
-**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RBPattern, RBLED, RBWire), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier.
+**Projets récents** : l'écran d'accueil liste les projets enregistrés ou ouverts (RBMagic, RBPattern, RBLED, RBWire), avec filtre par outil et recherche. Un clic rouvre le fichier à son emplacement d'origine ; ✕ le retire de la liste sans supprimer le fichier. Liste vide ou incomplète (nouvel ordinateur, nettoyage) : **Retrouver mes projets** les cherche dans les dossiers habituels. La liste, les bibliothèques et les réglages sont recopiés sur le disque par l'application et repris si le stockage du navigateur est effacé.
 
 **Version et mises à jour** : le numéro de version s'affiche sur l'écran d'accueil. RBTools vérifie sur GitHub au lancement, puis toutes les 6 heures. Quand une nouvelle version est publiée, un bandeau s'affiche en haut de l'écran d'accueil avec les nouveautés principales (celles de toutes les versions manquées) et le détail complet. **Télécharger et installer** la télécharge, remplace l'application, la relance et rouvre les projets en cours. Les nouveautés principales sont les puces du CHANGELOG qui commencent par un passage **en gras**. Plus besoin de recopier le dossier. L'historique des versions est dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -246,6 +246,7 @@ RBTools/
 │  ├─ shared/Tablet.cs      Accès tablette : serveur réseau local, appairage, synchronisation
 │  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic HTTP, Sony VISCA over IP) : réglages caméra du mélangeur traduits
 │  ├─ shared/Tally.cs       Tally du mélangeur ATEM vers caméras, CCU et ROP (TSL UMD 5.0 en UDP, HTTP Panasonic AW)
+│  ├─ shared/Memoire.cs     Copie sur disque des réglages et des projets récents, recherche des projets
 │  ├─ shared/HyperDeck.cs   Connexions HyperDeck (TCP 9993) : état en direct et commandes de transport
 │  ├─ shared/VideoExport.cs Export vidéo RBPattern : images envoyées à ffmpeg (HAP, ProRes, H.264, H.265)
 │  ├─ shared/Ndi.cs         Sortie NDI de RBPattern

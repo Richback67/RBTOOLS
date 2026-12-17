@@ -21,7 +21,7 @@ On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo,
 
 **Clean start**: each launch of RBTools starts from a neutral state (no project reopened automatically). Only reloading the window (Ctrl+R / Cmd+R) brings back the work in progress. Remember to save your projects. Exception: RBWire keeps a copy of the current project, offered on its home page (**Resume**).
 
-**Recent projects**: the home screen lists saved or opened projects (RBMagic, RBPattern, RBLED, RBWire), with a per-tool filter and search. A click reopens the file where it was; ✕ removes it from the list without deleting the file.
+**Recent projects**: the home screen lists saved or opened projects (RBMagic, RBPattern, RBLED, RBWire), with a per-tool filter and search. A click reopens the file where it was; ✕ removes it from the list without deleting the file. Empty or incomplete list (new computer, clean-up): **Find my projects** looks for them in the usual folders. The application copies the list, libraries and settings to disk and restores them if the browser storage is erased.
 
 **Version and updates**: the version number is shown on the home screen. RBTools checks GitHub at launch, then every 6 hours. When a new version is published, a banner appears at the top of the home screen with the main new features (of every missed version) and full details. **Download and install** downloads it, replaces the application, restarts it and reopens the current projects. Version history: [CHANGELOG.md](CHANGELOG.md) (in French).
 

@@ -185,7 +185,7 @@ static class Program
             if (path == "/" || path == "/index.html")
             {
                 string resume = Resume; Resume = null;
-                string page = Html.Replace("/*NATIVE_TOKEN*/", NativeJs("win") + (resume != null ? "window.RB_RESUME=" + SafeJs(resume) + ";" : ""));
+                string page = Html.Replace("/*NATIVE_TOKEN*/", NativeJs("win") + (resume != null ? "window.RB_RESUME=" + SafeJs(resume) + ";" : "") + MemoireJs());
                 Send(c, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(page));
                 PageServed = true; LastPing = DateTime.Now;
                 return;
@@ -227,6 +227,8 @@ static class Program
                 case "/api/outfull": result = new { ok = OutputFullscreen() }; break;
                 case "/api/open": result = OpenFile(); break;
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
+                case "/api/memoire": Memoire.Enregistrer(DataDir, body); result = new { ok = true }; break;
+                case "/api/projets": result = Memoire.Chercher(ProjectDirs()); break;
                 case "/api/read": result = ReadProject(req.QueryString["path"] ?? ""); break;
                 case "/api/scan": result = NetScan.Run(req.QueryString["subnets"] ?? ""); break;
                 case "/api/reach": result = Reach.Ping(req.QueryString["host"] ?? ""); break;
@@ -412,6 +414,13 @@ static class Program
         if (file == null) return null;
         RememberDir(file);
         return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
+    }
+
+    static string MemoireJs() { string m = Memoire.Charger(DataDir); return m != null ? "window.RB_MEMOIRE=" + SafeJs(m) + ";" : ""; }
+    static string[] ProjectDirs()
+    {
+        string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        return new[] { LastDir, Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Path.Combine(home, "Downloads") };
     }
 
     // Projets récents : relit un projet (.json) ou un XML ATEM déjà ouvert ou enregistré, sans boîte de dialogue

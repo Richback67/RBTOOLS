@@ -6,6 +6,16 @@
 <title>RBMagic · RBTools</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' width='512' height='512'%3E%3Cdefs%3E%3ClinearGradient id='rbBg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232e2e2e'/%3E%3Cstop offset='1' stop-color='%23111111'/%3E%3C/linearGradient%3E%3ClinearGradient id='rbFg' x1='0' y1='138' x2='0' y2='374' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23b4b4b4'/%3E%3C/linearGradient%3E%3CradialGradient id='rbTally' cx='0.38' cy='0.34' r='0.72'%3E%3Cstop offset='0' stop-color='%23d6ceff'/%3E%3Cstop offset='0.45' stop-color='%238b7cf6'/%3E%3Cstop offset='1' stop-color='%235b48d6'/%3E%3C/radialGradient%3E%3CradialGradient id='rbGlow'%3E%3Cstop offset='0' stop-color='%238b7cf6' stop-opacity='0.55'/%3E%3Cstop offset='1' stop-color='%238b7cf6' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='rbGrid' x='8' y='8' width='32' height='32' patternUnits='userSpaceOnUse'%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23ffffff' fill-opacity='0.07'/%3E%3C/pattern%3E%3CclipPath id='rbTile'%3E%3Crect x='24' y='24' width='464' height='464' rx='104'/%3E%3C/clipPath%3E%3C/defs%3E%3Crect x='24' y='24' width='464' height='464' rx='104' fill='url(%23rbBg)'/%3E%3Cg clip-path='url(%23rbTile)'%3E%3Crect x='24' y='24' width='464' height='464' fill='url(%23rbGrid)'/%3E%3Ccircle cx='404' cy='108' r='64' fill='url(%23rbGlow)'/%3E%3C/g%3E%3Crect x='25.5' y='25.5' width='461' height='461' rx='102.5' fill='none' stroke='%23ffffff' stroke-opacity='0.10' stroke-width='3'/%3E%3Cg fill='none' stroke='url(%23rbFg)' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M122 352V160H187A51 51 0 0 1 187 262H122M172 262L234 352'/%3E%3Cpath d='M306 352V160H361A51 51 0 0 1 361 262H306M306 262H366A45 45 0 0 1 366 352H306'/%3E%3C/g%3E%3Ccircle cx='404' cy='108' r='24' fill='url(%23rbTally)'/%3E%3C/svg%3E">
 <script>/*NATIVE_TOKEN*/</script>
+<script>/* Mémoire de l'interface recopiée sur disque par l'application : reprise ici si le stockage du navigateur a été effacé ou est plus ancien */
+(()=>{const K='rbtools.memoire.at',M=window.RB_MEMOIRE;delete window.RB_MEMOIRE;if(!window.NATIVE)return;
+  try{if(M&&M.data&&(+localStorage.getItem(K)||0)<M.at){localStorage.clear();for(const k in M.data)localStorage.setItem(k,M.data[k]);localStorage.setItem(K,M.at)}}catch(e){}
+  let t=null;const P=Storage.prototype,mark=()=>{if(!t)t=setTimeout(copie,2000)};
+  for(const f of['setItem','removeItem','clear']){const o=P[f];P[f]=function(k){const r=o.apply(this,arguments);try{if(this===localStorage&&k!==K)mark()}catch(e){}return r}}
+  addEventListener('storage',e=>{if(e.key!==K)mark()}); // RBWire et la base d'équipements, dans leurs cadres
+  async function copie(){t=null;try{const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!==K)data[k]=localStorage.getItem(k)}
+    const at=Math.max(Date.now(),(+localStorage.getItem(K)||0)+1);localStorage.setItem(K,at);
+    await fetch('/api/memoire',{method:'POST',headers:{'X-Token':NATIVE.token},body:JSON.stringify({at,data})})}catch(e){}}
+  mark()})()</script>
 <script>try{const t=localStorage.getItem('rbtools.theme')||'dark';if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script type="text/plain" id="rbI18nEn">
 # Traductions anglaises : texte français¦texte anglais (une ligne par texte affiché)
@@ -2377,6 +2387,31 @@ Renseignez l'adresse IP de l'appareil¦Enter the device's IP address
 aucun récepteur TSL sur ce port (UDP¦no TSL receiver on this port (UDP
 envoi impossible (¦cannot send (
 refusée par l'appareil (¦refused by the device (
+# 3.0.2 · projets retrouvés, tracé au clavier
+Retrouver mes projets¦Find my projects
+Cherche les projets RBTools dans Documents, Bureau, Téléchargements et le dernier dossier utilisé¦Looks for RBTools projects in Documents, Desktop, Downloads and the last folder used
+Recherche…¦Searching…
+projet(s) retrouvé(s)¦project(s) found
+Aucun autre projet trouvé¦No other project found
+fichier(s) seulement en ligne (OneDrive) non lus¦online-only file(s) (OneDrive) not read
+recherche interrompue, trop de dossiers¦search stopped, too many folders
+Clavier¦Keyboard
+(cliquez d'abord dans le dessin) :¦(click in the drawing first):
+tracer, revenir en arrière annule ·¦trace, going back undoes ·
+Maj¦Shift
++ flèches déplacer le repère ·¦+ arrows move the marker ·
+Espace¦Space
+prendre ou couper ·¦take or cut ·
+Retour arrière¦Backspace
+enlever la dernière ·¦remove the last one ·
+Entrée ↵¦Enter ↵
+port suivant¦next port
+circuit suivant¦next circuit
+Dalle déjà câblée : Maj + flèches pour partir d'une dalle libre, ou Espace pour la prendre dans ce port.¦Panel already cabled: Shift + arrows to start from a free panel, or Space to take it into this port.
+Dalle déjà câblée : Maj + flèches pour partir d'une dalle libre, ou Espace pour la prendre dans ce circuit.¦Panel already cabled: Shift + arrows to start from a free panel, or Space to take it into this circuit.
+Dalle déjà dans ce port.¦Panel already in this port.
+Dalle déjà dans ce circuit.¦Panel already in this circuit.
+Dalle déjà câblée ailleurs. Maj + flèches puis Espace pour la prendre ici.¦Panel already cabled elsewhere. Shift + arrows then Space to take it here.
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -2982,7 +3017,7 @@ table.xp{border-collapse:separate;border-spacing:0;min-width:0;width:auto;user-s
 .ptit .ds{padding:0 7px;font-size:10.5px;color:var(--muted);font-family:Consolas,monospace}
 .ptit .ac{display:flex;gap:4px;padding:6px 7px 7px}
 .ptkeys{font-size:11.5px;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:3px}
-.ptkeys kbd{font-family:Consolas,monospace;font-size:10.5px;border:1px solid var(--field-line);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:var(--field);color:var(--ink)}
+.ptkeys kbd,.ldkeys kbd{font-family:Consolas,monospace;font-size:10.5px;border:1px solid var(--field-line);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:var(--field);color:var(--ink)}
 #ptFull{position:fixed;inset:0;background:#000;z-index:60;cursor:none}
 #ptFull canvas{position:absolute;left:0;top:0}
 
@@ -3024,6 +3059,7 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .ldport.on{outline:2px solid var(--accent);outline-offset:1px;background:linear-gradient(var(--panel),var(--panel-hd))}
 .ldport.over span{color:var(--err);font-weight:700}
 [data-man] .ldsvg{user-select:none;touch-action:none}
+#ldMan:focus{outline:none}#ldMan:focus .ldsvg{box-shadow:0 0 0 2px var(--accent)}.ldkeys{margin:8px 0 0}
 [data-man] svg text,[data-man] svg polyline,[data-man] svg path,[data-man] svg circle{pointer-events:none}
 [data-man] svg rect[data-cab]{cursor:crosshair}
 [data-man] svg rect[data-cab]:hover{stroke:#8b7cf6;stroke-width:2.5}
@@ -3371,6 +3407,14 @@ async function recentOpen(i){const r=recentList()[i];if(!r)return;
   if(r.text){openText(r.name,r.text);const l=recentList();if(l[i]){l[i].at=Date.now();l.unshift(l.splice(i,1)[0]);recentStore(l)}return}
   if(confirm('Ce projet n\'est pas disponible ici (ouvrez-le depuis l\'application RBTools).\n\nRetirer ce projet de la liste ?'))recentDel(i)}
 function recentDel(i){const l=recentList();l.splice(i,1);recentStore(l);recentUi()}
+// Liste vide ou incomplète (stockage effacé, nouvel ordinateur) : on retrouve les projets dans les dossiers habituels
+async function recentFind(){const b=$('#recentFind');b.disabled=true;b.textContent='Recherche…';
+  try{const r=await api('/api/projets'),l=recentList(),has=new Set(l.map(x=>x.path.toLowerCase()));let n=0;
+    for(const f of r.files){if(has.has(f.path.toLowerCase()))continue;let j=null;try{j=JSON.parse(f.text)}catch(e){}const inf=j&&!(j.tool==='RBMagic'&&j.kind)&&recentInfo(f.name,f.text);if(!inf)continue;
+      l.push({tool:inf.tool,kind:inf.kind,title:inf.title||f.name.replace(/\.json$/i,''),name:f.name,path:f.path,at:f.at});n++}
+    l.sort((a,b)=>b.at-a.at);recentStore(l.slice(0,RECENT_MAX));recentUi();
+    toast((n?n+' projet(s) retrouvé(s)':'Aucun autre projet trouvé')+(r.nuage?' · '+r.nuage+' fichier(s) seulement en ligne (OneDrive) non lus':'')+(r.complet?'':' · recherche interrompue, trop de dossiers'))
+  }catch(e){alert(e.message)}finally{b.disabled=false;b.textContent='Retrouver mes projets'}}
 function recentWhen(t){const d=new Date(t),now=new Date(),days=Math.floor((new Date(now.toDateString())-new Date(d.toDateString()))/864e5);
   const h=d.toLocaleTimeString(RB_LOC,{hour:'2-digit',minute:'2-digit'});
   return days===0?'Aujourd\'hui '+h:days===1?'Hier '+h:days<7?d.toLocaleDateString(RB_LOC,{weekday:'long'})+' '+h:d.toLocaleDateString(RB_LOC,{day:'numeric',month:'short',year:'numeric'})}
@@ -3385,7 +3429,7 @@ function recentUi(){const box=$('#recent');if(!box)return;
       <span class="rc-d hint">${esc(recentWhen(r.at))}</span><button class="small rc-x" data-rdel="${r.i}" title="Retirer de la liste (le fichier n'est pas supprimé)">✕</button></div>`).join('')}
 (()=>{const p=document.createElement('div');p.className='palette recent-pal';
   p.innerHTML=`<div class="hd"><h3>Projets récents</h3><div class="seg rseg" id="recentSeg"><button data-f="all">Tous</button>${Object.entries(TOOLS).map(([k,v])=>`<button data-f="${k}">${v}</button>`).join('')}</div>
-    <input type="search" id="recentQ" placeholder="Rechercher…" style="width:180px"><button class="small" onclick="openDialog()">Ouvrir un fichier…</button></div><div class="bd" id="recent"></div>`;
+    <input type="search" id="recentQ" placeholder="Rechercher…" style="width:180px">${NATIVE?`<button class="small" id="recentFind" onclick="recentFind()" title="Cherche les projets RBTools dans Documents, Bureau, Téléchargements et le dernier dossier utilisé">Retrouver mes projets</button>`:''}<button class="small" onclick="openDialog()">Ouvrir un fichier…</button></div><div class="bd" id="recent"></div>`;
   $('.launch').insertBefore(p,$('#launchFt'));
   $('#recentSeg').onclick=e=>{const b=e.target.closest('button');if(b){recentFilter=b.dataset.f;recentUi()}};
   $('#recentQ').oninput=recentUi;
@@ -7183,7 +7227,7 @@ function ptInstPanel(c,x,y,w,h,k,s,lit,flash){
 }
 // Le poseur : bonhomme, pingouin, chat ou chien Spitz (au choix). Pieds en (x, y), hauteur h, dir 1 = vers la droite
 const PT_INST_AV={guy:'Le technicien',penguin:'Le pingouin',cat:'Le chat',spitz:'Le chien Spitz'};
-function ptInstGuy(c,x,y,h,o){const a=PAT.bp.instAvatar;(a==='penguin'?ptInstPenguin:a==='cat'?ptInstCat:a==='spitz'?ptInstSpitz:ptInstHuman)(c,x,y,h,o)}
+function ptInstGuy(c,x,y,h,o){if(ptInstLay!==1)return;const a=PAT.bp.instAvatar;(a==='penguin'?ptInstPenguin:a==='cat'?ptInstCat:a==='spitz'?ptInstSpitz:ptInstHuman)(c,x,y,h,o)}
 // Mains selon la pose (communes à tous les poseurs) : portée au-dessus de la tête, bras levés, échelle, marche
 const ptInstRopeLegs=o=>o.haul?[.3+.25*Math.sin(o.ph||0),.3-.25*Math.sin(o.ph||0)]:[1.1-.55*(o.push||0),.75-.5*(o.push||0)];
 function ptInstHands(h,o,sh,A){const ph=o.ph||0;
@@ -7292,26 +7336,29 @@ function ptInstHuman(c,x,y,h,o){
   arm(hands[1][0],hands[1][1],1);
   c.restore();
 }
-function ptInstBubble(c,x,y,txt,s,W,H){txt=rbTr.exact(txt);
-  let px=Math.round(30*s);c.font=`700 ${px}px ${PT_FONT}`;const tw=c.measureText(txt).width;
-  if(tw+px*1.2>W*.9){px=Math.max(8,Math.floor(px*W*.9/(tw+px*1.2)));c.font=`700 ${px}px ${PT_FONT}`} // réplique longue : police réduite
-  const w=c.measureText(txt).width+px*1.2,h=px*1.9,m=8*s,tl=14*s;
-  let bx=Math.min(Math.max(m,x-w*.2),W-w-m),by=y-h;
-  c.fillStyle=ptG(1);c.strokeStyle=ptG(0);c.lineWidth=Math.max(1,2*s);
-  if(by>=m){ // au-dessus de la tête, pointe vers le bas
-    c.beginPath();c.roundRect(bx,by,w,h,h*.35);c.fill();c.stroke();
-    c.beginPath();c.moveTo(x-6*s,by+h-1);c.lineTo(x-2*s,by+h+tl);c.lineTo(x+10*s,by+h-1);c.closePath();c.fill();
-    c.fillStyle=ptG(1);c.fillRect(x-5*s,by+h-2*s,14*s,3*s);
-  }else{ // rangée du haut : plus de place au-dessus, la bulle passe à côté de la tête (jamais hors de l'image)
-    const hx=x,hy=Math.max(m+h/2,y+tl+h*.2),right=hx+tl+w+m<=W||hx<W/2;
-    bx=right?Math.min(hx+tl,W-w-m):Math.max(m,hx-tl-w);by=Math.max(m,Math.min(H-h-m,hy-h/2));
-    c.beginPath();c.roundRect(bx,by,w,h,h*.35);c.fill();c.stroke();
-    const ex=right?bx+1:bx+w-1,ty=Math.min(by+h-6*s,Math.max(by+6*s,hy));
-    c.beginPath();c.moveTo(ex,ty-6*s);c.lineTo(right?bx-tl:bx+w+tl,ty+2*s);c.lineTo(ex,ty+6*s);c.closePath();c.fill();
-    c.fillStyle=ptG(1);c.fillRect(right?bx-1:bx+w-2,ty-5*s,3,10*s);
-  }
-  c.fillStyle=ptG(0);c.textAlign='center';c.textBaseline='middle';c.fillText(txt,bx+w/2,by+h/2);
-}
+// Monteur au premier plan : le mur se dessine sous les superpositions (couche 0), le monteur, son échelle, sa corde,
+// la dalle qu'il porte et sa bulle par-dessus (couche 1).
+let ptInstLay=0;
+function ptInstCell(...a){if(ptInstLay===0)ptInstPanel(...a)}
+function ptInstClac(c,G,x,y,s){if(ptInstLay!==1)return;const px=Math.min(40*s,G.ch*.4);pTxt(c,'CLAC !',x,Math.max(G.y0+px*.75,y-12*s),px,ptHex('#ffd21f'),{w:800})}
+// Bulle : toujours dans les pixels du mur (le reste de l'image n'est pas visible sur un écran LED), sur plusieurs lignes au besoin
+function ptInstBubble(c,x,y,txt,s,W,H){if(ptInstLay!==1)return;txt=rbTr.exact(txt);const G=ptInstGeo(W,H);
+  let L=Math.max(0,G.x0),T=Math.max(0,G.y0),R=Math.min(W,G.x0+G.cw*G.cols),B=Math.min(H,G.y0+G.ch*G.rows);if(R-L<40||B-T<16){L=T=0;R=W;B=H}
+  const BW=R-L,BH=B-T,words=txt.split(' ');let px=Math.max(8,Math.round(30*s)),lines,w,h;
+  for(;;){c.font=`700 ${px}px ${PT_FONT}`;const mx=BW*.94-px*1.2;lines=[];let l='';
+    for(const m of words){const q=l?l+' '+m:m;if(l&&c.measureText(q).width>mx){lines.push(l);l=m}else l=q}lines.push(l);
+    w=Math.max(...lines.map(t=>c.measureText(t).width))+px*1.2;h=px*(.65+1.25*lines.length);
+    if(px<=8||w<=BW*.96&&h<=BH*(lines.length>1?.5:.9))break;px=Math.max(8,Math.floor(px*.93))}
+  const k=px/30,m=Math.min(8*s,BW*.02,BH*.02),tl=Math.min(14*k,BH*.12),r=Math.min(h*.35,px*.7),cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  let bx=cl(x-w*.2,L+m,R-w-m),by=Math.min(y-h,B-h-tl-m),tip=null;
+  if(by>=T+m){const tx=cl(x,bx+r+6*k,bx+w-r-10*k);tip=[[tx-6*k,by+h-1],[tx-2*k,by+h+tl],[tx+10*k,by+h-1]]} // au-dessus de la tête, pointe vers le bas
+  else{ // rangée du haut : plus de place au-dessus, la bulle passe à côté de la tête, du côté où il y a le plus de place
+    const right=R-x>=x-L;bx=cl(right?x+tl:x-tl-w,L+m,R-w-m);by=cl(y+tl-h*.3,T+m,B-h-m);
+    if(right?bx>=x+tl-1:bx+w<=x-tl+1){const ex=right?bx+1:bx+w-1,ty=cl(y+tl+h*.2,by+r,by+h-r);tip=[[ex,ty-6*k],[right?bx-tl:bx+w+tl,ty+2*k],[ex,ty+6*k]]}}
+  const path=()=>{c.beginPath();c.roundRect(bx,by,w,h,r);if(tip){c.moveTo(...tip[0]);c.lineTo(...tip[1]);c.lineTo(...tip[2]);c.closePath()}};
+  c.lineJoin='round';c.strokeStyle=ptG(0);c.lineWidth=Math.max(2,4*k);path();c.stroke();c.fillStyle=ptG(1);path();c.fill();
+  if(tip){c.beginPath();c.moveTo(...tip[0]);c.lineTo(...tip[1]);c.lineTo(...tip[2]);c.closePath();c.fill()}
+  c.fillStyle=ptG(0);c.textAlign='center';c.textBaseline='middle';lines.forEach((t,i)=>c.fillText(t,bx+w/2,by+h/2+px*1.25*(i-(lines.length-1)/2)))}
 // Temps de lecture d'une bulle, en secondes réelles : selon la longueur de la réplique (environ 13 signes par seconde)
 const ptInstReadT=txt=>Math.min(10,Math.max(2.2,1.2+String(txt).length/13));
 // Texte dit après la pose de la dalle k pendant le cycle cyc (un cycle = un mur complet)
@@ -7335,7 +7382,7 @@ function ptInstAt(G,A){const st=ptInstMemo(G).starts;A=Math.max(0,A);
   return {cyc:lo,T:A-st[lo],P:ptInstPlan(G,lo)}}
 // Écran suspendu : le poseur descend en rappel depuis le haut de l'image, sa dalle pendue sous lui, l'accroche, puis remonte à la corde.
 // Corde du haut de l'image à sa main, puis dans le baudrier ; le brin libre pend dessous.
-function ptInstRope(c,G,x,y,o){const h=G.hh,d=o.dir||1,ti=o.tilt||0,at=(px,py)=>[x+px*d*Math.cos(ti)-py*Math.sin(ti),y+px*d*Math.sin(ti)+py*Math.cos(ti)];
+function ptInstRope(c,G,x,y,o){if(ptInstLay!==1)return;const h=G.hh,d=o.dir||1,ti=o.tilt||0,at=(px,py)=>[x+px*d*Math.cos(ti)-py*Math.sin(ti),y+px*d*Math.sin(ti)+py*Math.cos(ti)];
   const[hx,hy]=at(h*.18,-h*1.05),[bx,by]=at(h*.07,-h*.42),w=Math.max(2,h*.028),sw=Math.sin((o.ph||0)*.5)*h*.12;
   const line=f=>{for(const[k,col]of[[2.2,ptG(0)],[1,ptHex('#ffb347')]]){c.strokeStyle=col;c.lineWidth=w*k;c.lineCap='round';c.lineJoin='round';c.beginPath();f();c.stroke()}};
   line(()=>{c.moveTo(x+h*.18*d,-4);c.lineTo(hx,hy);c.moveTo(bx,by);c.quadraticCurveTo(bx-h*.1*d,by+h*.5,bx-h*.06*d+sw,by+h*1.05)});
@@ -7344,7 +7391,7 @@ function ptInstRope(c,G,x,y,o){const h=G.hh,d=o.dir||1,ti=o.tilt||0,at=(px,py)=>
   c.fillStyle=ptG(.85);c.strokeStyle=ptG(0);c.lineWidth=Math.max(1,w*.5);c.beginPath();c.arc(bx,by,h*.035,0,Math.PI*2);c.fill();c.stroke()}
 function ptInstRappel(c,G,W,H,tr,tl,k,s,T,cx0,cy0){const hh=G.hh,sd=G.sd,N=G.trips.length,yf=tr.yf,y0=tr.yTop,D=yf-y0,x=tr.cx,blink=Math.floor(T*1.3)%5===0&&(T*1.3)%1<.12;
   const pw=Math.min(G.cw,hh*1.1),ph=pw*G.ch/G.cw,gap=hh*.22,hop=Math.max(1,Math.round(D/(hh*1.2)));
-  const hung=(px,y,ti)=>{const hx=px,hy=y-hh*.4,ty=y+gap;c.strokeStyle=ptG(.75);c.lineWidth=Math.max(1,hh*.018);c.beginPath();c.moveTo(hx,hy);c.lineTo(px-pw*.42,ty);c.moveTo(hx,hy);c.lineTo(px+pw*.42,ty);c.stroke();
+  const hung=(px,y,ti)=>{if(ptInstLay!==1)return;const hx=px,hy=y-hh*.4,ty=y+gap;c.strokeStyle=ptG(.75);c.lineWidth=Math.max(1,hh*.018);c.beginPath();c.moveTo(hx,hy);c.lineTo(px-pw*.42,ty);c.moveTo(hx,hy);c.lineTo(px+pw*.42,ty);c.stroke();
     ptInstPanel(c,px-pw/2,ty,pw,ph,k,s,false)};
   // 1 · descente par bonds, dalle pendue au baudrier (et parfois la corde file d'un coup)
   const down=tr.dIn+tr.climb+tr.oops;
@@ -7357,13 +7404,13 @@ function ptInstRappel(c,G,W,H,tr,tl,k,s,T,cx0,cy0){const hh=G.hh,sd=G.sd,N=G.tri
   tl-=down;
   // 2 · pose : la dalle remonte à sa place, clac, elle s'allume
   if(tl<tr.place){const q=Math.min(1,tl/.45),e=q*q*(3-2*q),fx=x-pw/2,fy=yf+gap;
-    if(q<1)ptInstPanel(c,fx+(cx0-fx)*e,fy+(cy0-fy)*e,pw+(G.cw-pw)*e,ph+(G.ch-ph)*e,k,s,false);
-    else ptInstPanel(c,cx0,cy0,G.cw,G.ch,k,s,true,tl<.6);
+    if(q<1){if(ptInstLay===1)ptInstPanel(c,fx+(cx0-fx)*e,fy+(cy0-fy)*e,pw+(G.cw-pw)*e,ph+(G.ch-ph)*e,k,s,false)}
+    else ptInstCell(c,cx0,cy0,G.cw,G.ch,k,s,true,tl<.6);
     ptInstRope(c,G,x,yf,{dir:sd,cheer:q>=1,push:.15,tilt:Math.sin(tl*2)*.03,ph:tl*(q<1?4:10),blink});
-    if(q>=1&&tl<.75)pTxt(c,'CLAC !',cx0+G.cw/2,cy0-12*s,Math.min(40*s,G.ch*.4),ptHex('#ffd21f'),{w:800});
+    if(q>=1&&tl<.75)ptInstClac(c,G,cx0+G.cw/2,cy0,s);
     if(tl>.5)ptInstBubble(c,x+hh*.15,yf-hh*1.2,tr.say,s,W,H);
     return}
-  ptInstPanel(c,cx0,cy0,G.cw,G.ch,k,s,true);
+  ptInstCell(c,cx0,cy0,G.cw,G.ch,k,s,true);
   tl-=tr.place;
   // 3 · il remonte à la corde chercher la suivante
   const up=tr.climb*.7;
@@ -7375,25 +7422,26 @@ function dInstall(c,W,H,t){
   const cell=k=>{const tr=G.trips[k];return[G.x0+tr.col*G.cw,G.y0+tr.row*G.ch]},sd=G.sd;
   // finale : le mur est complet, il fait la fête, puis on recommence
   if(T>=P.work){const f=T-P.work;
-    for(let k=0;k<N;k++){const[x,y]=cell(k),col=PT_PAL[(k+Math.floor(f*4))%PT_PAL.length];
-      if(f>5.6&&k<N*Math.min(1,(f-5.6)/.8)){ptInstPanel(c,x,y,G.cw,G.ch,k,s,false);continue}
+    if(ptInstLay===0)for(let k=0;k<N;k++){const[x,y]=cell(k),col=PT_PAL[(k+Math.floor(f*4))%PT_PAL.length];
+      if(f>5.6&&k<N*Math.min(1,(f-5.6)/.8)){ptInstCell(c,x,y,G.cw,G.ch,k,s,false);continue}
       pR(c,x,y,x+G.cw,y+G.ch,ptRgb(col[0],col[1],col[2]))}
-    if(f>.3&&f<5.6)pTxt(c,'MUR OK !',G.x0+G.cw*G.cols/2,G.y0+G.ch*G.rows/2,Math.min(G.cw*G.cols*.16,G.ch*G.rows*.35),ptG(1),{w:800});
-    if(G.hang&&(f<.9||f>5.6)){const gx=sd>0?W*.09:W*.91,q=f<.9?f/.9:1-(f-5.6)/.9; // il se pose au sol, fait la fête, puis repart par le haut
-      ptInstRope(c,G,gx,-hh*.2+(G.floor+hh*.2)*(1-(1-q)*(1-q)),{dir:sd,haul:f>5.6,push:.6,ph:f*12});return}
-    const gx=sd>0?W*.09:W*.91,jump=Math.abs(Math.sin(f*7))*hh*.18;
-    ptInstGuy(c,gx,G.floor-jump,hh,{dir:sd,cheer:true,jump:jump>hh*.05,ph:f*14});
-    ptInstBubble(c,gx+hh*.15*sd,G.floor-hh*1.25-jump,f<4.2?'Terminé ! Pixel parfait !':'Bon… on démonte ?',s,W,H);
+    if(ptInstLay===0&&f>.3&&f<5.6)pTxt(c,'MUR OK !',G.x0+G.cw*G.cols/2,G.y0+G.ch*G.rows/2,Math.min(G.cw*G.cols*.16,G.ch*G.rows*.35),ptG(1),{w:800});
+    const wl=Math.max(0,G.x0),wr=Math.min(W,G.x0+G.cw*G.cols),fl=Math.min(G.floor,G.y0+G.ch*G.rows),gm=Math.min((wr-wl)/2,Math.max(hh*.35,(wr-wl)*.09)),gx=sd>0?wl+gm:wr-gm; // sur le mur, au pied
+    if(G.hang&&(f<.9||f>5.6)){const q=f<.9?f/.9:1-(f-5.6)/.9; // il se pose au sol, fait la fête, puis repart par le haut
+      ptInstRope(c,G,gx,-hh*.2+(fl+hh*.2)*(1-(1-q)*(1-q)),{dir:sd,haul:f>5.6,push:.6,ph:f*12});return}
+    const jump=Math.abs(Math.sin(f*7))*hh*.18;
+    ptInstGuy(c,gx,fl-jump,hh,{dir:sd,cheer:true,jump:jump>hh*.05,ph:f*14});
+    ptInstBubble(c,gx+hh*.15*sd,fl-hh*1.25-jump,f<4.2?'Terminé ! Pixel parfait !':'Bon… on démonte ?',s,W,H);
     return}
   let k=0;while(k<N-1&&P.trips[k+1].start<=T)k++;
   const tr=P.trips[k],[cx0,cy0]=cell(k);let tl=T-tr.start;
-  for(let j=0;j<k;j++){const[x,y]=cell(j);ptInstPanel(c,x,y,G.cw,G.ch,j,s,true)}
+  for(let j=0;j<k;j++){const[x,y]=cell(j);ptInstCell(c,x,y,G.cw,G.ch,j,s,true)}
   const say=tr.say;
   if(G.hang){ptInstRappel(c,G,W,H,tr,tl,k,s,T,cx0,cy0);return}
   const climbH=tr.climbH;
   const pw=Math.min(G.cw,hh*1.1),ph=pw*G.ch/G.cw;
-  const carried=(x,y)=>ptInstPanel(c,x-pw/2,y-hh*1.02-ph,pw,ph,k,s,false);
-  const ladder=on=>{if(!on||climbH<=1)return;const lx=tr.cx+hh*.22*sd,lw2=hh*.28,lt=G.floor-climbH-hh*.15;c.strokeStyle=ptHex('#b0b7c3');c.lineWidth=Math.max(2,hh*.035);
+  const carried=(x,y)=>ptInstLay===1&&ptInstPanel(c,x-pw/2,y-hh*1.02-ph,pw,ph,k,s,false);
+  const ladder=on=>{if(ptInstLay!==1||!on||climbH<=1)return;const lx=tr.cx+hh*.22*sd,lw2=hh*.28,lt=G.floor-climbH-hh*.15;c.strokeStyle=ptHex('#b0b7c3');c.lineWidth=Math.max(2,hh*.035);
     c.beginPath();c.moveTo(lx-lw2/2,G.floor);c.lineTo(lx-lw2/2,lt);c.moveTo(lx+lw2/2,G.floor);c.lineTo(lx+lw2/2,lt);
     for(let yy=G.floor-hh*.12;yy>lt;yy-=hh*.16){c.moveTo(lx-lw2/2,yy);c.lineTo(lx+lw2/2,yy)}c.stroke()};
   const blink=Math.floor(T*1.3)%5===0&&(T*1.3)%1<.12;
@@ -7414,13 +7462,13 @@ function dInstall(c,W,H,t){
   // 3 · pose : la dalle glisse à sa place, clac, elle s'allume
   if(tl<tr.place){const q=Math.min(1,tl/.45),e=q*q*(3-2*q),fx=tr.cx-pw/2,fy=yf-hh*1.02-ph;
     ladder(true);
-    if(q<1)ptInstPanel(c,fx+(cx0-fx)*e,fy+(cy0-fy)*e,pw+(G.cw-pw)*e,ph+(G.ch-ph)*e,k,s,false);
-    else ptInstPanel(c,cx0,cy0,G.cw,G.ch,k,s,true,tl<.6);
+    if(q<1){if(ptInstLay===1)ptInstPanel(c,fx+(cx0-fx)*e,fy+(cy0-fy)*e,pw+(G.cw-pw)*e,ph+(G.ch-ph)*e,k,s,false)}
+    else ptInstCell(c,cx0,cy0,G.cw,G.ch,k,s,true,tl<.6);
     ptInstGuy(c,tr.cx,yf,hh,{dir:sd,carry:q<1,cheer:q>=1,ph:tl*12,blink});
-    if(q>=1&&tl<.75)pTxt(c,'CLAC !',cx0+G.cw/2,cy0-12*s,Math.min(40*s,G.ch*.4),ptHex('#ffd21f'),{w:800});
+    if(q>=1&&tl<.75)ptInstClac(c,G,cx0+G.cw/2,cy0,s);
     if(tl>.5)ptInstBubble(c,tr.cx+hh*.15,yf-hh*1.2,say,s,W,H);
     return}
-  ptInstPanel(c,cx0,cy0,G.cw,G.ch,k,s,true);
+  ptInstCell(c,cx0,cy0,G.cw,G.ch,k,s,true);
   tl-=tr.place;
   // 4 · descente
   const dd=tr.climb*.7;
@@ -7526,7 +7574,8 @@ function ptDynamic(c,W,H,t){ // Superposition animée (aperçu et sorties)
 
 /* ---------- Rendu ---------- */
 // Deux calques : la mire (PT.stat) et les superpositions fixes (PT.ovl, transparent). Les mires animées
-// (balles, calage labial, poseur de dalles) se dessinent entre les deux : les superpositions restent toujours au-dessus.
+// (balles, calage labial, poseur de dalles) se dessinent entre les deux : les superpositions restent toujours au-dessus,
+// sauf le monteur de dalles lui-même, au premier plan.
 const ptHasOv=()=>{const o=PAT.ov;return !!(o.cab||o.blend||o.circles||o.cross||o.ruler||o.info||o.border)};
 function ptRenderOv(c,W,H){const o=PAT.ov;if(o.cab)oCab(c,W,H);if(o.blend)oBlend(c,W,H);if(o.circles)oCircles(c,W,H);if(o.cross)oCross(c,W,H);
   if(o.ruler)oRuler(c,W,H);if(o.info)oInfo(c,W,H);if(o.border)oBorder(c,W,H)}
@@ -7557,7 +7606,8 @@ function ptBlit(cv,vw,vh,dpr,mode,t){const W=ptOW(),H=ptOH();let cw,ch,cssW,cssH
   if(PT.hasOvl&&PT.ovl){c.setTransform(1,0,0,1,0,0);c.drawImage(PT.ovl,0,0,cw,ch)}
   if(anim){c.setTransform(cw/W,0,0,ch/H,0,0);ptDrawDyn(c,W,H,t,true)}}
 // motion : false = la mire animée elle-même (sous les superpositions), true = la superposition « Mouvement & compteur »
-function ptDynOne(c,W,H,t,motion){if(motion){if(PAT.ov.motion)ptDynamic(c,W,H,t)}else{const f=PT_DYNFN[PAT.base];if(f)f(c,W,H,t)}}
+function ptDynOne(c,W,H,t,motion){const inst=PAT.base==='install';if(motion){if(PAT.ov.motion)ptDynamic(c,W,H,t);if(inst)ptInstFront(c,W,H,t)}else{const f=PT_DYNFN[PAT.base];if(f)f(c,W,H,t)}}
+function ptInstFront(c,W,H,t){ptInstLay=1;try{dInstall(c,W,H,t)}finally{ptInstLay=0}}
 // Dessine z.cfg dans sa zone du départ (origine déplacée, dessin limité à la zone)
 function ptInZone(c,z,fn){ptWith(z.cfg,()=>{c.save();c.translate(z.x,z.y);c.beginPath();c.rect(0,0,z.w,z.h);c.clip();try{fn()}finally{c.restore()}})}
 function ptDrawDyn(c,W,H,t,motion){try{if(!PAT.cv.on){ptDynOne(c,W,H,t,motion);return}
@@ -7568,7 +7618,8 @@ function ptSnapshot(){if(PT.dirty)ptRender();const W=ptOW(),H=ptOH(),zs=PAT.cv.o
   if(!dyn&&!PT.hasOvl)return PT.stat;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(PT.stat,0,0);
   if(dyn)zs.forEach(z=>{const f=PT_DYNFN[z.cfg.base];if(f)ptInZone(c,z,()=>f(c,z.w,z.h,0))});
-  if(PT.hasOvl&&PT.ovl)c.drawImage(PT.ovl,0,0);return cv}
+  if(PT.hasOvl&&PT.ovl)c.drawImage(PT.ovl,0,0);
+  zs.forEach(z=>{if(z.cfg.base==='install')ptInZone(c,z,()=>ptInstFront(c,z.w,z.h,0))});return cv}
 const ptNow=()=>(performance.now()-PT.t0)/1000;
 function ptKick(){if(!PT.raf)PT.raf=requestAnimationFrame(ptTick)}
 function ptTick(){PT.raf=0;const vis=document.body.dataset.tool==='rbpattern';if(!vis&&!PT.full)return;
@@ -8164,7 +8215,7 @@ const LD_SIG=[['1920x1080','HD 1080 · 1920 × 1080'],['1280x720','HD 720 · 128
 const LD_RATIOS=[['16:9','16:9'],['4:3','4:3'],['16:10','16:10'],['21:9','21:9'],['2.39:1','2,39:1 (Scope)'],['1:1','1:1'],['9:16','9:16 (vertical)']];
 const LD_PHC=['#8b4513','#111111','#8a8a8a']; // L1 marron, L2 noir, L3 gris (NF C 15-100)
 const LD_COL=['#e6194b','#2e9e44','#4363d8','#f58231','#911eb4','#0fa3c2','#d6249f','#9a6324','#469990','#1b1b8f','#808000','#d4a000','#800000','#2f4f4f','#6aa22c','#c46a8a'];
-const LD={p:null,step:'proj',cur:0,lib:[],cache:null,mp:0,mc:0,paint:null};
+const LD={p:null,step:'proj',cur:0,lib:[],cache:null,mp:0,mc:0,paint:null,kb:false,kc:''};
 
 /* ---------- Utilitaires ---------- */
 const ldI=(v,a,b,d)=>{v=Math.round(+v);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
@@ -8623,6 +8674,7 @@ function ldSvgWall(c,kind,opt){opt=opt||{};
     const [sx,sy]=pts[0],lab=isD?(c.data.assign[k]||{label:'P'+(k+1)}).label:'C'+numOf(k),rr=Math.max(7,Math.min(12,cw0/4.5));
     s+=`<circle cx="${sx}" cy="${sy}" r="${rr}" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${sx}" y="${sy+rr*.36}" text-anchor="middle" font-size="${rr*.95}" font-weight="700" fill="#fff">${isD?esc(lab.replace(/^S\d+·/,'')):numOf(k)}</text>`;
     if(isD&&c.data.loop){const [ex,ey]=pts[pts.length-1];s+=`<rect x="${ex-rr*.8}" y="${ey-rr*.8}" width="${rr*1.6}" height="${rr*1.6}" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${ex}" y="${ey+rr*.33}" text-anchor="middle" font-size="${rr*.8}" font-weight="700" fill="${col}">B</text>`}});
+  if(opt.cursor){const cb=lay.map.get(opt.cursor);if(cb)s+=`<rect data-cur x="${RX(cb)+3}" y="${RY(cb)+3}" width="${cb.cw*uw-6}" height="${cb.ch*uh-6}" rx="3" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="7 4" pointer-events="none"/>`}
   // légende
   let ly=top+Hd+30;const lw=(W-2*m)/legCols;
   s+=`<text x="${m}" y="${ly}" font-size="11" font-weight="700" fill="#333">${isC?'Dalles':isD?'Ports (charge du port)':'Circuits (courant maxi · phase · sortie)'}</text>`;ly+=8;
@@ -8950,7 +9002,7 @@ function ldRData(){const P=LD.p,sc=ldScr(),d=sc.data,c=LD.cache.calcs[LD.cur],r=
       `<table class="ldt"><thead><tr><th>Port</th><th>Écran</th><th>Backup</th><th>Dalles</th><th>Pixels</th><th style="width:30%">Charge</th></tr></thead><tbody>${R.assign.slice().sort((a,b)=>a.slot-b.slot).map(a=>{const pc=a.load*100,me=a.sc===sc;
         return `<tr style="${me?'':'opacity:.55'}"><td><b style="color:${ldColD(a.slot)}">${R.nProc>1?'#'+(a.pi+1)+' ':''}${esc(a.label)}</b></td><td>${esc(a.sc.name)}</td><td>${esc(a.labelB)}</td><td>${(a.sc===sc?r.chains[a.k]:LD.cache.calcs.find(x=>x.sc===a.sc).data.chains[a.k]).length}</td><td>${ldF(a.px,0)}</td><td><div class="ldbar"><i class="${pc>100?'e':pc>90?'w':''}" style="width:${Math.min(100,pc)}%"></i></div>${ldF(pc,1)} %</td></tr>`}).join('')}</tbody></table>
       ${ldWarnHtml(R.warn)}<p class="hint">Modèle, secours, sortie fibre : dans le Setup (Processeurs).</p>`)}</div></div>
-    ${pal('Dessin · '+esc(sc.name),d.mode==='manual'?`<div id="ldMan" data-man="data">${ldManZone('data',c)}</div>`:`<div class="ldsvg">${ldSvgWall(c,'data')}</div>`)}`}
+    ${pal('Dessin · '+esc(sc.name),d.mode==='manual'?`<div id="ldMan" data-man="data" tabindex="0">${ldManZone('data',c)}</div>`:`<div class="ldsvg">${ldSvgWall(c,'data')}</div>`)}`}
 
 /* ---------- Câblage manuel (port par port / circuit par circuit) ---------- */
 function ldManZone(kind,c){if(kind==='data'&&!c.data.info||kind==='power'&&!(c.power.per>=1))return '<div class="ldmsg e">Câblage manuel impossible : une dalle dépasse à elle seule la capacité d\'un port ou d\'un circuit.</div>';
@@ -8966,14 +9018,50 @@ function ldManZone(kind,c){if(kind==='data'&&!c.data.info||kind==='power'&&!(c.p
   return `<div class="ldports">${btn.join('')}<button class="small" data-act="manAdd" data-arg="${kind}" title="Ajouter un ${w}">＋</button><button class="small" data-act="manRem" data-arg="${kind}" title="Retirer le dernier ${w} s'il est vide">−</button></div>
   <div class="toolbar" style="margin:8px 0"><span class="hint"><b>${used} / ${c.n}</b> dalles câblées · ${c.lay.mixed?'≈ ':''}${max} dalles maxi par ${w}</span>${tip(`Choisissez un ${w}, puis cliquez les dalles dans l'ordre du chaînage (ou glissez la souris pour en enchaîner plusieurs). Cliquer une dalle déjà dans ce ${w} le coupe après elle. Cliquer une dalle d'un autre ${w} la déplace ici. Vue ${LD.p.opts.rear?'de dos':'de face'} (réglable dans Synoptique).`)}<span class="sp"></span>
    <button class="small" data-act="manClear" data-arg="${kind}">Vider ce ${w}</button><button class="small" data-act="manClearAll" data-arg="${kind}">Tout vider</button><button class="small" data-act="manAuto" data-arg="${kind}">Repartir de l'automatique</button></div>
-  <div class="ldsvg">${ldSvgWall(c,kind,{inter:true,active:cur})}</div>`}
-function ldManRefresh(kind){const z=$('#ldMan');if(!z)return;ldAll();z.innerHTML=ldManZone(kind,LD.cache.calcs[LD.cur])}
+  <div class="ldsvg">${ldSvgWall(c,kind,{inter:true,active:cur,cursor:LD.kb?ldManCur(kind,lay):''})}</div>
+  <p class="hint ldkeys"><b>Clavier</b> (cliquez d\'abord dans le dessin) : <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> tracer, revenir en arrière annule · <kbd>Maj</kbd> + flèches déplacer le repère · <kbd>Espace</kbd> prendre ou couper · <kbd>Retour arrière</kbd> enlever la dernière · <kbd>Entrée ↵</kbd> ${w} suivant</p>`}
+function ldManRefresh(kind){const z=$('#ldMan');if(!z)return;ldAll();z.innerHTML=ldManZone(kind,LD.cache.calcs[LD.cur]);ldManFocus()}
 function ldManClick(kind,key,first){const sc=ldScr(),isD=kind==='data',list=isD?sc.data.manual:sc.pw.manual,f=isD?'port':'c',cur=isD?LD.mp:LD.mc;
   const [x,y]=key.split(',').map(Number);let ch=list.find(m=>m[f]===cur);if(!ch){ch={[f]:cur,cabs:[]};list.push(ch)}
   const i=ch.cabs.findIndex(p=>p[0]===x&&p[1]===y);
   if(i>=0){if(!first)return false;ch.cabs.splice(i===ch.cabs.length-1?i:i+1);return true}
   list.forEach(m=>{const j=m.cabs.findIndex(p=>p[0]===x&&p[1]===y);if(j>=0)m.cabs.splice(j,1)});
   ch.cabs.push([x,y]);return true}
+/* Tracé au clavier, quand le dessin a le focus : flèches = enchaîner la dalle voisine (revenir sur la précédente l'annule),
+   Maj + flèches = déplacer le repère sans tracer, Espace = comme un clic, Retour arrière = enlever la dernière, Entrée = port ou circuit suivant.
+   LD.kb : le clavier est sur le dessin ; LD.kc : repère posé à la main, sinon la fin de la chaîne en cours. */
+const ldManList=kind=>kind==='data'?ldScr().data.manual:ldScr().pw.manual,ldManF=kind=>kind==='data'?'port':'c',ldManNo=kind=>(kind==='data'?LD.mp:LD.mc)||0;
+const ldManChain=(kind,n)=>{const m=ldManList(kind).find(x=>x[ldManF(kind)]===n);return m?m.cabs:[]};
+const ldManOwner=(kind,key)=>ldManList(kind).find(m=>m.cabs.some(p=>p.join()===key));
+function ldManCur(kind,lay){if(LD.kc&&lay.map.has(LD.kc))return LD.kc;const no=ldManNo(kind),ch=ldManChain(kind,no);if(ch.length)return ch[ch.length-1].join();
+  // chaîne vide : la dalle libre la plus proche de la fin du port précédent, sinon la première libre
+  const free=lay.cabs.filter(c=>!ldManOwner(kind,c.key));if(!free.length)return lay.cabs[0]?lay.cabs[0].key:'';
+  const pr=no>0?ldManChain(kind,no-1):[],e=pr.length&&lay.map.get(pr[pr.length-1].join());if(!e)return free[0].key;
+  const d=c=>Math.abs(c.cx+c.cw/2-e.cx-e.cw/2)+Math.abs(c.cy+c.ch/2-e.cy-e.ch/2);return free.reduce((a,b)=>d(b)<d(a)?b:a).key}
+// Dalle voisine dans une direction de l'écran (vue de dos : gauche et droite inversées), même avec des tailles mélangées
+function ldManNext(lay,key,dx,dy){const a=lay.map.get(key);if(!a)return'';if(LD.p.opts.rear)dx=-dx;let best='',bo=0;
+  for(const b of lay.cabs){const touch=dx>0?b.cx===a.cx+a.cw:dx<0?b.cx+b.cw===a.cx:dy>0?b.cy===a.cy+a.ch:b.cy+b.ch===a.cy;if(!touch)continue;
+    const o=dx?Math.min(a.cy+a.ch,b.cy+b.ch)-Math.max(a.cy,b.cy):Math.min(a.cx+a.cw,b.cx+b.cw)-Math.max(a.cx,b.cx);if(o>bo){bo=o;best=b.key}}
+  return best}
+let ldKeyT=null;
+function ldManKey(e,kind){if(e.ctrlKey||e.metaKey||e.altKey)return;const c=LD.cache.calcs[LD.cur],lay=c.lay,isD=kind==='data',no=ldManNo(kind),w=isD?'port':'circuit',D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  const o=isD?ldScr().data:ldScr().pw,cnt=isD?'manPorts':'manCount',go=n=>{if(isD)LD.mp=n;else LD.mc=n;LD.kc=''},cur=ldManCur(kind,lay);
+  if(D&&e.shiftKey){const n=ldManNext(lay,cur,...D);if(n)LD.kc=n}
+  else if(D){let ch=ldManChain(kind,no);
+    if(!ch.some(p=>p.join()===cur)){if(ldManOwner(kind,cur)){toast(`Dalle déjà câblée : Maj + flèches pour partir d'une dalle libre, ou Espace pour la prendre dans ce ${w}.`);e.preventDefault();return}ldManClick(kind,cur,true)}
+    LD.kc='';ch=ldManChain(kind,no);const n=ldManNext(lay,ch[ch.length-1].join(),...D),own=n&&ldManOwner(kind,n);
+    if(n&&!own)ldManClick(kind,n,true);
+    else if(n&&ch.length>1&&ch[ch.length-2].join()===n)ch.pop();
+    else if(n)toast(own.cabs===ch?`Dalle déjà dans ce ${w}.`:'Dalle déjà câblée ailleurs. Maj + flèches puis Espace pour la prendre ici.')}
+  else if(e.key===' '){ldManClick(kind,cur,true);LD.kc=ldManOwner(kind,cur)?'':cur}
+  else if(e.key==='Backspace'||e.key==='Delete'){ldManChain(kind,no).pop();LD.kc=''}
+  else if(e.key==='Enter'&&e.shiftKey||e.key==='PageUp')go(Math.max(0,no-1));
+  else if(e.key==='Enter'||e.key==='PageDown'){const top=Math.max(o[cnt],no+1,...ldManList(kind).filter(m=>m.cabs.length).map(m=>m[ldManF(kind)]+1));
+    if(no+1>=top){if(!ldManChain(kind,no).length){e.preventDefault();return}o[cnt]=no+2}go(no+1)}
+  else return;
+  e.preventDefault();ldManRefresh(kind);const m=document.querySelector('#ldMan [data-cur]');if(m)m.scrollIntoView({block:'nearest',inline:'nearest'});
+  clearTimeout(ldKeyT);ldKeyT=setTimeout(()=>ldChanged(true),500)}
+const ldManFocus=()=>{const z=$('#ldMan');if(LD.kb&&z&&document.activeElement!==z)z.focus({preventScroll:true})};
 function ldManFromAuto(kind){const sc=ldScr(),o=kind==='data'?sc.data:sc.pw,m=o.mode;o.mode='auto';const c=ldCalc(sc,LD.p);o.mode=m;
   if(kind==='data'){sc.data.manual=c.data.chains.map((ch,i)=>({port:i,cabs:ldClone(ch)}));sc.data.manPorts=Math.max(1,sc.data.manual.length);LD.mp=0}
   else{sc.pw.manual=c.power.circuits.map((x,i)=>({c:i,cabs:ldClone(x.cabs)}));sc.pw.manCount=Math.max(1,sc.pw.manual.length);LD.mc=0}}
@@ -9008,7 +9096,7 @@ function ldRPow(){const P=LD.p,E=P.power,sc=ldScr(),c=LD.cache.calcs[LD.cur],pwr
       ${ldWarnHtml(pwr.warn)}
       <table class="ldt"><thead><tr><th>Armoire</th>${['L1','L2','L3'].map((p,i)=>`<th><span class="ldph" style="background:${LD_PHC[i]}"></span>${p} maxi / moy.</th>`).join('')}<th>P maxi</th></tr></thead><tbody>${pwr.dist.map(d=>`<tr><td>${esc(d.name)} · ${d.D.inA} A<div class="hint">${esc([...new Set(d.circ.map(x=>x.si<0?'Régie':P.screens[x.si].name))].join(', '))}</div></td>${d.ph.map((a,p)=>{const pc=a/d.D.inA*100;return `<td><div class="ldbar"><i class="${pc>100?'e':pc>80?'w':''}" style="width:${Math.min(100,pc)}%"></i></div>${ldF(a)} / ${ldF(d.phAvg[p])} A</td>`}).join('')}<td>${ldF(d.pmax/1000,2)} kW</td></tr>`).join('')}</tbody></table>`)}
     ${pal('Circuits · '+esc(sc.name),`${ldWarnHtml(c.warn.filter(w=>/circuit|power/i.test(w[1])))}<table class="ldt"><thead><tr><th>Circuit</th><th>Dalles</th><th>P maxi</th><th>I maxi</th><th>I moy.</th><th>Armoire</th><th>Sortie</th><th>Phase</th></tr></thead><tbody>${pwr.circ.filter(x=>x.si===LD.cur).map(x=>`<tr><td><b style="color:${ldColP(x.num)}">C${x.num}</b></td><td>${x.n}</td><td>${ldF(x.pmax,0)} W</td><td>${ldF(x.imax)} A</td><td>${ldF(x.iavg)} A</td><td>${esc((pwr.dist[x.d]||{}).name||'')}</td><td>${esc(x.slot?x.slot.out:'')}${x.slot&&x.slot.voie?' · v'+x.slot.voie:''}</td><td><span class="ldph" style="background:${LD_PHC[x.ph]}"></span>${['L1','L2','L3'][x.ph]}</td></tr>`).join('')}</tbody></table>`)}</div></div>
-    ${pal('Dessin · '+esc(sc.name),sc.pw.mode==='manual'?`<div id="ldMan" data-man="power">${ldManZone('power',c)}</div>`:`<div class="ldsvg">${ldSvgWall(c,'power')}</div>`)}`}
+    ${pal('Dessin · '+esc(sc.name),sc.pw.mode==='manual'?`<div id="ldMan" data-man="power" tabindex="0">${ldManZone('power',c)}</div>`:`<div class="ldsvg">${ldSvgWall(c,'power')}</div>`)}`}
 function ldRRig(){const P=LD.p,sc=ldScr(),c=LD.cache.calcs[LD.cur],r=c.rig,fam=r.fam,list=(sc.mount==='hang'?fam.hang:fam.ground).slice().sort((a,b)=>b.span-a.span);
   return ldScrBar()+`<div class="ld2"><div>${pal('Accroche',`<div class="ldf">
     <label>Pose</label>${fSel('s.mount',[['hang','Accroché (bumpers, palans)'],['ground','Posé au sol (ground stack)'],['none','Autre / structure dédiée']],sc.mount)}
@@ -9057,7 +9145,7 @@ function ldRender(){
   if(!LD.p)return;const main=$('#toolLed'),y=main.scrollTop;ldAll();
   $('#ldSteps').innerHTML=`<span class="title">RBLED</span>`+LD_STEPS.map(([k,l],i)=>`<button data-step="${k}" class="${k===LD.step?'on':''}"><span class="tn">${i+1}</span>${l}</button>`).join('');
   $('#ldBody').innerHTML=({proj:ldRProj,setup:ldRSetup,sig:ldRSig,data:ldRData,pow:ldRPow,rig:ldRRig,syn:ldRSyn,out:ldROut})[LD.step]();
-  main.scrollTop=y}
+  main.scrollTop=y;ldManFocus()}
 let ldSaveT=null;
 function ldSave(){clearTimeout(ldSaveT);ldSaveT=setTimeout(()=>{try{sessionStorage.setItem(LD_LS,JSON.stringify(LD.p))}catch(e){}},500)}
 function ldChanged(rr){ldNorm(LD.p);ldSave();if(rr)ldRender()}
@@ -9077,6 +9165,7 @@ function ldAfter(k){const sc=ldScr();
   const m=/^pr\.(\d+)\.model$/.exec(k);if(m){const x=LD.p.procs[+m[1]],p=ldProc(x.model);x.card=p.cards?p.cards[0].id:''}
   if(k==='s.mount'||k==='s.panel')sc.rig.bar=0;
   // Passage en manuel : on part du câblage automatique actuel
+  if(/^s\.(data|pw)\.mode$/.test(k)){LD.kb=true;LD.kc=''}   // les flèches sont prêtes tout de suite
   if(k==='s.data.mode'&&sc.data.mode==='manual'&&!sc.data.manual.some(m=>m.cabs.length))ldManFromAuto('data');
   if(k==='s.pw.mode'&&sc.pw.mode==='manual'&&!sc.pw.manual.some(m=>m.cabs.length))ldManFromAuto('power')}
 function ldSaveLib(){try{localStorage.setItem(LD_LS_LIB,JSON.stringify(LD.lib))}catch(e){}}
@@ -9106,9 +9195,9 @@ $('#ldPanModal').addEventListener('click',e=>{const b=e.target.closest('[data-pa
 /* ---------- Actions ---------- */
 function ldAct(a,arg){const P=LD.p,sc=ldScr();
   switch(a){
-   case 'scr':LD.cur=+arg;LD.mp=LD.mc=0;ldRender();break;
-   case 'goScr':LD.cur=+arg;LD.mp=LD.mc=0;LD.step='setup';ldRender();break;
-   case 'manSel':{const [k,s]=arg.split('|');if(k==='data')LD.mp=+s;else LD.mc=+s;ldManRefresh(k);break}
+   case 'scr':LD.cur=+arg;LD.mp=LD.mc=0;LD.kc='';ldRender();break;
+   case 'goScr':LD.cur=+arg;LD.mp=LD.mc=0;LD.kc='';LD.step='setup';ldRender();break;
+   case 'manSel':{const [k,s]=arg.split('|');if(k==='data')LD.mp=+s;else LD.mc=+s;LD.kc='';ldManRefresh(k);break}
    case 'manAdd':case 'manRem':case 'manClear':case 'manClearAll':case 'manAuto':ldManAct(a,arg);break;
    case 'addScr':{const n=ldDefScreen(P.screens.length+1);n.panel=sc.panel;n.proc=sc.proc;n.dist=sc.dist;P.screens.push(n);LD.cur=P.screens.length-1;ldChanged(true);break}
    case 'addProc':P.procs.push(ldDefProc(P.procs.length+1));ldChanged(true);break;
@@ -9175,9 +9264,14 @@ function ldInit(){
     g.addEventListener('pointermove',mv);g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)});
   // Câblage manuel : clic ou glisser sur les dalles
   body.addEventListener('pointerdown',e=>{const el=e.target.closest('[data-cab]'),z=e.target.closest('[data-man]');if(!el||!z||e.button!==0)return;
+    LD.kb=true;LD.kc='';
     e.preventDefault();if(e.target.releasePointerCapture)try{e.target.releasePointerCapture(e.pointerId)}catch(x){}
     LD.paint={kind:z.dataset.man};if(ldManClick(LD.paint.kind,el.dataset.cab,true))ldManRefresh(LD.paint.kind)});
   body.addEventListener('pointerover',e=>{if(!LD.paint||!(e.buttons&1))return;const el=e.target.closest('[data-cab]');if(el&&ldManClick(LD.paint.kind,el.dataset.cab,false))ldManRefresh(LD.paint.kind)});
+  // Clavier : actif tant que le dessin a le focus (un clic ou un Tab ailleurs le rend à la page)
+  body.addEventListener('keydown',e=>{if(e.target.id==='ldMan')ldManKey(e,e.target.dataset.man)});
+  body.addEventListener('pointerdown',e=>{LD.kb=!!e.target.closest('#ldMan');if(LD.kb)setTimeout(ldManFocus)});
+  body.addEventListener('focusin',e=>{const z=e.target.closest('#ldMan'),on=!!z;if(on===!!LD.kb)return;LD.kb=on;if(e.target===z)ldManRefresh(z.dataset.man)});
   window.addEventListener('pointerup',()=>{if(LD.paint){LD.paint=null;ldChanged(true)}});
   $('#ldSteps').addEventListener('click',e=>{const b=e.target.closest('button[data-step]');if(b){LD.step=b.dataset.step;ldRender();$('#toolLed').scrollTop=0}});
   $('#ldNew').onclick=()=>{if(!confirm('Commencer un nouveau projet RBLED ? Le projet actuel non enregistré sera perdu.'))return;LD.p=ldNorm(ldDefProj());LD.cur=0;LD.step='proj';ldChanged(true)};
