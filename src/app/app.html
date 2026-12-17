@@ -1164,7 +1164,7 @@ posé au sol¦ground stacked
 Au sol¦On the ground
 Écran posé (au sol)¦Ground-stacked screen
 Pose¦Installation
-Posé : bumper de sol, on monte depuis le bas. Accroché : pont, palans et bumper, on accroche depuis le haut.¦Ground stacked: floor bumper, built from the bottom. Flown: truss, hoists and bumper, hung from the top.
+Posé : bumper de sol, on monte depuis le bas. Accroché : pont, palans et bumper, on accroche depuis le haut et le poseur descend en rappel.¦Ground stacked: floor bumper, built from the bottom. Flown: truss, hoists and bumper, hung from the top, with the installer abseiling down.
 sans structure¦no structure
 Autre / structure dédiée¦Other / dedicated structure
 Bumper principal¦Main bumper
@@ -2309,6 +2309,74 @@ Ce site refuse la lecture automatique (erreur¦This site refuses automatic readi
 ) : ouvrez la page, copiez son texte et collez-le.¦): open the page, copy its text and paste it.
 Ce document est trop lourd (12 Mo au maximum).¦This document is too large (12 MB at most).
 Cette adresse ne mène ni à une page web, ni à un PDF.¦This address leads neither to a web page nor to a PDF.
+# 3.0.1 · sortie plein écran, blocs d'information, rappel, tally
+Cliquez ici pour passer en plein écran¦Click here to go full screen
+La fenêtre de sortie a été bloquée : cliquez à nouveau sur « Ouvrir la sortie », ou autorisez les fenêtres pop-up pour RBTools.¦The output window was blocked: click “Open the output” again, or allow pop-up windows for RBTools.
+Écran externe, plein écran¦External display, full screen
+Journal de sortie¦Output log
+Écrans débranchés ou reconnectés, changements de taille, images en retard. Si le signal coupe sur l'écran et qu'aucune ligne n'apparaît ici à cette heure, RBPattern a continué d'envoyer l'image : cherchez côté liaison vidéo (câble, convertisseur, processeur, carte graphique).¦Displays unplugged or reconnected, size changes, late frames. If the signal drops on the display and no line appears here at that time, RBPattern kept sending the picture: look at the video link (cable, converter, processor, graphics card).
+aucun incident¦no incident
+plein écran quitté¦left full screen
+affichage réinitialisé par la carte graphique¦display reset by the graphics card
+image figée¦picture frozen
+taille de la sortie :¦output size:
+écrans modifiés :¦displays changed:
+Décalage X / Y¦Offset X / Y
+En pixels depuis la position choisie : X positif vers la droite, Y positif vers le bas. Valeurs négatives acceptées.¦In pixels from the chosen position: positive X to the right, positive Y downwards. Negative values are accepted.
+Taille (%)¦Size (%)
+Retirer ce bloc¦Remove this block
+ex. RÉGIE · ENTRÉE 2¦e.g. CONTROL ROOM · INPUT 2
+Une ligne par ligne de texte ; la première est en grand.¦One line per line of text; the first one is larger.
+Nom, format et norme du pattern¦Pattern name, format and standard
++ Ajouter un bloc¦+ Add a block
+Texte¦Text
+quitter ·¦exit ·
+Bloc¦Block
+Caméra studio Panasonic (AK-UCX100, PLV100, HC3900)¦Panasonic studio camera (AK-UCX100, PLV100, HC3900)
+Caméra : MENU › BASIC CONFIG, page 2 › TSL5.0 TALLY (ou page web › Network - Advanced › TSL5.0) : même INDEX NO et même port qu'ici.¦Camera: MENU › BASIC CONFIG, page 2 › TSL5.0 TALLY (or web page › Network - Advanced › TSL5.0): same INDEX NO and same port as here.
+CCU Panasonic (AK-UCU700, 710, 600)¦Panasonic CCU (AK-UCU700, 710, 600)
+CCU : MENU › NETWORK › TALLY IN SETTING : même INDEX NO et même port qu'ici, puis SET EXECUTE. Le CCU transmet le tally à sa caméra.¦CCU: MENU › NETWORK › TALLY IN SETTING: same INDEX NO and same port as here, then SET EXECUTE. The CCU passes the tally on to its camera.
+ROP Panasonic (AK-HRP1010, 1015)¦Panasonic ROP (AK-HRP1010, 1015)
+ROP : menu SWITCHER LINK › TALLY RECEIVE activé, et port de réception identique à celui d'ici. HRP1015 : Panasonic ne précise pas le format attendu, à vérifier avec les boutons d'essai avant de compter dessus.¦ROP: SWITCHER LINK › TALLY RECEIVE menu enabled, and the same receive port as here. HRP1015: Panasonic does not state the expected format, check it with the test buttons before relying on it.
+Tourelle Panasonic récente (AW-UE30 à UE160, UR100)¦Recent Panasonic PTZ (AW-UE30 to UE160, UR100)
+Tourelle : page web › Network - Advanced › TSL5.0 : même index et même port qu'ici (firmware à jour).¦PTZ: web page › Network - Advanced › TSL5.0: same index and same port as here (up-to-date firmware).
+Tourelle Panasonic par HTTP (AW, sans TSL 5.0)¦Panasonic PTZ over HTTP (AW, without TSL 5.0)
+Commandes TLR / TLG par la page web de la caméra (port 80), identifiant et mot de passe si elle en demande. Enregistrés en clair dans le projet.¦TLR / TLG commands through the camera's web page (port 80), user name and password if it asks for them. Saved in plain text in the project.
+Autre récepteur TSL UMD 5.0 (UDP)¦Other TSL UMD 5.0 receiver (UDP)
+Même index et même port UDP sur l'appareil.¦Same index and same UDP port on the device.
+Antenne¦On air
+Préparation¦Preview
+Éteint¦Off
+Pas d'envoi¦Not sending
+Le tally part de l'application RBTools : il n'est pas disponible dans le navigateur.¦Tally is sent by the RBTools application: it is not available in the browser.
+Mode préparation : le tally partira sur le chantier, une fois le mélangeur en direct.¦Preparation mode: tally will be sent on site, once the switcher is live.
+⚠ Le mélangeur n'est pas en mode direct : aucun tally n'est envoyé. Passez-le en direct (bouton en haut).¦⚠ The switcher is not in live mode: no tally is sent. Switch it to live (button at the top).
+⚠ Mode direct activé mais le mélangeur ne répond pas : les tallies sont éteints.¦⚠ Live mode is on but the switcher does not respond: tallies are off.
+Tally actif, tant que RBTools reste ouvert et le mélangeur en direct.¦Tally active, as long as RBTools stays open and the switcher stays live.
+Entrée suivie¦Followed input
+Appareil¦Device
+— choisir —¦— choose —
+INDEX NO réglé sur l'appareil. Vide : le numéro de l'entrée suivie.¦INDEX NO set on the device. Empty: the number of the followed input.
+Port UDP¦UDP port
+Retirer cet appareil¦Remove this device
+Rouge¦Red
+(antenne)¦(on air)
+Vert¦Green
+(préparation)¦(preview)
+Essai rouge¦Test red
+Essai vert¦Test green
+Allume le rouge pendant 3 secondes¦Turns red on for 3 seconds
+Allume le vert pendant 3 secondes¦Turns green on for 3 seconds
+Essai rouge envoyé¦Red test sent
+Essai vert envoyé¦Green test sent
+Rouge : la source est visible à la sortie du M/E (programme, incrustation, boîte de SuperSource, ou M/E repris dans un autre). Vert : elle est à l'aperçu ou entrera à la prochaine transition. Si une source est dans les deux cas, le rouge l'emporte. Les keyers DSK comptent sur le M/E 1.¦Red: the source is visible at the M/E output (program, keyer, SuperSource box, or an M/E used in another one). Green: it is on preview or will come in on the next transition. If a source is in both cases, red wins. The DSK keyers count on M/E 1.
+Ajoutez chaque appareil qui doit recevoir le tally (CCU, ROP, caméra), son adresse IP et l'entrée du mélangeur qu'il suit. Cochez les couleurs qu'il prend et les M/E qui comptent pour lui.¦Add each device that must receive the tally (CCU, ROP, camera), its IP address and the switcher input it follows. Tick the colours it takes and the M/Es that count for it.
+Aucun appareil pour l'instant.¦No device yet.
++ Ajouter un appareil¦+ Add a device
+Renseignez l'adresse IP de l'appareil¦Enter the device's IP address
+aucun récepteur TSL sur ce port (UDP¦no TSL receiver on this port (UDP
+envoi impossible (¦cannot send (
+refusée par l'appareil (¦refused by the device (
 </script>
 <script>
 /* ================= Langue : français ou anglais =================
@@ -3037,6 +3105,7 @@ tr.ldcur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
   <section class="tab" id="tab-amd" hidden></section>
   <section class="tab" id="tab-aau" hidden></section>
   <section class="tab" id="tab-acc" hidden></section>
+  <section class="tab" id="tab-atl" hidden></section>
   <section class="tab" id="tab-gpn" hidden></section>
   <section class="tab" id="tab-gmx" hidden></section>
   <section class="tab" id="tab-grid" hidden></section>
@@ -3810,7 +3879,7 @@ function openText(name,txt,quiet){
       if(Array.isArray(j.atems)&&j.atems.length){
         for(const a of j.atems){if(!a||!a.xml)continue;const doc=new DOMParser().parseFromString(a.xml,'application/xml');
           if(doc.getElementsByTagName('parsererror').length||doc.documentElement.nodeName!=='Profile')continue;
-          const e={uid:a.uid||rid('a'),name:a.name||'',ip:a.ip||'',fileName:a.fileName||'',inputs:a.inputs||{},outputs:a.outputs||{},ptz:a.ptz||{},doc};
+          const e={uid:a.uid||rid('a'),name:a.name||'',ip:a.ip||'',fileName:a.fileName||'',inputs:a.inputs||{},outputs:a.outputs||{},ptz:a.ptz||{},tally:a.tally||[],doc};
           if(a.live)resume.push(['atem',e]);S.atems.push(e)}
         S.fileName=j.fileName||name;atemLoad(Math.min(+j.curAtem||0,S.atems.length-1));
       }else if(j.xml){loadXmlDoc(j.xml,j.fileName||name);atemSync()}
@@ -3837,7 +3906,7 @@ const baseName=()=>(S.meta.project.title||S.fileName||'regie').replace(/\.(xml|j
 // keepLive : sauvegarde de session (rechargement de la fenêtre, mise à jour) qui retient les équipements en direct
 function projectJson(keepLive){
   devSync();
-  const atems=S.atems.map(e=>{const a={uid:e.uid,name:e.name||'',ip:e.ip||'',fileName:e.fileName||'',inputs:e.inputs||{},outputs:e.outputs||{},ptz:e.ptz||{},xml:withAtem(e,serializeXml)};if(keepLive&&e.live)a.live=true;return a});
+  const atems=S.atems.map(e=>{const a={uid:e.uid,name:e.name||'',ip:e.ip||'',fileName:e.fileName||'',inputs:e.inputs||{},outputs:e.outputs||{},ptz:e.ptz||{},tally:e.tally||[],xml:withAtem(e,serializeXml)};if(keepLive&&e.live)a.live=true;return a});
   const a0=atems[0],meta=Object.assign({},S.meta,{inputs:a0?a0.inputs:{},outputs:a0?a0.outputs:{},atemIp:a0?a0.ip:''});
   // xml / grid / meta.inputs : premier mélangeur et première grille, pour les versions précédentes de RBMagic
   return JSON.stringify({tool:'RBMagic',version:3,app:NATIVE?NATIVE.version:'',fileName:S.fileName,savedAt:new Date().toISOString(),meta,
@@ -3873,7 +3942,7 @@ const ICONS={
 const PAGES={
   home:{label:'Accueil',tabs:[['home','Accueil']]},
   labels:{label:'Labels',need:'ag',tabs:[['lbl','Labels']]},
-  atem:{label:'Mélangeur',need:'atem',tabs:[['mv','Config multiview'],['axp','Routing'],['asw','Switcher'],['amd','Médias'],['aau','Audio'],['acc','Caméras'],['anet','Export & envoi']]},
+  atem:{label:'Mélangeur',need:'atem',tabs:[['mv','Config multiview'],['axp','Routing'],['asw','Switcher'],['amd','Médias'],['aau','Audio'],['acc','Caméras'],['atl','Tally'],['anet','Export & envoi']]},
   grid:{label:'Grille',need:'grid',tabs:[['grid','Câblage'],['gmx','Routage'],['gxp','Crosspoint'],['gpn','Panneau']]},
   bmv:{label:'Multiview',need:'bmv',tabs:[['bmvd','Labels & câblage'],['bmvw','Fenêtres & routage']]},
   wp:{label:'Web Presenter',need:'wp',tabs:[['wpc','Streaming']]},
@@ -3926,7 +3995,7 @@ function showTab(t){
   S.tab=t;lastTab[pageOf(t)]=t;
   document.querySelectorAll('.tab').forEach(s=>{if(!s.hidden&&s.id!=='tab-'+t)s.innerHTML='';s.hidden=true});
   const sec=$('#tab-'+t);sec.hidden=false;
-  ({home:renderHome,lbl:renderLabels,mv:renderMV,anet:renderAtemNet,axp:renderAtemXp,asw:renderSwitcher,amd:renderMedia,aau:renderAudio,acc:renderCcu,gxp:renderGridXp,gmx:renderGridMatrix,gpn:renderGridPanel,grid:renderGrid,syno:renderSyno,bmvd:renderBmvDevices,bmvw:renderBmvWindows,wpc:renderWp,hdk:renderHd,vpk:renderVp})[t](sec);
+  ({home:renderHome,lbl:renderLabels,mv:renderMV,anet:renderAtemNet,axp:renderAtemXp,asw:renderSwitcher,amd:renderMedia,aau:renderAudio,acc:renderCcu,atl:renderTally,gxp:renderGridXp,gmx:renderGridMatrix,gpn:renderGridPanel,grid:renderGrid,syno:renderSyno,bmvd:renderBmvDevices,bmvw:renderBmvWindows,wpc:renderWp,hdk:renderHd,vpk:renderVp})[t](sec);
   renderNav();
 }
 const groupSelect=(attrs,groups,val)=>`<select ${attrs} style="width:auto">`+Object.entries(groups).map(([k,[l]])=>`<option value="${k}"${k===val?' selected':''}>${l}</option>`).join('')+'</select>';
@@ -4724,7 +4793,7 @@ async function swSend(...lines){const c=swConn();if(!c){toast('Mélangeur non co
   try{await api('/api/live/send?key='+encodeURIComponent(c.key),lines.join('\n'))}catch(e){toast(e.message)}}
 // Rafraîchit l'onglet mélangeur en direct affiché (Switcher, Médias, Audio, Caméras) sans couper un geste en cours
 function swSoon(){clearTimeout(SW.t);SW.t=setTimeout(()=>{
-  const f={asw:renderSwitcher,amd:renderMedia,aau:renderAudio,acc:renderCcu}[S.tab];if(!f)return;
+  const f={asw:renderSwitcher,amd:renderMedia,aau:renderAudio,acc:renderCcu,atl:renderTally}[S.tab];if(!f)return;
   if(SW.drag||MD.busy&&S.tab==='amd'){SW.t=setTimeout(swSoon,400);return}
   const a=document.activeElement;if(a&&a.closest&&a.closest('#tab-'+S.tab)&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.type!=='range'){SW.t=setTimeout(swSoon,500);return}
   const m=$('main'),y=m.scrollTop;f($('#tab-'+S.tab));m.scrollTop=y},50)}
@@ -5012,6 +5081,80 @@ function ptzBind(sec,e){const box=sec.querySelector('#ptzBox');if(!box)return;
     cell.textContent=act==='test'?'Test en cours…':'Envoi…';
     try{const j=await api('/api/live/ptzdo',[host,ptzType(p),ptzB64(v('user').trim()),ptzB64(v('pass')),act].join('\n'));PTZ.st[e.uid+':'+tr.dataset.pz]=cell.textContent='✓ '+j.text}
     catch(er){PTZ.st[e.uid+':'+tr.dataset.pz]=cell.textContent='⚠ '+er.message}}}
+/* ----- Tally vers les caméras, CCU et ROP (src/shared/Tally.cs) -----
+   En direct, le lanceur déduit de l'état du mélangeur les sources à l'antenne (rouge) et en préparation (vert) de chaque M/E,
+   et l'envoie aux appareils réglés ici. Liste enregistrée dans le projet (mélangeur.tally). */
+const TLY={st:{}};
+// [clé, nom, protocole, où régler l'appareil]
+const TLY_TYPES=[
+  ['ucx','Caméra studio Panasonic (AK-UCX100, PLV100, HC3900)','tsl','Caméra : MENU › BASIC CONFIG, page 2 › TSL5.0 TALLY (ou page web › Network - Advanced › TSL5.0) : même INDEX NO et même port qu\'ici.'],
+  ['ccu','CCU Panasonic (AK-UCU700, 710, 600)','tsl','CCU : MENU › NETWORK › TALLY IN SETTING : même INDEX NO et même port qu\'ici, puis SET EXECUTE. Le CCU transmet le tally à sa caméra.'],
+  ['rop','ROP Panasonic (AK-HRP1010, 1015)','tsl','ROP : menu SWITCHER LINK › TALLY RECEIVE activé, et port de réception identique à celui d\'ici. HRP1015 : Panasonic ne précise pas le format attendu, à vérifier avec les boutons d\'essai avant de compter dessus.'],
+  ['ptz','Tourelle Panasonic récente (AW-UE30 à UE160, UR100)','tsl','Tourelle : page web › Network - Advanced › TSL5.0 : même index et même port qu\'ici (firmware à jour).'],
+  ['aw','Tourelle Panasonic par HTTP (AW, sans TSL 5.0)','aw','Commandes TLR / TLG par la page web de la caméra (port 80), identifiant et mot de passe si elle en demande. Enregistrés en clair dans le projet.'],
+  ['tsl','Autre récepteur TSL UMD 5.0 (UDP)','tsl','Même index et même port UDP sur l\'appareil.']];
+const tlyType=d=>TLY_TYPES.find(t=>t[0]===d.type)||TLY_TYPES[0];
+const tlyCfg=e=>Array.isArray(e.tally)?e.tally:(e.tally=[]);
+const tlyIdx=d=>d.idx===''||d.idx==null?+d.src||1:+d.idx;   // index vide : numéro de l'entrée
+const tlyLine=d=>[d.id,String(d.host||'').trim(),tlyType(d)[2],+d.port||63000,tlyIdx(d),+d.src||0,(d.red?'r':'')+(d.green?'g':''),(d.mes||[]).join(','),ptzB64(d.name||inputEl(String(d.src))?.getAttribute('shortName')||''),ptzB64(d.user),ptzB64(d.pass)].join('|');
+function tlyPush(e){const c=e&&e.live?liveConnOf(e):null;if(!NATIVE||!c)return;
+  api('/api/live/tally?key='+encodeURIComponent(c.key),tlyCfg(e).filter(d=>String(d.host||'').trim()).map(tlyLine).join('\n')).catch(er=>toast('Tally : '+er.message))}
+// Événement du lanceur : « appareil \t couleur (0 éteint, 1 rouge, 2 vert) \t erreur »
+function tlyEvent(c,x){const[id,col,err]=String(x).split('\t');TLY.st[c.uid+':'+id]={col:+col,err};
+  const cell=document.querySelector(`#tlyBox [data-ty="${id}"] [data-ts]`),e=curAtemE();if(cell&&e&&e.uid===c.uid)cell.innerHTML=tlyState(e,id)}
+const TLY_COL=[['#555','Éteint'],['#e5342b','Antenne'],['#27b04b','Préparation']];
+function tlyState(e,id){const s=TLY.st[e.uid+':'+id],dot=c=>`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${c};vertical-align:-1px;margin-right:6px"></span>`;
+  if(s&&s.err)return `<span>⚠ ${esc(s.err)}</span>`;
+  if(!s||!e.live)return dot('transparent;border:1px solid #666')+'<span class="hint">Pas d\'envoi</span>';
+  return dot(TLY_COL[s.col][0])+TLY_COL[s.col][1]}
+function renderTally(sec){const e=curAtemE();if(!e){sec.innerHTML='';return}
+  const D=tlyCfg(e),c=swConn(),st=c?swState(c):null,nMe=Math.max(1,st?Object.values(st.me).filter(m=>m.pgm!==undefined).length:meEls().length);
+  const ins=inputsEls().map(x=>[+x.getAttribute('id'),x.getAttribute('shortName')||'',x.getAttribute('longName')||'']).filter(x=>x[0]>0&&x[0]<1000);
+  const live=!!(e.live&&liveConnOf(e)),info=!NATIVE?'Le tally part de l\'application RBTools : il n\'est pas disponible dans le navigateur.'
+    :isOffline()?'Mode préparation : le tally partira sur le chantier, une fois le mélangeur en direct.'
+    :!live?'⚠ Le mélangeur n\'est pas en mode direct : aucun tally n\'est envoyé. Passez-le en direct (bouton en haut).'
+    :!c?'⚠ Mode direct activé mais le mélangeur ne répond pas : les tallies sont éteints.':'Tally actif, tant que RBTools reste ouvert et le mélangeur en direct.';
+  const card=d=>{const ty=tlyType(d),tsl=ty[2]==='tsl',known=ins.some(x=>x[0]===+d.src),f=(l,h)=>`<label style="display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted)"><span>${l}</span>${h}</label>`;
+    return `<div data-ty="${d.id}" style="border:1px solid var(--field-line);border-radius:6px;padding:9px 11px;margin-bottom:10px">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+        ${f('Appareil',`<select data-tf="type" style="width:400px;max-width:400px">${TLY_TYPES.map(t=>`<option value="${t[0]}"${t===ty?' selected':''}>${t[1]}</option>`).join('')}</select>`)}
+        ${f('Nom',`<input type="text" data-tf="name" value="${esc(d.name||'')}" placeholder="facultatif" style="width:120px">`)}
+        ${f('Adresse IP',`<input type="text" data-tf="host" value="${esc(d.host||'')}" placeholder="192.168.0.10" style="width:125px">`)}
+        ${f('Entrée suivie',`<select data-tf="src" style="width:170px">${known?'':`<option value="${d.src||''}" selected>— choisir —</option>`}${ins.map(x=>`<option value="${x[0]}"${x[0]===+d.src?' selected':''}>${x[0]} · ${esc(x[1]||x[2])}</option>`).join('')}</select>`)}
+        ${tsl?f('Index'+tip('INDEX NO réglé sur l\'appareil. Vide : le numéro de l\'entrée suivie.'),`<input type="number" data-tf="idx" min="0" max="65534" value="${d.idx??''}" placeholder="${+d.src||1}" style="width:70px">`)+f('Port UDP',`<input type="number" data-tf="port" min="1" max="65535" value="${+d.port||63000}" style="width:80px">`)
+          :f('Identifiant',`<input type="text" data-tf="user" value="${esc(d.user||'')}" placeholder="facultatif" autocomplete="off" style="width:100px">`)+f('Mot de passe',`<input data-tf="pass" type="password" value="${esc(d.pass||'')}" autocomplete="new-password" style="width:100px">`)}
+        <button class="small" data-ta="del" title="Retirer cet appareil" style="margin-left:auto">✕</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:9px">
+        <label><input type="checkbox" data-tf="red"${d.red?' checked':''}> <b style="color:#e5342b">Rouge</b> (antenne)</label>
+        <label><input type="checkbox" data-tf="green"${d.green?' checked':''}> <b style="color:#27b04b">Vert</b> (préparation)</label>
+        <span>${[...Array(Math.max(nMe,...(d.mes||[]).map(m=>m+1)))].map((_,m)=>`<label style="margin-right:10px"><input type="checkbox" data-tm="${m}"${(d.mes||[]).includes(m)?' checked':''}> M/E ${m+1}</label>`).join('')}</span>
+        <span style="white-space:nowrap"><button class="small" data-ta="t1" title="Allume le rouge pendant 3 secondes">Essai rouge</button> <button class="small" data-ta="t2" title="Allume le vert pendant 3 secondes">Essai vert</button></span>
+        <span data-ts style="min-width:150px">${tlyState(e,d.id)}</span></div>
+      <p class="hint" style="margin:7px 0 0">${ty[3]}</p></div>`};
+  sec.innerHTML=`<div id="tlyBox">${pal('Tally'+tip('Rouge : la source est visible à la sortie du M/E (programme, incrustation, boîte de SuperSource, ou M/E repris dans un autre). Vert : elle est à l\'aperçu ou entrera à la prochaine transition. Si une source est dans les deux cas, le rouge l\'emporte. Les keyers DSK comptent sur le M/E 1.'),
+    `<p style="margin-top:0">Ajoutez chaque appareil qui doit recevoir le tally (CCU, ROP, caméra), son adresse IP et l'entrée du mélangeur qu'il suit. Cochez les couleurs qu'il prend et les M/E qui comptent pour lui.</p>
+     <p style="margin:0 0 10px;font-weight:600">${info}</p>${D.map(card).join('')||'<p class="hint">Aucun appareil pour l\'instant.</p>'}
+     <button class="primary" data-ta="add">+ Ajouter un appareil</button>`,c?'<span class="live"><span class="dot"></span>DIRECT</span>':'')}</div>`;
+  const box=sec.querySelector('#tlyBox'),dev=t=>{const r=t.closest('[data-ty]');return r&&D.find(d=>d.id===r.dataset.ty)};
+  box.onchange=ev=>{const t=ev.target,d=dev(t),k=t.dataset.tf;if(!d)return;ev.stopPropagation();
+    if(t.dataset.tm!==undefined){const m=+t.dataset.tm,s=new Set(d.mes||[]);t.checked?s.add(m):s.delete(m);d.mes=[...s].sort((a,b)=>a-b)}
+    else if(!k)return;
+    else if(t.type==='checkbox')d[k]=t.checked;
+    else if(k==='src'||k==='port')d[k]=+t.value||0;
+    else if(k==='idx')d.idx=t.value===''?'':Math.max(0,Math.min(65534,Math.round(+t.value)||0));
+    else d[k]=k==='pass'?t.value:t.value.trim();
+    delete TLY.st[e.uid+':'+d.id];touch();tlyPush(e);if(k==='type'||k==='src'||k==='port')renderTally(sec)};
+  box.onclick=async ev=>{const b=ev.target.closest('[data-ta]');if(!b)return;ev.stopPropagation();const a=b.dataset.ta,d=dev(b);
+    if(a==='add'){const l=D[D.length-1],used=new Set(D.map(x=>+x.src)),nx=ins.find(x=>!used.has(x[0]))||ins[0];
+      D.push({id:rid('t'),type:l?l.type:'ucx',name:'',host:'',src:nx?nx[0]:0,idx:'',port:l&&l.port||63000,red:true,green:true,mes:[0]});touch();renderTally(sec);
+      const h=sec.querySelectorAll('[data-tf="host"]');if(h.length)h[h.length-1].focus();return}
+    if(!d)return;
+    if(a==='del'){D.splice(D.indexOf(d),1);touch();tlyPush(e);renderTally(sec);return}
+    if(!NATIVE){toast('Disponible dans l\'application RBTools');return}
+    if(!String(d.host||'').trim()){toast('Renseignez l\'adresse IP de l\'appareil');return}
+    const cn=liveConnOf(e);b.disabled=true;
+    try{await api('/api/live/tallydo?key='+encodeURIComponent(cn?cn.key:''),tlyLine(d)+'\n'+(a==='t1'?1:2));toast(a==='t1'?'Essai rouge envoyé':'Essai vert envoyé')}catch(er){toast('Tally : '+er.message)}
+    b.disabled=false}}
 function renderSwitcher(sec){
   const c=swConn();
   if(!c){sec.innerHTML=pal('Switcher',`<p style="margin-top:0">Le panneau de commutation pilote le mélangeur en direct, comme ATEM Software Control : programme et préparation, transitions et barre T, keyers, DSK, fondu au noir, media players, SuperSource, macros.</p>
@@ -6284,14 +6427,14 @@ async function liveStart(kind,dev,mode){
     if(other&&other.uid!==dev.uid){dev.live=false;liveUi(true);alert(`« ${liveDevName(other)} » est déjà en direct à cette adresse (${dev.ip}).`);return}
     const c={key:j.key,kind,uid:dev.uid,mode,st:null,ready:false,seen:false,connected:!!j.connected,err:j.error||'',sent:{},tries:{}};
     LIVE.conns[j.key]=c;
-    if(kind==='atem')ptzPush(dev);
+    if(kind==='atem'){ptzPush(dev);tlyPush(dev)}
     if(!LIVE.polling)LIVE.rev=j.rev;
     if(j.state&&liveOnState(c,j.state)){touch();liveRefreshView()}
     liveUi(true);liveLoop();
   }catch(e){dev.live=false;liveUi(true);showTab(S.tab);alert('Mode direct impossible : '+e.message)}
 }
 // La fermeture est mémorisée : une réouverture à la même adresse attend qu'elle soit faite (sinon elle fermerait la nouvelle)
-function liveClose(c){delete LIVE.conns[c.key];if(c.kind==='atem'&&NATIVE)api('/api/live/ptz?key='+encodeURIComponent(c.key),'').catch(()=>{});(LIVE.closing??={})[c.key]=api('/api/live/close?key='+encodeURIComponent(c.key)).catch(()=>{})}
+function liveClose(c){delete LIVE.conns[c.key];if(c.kind==='atem'&&NATIVE){api('/api/live/ptz?key='+encodeURIComponent(c.key),'').catch(()=>{});api('/api/live/tally?key='+encodeURIComponent(c.key),'').catch(()=>{})}(LIVE.closing??={})[c.key]=api('/api/live/close?key='+encodeURIComponent(c.key)).catch(()=>{})}
 function liveStop(dev){if(!dev)return;const c=liveConnOf(dev);if(c)liveClose(c);dev.live=false}
 function liveStopAll(){for(const c of Object.values(LIVE.conns)){liveClose(c);const d=liveFind(c.uid);if(d)d.live=false}}
 async function liveLoop(){
@@ -6309,16 +6452,17 @@ async function liveLoop(){
           if(c.kind==='grid'&&(e.t==='state'||e.t==='data')&&/LOCKS/.test(e.x||''))LIVE.lockHit=true;
           if(e.t==='state'){if(liveOnState(c,e.x))changed=true}
           else if(e.t==='data'){if(c.ready&&liveOnData(c,e.x))changed=true}
-          else if(e.t==='status'){const ok=e.x[0]==='1';c.connected=ok;if(ok)c.err='';else{c.ready=false;c.err=e.x.slice(2)||'Déconnecté'}}
+          else if(e.t==='status'){const ok=e.x[0]==='1';c.connected=ok;if(ok)c.err='';else{c.ready=false;c.err=e.x.slice(2)||'Déconnecté'};if(S.tab==='atl')swSoon()}
           else if(e.t==='nak')toast(liveDevName(c)+' : commande refusée'+(e.x?' ('+e.x+')':' (sortie verrouillée ?)'))
           else if(e.t==='upload'){MD.pct=+e.x;mdProgress()}
           else if(e.t==='ptz')ptzLog(c,e.x)
-          else if(e.t==='ptzin')ptzIn(c,e.x)}
+          else if(e.t==='ptzin')ptzIn(c,e.x)
+          else if(e.t==='tally')tlyEvent(c,e.x)}
         LIVE.rev=j.rev}
       for(const s of j.conns||[]){const c=LIVE.conns[s.k];if(c){c.lost=0;c.connected=s.c;if(!s.c){c.ready=false;c.err=s.e||c.err}}}
       // connexion inconnue du lanceur (fermée par erreur, lanceur relancé) : on la rouvre
       for(const c of Object.values(LIVE.conns))if(!(j.conns||[]).some(s=>s.k===c.key)&&++c.lost>=2){c.lost=0;const d=liveFind(c.uid);
-        if(d)api(liveOpenUrl(c.kind,d)).then(r=>{c.connected=!!r.connected;if(c.kind==='atem')ptzPush(d);if(r.state){if(liveOnState(c,r.state)){touch();liveRefreshView()}swSoon()}}).catch(()=>{})}
+        if(d)api(liveOpenUrl(c.kind,d)).then(r=>{c.connected=!!r.connected;if(c.kind==='atem'){ptzPush(d);tlyPush(d)}if(r.state){if(liveOnState(c,r.state)){touch();liveRefreshView()}swSoon()}}).catch(()=>{})}
       liveUi(false);
       if(changed){touch();liveRefreshView()}
       if(LIVE.swHit){LIVE.swHit=false;if(/^(asw|amd|aau|acc)$/.test(S.tab))swSoon()}
@@ -6615,7 +6759,7 @@ const ptDef=()=>({name:'Nouveau pattern',fmt:'hd1080',w:1920,h:1080,fps:'50',sca
  led:{cw:128,ch:128,cols:12,rows:6,perPort:8,dir:'h',start:'tl',wiring:true,labels:true,diag:true},
  ov:{border:true,cross:false,circles:false,ruler:false,cab:false,blend:false,info:true,motion:false},
  op:{borderW:1,borderColor:'#ffffff',crossColor:'#ffffff',crossFull:true,circColor:'#ffffff',rulerColor:'#ffffff',cabColor:'#ffffff',
-   blendN:2,blendOv:240,blendDir:'h',blendPw:1920,idText:'',note:'',infoPos:'center',motionSec:4}});
+   blendN:2,blendOv:240,blendDir:'h',blendPw:1920,idText:'',note:'',infoPos:'center',infoX:0,infoY:0,infoSize:100,infos:[],motionSec:4}});
 const PT_TPL=[
  ['Mélangeur / liaison SDI · barres SMPTE',{name:'Barres SMPTE',fmt:'hd1080',base:'smpte',range:'legal',ov:{info:false,border:false}}],
  ['Mélangeur · barres EBU 75 %',{name:'Barres EBU 75 %',fmt:'hd1080',base:'ebu',range:'legal',bp:{bars:75},ov:{info:false,border:false}}],
@@ -6634,7 +6778,7 @@ const PT_TPL=[
  ['Uniformité · blanc 100 %',{name:'Blanc 100 %',base:'solid',bp:{solid:'w100'},ov:{border:false,info:false}}],
  ['Pour rire · le poseur de dalles',{name:'Poseur de dalles',fmt:'hd1080',fps:'50',base:'install',ov:{border:false,info:false,motion:false}}],
 ];
-const PT={stat:null,ver:0,dirty:true,t0:performance.now(),raf:0,out:null,scr:null,full:false,zoom:'fit',outScale:'1:1',lib:[],libCur:-1,init:false};
+const PT={stat:null,ver:0,dirty:true,t0:performance.now(),raf:0,out:null,scr:null,full:false,zoom:'fit',outScale:'1:1',scrSel:null,outLog:[],lib:[],libCur:-1,init:false};
 let PAT=ptDef();
 
 /* ---------- Utilitaires ---------- */
@@ -6680,6 +6824,8 @@ function ptNorm(){
   if(!ptNormSub)V.items=(Array.isArray(V.items)?V.items:[]).filter(x=>x&&x.cfg&&typeof x.cfg==='object').slice(0,32).map(ptNormItem);
   o.borderW=ptInt(o.borderW,1,64,1);o.blendN=ptInt(o.blendN,1,16,2);
   o.blendOv=ptInt(o.blendOv,0,4096,240);o.blendPw=ptInt(o.blendPw,16,16384,1920);o.motionSec=ptInt(o.motionSec,1,60,4);
+  const ip=p=>PT_IPOS.some(x=>x[0]===p)?p:'center';o.infoPos=ip(o.infoPos);o.infoX=ptInt(o.infoX,-16384,16384,0);o.infoY=ptInt(o.infoY,-16384,16384,0);o.infoSize=ptInt(o.infoSize,20,400,100);
+  o.infos=(Array.isArray(o.infos)?o.infos:[]).filter(x=>x&&typeof x==='object').slice(0,12).map(x=>({text:String(x.text==null?'':x.text).slice(0,2000),auto:!!x.auto,pos:ip(x.pos),x:ptInt(x.x,-16384,16384,0),y:ptInt(x.y,-16384,16384,0),size:ptInt(x.size,20,400,100)}));
   if(!P.name)P.name='Pattern';
 }
 const ptFps=()=>PT_FPSX[PAT.fps]||parseFloat(PAT.fps)||50;
@@ -7006,7 +7152,9 @@ function ptInstGeo(W,H){
     const climbH=Math.max(0,floor-Math.min(floor,y0+(row+1)*ch));
     const i=trips.length,cx=x0+cw*(col+.5),dist=sd>0?cx+hh:W+hh-cx,dIn=Math.max(.2,dist/v),oops=i%6===4?1:0,climb=climbH>1?.3+1.4*climbH/H:0;
     const t={i,row,col,cx,dist,climbH,start:T,dIn,oops,climb,place:1,out:Math.max(.2,dist/(v*1.8)),pause:.4};
-    t.dur=t.dIn+oops+climb+t.place+climb*.7+t.out+t.pause;T+=t.dur;trips.push(t)}
+    if(hang){ // rappel : pieds au bas de la rangée (tête toujours dans l'image), départ hors de l'image avec la dalle pendue dessous
+      t.yf=Math.min(floor,Math.max(y0+(row+1)*ch,hh*1.25));t.yTop=-hh*.3-Math.min(cw,hh*1.1)*ch/cw;t.dIn=.2;t.climb=.5+1.7*(t.yf-t.yTop)/H;t.out=.1;t.pause=.2}
+    t.dur=t.dIn+oops+t.climb+t.place+t.climb*.7+t.out+t.pause;T+=t.dur;trips.push(t)}
   // odd : montage « à l'envers » (posé en commençant par le haut, accroché en commençant par le bas)
   ptInstCache={key,s,floor,cols,rows,cw,ch,x0,y0,hh,v,trips,work:T,total:T+6.5,hang,sd,odd:hang!==top0};
   return ptInstCache;
@@ -7037,7 +7185,9 @@ function ptInstPanel(c,x,y,w,h,k,s,lit,flash){
 const PT_INST_AV={guy:'Le technicien',penguin:'Le pingouin',cat:'Le chat',spitz:'Le chien Spitz'};
 function ptInstGuy(c,x,y,h,o){const a=PAT.bp.instAvatar;(a==='penguin'?ptInstPenguin:a==='cat'?ptInstCat:a==='spitz'?ptInstSpitz:ptInstHuman)(c,x,y,h,o)}
 // Mains selon la pose (communes à tous les poseurs) : portée au-dessus de la tête, bras levés, échelle, marche
+const ptInstRopeLegs=o=>o.haul?[.3+.25*Math.sin(o.ph||0),.3-.25*Math.sin(o.ph||0)]:[1.1-.55*(o.push||0),.75-.5*(o.push||0)];
 function ptInstHands(h,o,sh,A){const ph=o.ph||0;
+  if(o.rope){if(o.haul)return[[h*.18,-h*.98+Math.sin(ph)*h*.1],[h*.18,-h*.98-Math.sin(ph)*h*.1]];return[o.cheer?[-h*.27,-h*1.02+Math.sin(ph)*h*.05]:[h*.1,-h*.4],[h*.18,-h*1.05]]}
   if(o.carry)return[[-h*.19,-h*1.04],[h*.2,-h*1.04]];
   if(o.cheer)return[[-h*.26,-h*1.08+Math.sin(ph)*h*.04],[h*.26,-h*1.08-Math.sin(ph)*h*.04]];
   if(o.climb)return[[h*.12,sh-h*.22+Math.sin(ph)*h*.05],[h*.12,sh-h*.22-Math.sin(ph)*h*.05]];
@@ -7052,7 +7202,7 @@ function ptInstCritter(c,x,y,h,o,K){
   const lw=Math.max(2,h*.055),ph=o.ph||0,hip=-h*K.hip,L=h*K.hip,sh=-h*K.sh,A=h*.26,hy=-h*.84,r=h*.13;
   c.save();c.translate(x,y+(o.bob||0));c.rotate(o.tilt||0);c.scale(o.dir||1,1);c.lineCap='round';c.lineJoin='round';
   if(K.tail)K.tail(c,h,ph,lw);
-  const la=o.climb?[.35*Math.sin(ph),-.35*Math.sin(ph)]:o.walk?[Math.sin(ph)*.55,-Math.sin(ph)*.55]:o.jump?[.35,-.35]:[.08,-.08];
+  const la=o.rope?ptInstRopeLegs(o):o.climb?[.35*Math.sin(ph),-.35*Math.sin(ph)]:o.walk?[Math.sin(ph)*.55,-Math.sin(ph)*.55]:o.jump?[.35,-.35]:[.08,-.08];
   for(const a of la){const fx=Math.sin(a)*L,fy=hip+Math.cos(a)*L;c.strokeStyle=K.limb;c.lineWidth=lw*1.5;c.beginPath();c.moveTo(0,hip);c.lineTo(fx,fy);c.stroke();
     c.fillStyle=K.foot;c.beginPath();c.ellipse(fx+h*.035,fy,h*.06,h*.032,0,0,Math.PI*2);c.fill()}
   const hands=ptInstHands(h,o,sh,A);
@@ -7114,14 +7264,15 @@ function ptInstHuman(c,x,y,h,o){
   c.save();c.translate(x,y+(o.bob||0));c.rotate(o.tilt||0);c.scale(o.dir||1,1);c.lineCap='round';c.lineJoin='round';
   const hip=-h*.38,L=h*.38,sh=-h*.68,A=h*.3,ph=o.ph||0;
   const leg=a=>[Math.sin(a)*L,hip+Math.cos(a)*L];
-  const la=o.climb?[.35*Math.sin(ph),-.35*Math.sin(ph)]:o.walk?[Math.sin(ph)*.55,-Math.sin(ph)*.55]:o.jump?[.35,-.35]:[.08,-.08];
+  const la=o.rope?ptInstRopeLegs(o):o.climb?[.35*Math.sin(ph),-.35*Math.sin(ph)]:o.walk?[Math.sin(ph)*.55,-Math.sin(ph)*.55]:o.jump?[.35,-.35]:[.08,-.08];
   for(const a of la){const[fx,fy]=leg(a);c.strokeStyle=pants;c.lineWidth=lw*1.25;c.beginPath();c.moveTo(0,hip);c.lineTo(fx,fy);c.stroke();
     c.fillStyle=dark;c.beginPath();c.ellipse(fx+h*.035,fy,h*.055,h*.03,0,0,Math.PI*2);c.fill()}
   // bras arrière
   // épaules aux bords du gilet : bras levés, ils passent à côté de la tête
   const arm=(hx,hy,side)=>{const up=hy<sh-h*.1,sx=up?side*h*.1:side*h*.03;c.strokeStyle=vest;c.lineWidth=lw;c.beginPath();c.moveTo(sx,sh);c.lineTo(hx,hy);c.stroke();c.fillStyle=skin;c.beginPath();c.arc(hx,hy,lw*.6,0,Math.PI*2);c.fill()};
   let hands;
-  if(o.carry)hands=[[-h*.19,-h*1.04],[h*.2,-h*1.04]];
+  if(o.rope)hands=ptInstHands(h,o,sh,A);
+  else if(o.carry)hands=[[-h*.19,-h*1.04],[h*.2,-h*1.04]];
   else if(o.cheer)hands=[[-h*.26,-h*1.08+Math.sin(ph)*h*.04],[h*.26,-h*1.08-Math.sin(ph)*h*.04]];
   else if(o.climb)hands=[[h*.12,sh-h*.22+Math.sin(ph)*h*.05],[h*.12,sh-h*.22-Math.sin(ph)*h*.05]];
   else{const s1=o.walk?Math.sin(ph)*.7:.15;hands=[[-Math.sin(s1)*A,sh+Math.cos(s1)*A],[Math.sin(s1)*A,sh+Math.cos(s1)*A]]}
@@ -7182,6 +7333,42 @@ function ptInstAt(G,A){const st=ptInstMemo(G).starts;A=Math.max(0,A);
   while(st[st.length-1]<=A){const c=st.length-1;st.push(st[c]+ptInstPlan(G,c).total)}
   let lo=0,hi=st.length-2;while(lo<hi){const mid=(lo+hi+1)>>1;if(st[mid]<=A)lo=mid;else hi=mid-1}
   return {cyc:lo,T:A-st[lo],P:ptInstPlan(G,lo)}}
+// Écran suspendu : le poseur descend en rappel depuis le haut de l'image, sa dalle pendue sous lui, l'accroche, puis remonte à la corde.
+// Corde du haut de l'image à sa main, puis dans le baudrier ; le brin libre pend dessous.
+function ptInstRope(c,G,x,y,o){const h=G.hh,d=o.dir||1,ti=o.tilt||0,at=(px,py)=>[x+px*d*Math.cos(ti)-py*Math.sin(ti),y+px*d*Math.sin(ti)+py*Math.cos(ti)];
+  const[hx,hy]=at(h*.18,-h*1.05),[bx,by]=at(h*.07,-h*.42),w=Math.max(2,h*.028),sw=Math.sin((o.ph||0)*.5)*h*.12;
+  const line=f=>{for(const[k,col]of[[2.2,ptG(0)],[1,ptHex('#ffb347')]]){c.strokeStyle=col;c.lineWidth=w*k;c.lineCap='round';c.lineJoin='round';c.beginPath();f();c.stroke()}};
+  line(()=>{c.moveTo(x+h*.18*d,-4);c.lineTo(hx,hy);c.moveTo(bx,by);c.quadraticCurveTo(bx-h*.1*d,by+h*.5,bx-h*.06*d+sw,by+h*1.05)});
+  ptInstGuy(c,x,y,h,{...o,rope:true});
+  line(()=>{c.moveTo(hx,hy);c.lineTo(bx,by)});
+  c.fillStyle=ptG(.85);c.strokeStyle=ptG(0);c.lineWidth=Math.max(1,w*.5);c.beginPath();c.arc(bx,by,h*.035,0,Math.PI*2);c.fill();c.stroke()}
+function ptInstRappel(c,G,W,H,tr,tl,k,s,T,cx0,cy0){const hh=G.hh,sd=G.sd,N=G.trips.length,yf=tr.yf,y0=tr.yTop,D=yf-y0,x=tr.cx,blink=Math.floor(T*1.3)%5===0&&(T*1.3)%1<.12;
+  const pw=Math.min(G.cw,hh*1.1),ph=pw*G.ch/G.cw,gap=hh*.22,hop=Math.max(1,Math.round(D/(hh*1.2)));
+  const hung=(px,y,ti)=>{const hx=px,hy=y-hh*.4,ty=y+gap;c.strokeStyle=ptG(.75);c.lineWidth=Math.max(1,hh*.018);c.beginPath();c.moveTo(hx,hy);c.lineTo(px-pw*.42,ty);c.moveTo(hx,hy);c.lineTo(px+pw*.42,ty);c.stroke();
+    ptInstPanel(c,px-pw/2,ty,pw,ph,k,s,false)};
+  // 1 · descente par bonds, dalle pendue au baudrier (et parfois la corde file d'un coup)
+  const down=tr.dIn+tr.climb+tr.oops;
+  if(tl<down){let u=Math.max(0,tl-tr.dIn),oops=false,drop=0;
+    if(tr.oops){const at=tr.climb*.85;if(u>=at&&u<at+1){const q=u-at;oops=true;drop=hh*.3*Math.sin(Math.min(1,q*2.2)*Math.PI/2)*(q<.55?1:Math.max(0,1-(q-.55)/.45));u=at}else if(u>=at+1)u-=1}
+    const q=Math.min(1,u/tr.climb),y=y0+D*(q-Math.sin(2*Math.PI*hop*q)/(2*Math.PI*hop)*.85)+drop,push=.5-.5*Math.cos(2*Math.PI*hop*q),tilt=oops?Math.sin(tl*22)*.12:Math.sin(2*Math.PI*hop*q)*.05;
+    hung(x,y,tilt);ptInstRope(c,G,x,y,{dir:sd,push,tilt,oops,blink,ph:T*4,sweat:k>N/2?T*1.5:0});
+    if(oops)ptInstBubble(c,x+hh*.2,y-hh*1.2,PT_INST_OOPS[k%PT_INST_OOPS.length],s,W,H);
+    return}
+  tl-=down;
+  // 2 · pose : la dalle remonte à sa place, clac, elle s'allume
+  if(tl<tr.place){const q=Math.min(1,tl/.45),e=q*q*(3-2*q),fx=x-pw/2,fy=yf+gap;
+    if(q<1)ptInstPanel(c,fx+(cx0-fx)*e,fy+(cy0-fy)*e,pw+(G.cw-pw)*e,ph+(G.ch-ph)*e,k,s,false);
+    else ptInstPanel(c,cx0,cy0,G.cw,G.ch,k,s,true,tl<.6);
+    ptInstRope(c,G,x,yf,{dir:sd,cheer:q>=1,push:.15,tilt:Math.sin(tl*2)*.03,ph:tl*(q<1?4:10),blink});
+    if(q>=1&&tl<.75)pTxt(c,'CLAC !',cx0+G.cw/2,cy0-12*s,Math.min(40*s,G.ch*.4),ptHex('#ffd21f'),{w:800});
+    if(tl>.5)ptInstBubble(c,x+hh*.15,yf-hh*1.2,tr.say,s,W,H);
+    return}
+  ptInstPanel(c,cx0,cy0,G.cw,G.ch,k,s,true);
+  tl-=tr.place;
+  // 3 · il remonte à la corde chercher la suivante
+  const up=tr.climb*.7;
+  if(tl<up){const y=yf-(yf+hh*.3)*(tl/up);ptInstRope(c,G,x,y,{dir:sd,haul:true,ph:tl*14,tilt:Math.sin(tl*7)*.04,blink});if(tl<.6)ptInstBubble(c,x+hh*.15,y-hh*1.2,tr.say,s,W,H)}
+}
 function dInstall(c,W,H,t){
   const G=ptInstGeo(W,H),s=G.s,hh=G.hh,N=G.trips.length;
   const T0=G.trips[0].dIn*.55,{T,P}=ptInstAt(G,t*ptInstMult()+T0);
@@ -7192,6 +7379,8 @@ function dInstall(c,W,H,t){
       if(f>5.6&&k<N*Math.min(1,(f-5.6)/.8)){ptInstPanel(c,x,y,G.cw,G.ch,k,s,false);continue}
       pR(c,x,y,x+G.cw,y+G.ch,ptRgb(col[0],col[1],col[2]))}
     if(f>.3&&f<5.6)pTxt(c,'MUR OK !',G.x0+G.cw*G.cols/2,G.y0+G.ch*G.rows/2,Math.min(G.cw*G.cols*.16,G.ch*G.rows*.35),ptG(1),{w:800});
+    if(G.hang&&(f<.9||f>5.6)){const gx=sd>0?W*.09:W*.91,q=f<.9?f/.9:1-(f-5.6)/.9; // il se pose au sol, fait la fête, puis repart par le haut
+      ptInstRope(c,G,gx,-hh*.2+(G.floor+hh*.2)*(1-(1-q)*(1-q)),{dir:sd,haul:f>5.6,push:.6,ph:f*12});return}
     const gx=sd>0?W*.09:W*.91,jump=Math.abs(Math.sin(f*7))*hh*.18;
     ptInstGuy(c,gx,G.floor-jump,hh,{dir:sd,cheer:true,jump:jump>hh*.05,ph:f*14});
     ptInstBubble(c,gx+hh*.15*sd,G.floor-hh*1.25-jump,f<4.2?'Terminé ! Pixel parfait !':'Bon… on démonte ?',s,W,H);
@@ -7200,6 +7389,7 @@ function dInstall(c,W,H,t){
   const tr=P.trips[k],[cx0,cy0]=cell(k);let tl=T-tr.start;
   for(let j=0;j<k;j++){const[x,y]=cell(j);ptInstPanel(c,x,y,G.cw,G.ch,j,s,true)}
   const say=tr.say;
+  if(G.hang){ptInstRappel(c,G,W,H,tr,tl,k,s,T,cx0,cy0);return}
   const climbH=tr.climbH;
   const pw=Math.min(G.cw,hh*1.1),ph=pw*G.ch/G.cw;
   const carried=(x,y)=>ptInstPanel(c,x-pw/2,y-hh*1.02-ph,pw,ph,k,s,false);
@@ -7302,19 +7492,26 @@ function oBlend(c,W,H){const {h,N,ov,pw}=ptBlendGeom(),s=Math.min(W,H)/1080,lw=M
       c.save();c.beginPath();c.rect(zx0,zy0,zx1-zx0,zy1-zy0);c.clip();c.globalAlpha=.18;c.fillStyle=ptG(1);c.fillRect(zx0,zy0,zx1-zx0,zy1-zy0);
       c.globalAlpha=.45;c.strokeStyle=ptG(1);c.lineWidth=Math.max(1,s*1.5);c.beginPath();const st=28*s;for(let d=-Math.max(W,H);d<Math.max(W,H)*2;d+=st){c.moveTo(d,0);c.lineTo(d+H,H)}c.stroke();c.restore();
       c.save();c.translate((zx0+zx1)/2,(zy0+zy1)/2);if(h)c.rotate(-Math.PI/2);pTxt(c,'Recouvrement '+ov+' px',0,0,24*s,ptG(1),{max:(h?H:W)*.8});c.restore()}}}
-function oInfo(c,W,H){const o=PAT.op,s=Math.min(W,H)/1080,lines=[];
+// Bloc d'information : le bloc principal (nom, format, norme…) puis les blocs ajoutés, chacun avec son ancrage, son décalage et sa taille
+const PT_IPOS=[['center','Centre'],['top','Haut'],['bottom','Bas'],['tl','Haut gauche'],['tr','Haut droite'],['ml','Milieu gauche'],['mr','Milieu droite'],['bl','Bas gauche'],['br','Bas droite']];
+const ptInfoAuto=(W,H)=>[[PAT.name,42,700,1],[`${W} × ${H} px · ${ptVidLabel()} · ${ptAspect()}`,28,400,.9],[`${ptFmt(PAT.fmt).std} · ${PAT.range==='legal'?'plage légale 16–235':'plage complète 0–255'}`,22,400,.75]];
+function oInfo(c,W,H){const o=PAT.op,lines=[];
   if(o.idText&&PAT.base!=='id')lines.push([o.idText,70,700,1]);
-  lines.push([PAT.name,42,700,1]);
-  lines.push([`${W} × ${H} px · ${ptVidLabel()} · ${ptAspect()}`,28,400,.9]);
-  lines.push([`${ptFmt(PAT.fmt).std} · ${PAT.range==='legal'?'plage légale 16–235':'plage complète 0–255'}`,22,400,.75]);
+  lines.push(...ptInfoAuto(W,H));
   if(o.note)lines.push([o.note,24,400,.9]);
   lines.push(['RBPattern · RBTools',14,400,.5]);
-  const pad=26*s;let k=s,bw=0,bh=0;
+  oInfoBox(c,W,H,lines,o.infoPos,o.infoX,o.infoY,o.infoSize);
+  o.infos.forEach(b=>{const L=b.text.split('\n').map(t=>t.trim()).filter(Boolean).map((t,i)=>[t,i?28:42,i?400:700,i?.9:1]).concat(b.auto?ptInfoAuto(W,H):[]);
+    if(L.length)oInfoBox(c,W,H,L,b.pos,b.x,b.y,b.size)})}
+function oInfoBox(c,W,H,lines,pos,dx,dy,size){const s=Math.min(W,H)/1080*size/100,pad=26*s;let k=s,bw=0,bh=0;
   const meas=()=>{bw=0;bh=0;lines.forEach(([t,px,w])=>{c.font=`${w} ${Math.round(px*k)}px ${PT_FONT}`;bw=Math.max(bw,c.measureText(t).width);bh+=px*k*1.35});bw+=2*pad;bh+=2*pad};
   meas();if(bw>W*.92){k*=W*.92/bw;meas()}
-  const x=(W-bw)/2,y=o.infoPos==='bottom'?H-bh-H*.12:o.infoPos==='top'?H*.08:(H-bh)/2;
+  const m=Math.min(W,H)*.08,hz=pos.length===2?pos[1]:'',v=pos.length===2?pos[0]:pos[0]==='c'?'m':pos[0];
+  const x=(hz==='l'?m:hz==='r'?W-bw-m:(W-bw)/2)+dx,y=(v==='b'?H-bh-H*.12:v==='t'?H*.08:(H-bh)/2)+dy;
   pR(c,x,y,x+bw,y+bh,ptG(0));pFrame(c,x,y,x+bw,y+bh,Math.max(1,Math.round(2*s)),ptG(1));
-  let yy=y+pad;lines.forEach(([t,px,w,v])=>{const h=px*k*1.35;pTxt(c,t,W/2,yy+h/2,px*k,ptG(v),{w,out:false});yy+=h})}
+  let yy=y+pad;lines.forEach(([t,px,w,v])=>{const h=px*k*1.35;pTxt(c,t,x+bw/2,yy+h/2,px*k,ptG(v),{w,out:false});yy+=h})}
+function ptInfoAdd(){PAT.op.infos.push({text:'Bloc '+(PAT.op.infos.length+2),auto:false,pos:'tl',x:0,y:0,size:100});ptChanged(true)}
+function ptInfoDel(i){PAT.op.infos.splice(i,1);ptChanged(true)}
 function ptDynamic(c,W,H,t){ // Superposition animée (aperçu et sorties)
   const fps=ptFps(),fr=Math.floor(t*fps),s=Math.min(W,H)/1080,per=PAT.op.motionSec,bw=Math.max(2,Math.round(8*s));
   const orange=ptRgb(1,.58,0),blk=ptG(0),x=(fr*W/(fps*per))%W,y=(fr*H/(fps*per))%H;
@@ -7384,54 +7581,76 @@ function ptTick(){PT.raf=0;const vis=document.body.dataset.tool==='rbpattern';if
   if(ptAnim())ptKick()}
 
 /* ---------- Sortie sur écran externe ---------- */
-const PT_OUT_HTML='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>RBPattern · Sortie</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{cursor:none}canvas{position:absolute;left:0;top:0}#h{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);color:#eee;font:15px/1.6 "Segoe UI",system-ui,sans-serif;padding:16px 22px;border:1px solid #8b7cf6;border-radius:8px;text-align:center;cursor:default;transition:opacity .4s}#h b{color:#a597ff}#h.off{opacity:0;pointer-events:none}</style></head><body><canvas id="c"></canvas><div id="h"><b>RBPattern · sortie</b><br>Double-clic ou <b>F</b> : plein écran · <b>Échap</b> : quitter le plein écran<br><b>←</b> <b>→</b> : pattern précédent / suivant de la bibliothèque · <b>H</b> : afficher / masquer cette aide</div></body></html>';
-function ptOutOpen(){
-  const sel=$('#ptScreen'),idx=sel?+sel.value:-1,s=PT.scr&&idx>=0?PT.scr.screens[idx]:null;
+const PT_OUT_HTML='<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>RBPattern · Sortie</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}body{cursor:none}canvas{position:absolute;left:0;top:0}#h{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.85);color:#eee;font:15px/1.6 "Segoe UI",system-ui,sans-serif;padding:16px 22px;border:1px solid #8b7cf6;border-radius:8px;text-align:center;cursor:default;transition:opacity .4s}#h b{color:#a597ff}#h.off{opacity:0;pointer-events:none}</style></head><body><canvas id="c"></canvas><div id="h"><b>RBPattern · sortie</b><br><span id="hc"><b>Cliquez ici pour passer en plein écran</b><br></span>Double-clic ou <b>F</b> : plein écran · <b>Échap</b> : quitter le plein écran<br><b>←</b> <b>→</b> : pattern précédent / suivant de la bibliothèque · <b>H</b> : afficher / masquer cette aide</div></body></html>';
+// Écran proposé d'office : un écran externe autre que celui de RBTools
+function ptScrDef(){if(!PT.scr)return -1;const S=PT.scr.screens,cur=PT.scr.currentScreen,i=S.findIndex(s=>s!==cur&&s.isInternal===false);return i>=0?i:S.findIndex(s=>s!==cur)}
+const ptScrIdx=()=>PT.scrSel!==null&&PT.scrSel<(PT.scr?PT.scr.screens.length:0)?PT.scrSel:ptScrDef();
+async function ptOutOpen(){
+  if(!PT.scr&&PT.scrSel===null&&'getScreenDetails' in window)await ptDetect(true);
+  const idx=ptScrIdx(),s=PT.scr&&idx>=0?PT.scr.screens[idx]:null;
   if(PT.out&&!PT.out.w.closed)PT.out.w.close();
-  const feat=s?`popup=yes,left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`:'popup=yes,width=1280,height=720';
+  const feat=s?`popup=yes,left=${s.left},top=${s.top},width=${s.width},height=${s.height}`:'popup=yes,width=1280,height=720';
   const w=window.open('','rbpattern_out',feat);
-  if(!w){alert('La fenêtre de sortie a été bloquée : autorisez les fenêtres pop-up pour RBTools.');return}
+  if(!w){ptOutUi();alert('La fenêtre de sortie a été bloquée : cliquez à nouveau sur « Ouvrir la sortie », ou autorisez les fenêtres pop-up pour RBTools.');return}
   w.document.open();w.document.write(PT_OUT_HTML);w.document.close();rbTrDoc(w.document);
-  const d=w.document,hint=d.getElementById('h');
-  const o=PT.out={w,cv:d.getElementById('c'),scr:s,key:''};
-  if(s){try{w.moveTo(s.availLeft,s.availTop);w.resizeTo(s.availWidth,s.availHeight)}catch(e){}}
-  const fs=()=>{if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{})};
-  d.addEventListener('dblclick',fs);
-  d.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){fs();e.preventDefault()}else if(e.key==='h'||e.key==='H')hint.classList.toggle('off');else ptStepKey(e)});
-  d.addEventListener('fullscreenchange',()=>{hint.classList.toggle('off',!!d.fullscreenElement);o.key=''});
+  const d=w.document,hint=d.getElementById('h'),hc=d.getElementById('hc');
+  const o=PT.out={w,cv:d.getElementById('c'),scr:s,key:'',last:0,t0:performance.now(),size:''};
+  PT.outLog=[];
+  if(s){try{w.moveTo(s.left,s.top);w.resizeTo(s.width,s.height)}catch(e){}}else hc.style.display='none';
+  const full=()=>d.fullscreenElement?Promise.resolve():d.documentElement.requestFullscreen(),fs=()=>{if(d.fullscreenElement)d.exitFullscreen();else full().catch(()=>{})};
+  let want=!!s; // tant que le plein écran automatique n'est pas obtenu, le premier clic dans la sortie suffit
+  d.addEventListener('click',()=>{if(want)full().catch(()=>{})});
+  d.addEventListener('dblclick',()=>{if(!o.fsT||performance.now()-o.fsT>700)fs()});
+  d.addEventListener('keydown',e=>{if(e.key==='F24'){full().catch(()=>{});e.preventDefault()}
+    else if(e.key==='f'||e.key==='F'){fs();e.preventDefault()}else if(e.key==='h'||e.key==='H')hint.classList.toggle('off');else ptStepKey(e)});
+  d.addEventListener('fullscreenchange',()=>{const on=!!d.fullscreenElement;if(on){want=false;hc.style.display='none'}o.fsT=performance.now();hint.classList.toggle('off',on);o.key='';if(!on&&!w.closed)ptOutNote('plein écran quitté')});
   w.addEventListener('resize',()=>{o.key=''});
-  setTimeout(()=>{if(!d.fullscreenElement)hint.classList.add('off')},6000);
+  o.cv.addEventListener('contextlost',()=>ptOutNote('affichage réinitialisé par la carte graphique'));
+  setTimeout(()=>{if(!want&&!d.fullscreenElement)hint.classList.add('off')},6000);
   w.requestAnimationFrame(ptOutTick);ptOutUi();
+  if(s)ptOutAuto(o);
 }
+// Plein écran sans clic : un navigateur l'interdit à une page. L'application Windows envoie donc elle-même une touche (F24) à la fenêtre de sortie.
+async function ptOutAuto(o){if(!NATIVE)return;
+  for(let i=0;i<4;i++){await ptSleep(i?600:250);if(PT.out!==o||o.w.closed||o.w.document.fullscreenElement)return;
+    try{await api('/api/outfull')}catch(e){return}}}
+// Journal de sortie : ce que RBPattern voit pendant que la sortie est ouverte. Une coupure au mur sans ligne ici vient de la liaison vidéo.
+function ptOutNote(m){(PT.outLog=PT.outLog||[]).push(new Date().toLocaleTimeString(RB_LOC)+' · '+m);if(PT.outLog.length>30)PT.outLog.shift();ptOutLogUi()}
+function ptOutLogUi(){const el=$('#ptOutLog');if(!el)return;const L=PT.outLog||[],open=PT.out&&!PT.out.w.closed;el.style.display=open||L.length?'':'none';
+  el.innerHTML='<b>Journal de sortie</b>'+tip('Écrans débranchés ou reconnectés, changements de taille, images en retard. Si le signal coupe sur l\'écran et qu\'aucune ligne n\'apparaît ici à cette heure, RBPattern a continué d\'envoyer l\'image : cherchez côté liaison vidéo (câble, convertisseur, processeur, carte graphique).')+' : '+(L.length?L.slice(-5).reverse().map(esc).join('<br>'):'aucun incident')}
 function ptOutTick(){const o=PT.out;if(!o)return;if(o.w.closed){PT.out=null;ptOutUi();return}
-  try{if(PT.dirty)ptRender();const w=o.w,dpr=w.devicePixelRatio||1,key=[PT.ver,w.innerWidth,w.innerHeight,dpr,PT.outScale].join('|');
-    if(key!==o.key||ptAnim()){o.key=key;ptBlit(o.cv,w.innerWidth,w.innerHeight,dpr,PT.outScale,ptNow());
-      const st=$('#ptOutState');if(st)st.textContent=`Sortie ouverte · fenêtre ${Math.round(w.innerWidth*dpr)}×${Math.round(w.innerHeight*dpr)} px`+(w.document.fullscreenElement?' · plein écran':'')}
+  try{if(PT.dirty)ptRender();const w=o.w,dpr=w.devicePixelRatio||1,now=performance.now(),anim=ptAnim(),sz=Math.round(w.innerWidth*dpr)+'×'+Math.round(w.innerHeight*dpr);
+    if(now-o.t0>5000){if(o.last&&now-o.last>300)ptOutNote(`image figée ${Math.round(now-o.last)} ms`);if(o.size&&o.size!==sz)ptOutNote('taille de la sortie : '+o.size+' → '+sz+' px')}
+    o.last=now;o.size=sz;
+    const key=[PT.ver,w.innerWidth,w.innerHeight,dpr,PT.outScale].join('|');
+    if(key!==o.key||anim){o.key=key;ptBlit(o.cv,w.innerWidth,w.innerHeight,dpr,PT.outScale,ptNow());
+      const st=$('#ptOutState');if(st)st.textContent=`Sortie ouverte · fenêtre ${sz} px`+(w.document.fullscreenElement?' · plein écran':'')}
   }catch(e){console.error(e)}
   o.w.requestAnimationFrame(ptOutTick)}
 function ptOutClose(){if(PT.out){try{PT.out.w.close()}catch(e){}PT.out=null}ptOutUi()}
 window.addEventListener('beforeunload',()=>{if(PT.out)try{PT.out.w.close()}catch(e){}});
 async function ptDetect(quiet){
   if(!('getScreenDetails' in window)){if(!quiet)alert('La détection des écrans demande Chrome ou Edge (API Window Management).\nSans elle : ouvrez la sortie, faites glisser la fenêtre sur l\'écran externe, puis double-cliquez dedans.');return}
-  try{PT.scr=await window.getScreenDetails();PT.scr.addEventListener('screenschange',ptOutUi);ptOutUi();if(!quiet)toast(PT.scr.screens.length+' écran(s) détecté(s)')}
+  try{if(!PT.scr){PT.scr=await window.getScreenDetails();PT.scr.addEventListener('screenschange',()=>{if(PT.out)ptOutNote('écrans modifiés : '+PT.scr.screens.length+' écran(s) détecté(s)');ptOutUi()})}
+    if(!quiet)PT.scrSel=null;ptOutUi();if(!quiet)toast(PT.scr.screens.length+' écran(s) détecté(s)')}
   catch(e){if(!quiet)alert('Accès aux écrans refusé : '+e.message+'\nAutorisez « Gestion des fenêtres » pour RBTools dans les paramètres du site.')}}
 const ptScrPx=s=>[Math.round(s.width*(s.devicePixelRatio||1)),Math.round(s.height*(s.devicePixelRatio||1))];
 function ptOutUi(){const bd=$('#ptOutBd');if(!bd)return;
-  const scr=PT.scr?PT.scr.screens:[],cur=PT.scr?PT.scr.currentScreen:null,prev=$('#ptScreen')?$('#ptScreen').value:null;
-  let def=scr.findIndex(s=>s!==cur);if(prev!==null&&prev!==''&&+prev<scr.length)def=+prev;
-  const opts=['<option value="-1">Fenêtre libre (à déplacer sur l\'écran voulu)</option>'].concat(scr.map((s,i)=>{const [w,h]=ptScrPx(s);
+  const scr=PT.scr?PT.scr.screens:[],cur=PT.scr?PT.scr.currentScreen:null,def=ptScrIdx();
+  const opts=[(PT.scr||PT.scrSel===-1?'':'<option value="" selected>Écran externe, plein écran</option>')+`<option value="-1" ${(PT.scr&&def<0)||PT.scrSel===-1?'selected':''}>Fenêtre libre (à déplacer sur l\'écran voulu)</option>`].concat(scr.map((s,i)=>{const [w,h]=ptScrPx(s);
     return `<option value="${i}" ${i===def?'selected':''}>${esc(s.label||'Écran '+(i+1))} · ${w}×${h}${s.isPrimary?' · principal':''}${s===cur?' · cet écran':''}${s.isInternal===false?' · externe':''}</option>`}));
   const open=PT.out&&!PT.out.w.closed;
   bd.innerHTML=`<div class="row"><label>Écran</label><select id="ptScreen" style="min-width:260px">${opts.join('')}</select><button id="ptDetect">Détecter les écrans</button></div>
    <div class="row"><label>Échelle</label><select id="ptOutScale"><option value="1:1" ${PT.outScale==='1:1'?'selected':''}>Pixel pour pixel (1:1)</option><option value="fit" ${PT.outScale==='fit'?'selected':''}>Adapter à l'écran</option></select>
    <button id="ptUseScreen" title="Passe le format en personnalisé, à la résolution native de l'écran choisi">Format = résolution de l'écran</button></div>
    <div class="row"><button class="primary" id="ptOutOpen">${open?'Rouvrir la sortie':'Ouvrir la sortie'}</button><button id="ptOutClose" ${open?'':'disabled'}>Fermer la sortie</button>
-   <span class="ptkeys"><kbd>F</kbd> plein écran · <kbd>Échap</kbd> quitter · <kbd>←</kbd> <kbd>→</kbd> bibliothèque${tip('Dans la sortie : double-clic ou F pour le plein écran, Échap pour quitter, ← → pour passer d\'un pattern de la bibliothèque à l\'autre. En 1:1, un pixel du pattern = un pixel de l\'écran : réglez la mise à l\'échelle de Windows / macOS à 100 % sur l\'écran de sortie.')}</span></div>`;
+   <span class="ptkeys"><kbd>F</kbd> plein écran · <kbd>Échap</kbd> quitter · <kbd>←</kbd> <kbd>→</kbd> bibliothèque${tip('Dans la sortie : double-clic ou F pour le plein écran, Échap pour quitter, ← → pour passer d\'un pattern de la bibliothèque à l\'autre. En 1:1, un pixel du pattern = un pixel de l\'écran : réglez la mise à l\'échelle de Windows / macOS à 100 % sur l\'écran de sortie.')}</span></div><div class="hint" id="ptOutLog"></div>`;
+  ptOutLogUi();$('#ptScreen').onchange=e=>{PT.scrSel=e.target.value===''?null:+e.target.value};
   if(!open)$('#ptOutState').textContent='Sortie fermée';
   $('#ptDetect').onclick=()=>ptDetect(false);$('#ptOutOpen').onclick=ptOutOpen;$('#ptOutClose').onclick=ptOutClose;
   $('#ptOutScale').onchange=e=>{PT.outScale=e.target.value;ptPrefSave();if(PT.out)PT.out.key='';ptKick()};
   $('#ptUseScreen').onclick=()=>{const i=+$('#ptScreen').value;let w,h;
-    if(PT.scr&&i>=0)[w,h]=ptScrPx(PT.scr.screens[i]);else{const d=window.devicePixelRatio||1;w=Math.round(screen.width*d);h=Math.round(screen.height*d)}
+    if(PT.scr&&$("#ptScreen").value!==""&&i>=0)[w,h]=ptScrPx(PT.scr.screens[i]);else{const d=window.devicePixelRatio||1;w=Math.round(screen.width*d);h=Math.round(screen.height*d)}
     PAT.fmt='custom';PAT.w=w;PAT.h=h;ptChanged(true);toast('Format : '+w+'×'+h+' px')};
 }
 /* ---------- Sortie NDI (application RBTools + runtime NDI Tools) ---------- */
@@ -7657,7 +7876,7 @@ function ptBaseOpts(){const b=PAT.bp;switch(PAT.base){
        +ptF('Ancrage du mur',ptSel('bp.instAnc',b.instAnc,Object.entries(PT_ANC),1),'Point du mur aligné sur le même point de l\'image (Haut gauche = première dalle au pixel 0, 0), puis décalé de X / Y.')
        +ptF('Décalage',`<div class="pf2">${ptNumI('bp.instX',b.instX,-16384,16384)}${ptNumI('bp.instY',b.instY,-16384,16384)}</div>`,'X / Y en pixels (positif = vers la droite / vers le bas).')
        +`<p class="hint" style="margin:2px 0 8px">Mur ${ww} × ${wh} px, première dalle en ${G.x0}, ${G.y0}${out?' · <b style="color:var(--err,#e5484d)">dépasse de l\'image</b>':''} <button class="small" onclick="ptInstFit()">Image = taille du mur</button></p>`)
-    +ptF('Montage',ptSel('bp.instMount',b.instMount,[['ground','Écran posé (au sol)'],['hang','Accroche pont']],1),'Posé : bumper de sol, on monte depuis le bas. Accroché : pont, palans et bumper, on accroche depuis le haut.')
+    +ptF('Montage',ptSel('bp.instMount',b.instMount,[['ground','Écran posé (au sol)'],['hang','Accroche pont']],1),'Posé : bumper de sol, on monte depuis le bas. Accroché : pont, palans et bumper, on accroche depuis le haut et le poseur descend en rappel.')
     +ptF('Départ',ptSel('bp.instStart',b.instStart,[['bl','Coin bas gauche'],['br','Coin bas droite'],['tl','Coin haut gauche'],['tr','Coin haut droite']],1),'Premier coin monté. Le technicien arrive du même côté, rangée par rangée.')
     +ptF('Poseur',ptSel('bp.instAvatar',b.instAvatar,Object.entries(PT_INST_AV)),'Qui monte le mur : le technicien, un pingouin, un chat ou un chien Spitz (casque de chantier obligatoire pour tout le monde).')
     +ptF('Rythme',ptSel('bp.instSpeed',b.instSpeed,[[1,'Pause syndicale'],[2,'Tranquille'],[3,'Normal'],[4,'Pressé'],[5,'Ouverture des portes dans 5 min']]))
@@ -7684,7 +7903,11 @@ function ptOvOpts(id){const o=PAT.op;switch(id){
   case 'blend':{const g=ptBlendGeom();return ptF('Vidéoprojecteurs',ptNumI('op.blendN',o.blendN,1,16)+' '+ptSel('op.blendDir',o.blendDir,[['h','côte à côte'],['v','superposés']]))
     +ptF('Recouvrement',ptNumI('op.blendOv',o.blendOv,0,4096)+' <span class="hint">px · chaque VP : '+ptNum(Math.round(g.pw*100)/100)+' px</span>')
     +ptF('VP natif',ptNumI('op.blendPw',o.blendPw,16,16384)+` <button class="small" onclick="ptBlendCanvas()">Calculer la toile</button>`,'Largeur (ou hauteur) native d\'un VP : la toile devient N × VP − recouvrements.')}
-  case 'info':return ptF('ID de sortie',ptTxtI('op.idText',o.idText,'ex. VP 1 · LOINTAIN JARDIN'))+ptF('Note',ptTxtI('op.note',o.note,'ex. Salle, client, date'))+ptF('Position',ptSel('op.infoPos',o.infoPos,[['center','Centre'],['top','Haut'],['bottom','Bas']]));
+  case 'info':{const pl=(k,b,X,Y)=>ptF('Position',ptSel(k+(b?'pos':'infoPos'),b?b.pos:o.infoPos,PT_IPOS))+ptF('Décalage X / Y',`<div style="display:flex;gap:6px">${ptNumI(k+X,b?b.x:o.infoX,-16384,16384)}${ptNumI(k+Y,b?b.y:o.infoY,-16384,16384)}</div>`,'En pixels depuis la position choisie : X positif vers la droite, Y positif vers le bas. Valeurs négatives acceptées.')+ptF('Taille (%)',ptNumI(k+(b?'size':'infoSize'),b?b.size:o.infoSize,20,400,5));
+    return ptF('ID de sortie',ptTxtI('op.idText',o.idText,'ex. VP 1 · LOINTAIN JARDIN'))+ptF('Note',ptTxtI('op.note',o.note,'ex. Salle, client, date'))+pl('op.',null,'infoX','infoY')
+      +o.infos.map((b,i)=>`<div class="ptov on" style="margin-top:8px"><label style="justify-content:space-between"><b>Bloc ${i+2}</b><button class="small" onclick="ptInfoDel(${i})" title="Retirer ce bloc">✕</button></label><div class="ob">`
+        +ptF('Texte',`<textarea data-k="op.infos.${i}.text" rows="3" style="width:100%;resize:vertical" placeholder="ex. RÉGIE · ENTRÉE 2">${esc(b.text)}</textarea>`,'Une ligne par ligne de texte ; la première est en grand.')+ptF('',ptChk(`op.infos.${i}.auto`,b.auto,'Nom, format et norme du pattern'))+pl(`op.infos.${i}.`,b,'x','y')+'</div></div>').join('')
+      +(o.infos.length<12?`<button class="small" style="margin-top:8px" onclick="ptInfoAdd()">+ Ajouter un bloc</button>`:'')}
   case 'motion':return ptF('Traversée',ptNumI('op.motionSec',o.motionSec,1,60)+' <span class="hint">s</span>','Temps pour que les barres traversent l\'image.');
   default:return ''}}
 const PT_CV_FMT=[[1920,1080],[2560,1440],[3840,1080],[3840,2160],[4096,2160],[5760,1080],[7680,1080],[7680,4320]];

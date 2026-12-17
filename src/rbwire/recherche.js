@@ -30,13 +30,12 @@ window.RBW = window.RBW || {};
     const corpsPorts = h("tbody", { id: "rechPorts" }), nomsSignaux = new Map(base.signaux.map(s => [s.id, s.nom]));
     function rendrePorts(){
       corpsPorts.replaceChildren(...ports.map((p, i) => {
-        const signaux = h("td", { class: "signaux" }, p.signaux.map(s => nomsSignaux.get(s) || s).join(", "));
         return h("tr", null,
           h("td", null, h("input", { type: "text", value: p.nom, "aria-label": t.port, oninput: (e) => { p.nom = e.target.value; } })),
           h("td", null, h("input", { type: "number", min: 1, max: 512, value: p.nombre, "aria-label": t.nombre, oninput: (e) => { p.nombre = Math.max(1, Math.min(512, Math.round(Number(e.target.value)) || 1)); } })),
-          h("td", null, h("select", { "aria-label": t.connecteur, onchange: (e) => { p.connecteur = e.target.value; p.signaux = []; signaux.textContent = ""; } }, base.connecteurs.map(c => h("option", { value: c.id, selected: c.id === p.connecteur }, c.nom)))),
+          h("td", null, h("select", { "aria-label": t.connecteur, onchange: (e) => { p.connecteur = e.target.value; p.signaux = []; } }, base.connecteurs.map(c => h("option", { value: c.id, selected: c.id === p.connecteur }, c.nom)))),
           h("td", null, h("select", { "aria-label": t.sens, onchange: (e) => { p.sens = e.target.value; } }, ["in", "out", "io"].map(s => h("option", { value: s, selected: s === p.sens }, t.sensNoms[s])))),
-          signaux, h("td", null, h("button", { title: t.retirer, "aria-label": t.retirer + " : " + p.nom, onclick: () => { ports.splice(i, 1); rendrePorts(); } }, "×")));
+          h("td", null, h("button", { title: t.retirer, "aria-label": t.retirer + " : " + p.nom, onclick: () => { ports.splice(i, 1); rendrePorts(); } }, "×")));
       }));
     }
     function remplir(lignes, adresse){
@@ -69,7 +68,7 @@ window.RBW = window.RBW || {};
       R.hote && R.hote.lirePage ? h("div", { class: "rech-ligne" }, h("label", { class: "large" }, t.adresse, adresse), h("button", { id: "rechLire", onclick: lirePage }, t.lire)) : null,
       h("details", { open: !(R.hote && R.hote.lirePage) }, h("summary", null, t.autrement), h("div", { class: "rech-ligne" }, h("button", { onclick: () => fichier.click() }, t.pdf), fichier), h("label", null, t.coller, zone), h("button", { id: "rechLireTexte", onclick: () => lire(async () => CB.fiche.lignesTexte(zone.value), "") }, t.lireTexte)),
       aide, h("div", { class: "rech-ligne mesures" }, champ(t.u, mesures.u), champ(t.largeur, mesures.largeur), champ(t.profondeur, mesures.profondeur), champ(t.poids, mesures.poids)),
-      h("div", { class: "rech-ports" }, h("table", null, h("thead", null, h("tr", null, [t.port, t.nombre, t.connecteur, t.sens, t.signaux, ""].map(x => h("th", null, x)))), corpsPorts)),
+      h("div", { class: "rech-ports" }, h("table", null, h("thead", null, h("tr", null, [t.port, t.nombre, t.connecteur, t.sens, ""].map(x => h("th", null, x)))), corpsPorts)),
       h("button", { id: "rechPortPlus", onclick: () => { ports.push({ nom: "Port", nombre: 1, connecteur: "bnc", signaux: [], sens: "io" }); rendrePorts(); } }, t.ajouterPort), h("p", { class: "aide" }, t.relire));
     for(;;){
       const ok = await modale(t.titre, corps, [{ texte: RBW.TXT.ui.annulerBouton, valeur: false, annuler: true }, { texte: t.enregistrer, valeur: true, primaire: true }]);

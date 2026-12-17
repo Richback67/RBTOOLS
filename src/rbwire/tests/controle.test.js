@@ -57,6 +57,16 @@
     egal(C().liaison(B(), d.p, d.l).etat, "non-verifiable");
   });
 
+  test("port sans signaux (port ajouté, connecteur changé) : jugé sur le sens et la prise", () => {
+    const e = (a, b, sig) => { const { p, l } = deux([a], [b], sig); return C().liaison(B(), p, l); };
+    egal(e(port("out", [], "bnc"), port("in", ["sdi-3g"], "bnc")), { etat: "ok", raisons: [] });
+    egal(e(port("out", [], "rj45"), port("in", ["dante"], "ethercon"), "dante"), { etat: "ok", raisons: [] });
+    egal(e(port("out", [], "bnc"), port("in", [], "rj45")), { etat: "avertissement", raisons: ["adaptateur"] });
+    egal(e(port("out", [], "bnc"), port("out", [], "bnc")), { etat: "incompatible", raisons: ["sens"] });
+    const sansPrise = port("out", []); sansPrise.connecteur = null;
+    egal(e(sansPrise, port("in", ["sdi-3g"], "bnc")).etat, "non-verifiable");
+  });
+
   test("port non vérifiable : non-verifiable, jamais ok", () => {
     const { p, l } = deux([port("out", ["sdi-3g"], "bnc", { nonVerifiable: true })], [port("in", ["sdi-3g"])], "sdi-3g");
     const r = C().liaison(B(), p, l);

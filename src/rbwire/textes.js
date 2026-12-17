@@ -61,8 +61,7 @@ window.RBW = window.RBW || {};
       aVerifier: "à vérifier",
       aVerifierRaisons: {
         ref: "Appareil sans fiche d'origine dans la base.",
-        nonVerifiable: (n) => n + (n > 1 ? " ports non vérifiables (connecteur ou signal inconnu)." : " port non vérifiable (connecteur ou signal inconnu)."),
-        precision: (n) => n + (n > 1 ? " ports au débit / niveau non précisé." : " port au débit / niveau non précisé.")
+        nonVerifiable: (n) => n + (n > 1 ? " ports non vérifiables (connecteur inconnu)." : " port non vérifiable (connecteur inconnu).")
       },
       panneau: {
         vide: "Sélectionnez un appareil, une liaison, une zone ou un texte pour voir ses propriétés.",
@@ -75,9 +74,9 @@ window.RBW = window.RBW || {};
         texteLibre: "Texte", dimensions: (l, h) => l + " × " + h + " px",
         liaisonDe: "De", liaisonVers: "Vers", cable: "Câble", supprimer: "Supprimer"
       },
-      port: { nom: "Nom", connecteur: "Connecteur", signaux: "Signaux", sens: "Sens", cote: "Côté", masque: "Masqué", multiple: "Multiple",
+      port: { nom: "Nom", connecteur: "Connecteur", sens: "Sens", cote: "Côté", masque: "Masqué", multiple: "Multiple",
         section: "Section", ip: "IP", masqueReseau: "Masque", passerelle: "Passerelle", faces: (av, ar) => "avant " + av + " / arrière " + ar,
-        filtre: "Filtrer…", signauxN: (n) => n === 0 ? "Aucun" : n === 1 ? "1 signal" : n + " signaux", choisir: "(aucun)" },
+        choisir: "(aucun)" },
       sens: { in: "Entrée", out: "Sortie", io: "E / S", passage: "Passage" },
       cotes: { g: "Gauche", d: "Droite", b: "Bas" },
       maj: {
@@ -161,7 +160,7 @@ window.RBW = window.RBW || {};
         lecture: "Lecture en cours…", rien: "Aucune caractéristique lisible ici. Essayez la page « Specifications » ou la fiche PDF du fabricant, ou collez le texte de la page.",
         lu: (p, m) => (p === 0 ? "Aucun port lu" : p === 1 ? "1 port lu" : p + " ports lus") + (m ? ", dimensions ou poids trouvés." : ", sans dimensions.") + " Comparez avec la page avant d'ajouter.",
         u: "Hauteur (U)", largeur: "Largeur (mm)", profondeur: "Profondeur (mm)", poids: "Poids (kg)",
-        port: "Port", nombre: "Nombre", connecteur: "Connecteur", sens: "Sens", signaux: "Signaux", sensNoms: { in: "entrée", out: "sortie", io: "entrée / sortie" }, retirer: "Retirer ce port", ajouterPort: "Ajouter un port",
+        port: "Port", nombre: "Nombre", connecteur: "Connecteur", sens: "Sens", sensNoms: { in: "entrée", out: "sortie", io: "entrée / sortie" }, retirer: "Retirer ce port", ajouterPort: "Ajouter un port",
         relire: "La fiche est enregistrée dans votre base, « à vérifier », avec l'adresse de la page. Vous pourrez la compléter dans la base d'équipements.", enregistrer: "Ajouter à la base",
         sansModele: "Indiquez la marque et le modèle.", sansCategorie: "Choisissez une catégorie.", refus: "Cette fiche est incomplète : vérifiez la marque, le modèle et les ports.", stockage: "La base n'a pas pu être enregistrée (stockage plein ou illisible).",
         ajoute: (n) => n + " ajouté à votre base."

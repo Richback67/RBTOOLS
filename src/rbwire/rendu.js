@@ -50,10 +50,8 @@ window.RBW = window.RBW || {};
   function aVerifier(a){
     const r = [];
     if(!a.ref) r.push({ code: "ref" });
-    const nv = (a.ports || []).filter(q => q && q.nonVerifiable).length;
-    const pr = (a.ports || []).filter(q => q && q.precision).length;
+    const nv = (a.ports || []).filter(q => q && RBW.controle.aveugle(q)).length;
     if(nv) r.push({ code: "nonVerifiable", n: nv });
-    if(pr) r.push({ code: "precision", n: pr });
     return r;
   }
 

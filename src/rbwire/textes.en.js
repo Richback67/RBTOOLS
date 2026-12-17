@@ -60,8 +60,7 @@ window.RBW = window.RBW || {};
       aVerifier: "to check",
       aVerifierRaisons: {
         ref: "Device without an original entry in the database.",
-        nonVerifiable: (n) => s(n, "port", "ports") + " cannot be checked (unknown connector or signal).",
-        precision: (n) => s(n, "port", "ports") + " with unspecified rate / level."
+        nonVerifiable: (n) => s(n, "port", "ports") + " cannot be checked (unknown connector)."
       },
       panneau: {
         vide: "Select a device, a connection, an area or a text to see its properties.",
@@ -74,9 +73,9 @@ window.RBW = window.RBW || {};
         texteLibre: "Text", dimensions: (l, h) => l + " × " + h + " px",
         liaisonDe: "From", liaisonVers: "To", cable: "Cable", supprimer: "Delete"
       },
-      port: { nom: "Name", connecteur: "Connector", signaux: "Signals", sens: "Direction", cote: "Side", masque: "Hidden", multiple: "Multiple",
+      port: { nom: "Name", connecteur: "Connector", sens: "Direction", cote: "Side", masque: "Hidden", multiple: "Multiple",
         section: "Section", ip: "IP", masqueReseau: "Mask", passerelle: "Gateway", faces: (av, ar) => "front " + av + " / rear " + ar,
-        filtre: "Filter…", signauxN: (n) => n === 0 ? "None" : s(n, "signal", "signals"), choisir: "(none)" },
+        choisir: "(none)" },
       sens: { in: "Input", out: "Output", io: "I / O", passage: "Through" },
       cotes: { g: "Left", d: "Right", b: "Bottom" },
       maj: {
@@ -160,7 +159,7 @@ window.RBW = window.RBW || {};
         lecture: "Reading…", rien: "No readable specifications here. Try the manufacturer's “Specifications” page or PDF datasheet, or paste the text of the page.",
         lu: (p, m) => (p === 0 ? "No port read" : p === 1 ? "1 port read" : p + " ports read") + (m ? ", dimensions or weight found." : ", without dimensions.") + " Compare with the page before adding.",
         u: "Height (U)", largeur: "Width (mm)", profondeur: "Depth (mm)", poids: "Weight (kg)",
-        port: "Port", nombre: "Count", connecteur: "Connector", sens: "Direction", signaux: "Signals", sensNoms: { in: "input", out: "output", io: "input / output" }, retirer: "Remove this port", ajouterPort: "Add a port",
+        port: "Port", nombre: "Count", connecteur: "Connector", sens: "Direction", sensNoms: { in: "input", out: "output", io: "input / output" }, retirer: "Remove this port", ajouterPort: "Add a port",
         relire: "The entry is saved in your database, marked “to check”, with the address of the page. You can complete it in the equipment database.", enregistrer: "Add to the database",
         sansModele: "Enter the brand and the model.", sansCategorie: "Choose a category.", refus: "This entry is incomplete: check the brand, the model and the ports.", stockage: "The database could not be saved (storage full or unreadable).",
         ajoute: (n) => n + " added to your database."

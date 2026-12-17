@@ -2,6 +2,34 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## 3.0.1 (2026-12-17)
+
+**RBMagic**
+- **Nouvel onglet Tally dans le Mélangeur.** Ajoutez chaque appareil (CCU, ROP, caméra) avec son adresse IP et l'entrée qu'il suit, cochez rouge et / ou vert, et les M/E qui comptent pour lui. En direct, RBTools lui envoie l'antenne et la préparation en tenant compte des transitions, des incrustations, de la SuperSource et d'un M/E repris dans un autre. Protocole TSL UMD 5.0 (Panasonic AK-UCX100, AK-UCU700 / 710, AK-HRP1010, AW-UE récentes…) ou commandes HTTP Panasonic AW. Boutons « Essai rouge » et « Essai vert » sur chaque appareil. Le AK-HRP1015 reste à vérifier : Panasonic ne précise pas le format qu'il attend.
+
+**RBPattern**
+- **Sortie externe en plein écran d'office**, sur l'écran externe. Sur Mac et dans un navigateur, un clic dans la sortie suffit.
+- **Coupures noires sur la sortie** : l'image passe maintenant par le bureau Windows au lieu d'un plan matériel de la carte graphique, cause probable des coupures. Fermez puis rouvrez RBTools pour en profiter. Un journal de sortie note les écrans débranchés, les changements de taille et les images en retard.
+- **Blocs d'information** : position, décalage X / Y au pixel et taille réglables, et autant de blocs de texte supplémentaires que voulu (12 au maximum).
+- **Poseur de dalles** : écran suspendu, il descend en rappel avec sa dalle et remonte à la corde. Écran posé, il garde son échelle.
+
+**RBWire**
+- **La colonne « Signaux » des ports est retirée.** Un port ajouté, ou dont on change la prise, se juge sur le sens et le connecteur. Les ports venus de la base gardent leur contrôle complet.
+
+## 🇬🇧 English
+
+**RBMagic**
+- **New Tally tab in the Switcher page.** Add each device (CCU, ROP, camera) with its IP address and the input it follows, tick red and / or green, and the M/Es that count for it. In live mode, RBTools sends it on-air and preview, taking transitions, keyers, SuperSource and an M/E used in another one into account. TSL UMD 5.0 protocol (Panasonic AK-UCX100, AK-UCU700 / 710, AK-HRP1010, recent AW-UE…) or Panasonic AW HTTP commands. "Test red" and "Test green" buttons on each device. The AK-HRP1015 is still to be checked: Panasonic does not state the format it expects.
+
+**RBPattern**
+- **External output full screen by default**, on the external display. On Mac and in a browser, one click in the output is enough.
+- **Black drops on the output**: the picture now goes through the Windows desktop instead of a hardware plane of the graphics card, the likely cause of the drops. Close and reopen RBTools to benefit from it. An output log records unplugged displays, size changes and late frames.
+- **Info blocks**: adjustable position, X / Y pixel offset and size, and as many extra text blocks as needed (12 at most).
+- **Panel installer**: on a flown wall he abseils down with his panel and climbs back up the rope. On a ground-stacked wall he keeps his ladder.
+
+**RBWire**
+- **The "Signals" column of the ports is removed.** A port you add, or whose connector you change, is judged on direction and connector. Ports from the database keep their full check.
+
 ## 3.0.0 (2026-12-15)
 
 **RBWire, un nouvel outil**

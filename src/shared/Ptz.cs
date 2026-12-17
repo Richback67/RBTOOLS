@@ -490,7 +490,7 @@ class PtzHub
     }
 
     // « ptz:#AXI800 » → http://hôte/cgi-bin/aw_ptz?cmd=%23AXI800&res=1 ; « cam:OGU:08 » → cgi-bin/aw_cam
-    static string Get(string host, string cmd, string user, string pass)
+    internal static string Get(string host, string cmd, string user, string pass)
     {
         string url = "http://" + host + "/cgi-bin/" + (cmd.StartsWith("ptz:") ? "aw_ptz" : "aw_cam") + "?cmd=" + cmd.Substring(4).Replace("#", "%23") + "&res=1";
         HttpWebRequest rq = (HttpWebRequest)WebRequest.Create(url);

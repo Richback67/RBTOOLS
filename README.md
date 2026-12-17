@@ -64,7 +64,8 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
    - **Identifiant et mot de passe** facultatifs par caméra (authentification HTTP Basic ou Digest). Ils sont enregistrés en clair dans le fichier projet.
    - Commandes d'après la spécification Panasonic AW-UE150 / AW-HE145. Sur un modèle plus ancien qui refuse le gain R / B récent, RBTools repasse seul aux commandes ORI / OBI / OTP. Une commande inconnue du modèle n'est plus renvoyée (signalée dans le journal).
    - Réglages regroupés (seule la dernière valeur part) et espacés de 130 ms par caméra. Fonctionne tant que RBTools est ouvert et le mélangeur en direct.
-8. Export & envoi : XML pour ATEM Software Control, liste CSV, envoi réseau (UDP 9910)
+8. **Tally** (en direct) : le rouge (antenne) et le vert (préparation) du mélangeur partent par le réseau vers les caméras, CCU et ROP. Pour chaque appareil : adresse IP, entrée suivie, couleurs prises et M/E qui comptent. Protocole TSL UMD 5.0 en UDP (Panasonic AK-UCX100, AK-UCU700 / 710, AK-HRP1010, AW-UE récentes, ou tout récepteur TSL 5.0) ou commandes HTTP Panasonic AW. Incrustations, transitions, SuperSource et M/E repris dans un autre sont pris en compte. Boutons d'essai par appareil.
+9. Export & envoi : XML pour ATEM Software Control, liste CSV, envoi réseau (UDP 9910)
 
 **Grille Videohub** (toute la gamme : Videohub 12G, Smart, CleanSwitch, Micro, Compact, Universal, Enterprise…)
 1. Labels des entrées et sorties (page **Labels**) ; onglet **Câblage** pour les liaisons avec le mélangeur
@@ -150,16 +151,16 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 
 **Mires** : barres SMPTE RP 219 (avec PLUGE), barres EBU 75 % / 100 %, PLUGE ITU-R BT.814, échelle de gris (paliers ou rampe), rampes R/V/B/gris, couleur unie, grille de géométrie, convergence de vidéoprojecteurs (quadrillage fin, points, réticules ou damier de pixels, en blanc, jaune R+V ou une couleur seule, avec 9 zones de mesure), balles rebondissantes (mire animée : saccades, tearing, images perdues), logo DVD rebondissant (le logo des lecteurs DVD d'époque change de couleur à chaque rebond et tape pile dans un coin toutes les 2 min environ), calage labial (flash image et bip 1 kHz synchronisés, période, niveau en dBFS, canaux G / D / alternés, correction de latence, échelle de décalage en images), damier ANSI, multiburst, carte de mur LED (cabinets numérotés, câblage par port en serpentin, alerte de surcharge de port), identification de sortie.
 
-**Pour rire : le poseur de dalles** (modèle « Pour rire · le poseur de dalles ») : un petit technicien en gilet et casque apporte chaque dalle, monte à l'échelle pour les rangées du haut, la clipse (« CLAC ! »), repart en courant chercher la suivante, glisse de temps en temps et commente son travail. Mur terminé : « MUR OK ! », puis on recommence. Taille du mur réglable (ou celle du mur LED), écran posé ou accroché au pont, coin de départ, rythme de « Pause syndicale » à « Ouverture des portes dans 5 min », répliques perso (une par ligne).
+**Pour rire : le poseur de dalles** (modèle « Pour rire · le poseur de dalles ») : un petit technicien en gilet et casque apporte chaque dalle, monte à l'échelle pour les rangées du haut (écran posé) ou descend en rappel (écran suspendu), la clipse (« CLAC ! »), repart en courant chercher la suivante, glisse de temps en temps et commente son travail. Mur terminé : « MUR OK ! », puis on recommence. Taille du mur réglable (ou celle du mur LED), écran posé ou accroché au pont, coin de départ, rythme de « Pause syndicale » à « Ouverture des portes dans 5 min », répliques perso (une par ligne).
 
 **Banques de répliques** du poseur : blagues de plateau RBTools et **punchlines cultes** du cinéma et de la pop culture (Les Bronzés, Les Tontons flingueurs, OSS 117, Kaamelott, Star Wars, Le Parrain…). Chaque réplique reste affichée le temps de la lire, selon sa longueur. On crée, modifie, importe (`.json` ou texte, une réplique par ligne) et exporte ses banques. On lit une banque ou **toute la base** ; chaque réplique n'est lue qu'une fois tant que toute la banque n'a pas été lue.
 
 **Position & départ** : point d'ancrage de la mire (9 points) et décalage X / Y. **Plusieurs mires sur un même départ** : taille de la sortie, mires de la bibliothèque placées chacune à son offset (une seule sortie pour plusieurs écrans LED).
 
-**Superpositions** (cumulables) : cadre, croix centrale, cercles (corrigés pour les pixels non carrés), règles en pixels, cadres de cabinets LED, zones de recouvrement multi-vidéoprojecteurs (avec calcul de la toile), bloc d'information, mouvement + compteur d'images + timecode.
+**Superpositions** (cumulables) : cadre, croix centrale, cercles (corrigés pour les pixels non carrés), règles en pixels, cadres de cabinets LED, zones de recouvrement multi-vidéoprojecteurs (avec calcul de la toile), blocs d'information (autant que voulu, position et décalage au pixel, taille, texte libre), mouvement + compteur d'images + timecode.
 
 **Sortie**
-- Plein écran sur l'écran de travail, ou **fenêtre de sortie sur un écran externe** : détection des écrans (Chrome / Edge), placement automatique, plein écran par double-clic ou `F`.
+- Plein écran sur l'écran de travail, ou **fenêtre de sortie sur un écran externe** : détection des écrans (Chrome / Edge), placement et plein écran automatiques sur l'écran externe (sur Mac ou dans un navigateur : un clic dans la sortie), `F` ou double-clic pour en sortir ou y revenir. Un **journal de sortie** note les écrans débranchés, changements de taille et images en retard.
 - Pixel pour pixel (1:1) ou adapté à l'écran. `←` `→` passent d'un pattern de la bibliothèque à l'autre directement sur la sortie.
 - **Sortie NDI** (application Windows / Mac) : le pattern devient une source NDI sur le réseau (nom réglable), au format et à la cadence du pattern. Mires animées image par image ; calage labial avec son bip dans le flux NDI (48 kHz stéréo). Demande le runtime NDI de **NDI Tools** (gratuit, ndi.video/tools), qui n'est pas livré avec RBTools. NDI compresse l'image (YUV 4:2:2 8 bits) : ±1 à 2 niveaux et couleur sous-échantillonnée. Les mires animées en haute résolution dépendent de la puissance de l'ordinateur : quand l'interface ne suit pas, l'image précédente est répétée (compteur « images répétées »). NDI® est une marque déposée de Vizrt NDI AB.
 
@@ -244,6 +245,7 @@ RBTools/
 │  ├─ shared/Updater.cs     Mise à jour depuis les Releases GitHub (téléchargement, remplacement, relance)
 │  ├─ shared/Tablet.cs      Accès tablette : serveur réseau local, appairage, synchronisation
 │  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic HTTP, Sony VISCA over IP) : réglages caméra du mélangeur traduits
+│  ├─ shared/Tally.cs       Tally du mélangeur ATEM vers caméras, CCU et ROP (TSL UMD 5.0 en UDP, HTTP Panasonic AW)
 │  ├─ shared/HyperDeck.cs   Connexions HyperDeck (TCP 9993) : état en direct et commandes de transport
 │  ├─ shared/VideoExport.cs Export vidéo RBPattern : images envoyées à ffmpeg (HAP, ProRes, H.264, H.265)
 │  ├─ shared/Ndi.cs         Sortie NDI de RBPattern

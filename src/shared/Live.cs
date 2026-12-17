@@ -42,7 +42,9 @@ class LiveHub
 {
     public Func<object, string> ToJson;
     public readonly PtzHub Ptz = new PtzHub();   // pont ATEM → caméras PTZ (Ptz.cs)
-    public LiveHub() { Ptz.Hub = this; }
+    public readonly TallyHub Tally = new TallyHub();   // tally du mélangeur vers les caméras, CCU et ROP (Tally.cs)
+    public LiveHub() { Ptz.Hub = this; Tally.Hub = this; }
+    public bool IsConnected(string key) { lock (lk) { LiveConn c; return conns.TryGetValue(key, out c) && c.Connected && !c.Stop; } }
     readonly object lk = new object();
     readonly Dictionary<string, LiveConn> conns = new Dictionary<string, LiveConn>();
     readonly List<LiveEvent> events = new List<LiveEvent>();
@@ -59,7 +61,7 @@ class LiveHub
         }
     }
 
-    public void StopAll() { lock (lk) { foreach (LiveConn c in conns.Values) c.Stop = true; conns.Clear(); } Ptz.StopAll(); }
+    public void StopAll() { Tally.StopAll(); lock (lk) { foreach (LiveConn c in conns.Values) c.Stop = true; conns.Clear(); } Ptz.StopAll(); }
 
     static readonly Regex HostRx = new Regex(@"^[A-Za-z0-9.\-:]{1,253}$");
 
@@ -83,6 +85,12 @@ class LiveHub
                 case "/api/live/poll": return ToJson(Poll(q["since"], q["keys"] ?? ""));
                 case "/api/live/ptz":       // corps : caméras PTZ reliées à ce mélangeur, une par ligne
                     Ptz.Configure(q["key"] ?? "", Encoding.UTF8.GetString(body));
+                    return ToJson(new Dictionary<string, object> { { "ok", true } });
+                case "/api/live/tally":     // corps : appareils qui reçoivent le tally de ce mélangeur, un par ligne
+                    Tally.Configure(q["key"] ?? "", Encoding.UTF8.GetString(body));
+                    return ToJson(new Dictionary<string, object> { { "ok", true } });
+                case "/api/live/tallydo":   // essai d'une couleur pendant 3 s
+                    Tally.TestColor(q["key"] ?? "", Encoding.UTF8.GetString(body));
                     return ToJson(new Dictionary<string, object> { { "ok", true } });
                 case "/api/live/ptzdo":     // test, AWB, ABB d'une caméra PTZ (corps : voir PtzHub.Direct)
                     return ToJson(new Dictionary<string, object> { { "ok", true }, { "text", Ptz.Direct(Encoding.UTF8.GetString(body)) } });
@@ -311,6 +319,8 @@ class AtemLive : LiveConn
     readonly HashSet<string> want;
     readonly Dictionary<string, string> state = new Dictionary<string, string>();
     readonly List<string> stateOrder = new List<string>();
+    bool ssNew;
+    readonly Dictionary<string, KeyValuePair<string, byte[]>> tally = new Dictionary<string, KeyValuePair<string, byte[]>>();   // commandes qui décident du tally
     readonly Queue<byte[]> outbox = new Queue<byte[]>();
     readonly object outLk = new object();
     UdpClient udp;
@@ -496,7 +506,7 @@ class AtemLive : LiveConn
                 session = 0x53AB; localId = 0; initDone = false;
                 seen.Clear(); seenQ.Clear(); pending.Clear(); locksHeld.Clear();
                 lock (outLk) outbox.Clear();
-                lock (StateLock) { state.Clear(); stateOrder.Clear(); }
+                lock (StateLock) { state.Clear(); stateOrder.Clear(); } tally.Clear(); Hub.Tally.Forget(Key);
                 byte[] hello = { 0x10, 0x14, 0x53, 0xAB, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3A, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
                 DateTime start = DateTime.Now, lastHello = DateTime.MinValue, lastRx = DateTime.Now;
                 bool helloOk = false;
@@ -582,6 +592,7 @@ class AtemLive : LiveConn
         if ((flags & F_HELLO) != 0) return;
         StringBuilder outLines = null;
         int off = 12;
+        bool tallyHit = false;
         while (off + 8 <= len)
         {
             int cl = (p[off] << 8) | p[off + 1];
@@ -603,15 +614,23 @@ class AtemLive : LiveConn
                 if (initDone) { if (outLines == null) outLines = new StringBuilder(); outLines.Append(line).Append('\n'); }
                 // réglage caméra (panneau RCP, ATEM Software Control, RBMagic) : relayé aux caméras PTZ reliées
                 if (name == "CCdP" && initDone && !Stop) Hub.Ptz.OnCcdp(Key, d);
+                if (TallyHub.Names.Contains(name))
+                {
+                    if (name == "_ver" && d.Length >= 4) ssNew = d[1] > 2 || (d[1] == 2 && d[3] >= 27);
+                    // SuperSource avant la version 8.0 : pas de n° de SuperSource en tête, l'octet 0 suffit à désigner la boîte
+                    tally[name == "SSBP" && !ssNew && d.Length > 0 ? "SSBP:" + d[0] : key] = new KeyValuePair<string, byte[]>(name, d); tallyHit = true;
+                }
             }
             if (name == "InCm" && !initDone)
             {
+                tallyHit = true;
                 lock (StateLock) initDone = true;
                 SetStatus(true, "");
                 Emit("state", FullState());
             }
             off += cl;
         }
+        if (tallyHit && initDone && !Stop) Hub.Tally.OnState(Key, new List<KeyValuePair<string, byte[]>>(tally.Values));
         if (outLines != null) Emit("data", outLines.ToString());
     }
 }

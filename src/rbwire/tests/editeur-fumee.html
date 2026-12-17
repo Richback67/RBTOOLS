@@ -267,7 +267,7 @@
     verifier(annule !== histAvant && JSON.stringify(S.projet) === annule && !S.geste, "Ctrl+Z pendant un glisser : geste abandonné, dépôt ignoré");
     E.retablir();
 
-    // reprise 1 : Suppr sur un bouton ne supprime pas ; signal Ethernet coché => ligne IP sans resélection ;
+    // reprise 1 : Suppr sur un bouton ne supprime pas ; prise RJ45 choisie => ligne IP sans resélection ;
     // glisser revenu au départ => rendu propre ; zone dupliquée indépendante.
     E.selectionner([a2]);
     const btn = doc.getElementById("btnZoomPlus");
@@ -276,13 +276,13 @@
     verifier(S.projet.appareils.some(a => a.id === a2), "Suppr avec le focus sur un bouton : rien n'est supprimé");
     svg.focus();
     E.selectionner([a1]);
-    const pAjout = ql().ports.find(q => q.sens === "in" && !(q.signaux || []).some(s => /^eth|dante/.test(s)));
+    const pAjout = ql().ports.find(q => q.sens === "in" && !q.faces && !(q.signaux || []).some(s => /^eth|dante/.test(s)));
     const nbAv = doc.querySelectorAll("#proprietes tr.reseau").length;
-    const det = doc.querySelector('#proprietes tr[data-port="' + pAjout.id + '"] details.multi');
-    det.open = true; det.dispatchEvent(new w.Event("toggle"));
-    const caseEth = Array.from(det.querySelectorAll("input[type=checkbox]")).find(c => c.value === "eth-1g");
-    caseEth.checked = true; caseEth.dispatchEvent(new w.Event("change", { bubbles: true }));
-    verifier(doc.querySelectorAll("#proprietes tr.reseau").length === nbAv + 1, "signal Ethernet coché : la ligne IP apparaît sans resélection");
+    const prise = doc.querySelector('#proprietes tr[data-port="' + pAjout.id + '"] select[data-p=connecteur]');
+    prise.dispatchEvent(new w.Event("focus"));
+    prise.value = "rj45"; prise.dispatchEvent(new w.Event("change", { bubbles: true }));
+    verifier(!doc.querySelector("#proprietes details.multi") && !Array.from(doc.querySelectorAll("#proprietes th")).some(x => /signaux/i.test(x.textContent)), "ports : plus de colonne Signaux");
+    verifier(doc.querySelectorAll("#proprietes tr.reseau").length === nbAv + 1, "prise RJ45 choisie : la ligne IP apparaît sans resélection");
     const cg = svg.querySelector('g.appareil[data-id="' + a2 + '"] .corps'), rg = cg.getBoundingClientRect();
     pointeur(w, cg, "pointerdown", rg.left + 20, rg.top + 20);
     pointeur(w, svg, "pointermove", rg.left + 120, rg.top + 20);

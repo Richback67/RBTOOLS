@@ -119,7 +119,10 @@ static class Program
             {
                 ProcessStartInfo psi = new ProcessStartInfo(exe,
                     "--app=" + url + " --user-data-dir=\"" + Path.Combine(dataDir, "ui") + "\" --no-first-run --no-default-browser-check --disable-features=Translate --window-size=1440,920" +
-                    " --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows");
+                    " --disable-background-timer-throttling --disable-renderer-backgrounding --disable-backgrounding-occluded-windows" +
+                    // Sortie RBPattern : en plein écran, le navigateur confie l'image à un plan matériel de la carte graphique, ce qui peut faire
+                    // resynchroniser la liaison vidéo (coupures noires sur le mur LED). Sans composition directe, l'image passe par le bureau Windows.
+                    " --disable-direct-composition");
                 psi.UseShellExecute = false;
                 return Process.Start(psi);
             }
@@ -221,6 +224,7 @@ static class Program
                         result = new { url = finale, type = genre, contenu = contenu };
                     }
                     break;
+                case "/api/outfull": result = new { ok = OutputFullscreen() }; break;
                 case "/api/open": result = OpenFile(); break;
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
                 case "/api/read": result = ReadProject(req.QueryString["path"] ?? ""); break;
@@ -349,6 +353,38 @@ static class Program
             if (attached) AttachThreadInput(me, fg, false);
         }
         catch { }
+    }
+
+    // ---------- Sortie RBPattern en plein écran ----------
+    // Une page web ne peut pas se mettre en plein écran sans un geste de l'utilisateur. On envoie donc une touche F24
+    // (absente des claviers) à la fenêtre de sortie, et à elle seule : la page y répond en passant en plein écran.
+    delegate bool EnumProc(IntPtr h, IntPtr l);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr l);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+    [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)] static extern int GetClassName(IntPtr h, StringBuilder s, int n);
+    [System.Runtime.InteropServices.DllImport("user32.dll")] static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+
+    static bool OutputFullscreen()
+    {
+        IntPtr found = IntPtr.Zero;
+        EnumWindows((h, l) =>
+        {
+            if (!IsWindowVisible(h)) return true;
+            StringBuilder c = new StringBuilder(64), t = new StringBuilder(256);
+            GetClassName(h, c, c.Capacity);
+            if (!c.ToString().StartsWith("Chrome_WidgetWin")) return true;
+            GetWindowText(h, t, t.Capacity);
+            if (!t.ToString().StartsWith("RBPattern · ")) return true;
+            found = h;
+            return false;
+        }, IntPtr.Zero);
+        if (found == IntPtr.Zero) return false;
+        const int VK_F24 = 0x87, SCAN = 0x76;
+        ForceForeground(found);
+        PostMessage(found, 0x100, (IntPtr)VK_F24, (IntPtr)(1 | (SCAN << 16)));
+        PostMessage(found, 0x101, (IntPtr)VK_F24, (IntPtr)unchecked((int)(0xC0000001u | ((uint)SCAN << 16))));
+        return true;
     }
 
     static void RememberDir(string file)

@@ -59,7 +59,8 @@ On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo,
 7. **Cameras** (live): control of Blackmagic cameras (iris, focus, zoom, gain, white balance, lift / gamma / gain, contrast, saturation)
    - **Camera type per input**: Blackmagic (settings received over the SDI return), **Panasonic PTZ** or **Sony PTZ**. An ATEM Camera Control Panel (or ATEM Software Control) then controls the PTZ like a Blackmagic camera: Panasonic HTTP commands (`aw_ptz` / `aw_cam`) or Sony VISCA over IP (UDP 52381). Camera ID = ATEM input number.
    - Optional **user name and password** per camera (HTTP Basic or Digest), stored in clear in the project file.
-8. Export & send: XML for ATEM Software Control, CSV list, network send (UDP 9910)
+8. **Tally** (live): the switcher's red (on air) and green (preview) are sent over the network to cameras, CCUs and ROPs. For each device: IP address, followed input, colours taken and M/Es that count. TSL UMD 5.0 over UDP (Panasonic AK-UCX100, AK-UCU700 / 710, AK-HRP1010, recent AW-UE, or any TSL 5.0 receiver) or Panasonic AW HTTP commands. Keyers, transitions, SuperSource and an M/E used in another one are taken into account. Test buttons for each device.
+9. Export & send: XML for ATEM Software Control, CSV list, network send (UDP 9910)
 
 **Videohub router** (whole range: Videohub 12G, Smart, CleanSwitch, Micro, Compact, Universal, Enterprise…)
 1. Input and output labels (**Labels** page); **Cabling** tab for links with the switcher
@@ -124,16 +125,16 @@ During cabling, rename ATEM and Videohub inputs and outputs from a tablet, witho
 
 **Patterns**: SMPTE RP 219 bars (with PLUGE), EBU 75 % / 100 % bars, ITU-R BT.814 PLUGE, grey scale, R/G/B/grey ramps, solid colour, geometry grid, projector convergence, bouncing balls, bouncing DVD logo (the vintage DVD player logo changes colour at every bounce and hits a corner exactly about every 2 min), lip sync (synchronised flash and beep), ANSI checkerboard, multiburst, LED wall map, output identification.
 
-**Just for fun: the panel installer**: a little technician brings each LED panel, climbs the ladder, clips it in, runs off for the next one and comments on his work. Wall size, ground-stacked or flown, starting corner and pace are adjustable.
+**Just for fun: the panel installer**: a little technician brings each LED panel, climbs the ladder (ground-stacked wall) or abseils down (flown wall), clips it in, runs off for the next one and comments on his work. Wall size, ground-stacked or flown, starting corner and pace are adjustable.
 
 **Quote banks** for the installer: RBTools stage jokes and **cult punchlines** from film and pop culture (Les Bronzés, OSS 117, Kaamelott, Star Wars, The Godfather…). Each quote stays on screen long enough to read it, depending on its length. Create, edit, import (`.json` or text, one quote per line) and export banks. Play one bank or **the whole database**; each quote is played only once until the whole bank has been played. French film quotes stay in French; English-language ones are shown in their original version.
 
 **Position & canvas**: pattern anchor point (9 points) and X / Y offset. **Several patterns on one canvas**, each at its own offset.
 
-**Overlays**: frame, centre cross, circles, pixel rulers, LED cabinet frames, multi-projector blend zones, info block, motion + frame counter + timecode.
+**Overlays**: frame, centre cross, circles, pixel rulers, LED cabinet frames, multi-projector blend zones, info blocks (as many as needed, position and pixel offset, size, free text), motion + frame counter + timecode.
 
 **Output**
-- Full screen, or **output window on an external screen** (screen detection in Chrome / Edge, full screen by double-click or `F`).
+- Full screen, or **output window on an external screen** (screen detection in Chrome / Edge, automatically full screen on the external display; on Mac or in a browser, one click in the output), `F` or double-click to leave or go back to full screen. An **output log** records unplugged displays, size changes and late frames.
 - Pixel for pixel (1:1) or fitted. `←` `→` switch between library patterns directly on the output.
 - **NDI output** (Windows / Mac application): the pattern becomes an NDI source on the network, at the pattern's format and frame rate. Requires the NDI runtime from **NDI Tools** (free, ndi.video/tools), not shipped with RBTools. NDI® is a registered trademark of Vizrt NDI AB.
 

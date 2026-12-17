@@ -58,60 +58,22 @@ window.RBW = window.RBW || {};
       onkeydown: (e) => { if(e.key === "Enter") e.target.blur(); } }, attrs || {}));
   }
 
-  // Liste de signaux à cocher, groupés par famille, construite à la première ouverture (ports nombreux).
-  function choixSignaux(base, selection, surChange){
-    const resume = h("summary", null, T().port.signauxN(selection.length));
-    const options = h("div", { class: "options" });
-    const det = h("details", { class: "multi" }, resume, options);
-    const construire = () => {
-      const fam = T().familles;
-      const liste = ((base && base.signaux) || []).slice().sort((a, b) => tri(fam[a.famille] || a.famille, fam[b.famille] || b.famille) || (a.niveau - b.niveau) || tri(a.nom, b.nom));
-      const cases = [];
-      const filtre = h("input", { type: "text", placeholder: T().port.filtre, oninput: (e) => {
-        const q = e.target.value.trim().toLowerCase();
-        for(const c of cases) c.label.hidden = !!q && !c.texte.includes(q);
-      } });
-      options.append(filtre);
-      // signaux du port absents de la base (import) : gardés et affichés
-      const inconnus = selection.filter(id => !liste.some(s => s.id === id)).map(id => ({ id, nom: id, famille: "?" }));
-      let groupe = null;
-      for(const s of inconnus.concat(liste)){
-        const g = fam[s.famille] || s.famille;
-        if(g !== groupe){ groupe = g; options.append(h("div", { class: "groupe" }, g)); }
-        const c = h("input", { type: "checkbox", value: s.id, checked: selection.includes(s.id), onchange: () => {
-          const l = cases.filter(x => x.input.checked).map(x => x.input.value);
-          resume.textContent = T().port.signauxN(l.length);
-          surChange(l);
-        } });
-        const label = h("label", { title: s.id }, c, s.nom);
-        cases.push({ input: c, label, texte: (s.nom + " " + s.id + " " + g).toLowerCase() });
-        options.append(label);
-      }
-    };
-    det.addEventListener("toggle", () => {
-      if(!det.open) return;
-      if(!options.firstChild) construire();
-      const r = resume.getBoundingClientRect();
-      const bas = window.innerHeight - r.bottom - 8, haut = r.top - 8, ouvreBas = bas >= 200 || bas >= haut;
-      options.style.left = Math.max(4, Math.min(r.left, window.innerWidth - 290)) + "px";
-      options.style.maxHeight = Math.max(120, Math.min(320, ouvreBas ? bas : haut)) + "px";
-      if(ouvreBas){ options.style.top = r.bottom + 2 + "px"; options.style.bottom = "auto"; }
-      else{ options.style.bottom = window.innerHeight - r.top + 2 + "px"; options.style.top = "auto"; }
-    });
-    return det;
-  }
-
   const FAMILLES_RESEAU = ["ethernet", "dante", "avb"];
+  const CONNECTEURS_RESEAU = ["rj45", "ethercon", "sfp", "sfp-plus", "qsfp"];
   function estReseau(base, q){
     if(q.reseau) return true;
+    if(!(q.signaux || []).length) return CONNECTEURS_RESEAU.includes(q.connecteur);   // port sans signaux connus : jugé sur sa prise
     const fam = new Map(((base && base.signaux) || []).map(s => [s.id, s.famille]));
     return (q.signaux || []).some(id => FAMILLES_RESEAU.includes(fam.get(id)));
   }
-  // Après une modification de connecteur / signaux : un port complété n'est plus « à vérifier ».
-  function nettoyerDrapeaux(q, champs){
-    const n = Object.assign({}, q, champs);
-    if("signaux" in champs && q.precision) champs.precision = undefined;
-    if(q.nonVerifiable && n.connecteur && (n.signaux || []).length){ champs.nonVerifiable = undefined; champs.connecteurES = undefined; }
+  // Connecteur changé : les signaux de la fiche ne valent plus que si un câble relie les deux prises (BNC -> HD-BNC) ;
+  // sinon ils sont oubliés, et la liaison se juge sur le sens et la prise. Un port complété n'est plus « à vérifier ».
+  function suiteConnecteur(base, q, champs){
+    if(!("connecteur" in champs) || champs.connecteur === q.connecteur) return champs;
+    const neuf = champs.connecteur;
+    if(!(neuf && q.connecteur && CB.cablesEntre(base, q.connecteur, neuf).length)) champs.signaux = [];
+    if(q.precision) champs.precision = undefined;
+    if(q.nonVerifiable && neuf){ champs.nonVerifiable = undefined; champs.connecteurES = undefined; }
     return champs;
   }
 
@@ -120,11 +82,11 @@ window.RBW = window.RBW || {};
     const P = RBW.projet, U = T().panneau, base = ctx.base;
     const modifA = (champs) => ctx.appliquer(P.modifierAppareil(ctx.projet(), a.id, champs));
     // Le panneau est reconstruit quand la structure change : un port qui devient (ou cesse d'être) réseau gagne
-    // (ou perd) sa ligne IP. Sinon il est gardé tel quel (focus, menu de signaux ouvert, défilement).
+    // (ou perd) sa ligne IP. Sinon il est gardé tel quel (focus, défilement).
     const modifP = (q, champs) => {
       const cur = (ctx.projet().appareils.find(x => x.id === a.id) || { ports: [] }).ports.find(x => x.id === q.id) || q;
       const avant = estReseau(base, cur);
-      const p = P.modifierPort(ctx.projet(), a.id, q.id, nettoyerDrapeaux(cur, champs));
+      const p = P.modifierPort(ctx.projet(), a.id, q.id, suiteConnecteur(base, cur, champs));
       if(p.code){ ctx.appliquer(p); return; }   // valeur refusée : message, projet inchangé
       const n = (p.appareils.find(x => x.id === a.id) || { ports: [] }).ports.find(x => x.id === q.id);
       ctx.appliquer(p, { panneau: !!n && estReseau(base, n) !== avant });
@@ -207,7 +169,6 @@ window.RBW = window.RBW || {};
         h("td", { style: "text-align:center" }, h("input", { type: "checkbox", "aria-label": Pt.masque, "data-p": "masque", checked: !!q.masque, onchange: (e) => modifP(q, { masque: e.target.checked }) })),
         h("td", { style: "text-align:center" }, h("input", { type: "checkbox", "aria-label": Pt.multiple, "data-p": "multiple", checked: !!q.multiple, onchange: (e) => modifP(q, { multiple: e.target.checked }) })),
         h("td", null, cellConn),
-        h("td", null, choixSignaux(base, (q.signaux || []).slice(), (l) => modifP(q, { signaux: l }))),
         h("td", null, cellSens),
         h("td", null, saisie(q.section, (v) => modifP(q, { section: v.trim() ? v : undefined }), { "aria-label": Pt.section, "data-p": "section" })),
         h("td", null, h("button", { class: "petit danger", title: T().panneau.supprimerPort, "aria-label": T().panneau.supprimerPort, onclick: () => {
@@ -221,16 +182,16 @@ window.RBW = window.RBW || {};
           if(v.trim()) n[k] = v.trim(); else delete n[k];
           modifP(q, { reseau: Object.keys(n).length ? n : undefined });
         };
-        tb.append(h("tr", { class: "reseau", "data-reseau": q.id }, h("td", { colspan: "9" }, h("div", { class: "ipz" },
+        tb.append(h("tr", { class: "reseau", "data-reseau": q.id }, h("td", { colspan: "8" }, h("div", { class: "ipz" },
           h("span", null, Pt.ip), saisie(r.ip, maj("ip"), { "aria-label": Pt.ip, "data-p": "ip", placeholder: "192.168.0.10" }),
           h("span", null, Pt.masqueReseau), saisie(r.masque, maj("masque"), { "aria-label": Pt.masqueReseau, "data-p": "masque-reseau", placeholder: "255.255.255.0" }),
           h("span", null, Pt.passerelle), saisie(r.passerelle, maj("passerelle"), { "aria-label": Pt.passerelle, "data-p": "passerelle" })))));
       }
     }
-    const cols = [["150px"], ["74px"], ["46px"], ["46px"], ["130px"], ["92px"], ["78px"], ["100px"], ["30px"]];
+    const cols = [["150px"], ["74px"], ["46px"], ["46px"], ["150px"], ["78px"], ["100px"], ["30px"]];
     return h("div", { class: "ports-wrap" }, h("table", { class: "ports" },
       h("colgroup", null, cols.map(c => h("col", { style: "width:" + c[0] }))),
-      h("thead", null, h("tr", null, [Pt.nom, Pt.cote, Pt.masque, Pt.multiple, Pt.connecteur, Pt.signaux, Pt.sens, Pt.section, ""].map(x => h("th", null, x)))), tb));
+      h("thead", null, h("tr", null, [Pt.nom, Pt.cote, Pt.masque, Pt.multiple, Pt.connecteur, Pt.sens, Pt.section, ""].map(x => h("th", null, x)))), tb));
   }
 
   // « Mettre à jour depuis la base » : aperçu (liaisons perdues) puis confirmation.
@@ -417,10 +378,6 @@ window.RBW = window.RBW || {};
     if(racine.dataset.cle === cle) racine.scrollTop = haut;
     racine.dataset.cle = cle;
   }
-
-  // Ferme les listes de signaux ouvertes quand on clique ailleurs ou qu'on fait défiler le panneau.
-  document.addEventListener("click", (e) => { document.querySelectorAll("details.multi[open]").forEach(d => { if(!d.contains(e.target)) d.removeAttribute("open"); }); });
-  document.addEventListener("scroll", (e) => { if(e.target.closest && e.target.closest(".options")) return; document.querySelectorAll("details.multi[open]").forEach(d => d.removeAttribute("open")); }, true);
 
   RBW.panneaux = { h, modale, confirmer, afficher, majDepuisBase, rapportImport, cartouche, blocPreciser };
 })(window.RBW);

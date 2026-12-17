@@ -20,15 +20,29 @@ window.RBW = window.RBW || {};
     return port;
   }
 
+  // Port qu'on ne peut pas juger : signalé à l'import ou à la lecture, sauf si seule sa prise compte désormais (prise connue, aucun signal).
+  function aveugle(q){ return !!q.nonVerifiable && !(q.connecteur && Array.isArray(q.signaux) && !q.signaux.length); }
+
+  function sansSignaux(base, src, dst){
+    if(!((src.sens === "out" || src.sens === "io") && (dst.sens === "in" || dst.sens === "io"))) return { etat: "incompatible", raisons: ["sens"] };
+    const c = src.connecteur, d = dst.connecteur;
+    if(!c || !d) return { etat: "non-verifiable", raisons: [] };
+    const k = ((base && base.connecteurs) || []).find(x => x.id === c);
+    const direct = k && Array.isArray(k.accepte) ? k.accepte.includes(d) : c === d;
+    return direct || CB.cablesEntre(base, c, d).length ? { etat: "ok", raisons: [] } : { etat: "avertissement", raisons: ["adaptateur"] };
+  }
+
   function liaison(base, projet, l){
     const de = l && trouver(projet, l.de), vers = l && trouver(projet, l.vers);
     if(!de || !vers) return { etat: "incompatible", raisons: ["extremite"] };
     const src = portVu(de.a, de.q, l.de.face), dst = portVu(vers.a, vers.q, l.vers.face);
     // Décision P2 : le sens se juge même quand un port n'est pas vérifiable (sortie -> sortie reste rouge).
-    if(de.q.nonVerifiable || vers.q.nonVerifiable){
+    if(aveugle(de.q) || aveugle(vers.q)){
       const sensOk = (src.sens === "out" || src.sens === "io") && (dst.sens === "in" || dst.sens === "io");
       return sensOk ? { etat: "non-verifiable", raisons: [] } : { etat: "incompatible", raisons: ["sens"] };
     }
+    // Port dont les signaux ne sont pas connus (port ajouté, connecteur changé) : le sens et la prise seulement.
+    if(!(src.signaux || []).length || !(dst.signaux || []).length) return sansSignaux(base, src, dst);
     const r = CB.compatibilite(base, src, dst, l.signal || undefined);
     if(r.etat === "ok" && !l.signal && (de.q.precision === "debit-non-precise" || vers.q.precision === "debit-non-precise"))
       return { etat: "a-preciser", raisons: [] };
@@ -72,5 +86,5 @@ window.RBW = window.RBW || {};
     return phrases.length ? phrases.join(" ") : (T.etats[r.etat] || T.etats["non-verifiable"]);
   }
 
-  RBW.controle = { portVu, liaison, aRevoir, contexte, message };
+  RBW.controle = { aveugle, portVu, liaison, aRevoir, contexte, message };
 })(window.RBW);
