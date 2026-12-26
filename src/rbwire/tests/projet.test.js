@@ -546,6 +546,12 @@
     egal(P().ouvrir(P().serialiser(p)).corrections, undefined);
   });
 
+  test("ouvrir : les clés de prototype d'un fichier sont écartées", () => {
+    const t = P().serialiser(P().nouveau()).replace("{", '{"__proto__":{"pollue":1},"constructor":{"prototype":{"pollue":1}},'), r = P().ouvrir(t);
+    vrai(!!r.projet, r.code); egal(({}).pollue, undefined); egal(r.projet.pollue, undefined);
+    vrai(P().serialiser(r.projet).indexOf("pollue") < 0);
+  });
+
   test("historique : le contenu d'import n'est pas recopié dans chaque instantané", () => {
     let p = P().nouveau();
     p.import = { source: "externe", version: 43, pages: [{ gros: "x".repeat(50000) }] };

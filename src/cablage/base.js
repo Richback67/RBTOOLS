@@ -3,6 +3,8 @@
 // Les messages sont des codes ; l'éditeur les traduit en phrases.
 window.CB = window.CB || {};
 (function(CB){
+  // Lecture d'un JSON venu d'un fichier, d'une page ou du presse-papiers : les clés qui atteignent le prototype des objets sont écartées.
+  CB.lireJson = (texte) => JSON.parse(texte, function(k, v){ return k === "__proto__" || k === "constructor" || k === "prototype" ? undefined : v; });
   CB.TYPES = ["appareils", "connecteurs", "signaux", "categories", "cables", "racks"];
   CB.DOMAINES = ["video", "audio", "reseau", "intercom", "lumiere", "electrique", "controle"];
   CB.FAMILLES = ["sdi", "hdmi", "dp", "audio-analog", "aes", "dante", "madi", "avb", "ethernet", "fibre-video", "dmx",
@@ -174,7 +176,7 @@ window.CB = window.CB || {};
     catch(e){ return { perso: CB.persoVide(), etat: "erreur-lecture", sauvegarde: null }; }
     if(brut == null) return { perso: CB.persoVide(), etat: "vide", sauvegarde: null };
     let p = null;
-    try{ p = normaliser(JSON.parse(brut)); }catch(e){ p = null; }
+    try{ p = normaliser(CB.lireJson(brut)); }catch(e){ p = null; }
     if(p) return { perso: p, etat: "ok", sauvegarde: null };
     let cle = CLE_STOCKAGE + ".illisible";
     try{
@@ -497,7 +499,7 @@ window.CB = window.CB || {};
   // Contrôle la forme (objet, id chaîne non vide, type connu, champs connus bien typés), pas les références.
   CB.importer = function(perso, texte, origine){
     let brut;
-    try{ brut = JSON.parse(texte); }catch(e){ throw new Error("json-invalide"); }
+    try{ brut = CB.lireJson(texte); }catch(e){ throw new Error("json-invalide"); }
     if(!estObjet(brut) || brut.format !== FORMAT_ECHANGE || typeof brut.version !== "number" || !(brut.version >= 1))
       throw new Error("format-inconnu");
     if(brut.version > 1) throw new Error("version-future");

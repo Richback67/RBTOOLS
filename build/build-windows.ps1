@@ -19,10 +19,10 @@ $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $exe = Join-Path $out 'RBTools.exe'
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 "/out:$exe" "/win32icon:$ico" "/resource:$page,app.html" `
   "/resource:$(Join-Path $src 'app\tablet.html'),tablet.html" "/resource:$(Join-Path $src 'assets\logo.svg'),logo.svg" `
-  /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll `
-  (Join-Path $src 'windows\Program.cs') (Join-Path $src 'shared\AppInfo.cs') (Join-Path $src 'shared\Atem.cs') `
+  /r:System.Web.Extensions.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.IO.Compression.dll /r:System.Numerics.dll /r:System.Security.dll `
+  (Join-Path $src 'windows\Program.cs') (Join-Path $src 'shared\AppInfo.cs') (Join-Path $src 'shared\Securite.cs') (Join-Path $src 'shared\Canal.cs') (Join-Path $src 'shared\Coffre.cs') (Join-Path $src 'shared\Atem.cs') `
   (Join-Path $src 'shared\Live.cs') (Join-Path $src 'shared\Updater.cs') (Join-Path $src 'shared\Tablet.cs') `
-  (Join-Path $src 'shared\Ptz.cs') (Join-Path $src 'shared\Tally.cs') (Join-Path $src 'shared\Memoire.cs') (Join-Path $src 'shared\Ndi.cs') (Join-Path $src 'shared\Feedback.cs') (Join-Path $src 'shared\VideoExport.cs') (Join-Path $src 'shared\HyperDeck.cs') (Join-Path $src 'shared\PageWeb.cs')
+  (Join-Path $src 'shared\Ptz.cs') (Join-Path $src 'shared\Tally.cs') (Join-Path $src 'shared\RopPreview.cs') (Join-Path $src 'shared\Memoire.cs') (Join-Path $src 'shared\Ndi.cs') (Join-Path $src 'shared\Feedback.cs') (Join-Path $src 'shared\VideoExport.cs') (Join-Path $src 'shared\HyperDeck.cs') (Join-Path $src 'shared\PageWeb.cs')
 if ($LASTEXITCODE -ne 0) { throw "Compilation échouée" }
 Copy-Item $page (Join-Path $out 'RBMagic (navigateur).html') -Force
 Remove-Item $page -Force

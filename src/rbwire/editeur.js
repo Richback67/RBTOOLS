@@ -409,7 +409,7 @@ window.RBW = window.RBW || {};
   }
   async function ouvrirTexteSeul(nom, texte, dejaConfirme){
     let obj;
-    try{ obj = JSON.parse(texte); }catch(e){ refus(RBW.TXT.codes["json-invalide"]); return false; }
+    try{ obj = CB.lireJson(texte); }catch(e){ refus(RBW.TXT.codes["json-invalide"]); return false; }
     if(RBW.importExterne.estExterne(obj)) return importer(nom, obj, dejaConfirme);
     const r = P.ouvrir(texte);
     if(r.code){ refus(RBW.TXT.codes[r.code] || r.code); return false; }

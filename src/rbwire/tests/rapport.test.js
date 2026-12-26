@@ -72,6 +72,13 @@
     egal(t[3], "Matériel : quantités");
     egal([t[5], t[6]], ["1;Acme;'=Y2;;;;a3", '2;Acme;X1;;;3,5;"a1, a2"']);
   });
+  test("Rapport : CSV, formules neutralisées et nombres intacts", () => {
+    const p = projet(), ligne = (c) => R().csv(p, [{ titre: "T", colonnes: [{ nom: "C" }], lignes: [{ cellules: [c] }] }]).split("\r\n")[5];
+    egal(["=1+1", "  =1+1", "+33 HYPERLINK", "-A1", "@SUM(1)", "＝1"].map(ligne), ["'=1+1", "'  =1+1", "'+33 HYPERLINK", "'-A1", "'@SUM(1)", "'＝1"]);
+    egal(ligne("\t=1"), "'\t=1");
+    egal([ligne(-12.5), ligne("-12,5"), ligne("+3"), ligne("-4.2"), ligne("a=b"), ligne("IN 1")], [RBW.LANG === "fr" ? "-12,5" : "-12.5", '"-12,5"', "+3", "-4.2", "a=b", "IN 1"]);
+    egal(ligne('=A1;"x"'), '"\'=A1;""x"""');
+  });
   test("Rapport : projet vide", () => {
     const p = RBW.projet.nouveau();
     vrai(R().tables(p, base).every(t => !t.lignes.length && t.vide && !t.note));

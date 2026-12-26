@@ -487,7 +487,7 @@ window.RBW = window.RBW || {};
 
   function ouvrir(texte){
     let o;
-    try{ o = JSON.parse(texte); }catch(e){ return { code: "json-invalide" }; }
+    try{ o = CB.lireJson(texte); }catch(e){ return { code: "json-invalide" }; }
     if(!objet(o) || o.format !== FORMAT) return { code: "format-inconnu" };
     if(typeof o.version === "number" && o.version > VERSION) return { code: "version-future" };
     if(!Number.isInteger(o.version) || o.version < 1) return { code: "contenu-invalide" };

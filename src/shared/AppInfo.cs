@@ -7,4 +7,5 @@ static class AppInfo
     public const string Version = "3.0.2";
     public const string Stage = "";
     public const string Repo = "Richback67/RBTOOLS";
+    public static readonly string CleMaj = "";   // clé publique des mises à jour (vide : pas de signature exigée)
 }

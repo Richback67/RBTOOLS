@@ -82,7 +82,7 @@ static class PageWeb
                     u = n;
                     continue;
                 }
-                MemoryStream m = new MemoryStream();
+                MemoryStream m = new MemoryStream(); DateTime fin = DateTime.UtcNow.AddSeconds(60);
                 using (Stream s = w.GetResponseStream())
                 {
                     byte[] t = new byte[65536]; int lu;
@@ -90,6 +90,7 @@ static class PageWeb
                     {
                         m.Write(t, 0, lu);
                         if (m.Length > Max) throw new Exception("Ce document est trop lourd (12 Mo au maximum).");
+                        if (DateTime.UtcNow > fin) throw new Exception("Ce site répond trop lentement.");
                     }
                 }
                 byte[] o = m.ToArray();

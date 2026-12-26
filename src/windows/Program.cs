@@ -39,17 +39,22 @@ static class Program
     static void Main(string[] args)
     {
         string dataDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RBTools");
+        string essai = NoUi ? Environment.GetEnvironmentVariable("RBTOOLS_DONNEES") : null;   // tests automatisés : dossier à part, à côté d'un RBTools ouvert
+        if (!string.IsNullOrEmpty(essai)) dataDir = essai;
         DataDir = dataDir;
         Directory.CreateDirectory(dataDir);
         string portFile = Path.Combine(dataDir, "port.txt");
         string dirFile = Path.Combine(dataDir, "lastdir.txt");
         try { if (File.Exists(dirFile)) LastDir = File.ReadAllText(dirFile).Trim(); } catch { }
+        Securite.DeJson = s => Json.DeserializeObject(s);
+        Securite.EnJson = o => Json.Serialize(o);
+        Fichiers.CheminReel = CheminReel;
         Updater.AfterStart(args, Application.ExecutablePath);
         bool updated = Updater.HasFlag(args, "--updated");
         Resume = Updater.TakeResume(Path.Combine(dataDir, "resume.json"));
 
         bool created;
-        Mutex mutex = new Mutex(true, "RBTools_SingleInstance", out created);
+        Mutex mutex = new Mutex(true, "RBTools_SingleInstance" + (string.IsNullOrEmpty(essai) ? "" : "_essai"), out created);
         if (!created)
         {
             int p;
@@ -58,9 +63,17 @@ static class Program
         }
 
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("app.html"))
-        using (StreamReader r = new StreamReader(s, Encoding.UTF8)) Html = r.ReadToEnd();
-        Token = Guid.NewGuid().ToString("N");
+        using (StreamReader r = new StreamReader(s, Encoding.UTF8)) Html = Securite.PreparerPage(r.ReadToEnd());
+        Token = Securite.Hex(Securite.Alea(16));
+        Acces.Demarrer(dataDir, updated);
+        Fichiers.Demarrer(dataDir);
+        // Coffre des mots de passe : chiffré par Windows (DPAPI) pour ce compte sur ce PC
+        byte[] sel = Encoding.UTF8.GetBytes("RBTools coffre v1");
+        Coffre.Chiffrer = b => System.Security.Cryptography.ProtectedData.Protect(b, sel, System.Security.Cryptography.DataProtectionScope.CurrentUser);
+        Coffre.Dechiffrer = b => System.Security.Cryptography.ProtectedData.Unprotect(b, sel, System.Security.Cryptography.DataProtectionScope.CurrentUser);
+        Coffre.Demarrer(dataDir);
         Tab = new TabletServer { ToJson = o => Json.Serialize(o), Videohub = Videohub, AtemLock = AtemLock, Page = Res("tablet.html"), Icon = Res("logo.svg"), KeyFile = Path.Combine(dataDir, "tablet-key.txt") };
+        if (NoUi) Tab.Ecoute = IPAddress.Loopback;
         Live = new LiveHub { ToJson = o => Json.Serialize(o) };
         Ndi = new NdiHub { ToJson = o => Json.Serialize(o) };
         Hd = new HdHub { ToJson = o => Json.Serialize(o) };
@@ -110,8 +123,8 @@ static class Program
     // ---------- Navigateur en mode application ----------
     static Process LaunchUi(int port, string dataDir)
     {
-        string url = "http://127.0.0.1:" + port + "/";
-        if (Environment.GetEnvironmentVariable("RBTOOLS_NOUI") == "1") return null;   // tests automatisés
+        if (NoUi) return null;   // tests automatisés
+        string url = Acces.Adresse(dataDir, port);   // adresse signée, à usage unique
         string exe = FindBrowser();
         try
         {
@@ -131,6 +144,8 @@ static class Program
         try { Process.Start(url); } catch { }
         return null;
     }
+
+    static bool NoUi { get { return Environment.GetEnvironmentVariable("RBTOOLS_NOUI") == "1"; } }
 
     static string FindBrowser()
     {
@@ -182,18 +197,33 @@ static class Program
             // Serveur réservé à l'interface locale : refus des noms d'hôte étrangers (DNS rebinding)
             // et des appels venus d'une autre page (Origin différente)
             if (!LocalRequest(req)) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
+            if (path == "/preuve") { Send(c, 200, "text/plain", Encoding.ASCII.GetBytes(Acces.Repondre(req.QueryString["q"]))); return; }
             if (path == "/" || path == "/index.html")
             {
-                string resume = Resume; Resume = null;
-                string page = Html.Replace("/*NATIVE_TOKEN*/", NativeJs("win") + (resume != null ? "window.RB_RESUME=" + SafeJs(resume) + ";" : "") + MemoireJs());
+                // La page contient le jeton et la mémoire de l'interface : seulement pour la fenêtre ouverte par RBTools
+                string code = req.QueryString["acces"];
+                if (code != null && !Acces.Autorise(req.Headers["Cookie"]))
+                {
+                    string cookie = Acces.Echanger(code);
+                    if (cookie == null) { Send(c, 403, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Acces.Refus)); return; }
+                    c.Response.Headers["Set-Cookie"] = cookie;
+                }
+                else if (!Acces.Autorise(req.Headers["Cookie"])) { Send(c, 403, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Acces.Refus)); return; }
+                if (code != null) { c.Response.RedirectLocation = "/"; Send(c, 302, "text/plain", new byte[0]); return; }   // le code ne reste pas dans l'adresse
+                string resume = Interlocked.Exchange(ref Resume, null);
+                string nonce = Securite.Hex(Securite.Alea(16));
+                string page = Securite.PoserNonce(Html, nonce).Replace("/*NATIVE_TOKEN*/", NativeJs("win") + (resume != null ? "window.RB_RESUME=" + Securite.JsParse(resume) + ";" : "") + MemoireJs());
+                c.Response.Headers["Content-Security-Policy"] = Securite.Csp(nonce);
                 Send(c, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(page));
                 PageServed = true; LastPing = DateTime.Now;
                 return;
             }
             if (!path.StartsWith("/api/")) { Send(c, 404, "text/plain", Encoding.UTF8.GetBytes("Not found")); return; }
-            if (req.HttpMethod != "POST" || req.Headers["X-Token"] != Token) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
+            if (req.HttpMethod != "POST" || !Securite.Egal(req.Headers["X-Token"], Token)) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
             LastPing = DateTime.Now;
-            byte[] body = ReadBody(req);
+            int refus;
+            byte[] body = Securite.LireCorps(req, Securite.CorpsMax(path), out refus);
+            if (body == null) { Send(c, refus, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Json.Serialize(new { error = refus == 413 ? "Contenu trop volumineux pour RBTools" : "Taille du contenu non annoncée" }))); return; }
             if (path.StartsWith("/api/tab/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Tab.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/live/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Live.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/ndi/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Ndi.HandlePc(path, req.QueryString, body))); return; }
@@ -204,9 +234,11 @@ static class Program
             switch (path)
             {
                 case "/api/ping": result = new { ok = true }; break;
+                case "/api/coffre/ecrire": Coffre.Ecrire(Encoding.UTF8.GetString(body)); result = new { ok = true }; break;
+                case "/api/coffre/lire": result = new { text = Coffre.Lire(Encoding.UTF8.GetString(body)) }; break;
                 case "/api/update/check": result = new { text = Updater.Check() }; break;
                 case "/api/update/apply":
-                    Updater.ApplyWindows(req.QueryString["url"] ?? "", req.QueryString["sha"] ?? "", Application.ExecutablePath, Path.Combine(DataDir, "resume.json"), Encoding.UTF8.GetString(body));
+                    Updater.ApplyWindows(req.QueryString["tag"] ?? "", Application.ExecutablePath, Path.Combine(DataDir, "resume.json"), Encoding.UTF8.GetString(body));
                     result = new { ok = true };
                     break;
                 case "/api/feedback":
@@ -229,7 +261,7 @@ static class Program
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
                 case "/api/memoire": Memoire.Enregistrer(DataDir, body); result = new { ok = true }; break;
                 case "/api/projets": result = Memoire.Chercher(ProjectDirs()); break;
-                case "/api/read": result = ReadProject(req.QueryString["path"] ?? ""); break;
+                case "/api/read": { string lu; result = Fichiers.Relire(req.QueryString["path"] ?? "", ConfirmerLecture, out lu); RememberDir(lu); } break;
                 case "/api/scan": result = NetScan.Run(req.QueryString["subnets"] ?? ""); break;
                 case "/api/reach": result = Reach.Ping(req.QueryString["host"] ?? ""); break;
                 case "/api/videohub":
@@ -266,22 +298,10 @@ static class Program
 
     static string NativeJs(string platform)
     {
-        return "window.NATIVE={token:'" + Token + "',version:'" + AppInfo.Version + "',stage:" + SafeJs(Json.Serialize(AppInfo.Stage)) +
-               ",platform:'" + platform + "',updates:" + (Updater.Repo != "" ? "true" : "false") + "};";
+        return "window.NATIVE=" + Securite.JsParse(Json.Serialize(new { token = Token, version = AppInfo.Version, stage = AppInfo.Stage, platform = platform, updates = Updater.Repo != "" })) + ";";
     }
-    // Texte JSON inséré dans un <script> : on neutralise </script> et les séparateurs de ligne Unicode
-    static string SafeJs(string json) { return json.Replace("</", "<\\/").Replace("\u2028", "\\u2028").Replace("\u2029", "\\u2029"); }
 
-    // Corps de requête lu d'un bloc quand sa taille est connue (images NDI : plusieurs Mo par image)
-    static byte[] ReadBody(HttpListenerRequest req)
-    {
-        long len = req.ContentLength64;
-        if (len <= 0 || len > 512L * 1024 * 1024) return ReadAll(req.InputStream);
-        byte[] b = new byte[len]; int off = 0, n;
-        while (off < len && (n = req.InputStream.Read(b, off, (int)Math.Min(len - off, 1 << 20))) > 0) off += n;
-        if (off != len) Array.Resize(ref b, off);
-        return b;
-    }
+    // Ressource de l'application (jamais un contenu reçu)
     static byte[] ReadAll(Stream s)
     {
         using (MemoryStream ms = new MemoryStream()) { s.CopyTo(ms); return ms.ToArray(); }
@@ -394,7 +414,7 @@ static class Program
         try
         {
             LastDir = Path.GetDirectoryName(file);
-            File.WriteAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RBTools", "lastdir.txt"), LastDir);
+            File.WriteAllText(Path.Combine(DataDir, "lastdir.txt"), LastDir);
         }
         catch { }
     }
@@ -413,24 +433,39 @@ static class Program
         });
         if (file == null) return null;
         RememberDir(file);
+        if (new FileInfo(file).Length > 64L * 1024 * 1024) throw new Exception("Fichier trop volumineux (64 Mo au maximum)");
+        Fichiers.Retenir(file);
         return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
     }
 
-    static string MemoireJs() { string m = Memoire.Charger(DataDir); return m != null ? "window.RB_MEMOIRE=" + SafeJs(m) + ";" : ""; }
+    static string MemoireJs() { string m = Memoire.Charger(DataDir); return m != null ? "window.RB_MEMOIRE=" + Securite.JsParse(m) + ";" : ""; }
     static string[] ProjectDirs()
     {
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         return new[] { LastDir, Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Path.Combine(home, "Downloads") };
     }
 
-    // Projets récents : relit un projet (.json) ou un XML ATEM déjà ouvert ou enregistré, sans boîte de dialogue
-    static object ReadProject(string file)
+    // Projets récents : un fichier déjà ouvert ou enregistré est relu sans boîte de dialogue (voir Fichiers) ; pour tout autre chemin,
+    // c'est Windows qui pose la question, avec le chemin réel
+    static bool ConfirmerLecture(string file)
     {
-        string ext = Path.GetExtension(file).ToLowerInvariant();
-        if (ext != ".json" && ext != ".xml") throw new Exception("Type de fichier non pris en charge");
-        if (!File.Exists(file)) throw new Exception("Fichier introuvable (déplacé, renommé ou supprimé) :\n" + file);
-        RememberDir(file);
-        return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
+        if (NoUi) return false;
+        return OnSta<bool>(owner => MessageBox.Show(owner, "RBTools n'a pas encore ouvert ce fichier sur cet ordinateur :\n\n" + file + "\n\nL'ouvrir ? Répondez Non si vous ne venez pas de choisir ce projet.",
+            "RBTools", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes);
+    }
+
+    // Chemin réel d'un fichier ouvert (liens et jonctions résolus par Windows, à partir du fichier lui-même)
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+    static extern int GetFinalPathNameByHandle(Microsoft.Win32.SafeHandles.SafeFileHandle h, StringBuilder s, int n, int flags);
+    static string CheminReel(FileStream f, string demande)
+    {
+        StringBuilder s = new StringBuilder(1024);
+        int n = GetFinalPathNameByHandle(f.SafeFileHandle, s, s.Capacity, 0);
+        if (n > s.Capacity) { s = new StringBuilder(n + 1); n = GetFinalPathNameByHandle(f.SafeFileHandle, s, s.Capacity, 0); }
+        if (n <= 0 || n > s.Capacity) throw new Exception("Chemin du fichier illisible");
+        string p = s.ToString();
+        if (p.StartsWith(@"\\?\UNC\")) return @"\\" + p.Substring(8);
+        return p.StartsWith(@"\\?\") ? p.Substring(4) : p;
     }
 
     static readonly Dictionary<string, string> Filters = new Dictionary<string, string> {
@@ -444,6 +479,7 @@ static class Program
         string file = AskSavePath(name, ext);
         if (file == null) return null;
         File.WriteAllBytes(file, data);
+        Fichiers.Retenir(file);
         return new { path = file };
     }
 
@@ -507,6 +543,7 @@ static class Program
                 if (n <= 0) break;
                 int cn = dec.GetChars(buf, 0, n, cbuf, 0);
                 sb.Append(cbuf, 0, cn);
+                if (sb.Length > 4000000) throw new Exception("Réponse trop longue de l'équipement");
                 last = DateTime.Now;
                 if (endMarker != null && sb.ToString().Contains(endMarker))
                 {

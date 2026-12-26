@@ -352,6 +352,18 @@ La grille a répondu¦The router replied with
 refus (NAK).¦refusals (NAK).
 Labels envoyés à la grille ✓¦Labels sent to the router ✓
 Le code comporte 6 chiffres.¦The code has 6 digits.
+Connexion à rouvrir¦Connection to be reopened
+QR code périmé : scannez le QR code affiché sur le PC.¦QR code expired: scan the QR code shown on the PC.
+RBTools a été mis à jour : rechargez cette page.¦RBTools has been updated: reload this page.
+RBTools a été mis à jour : rechargez cette page sur la tablette.¦RBTools has been updated: reload this page on the tablet.
+Trop de connexions : patientez une minute.¦Too many connections: wait a minute.
+Connexion refusée : ce n'est pas le RBTools du QR code qui répond.¦Connection refused: the RBTools that answers is not the one from the QR code.
+Cet équipement est en mode direct sur le PC et l'envoi au matériel n'est pas autorisé depuis la tablette (à cocher sur le PC : Tablette).¦This device is in live mode on the PC and sending to the hardware is not allowed from the tablet (to be ticked on the PC: Tablet).
+Demande invalide : rechargez cette page sur la tablette.¦Invalid request: reload this page on the tablet.
+Le PC ne répond pas : laissez RBMagic ouvert sur le PC.¦The PC does not respond: leave RBMagic open on the PC.
+Trop d'essais depuis cette tablette : réessayez dans¦Too many attempts from this tablet: try again in
+secondes, ou scannez le QR code.¦seconds, or scan the QR code.
+cette adresse doit patienter avant de réessayer.¦this address must wait before trying again.
 </script>
 <script>
 /* Langue : celle de RBTools sur le PC (transmise par le QR code), sinon celle de la tablette ; l'interface est écrite en français
@@ -392,30 +404,95 @@ if(RB_LANG==='en')(()=>{
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const TK='rbmagic.tablet.token',NK='rbmagic.tablet.name',PK='rbmagic.tablet.prefs',KK='rbmagic.tablet.key';
-let token='';try{token=localStorage.getItem(TK)||''}catch(e){}
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const NK='rbmagic.tablet.name',PK='rbmagic.tablet.prefs',KK='rbmagic.tablet.key',DK='rbmagic.tablet.dev';
+try{localStorage.removeItem('rbmagic.tablet.token')}catch(e){}   // versions précédentes : jeton de session, qui circulait en clair
 const T={rev:-1,ack:0,pc:false,allowSend:false,allowRoute:false,snap:null,dev:'',tab:'',q:'',num:'',next:true,pending:{},done:{},online:false,
   mode:'labels',swTab:'',take:false,pendRoute:{}};
 try{const p=JSON.parse(localStorage.getItem(PK)||'{}');if(p.tab)T.tab=p.tab;if(typeof p.next==='boolean')T.next=p.next;
   if(p.mode)T.mode=p.mode;if(p.swTab)T.swTab=p.swTab;if(typeof p.take==='boolean')T.take=p.take}catch(e){}
 const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify({tab:T.tab,next:T.next,mode:T.mode,swTab:T.swTab,take:T.take}))}catch(e){}};
 
+/* ================= Canal chiffré avec RBTools =================
+   Même protocole que src/shared/Canal.cs. La page arrive en HTTP : le navigateur n'y donne pas accès à WebCrypto, d'où ces briques
+   normalisées écrites ici (SHA-256, HMAC, ChaCha20, X25519), vérifiées avec les vecteurs des RFC (src/shared/tests). */
+const CR=(()=>{
+  const te=new TextEncoder(),td=new TextDecoder();
+  const txt=s=>te.encode(s),hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),unhex=s=>Uint8Array.from(String(s).match(/../g)||[],x=>parseInt(x,16));
+  const cat=(...l)=>{const r=new Uint8Array(l.reduce((n,b)=>n+b.length,0));let p=0;for(const b of l){r.set(b,p);p+=b.length}return r};
+  // SHA-256 (FIPS 180-4) : constantes tirées des racines des 64 premiers nombres premiers
+  const K=new Uint32Array(64),H0=new Uint32Array(8);{let n=0;for(let p=2;n<64;p++){let ok=true;for(let d=2;d*d<=p;d++)if(p%d===0){ok=false;break}if(!ok)continue;if(n<8)H0[n]=(Math.sqrt(p)%1)*2**32;K[n++]=(Math.cbrt(p)%1)*2**32}}
+  const rr=(x,n)=>(x>>>n)|(x<<(32-n));
+  const sha256=m=>{const L=m.length,b=new Uint8Array(((L+72)>>6)<<6);b.set(m);b[L]=128;const v=new DataView(b.buffer);v.setUint32(b.length-8,Math.floor(L/2**29));v.setUint32(b.length-4,L<<3);
+    const h=H0.slice(),w=new Uint32Array(64);
+    for(let o=0;o<b.length;o+=64){for(let i=0;i<16;i++)w[i]=v.getUint32(o+i*4);
+      for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=w[i-16]+(rr(x,7)^rr(x,18)^(x>>>3))+w[i-7]+(rr(y,17)^rr(y,19)^(y>>>10))}
+      let[a,c,d,e,f,g,j,k]=h;
+      for(let i=0;i<64;i++){const t=(k+(rr(f,6)^rr(f,11)^rr(f,25))+((f&g)^(~f&j))+K[i]+w[i])|0,u=((rr(a,2)^rr(a,13)^rr(a,22))+((a&c)^(a&d)^(c&d)))|0;k=j;j=g;g=f;f=(e+t)|0;e=d;d=c;c=a;a=(t+u)|0}
+      h[0]+=a;h[1]+=c;h[2]+=d;h[3]+=e;h[4]+=f;h[5]+=g;h[6]+=j;h[7]+=k}
+    const r=new Uint8Array(32),q=new DataView(r.buffer);h.forEach((x,i)=>q.setUint32(i*4,x));return r};
+  const hmac=(k,m)=>{if(k.length>64)k=sha256(k);const a=new Uint8Array(64).fill(54),b=new Uint8Array(64).fill(92);k.forEach((x,i)=>{a[i]^=x;b[i]^=x});return sha256(cat(b,sha256(cat(a,m))))};
+  // ChaCha20 (RFC 8439)
+  const chacha=(k,n,cpt,m)=>{const kv=new DataView(k.buffer,k.byteOffset),nv=new DataView(n.buffer,n.byteOffset),s=new Uint32Array(16),x=new Uint32Array(16),o=new Uint8Array(m.length);
+    s.set([0x61707865,0x3320646e,0x79622d32,0x6b206574]);for(let i=0;i<8;i++)s[4+i]=kv.getUint32(i*4,true);for(let i=0;i<3;i++)s[13+i]=nv.getUint32(i*4,true);
+    const rl=(v,c)=>(v<<c)|(v>>>(32-c)),q=(a,b,c,d)=>{x[a]+=x[b];x[d]=rl(x[d]^x[a],16);x[c]+=x[d];x[b]=rl(x[b]^x[c],12);x[a]+=x[b];x[d]=rl(x[d]^x[a],8);x[c]+=x[d];x[b]=rl(x[b]^x[c],7)};
+    for(let p=0;p<m.length;p+=64){s[12]=cpt++;x.set(s);
+      for(let i=0;i<10;i++){q(0,4,8,12);q(1,5,9,13);q(2,6,10,14);q(3,7,11,15);q(0,5,10,15);q(1,6,11,12);q(2,7,8,13);q(3,4,9,14)}
+      for(let i=0;i<16;i++)x[i]+=s[i];
+      for(let i=0;i<64&&p+i<m.length;i++)o[p+i]=m[p+i]^(x[i>>2]>>>(8*(i&3)))}
+    return o};
+  // X25519 (RFC 7748) : échelle de Montgomery
+  const P=2n**255n-19n,mod=a=>{a%=P;return a<0n?a+P:a},pow=(b,e)=>{let r=1n;for(b=mod(b);e>0n;e>>=1n){if(e&1n)r=mod(r*b);b=mod(b*b)}return r};
+  const lire=b=>{let r=0n;for(let i=31;i>=0;i--)r=(r<<8n)|BigInt(b[i]);return r},ecrire=v=>{const r=new Uint8Array(32);for(let i=0;i<32;i++){r[i]=Number(v&255n);v>>=8n}return r};
+  const x25519=(k0,u0)=>{const k=k0.slice(),u=u0.slice();k[0]&=248;k[31]=(k[31]&127)|64;u[31]&=127;
+    const x1=mod(lire(u));let x2=1n,z2=0n,x3=x1,z3=1n,sw=0;
+    for(let t=254;t>=0;t--){const bit=(k[t>>3]>>(t&7))&1;if(sw^bit){[x2,x3]=[x3,x2];[z2,z3]=[z3,z2]}sw=bit;
+      const a=x2+z2,b=x2-z2,aa=mod(a*a),bb=mod(b*b),e=aa-bb,da=mod((x3-z3)*a),cb=mod((x3+z3)*b),s=da+cb,d=da-cb;
+      x3=mod(s*s);z3=mod(x1*mod(d*d));x2=mod(aa*bb);z2=mod(e*(aa+121665n*e))}
+    if(sw){x2=x3;z2=z3}return ecrire(mod(x2*pow(z2,P-2n)))};
+  const base=new Uint8Array(32);base[0]=9;
+  const egal=(a,b)=>{if(a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a[i]^b[i];return d===0};
+  // Clés d'une connexion : secret partagé, clé du QR code si elle a été prouvée, et tout ce qui a été échangé en clair
+  const cles=(a,A,B,id,qr)=>{const k=hmac(sha256(cat(txt('RBTools tablette v1'),A,B,id)),cat(x25519(a,B),txt(qr||''))),d=s=>hmac(k,txt(s));
+    return{id,n:0,cleA:d('tablette chiffrement'),macA:d('tablette controle'),cleR:d('pc chiffrement'),macR:d('pc controle'),preuve:d('pc preuve')}};
+  const num=n=>{const b=new Uint8Array(8),v=new DataView(b.buffer);v.setUint32(0,Math.floor(n/2**32));v.setUint32(4,n>>>0);return b},nonce=n=>cat(new Uint8Array(4),n);
+  const fermer=(c,n,m)=>{const t=cat(c.id,n,chacha(c.cleA,nonce(n),1,m));return cat(t,hmac(c.macA,t))};
+  const ouvrir=(c,n,b)=>{if(b.length<32)return null;const m=b.subarray(0,b.length-32);return egal(hmac(c.macR,cat(c.id,n,m)),b.subarray(b.length-32))?chacha(c.cleR,nonce(n),1,m):null};
+  return{txt,lit:b=>td.decode(b),hex,unhex,sha256,hmac,chacha,x25519,base,egal,cles,num,fermer,ouvrir}})();
+
 /* ================= Réseau ================= */
-async function call(path,body){
-  let r;
-  try{r=await fetch(path,{method:'POST',headers:{'X-Session':token,'Content-Type':'text/plain;charset=utf-8'},body:body??''})}
+let CH=null;   // connexion en cours, gardée en mémoire seulement
+// Motifs donnés hors du canal (la réponse n'est pas authentifiée : seul le motif est lu, jamais son texte)
+const RAISONS={cle:'QR code périmé : scannez le QR code affiché sur le PC.',attente:'Trop de connexions : patientez une minute.',arret:'Accès tablette désactivé sur le PC',
+  page:'RBTools a été mis à jour : rechargez cette page.',canal:'Connexion à rouvrir'};
+function refus(r,b){let j=null;try{j=JSON.parse(CR.lit(b))}catch(e){}const m=j&&own(RAISONS,j.raison)?j.raison:'',e=new Error(m?RAISONS[m]:'Réponse invalide du PC ('+r.status+')');e.raison=m;return e}
+async function canalOuvrir(cle){
+  const a=crypto.getRandomValues(new Uint8Array(32)),A=CR.x25519(a,CR.base),e=CR.hex(A);
+  let r,b;try{r=await fetch('/t/canal',{method:'POST',headers:{'Content-Type':'text/plain'},body:'v=1&e='+e+'&p='+(cle?CR.hex(CR.hmac(CR.txt(cle),CR.txt('cle|'+e))):'')});b=new Uint8Array(await r.arrayBuffer())}
+  catch(x){throw new Error('PC injoignable : vérifiez le Wi-Fi.')}
+  if(!r.ok)throw refus(r,b);
+  let j=null;try{j=JSON.parse(CR.lit(b))}catch(x){}
+  if(!j||!/^[0-9a-f]{32}$/.test(j.id)||!/^[0-9a-f]{64}$/.test(j.e)||!/^[0-9a-f]{64}$/.test(j.s))throw new Error('Réponse invalide du PC');
+  const c=CR.cles(a,A,CR.unhex(j.e),CR.unhex(j.id),cle);
+  if(!CR.egal(c.preuve,CR.unhex(j.s)))throw new Error('Connexion refusée : ce n\'est pas le RBTools du QR code qui répond.');
+  return c;
+}
+async function call(path,body,ch=CH){
+  if(!ch)throw new Error('Tablette non appairée');
+  const n=CR.num(++ch.n);let r,b;
+  try{r=await fetch('/t/c',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:CR.fermer(ch,n,CR.txt(path+'\n'+(body??'')))});b=new Uint8Array(await r.arrayBuffer())}
   catch(e){throw new Error('PC injoignable (Wi-Fi, ou RBTools fermé ?)')}
-  let j=null;try{j=await r.json()}catch(e){}
-  if(r.status===401){logout(j&&j.error);throw new Error((j&&j.error)||'Tablette non appairée')}
-  if(r.status===503)throw new Error((j&&j.error)||'Accès tablette désactivé sur le PC');
-  if(!j)throw new Error('Réponse invalide du PC ('+r.status+')');
-  if(j.error)throw new Error(j.error);
+  if(!r.ok){const e=refus(r,b);if(e.raison==='canal'&&ch===CH)logout();throw e}
+  const m=CR.ouvrir(ch,n,b);if(!m)throw new Error('Réponse invalide du PC');
+  const t=CR.lit(m),code=+t.slice(0,3),j=JSON.parse(t.slice(3));
+  if(code===401){if(ch===CH)logout(j.error);throw new Error(j.error||'Tablette non appairée')}
+  if(j.error){const e=new Error(j.error);e.raison=j.raison;throw e}
   return j;
 }
 let loopId=0;
 async function loop(){
   const id=++loopId;
-  while(id===loopId&&token){
+  while(id===loopId&&CH){
     try{
       const j=await call('/t/state?since='+T.rev);
       if(id!==loopId)return;
@@ -423,7 +500,7 @@ async function loop(){
       T.rev=j.rev;T.ack=j.ack;T.pc=j.pc;T.allowSend=j.allowSend;T.allowRoute=!!j.allowRoute;T.dev=j.dev;
       try{T.snap=JSON.parse(j.snap||'null')}catch(e){T.snap=null}
       prunePending();render();
-    }catch(e){if(id!==loopId||!token)return;setConn(false,e.message);await sleep(2500)}
+    }catch(e){if(id!==loopId||!CH)return;setConn(false,e.message);await sleep(2500)}
   }
 }
 function setConn(ok,msg){
@@ -437,24 +514,25 @@ async function autoPair(msg){
   let k='';try{k=localStorage.getItem(KK)||''}catch(e){}
   if(!k){showPair(true,msg);return}
   const id=++loopId;
-  while(id===loopId&&!token){
+  while(id===loopId&&!CH){
     banner('Reconnexion au PC…');setConnRaw('err','Reconnexion');
     try{await pairReq({key:k,name:localStorage.getItem(NK)||'Tablette'});if(id!==loopId)return;banner('');toast('Reconnectée au PC ✓');T.rev=-1;loop();return}
-    catch(e){if(e.status===403){try{localStorage.removeItem(KK)}catch(x){}showPair(true,'Le QR code a changé sur le PC : scannez le nouveau QR code ou saisissez le code.');return}}
+    // La clé n'est oubliée que si le PC dit qu'elle a changé ; attente imposée, accès coupé ou réseau absent : on réessaie
+    catch(e){if(id!==loopId)return;if(e.raison==='cle'){try{localStorage.removeItem(KK)}catch(x){}showPair(true,'Le QR code a changé sur le PC : scannez le nouveau QR code ou saisissez le code.');return}}
     await sleep(3000);
   }
 }
 function setConnRaw(cls,txt){const c=$('#conn');c.className='conn '+cls;c.lastChild.textContent=txt}
+// Identifiant de cette tablette (tiré au hasard) : en se reconnectant, elle remplace sa connexion précédente au lieu d'en ajouter une
+function appareil(){let d='';try{d=localStorage.getItem(DK)||'';if(!/^[0-9a-f]{32}$/.test(d)){d=CR.hex(crypto.getRandomValues(new Uint8Array(16)));localStorage.setItem(DK,d)}}catch(e){}return d}
 async function pairReq(p){
-  let r;try{r=await fetch('/t/pair',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(p).toString()})}
-  catch(e){throw new Error('PC injoignable : vérifiez le Wi-Fi.')}
-  const j=await r.json().catch(()=>({error:'Réponse invalide du PC'}));
-  if(j.error){const e=new Error(j.error);e.status=r.status;throw e}
-  token=j.token;try{localStorage.setItem(TK,token);if(j.key)localStorage.setItem(KK,j.key)}catch(e){}
+  const ch=await canalOuvrir(p.key||''),j=await call('/t/pair',new URLSearchParams({code:p.code||'',name:p.name||'',dev:appareil()}).toString(),ch);
+  CH=ch;try{if(p.key||j.key)localStorage.setItem(KK,p.key||j.key)}catch(e){}
   return j;
 }
 function logout(msg,manual){
-  token='';try{localStorage.removeItem(TK);if(manual)localStorage.removeItem(KK)}catch(e){}loopId++;T.rev=-1;T.snap=null;closeSheet();render();if(manual)showPair(true,msg);else autoPair(msg);
+  if(manual&&CH)call('/t/bye','').catch(()=>{});
+  CH=null;try{if(manual)localStorage.removeItem(KK)}catch(e){}loopId++;T.rev=-1;T.snap=null;closeSheet();render();if(manual)showPair(true,msg);else autoPair(msg);
 }
 
 /* ================= Données ================= */
@@ -501,7 +579,7 @@ function mvWin(k,w){
 function renderSwitch(){
   const s=T.snap,vs=swViews();
   let v=vs.find(x=>x.key===T.swTab)||vs[0];if(v)T.swTab=v.key;
-  $('#tabs').innerHTML=vs.map(x=>`<button data-sw="${x.key}" class="${v&&x.key===v.key?'on':''}"><small>${x.grp} · ${x.n}</small><span>${esc(x.label)}</span></button>`).join('');
+  $('#tabs').innerHTML=vs.map(x=>`<button data-sw="${x.key}" class="${v&&x.key===v.key?'on':''}"><small>${x.grp} · ${esc(x.n)}</small><span>${esc(x.label)}</span></button>`).join('');
   const L=$('#list');
   if(!v){L.innerHTML=`<div class="empty">Aucune grille ni multiview dans le projet du PC.</div>`;return}
   if(!T.allowRoute)banner('Commutation non autorisée : sur le PC, RBMagic › Tablette › « Autoriser la commutation ».');
@@ -510,14 +588,14 @@ function renderSwitch(){
     const g=s.grid;
     const rows=(g.outputs||[]).map((p,o)=>({o,l:p.l,src:gRoute(o)})).filter(x=>!q||(('out '+(x.o+1)+' '+x.l+' '+gIn(x.src)).toLowerCase().includes(q)));
     L.innerHTML=rows.map(x=>`<button class="prow${T.pendRoute['g'+x.o]?' pend':''}" data-o="${x.o}"><span class="tag">OUT ${x.o+1}</span>
-      <span class="nm"><span class="l">${esc(x.l)}</span><span class="src">← ${x.src!=null?'IN '+(x.src+1)+' · '+esc(gIn(x.src)):'?'}</span></span><span class="st">${T.pendRoute['g'+x.o]?'⟳':''}</span></button>`).join('')||'<div class="empty">Aucune destination ne correspond au filtre.</div>';
+      <span class="nm"><span class="l">${esc(x.l)}</span><span class="src">← ${x.src!=null?esc('IN '+(x.src+1)+' · '+gIn(x.src)):'?'}</span></span><span class="st">${T.pendRoute['g'+x.o]?'⟳':''}</span></button>`).join('')||'<div class="empty">Aucune destination ne correspond au filtre.</div>';
   }else if(v.key==='sp'){
-    L.innerHTML=s.grid.presets.map((p,i)=>`<button class="prow" data-p="${i}"><span class="tag">▶</span><span class="nm"><span class="l">${esc(p.n)}</span><span class="sub">${p.r.length} sorties</span></span></button>`).join('');
+    L.innerHTML=s.grid.presets.map((p,i)=>`<button class="prow" data-p="${i}"><span class="tag">▶</span><span class="nm"><span class="l">${esc(p.n)}</span><span class="sub">${esc((p.r||[]).length)} sorties</span></span></button>`).join('');
   }else{
-    const k=+v.key.slice(2),m=s.mvs[k],lay=m.net?(m.layout||'4x4'):'2x2',n=m.net?(WIN[lay]||16):(m.nWin||4),c=Math.round(Math.sqrt(n));
+    const k=+v.key.slice(2),m=s.mvs[k],lay=m.net?(own(WIN,m.layout)?m.layout:'4x4'):'2x2',n=m.net?(WIN[lay]||16):Math.min(16,Math.max(1,+m.nWin||4)),c=Math.round(Math.sqrt(n));
     const wins=[];for(let w=0;w<n;w++){const x=mvWin(k,w);wins.push(`<button class="${x.ok?'':'dis'}" data-m="${k}" data-w="${w}"><b>${esc(x.l)}</b><small>${w+1} · ${esc(x.n)}</small></button>`)}
     L.innerHTML=`<div class="mvcard"><div class="hd"><b>${esc(m.name)}</b><span class="hint">${esc(m.model)}${m.net?'':' · réglage USB'}</span></div>
-      ${m.net&&(m.layouts||[]).length>1?`<div class="lays">${m.layouts.map(l=>`<button data-lay="${l}" data-m="${k}" class="${l===lay?'on':''}">${l.replace('x','×')}</button>`).join('')}</div>`:''}
+      ${m.net&&(m.layouts||[]).length>1?`<div class="lays">${m.layouts.filter(l=>own(WIN,l)).map(l=>`<button data-lay="${l}" data-m="${k}" class="${l===lay?'on':''}">${l.replace('x','×')}</button>`).join('')}</div>`:''}
       <div class="mvscr" style="grid-template-columns:repeat(${c},1fr);grid-template-rows:repeat(${c},1fr)${n===4?';grid-auto-flow:column':''}">${wins.join('')}</div>
       ${m.net?'':'<p class="hint" style="margin:10px 2px 0">Quad réglé en USB : chaque fenêtre affiche ce que la grille envoie sur l\'entrée correspondante. Toucher une fenêtre commute la sortie de la grille qui l\'alimente.</p>'}</div>`;
   }
@@ -598,7 +676,7 @@ function render(){
   $('#q').placeholder=sw?'Filtrer les destinations…':'Filtrer par nom…';
   if(sw){renderSwitch();return}
   if(v)T.tab=v.key;
-  $('#tabs').innerHTML=vs.map(x=>`<button data-tab="${x.key}" class="${v&&x.key===v.key?'on':''}"><small>${x.grp} · ${x.rows.length}</small><span>${x.label}</span></button>`).join('');
+  $('#tabs').innerHTML=vs.map(x=>`<button data-tab="${x.key}" class="${v&&x.key===v.key?'on':''}"><small>${x.grp} · ${x.rows.length}</small><span>${esc(x.label)}</span></button>`).join('');
   $('#numVal').textContent=T.num;$('#numBtn').classList.toggle('on',!!T.num);$('#numBtn').classList.toggle('tog',!!T.num);
   $('#bNext').classList.toggle('on',T.next);
   const L=$('#list');
@@ -823,11 +901,11 @@ async function doPair(p){
 function fromHash(){
   const m=location.hash.match(/k=([0-9a-f]{16,64})/i);if(!m)return false;
   history.replaceState(null,'',location.pathname);
-  token='';loopId++;try{localStorage.removeItem(TK)}catch(e){}
+  CH=null;loopId++;
   showPair(true);doPair({key:m[1]});return true;
 }
 window.addEventListener('hashchange',fromHash);   // QR code scanné alors que la page est déjà ouverte
-if(!fromHash()){if(token)loop();else autoPair()}
+if(!fromHash())autoPair();
 render();
 </script>
 </body>

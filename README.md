@@ -61,7 +61,8 @@ Au lancement, RBTools affiche un écran d'accueil pour choisir l'outil. Le logo 
    - Toujours relayés : iris (passe en manuel) et iris auto, gain (−3 à +42 dB), obturation (coupée, pas standard 1/60 → 1/10000, ou synchro scan au 1/10 Hz près), filtre ND, balance des blancs (température libre 2000 → 15000 K en mode VAR ; AWB du RCP → AWB A), lift R / V / B → pedestal R / V / B, noir → pedestal master, gain couleur R / B → gain R / B (relatifs au vert, Panasonic n'ayant pas de gain vert), gamma → gamma master (0,30 → 0,75), contraste → black gamma, saturation → niveau de chroma, teinte → phase chroma.
    - Au choix, par caméra : **mise au point** et **zoom** (position et zoom continu).
    - Boutons **Tester** (lit le modèle), **AWB** et **ABB** (balance des blancs / des noirs automatique) sur chaque caméra.
-   - **Identifiant et mot de passe** facultatifs par caméra (authentification HTTP Basic ou Digest). Ils sont enregistrés en clair dans le fichier projet.
+   - **Identifiant et mot de passe** facultatifs par caméra, avec le choix de la **liaison** : *HTTPS* (conseillé ; au premier essai, RBTools montre le certificat de la caméra et demande s'il faut l'accepter), *HTTP sans identifiant*, ou *HTTP Digest* pour une caméra sans HTTPS. RBTools n'envoie jamais un identifiant en HTTP Basic. Même réglage pour le tally Panasonic AW.
+   - Le mot de passe n'est pas dans le fichier projet : voir [Mots de passe et clés](#mots-de-passe-et-clés).
    - Commandes d'après la spécification Panasonic AW-UE150 / AW-HE145. Sur un modèle plus ancien qui refuse le gain R / B récent, RBTools repasse seul aux commandes ORI / OBI / OTP. Une commande inconnue du modèle n'est plus renvoyée (signalée dans le journal).
    - Réglages regroupés (seule la dernière valeur part) et espacés de 130 ms par caméra. Fonctionne tant que RBTools est ouvert et le mélangeur en direct.
 8. **Tally** (en direct) : le rouge (antenne) et le vert (préparation) du mélangeur partent par le réseau vers les caméras, CCU et ROP. Pour chaque appareil : adresse IP, entrée suivie, couleurs prises et M/E qui comptent. Protocole TSL UMD 5.0 en UDP (Panasonic AK-UCX100, AK-UCU700 / 710, AK-HRP1010, AW-UE récentes, ou tout récepteur TSL 5.0) ou commandes HTTP Panasonic AW. Incrustations, transitions, SuperSource et M/E repris dans un autre sont pris en compte. Boutons d'essai par appareil.
@@ -127,11 +128,13 @@ La tablette travaille sur le mélangeur et la grille **affichés sur le PC** (ch
 
 **Sécurité**
 - Rien n'écoute sur le réseau tant que l'accès n'est pas activé sur le PC ; il se coupe avec **Désactiver l'accès** ou à la fermeture de RBTools.
-- Une tablette doit être appairée (QR code ou code à 6 chiffres). Le **QR code est permanent** (clé enregistrée sur le PC) : on peut l'imprimer et le coller en régie, et une tablette déjà appairée se reconnecte seule quand l'accès est réactivé ou après un redémarrage de RBTools. Le code à 6 chiffres, lui, change à chaque activation et après 5 codes faux.
+- Une tablette doit être appairée (QR code ou code à 6 chiffres). Le **QR code est permanent** (clé enregistrée sur le PC) : on peut l'imprimer et le coller en régie, et une tablette déjà appairée se reconnecte seule quand l'accès est réactivé ou après un redémarrage de RBTools. Le code à 6 chiffres, lui, sert une seule fois et change à chaque activation.
+- Après 5 codes faux, l'appareil qui se trompe doit patienter (de 30 secondes à 15 minutes) ; les autres tablettes et le QR code continuent de fonctionner.
 - **Déconnecter les tablettes** déconnecte les appareils et change le code à 6 chiffres. **Nouveau QR code** rend l'ancien QR code inutilisable (même imprimé) : à utiliser si un appareil ne doit plus avoir accès.
-- L'envoi au matériel depuis la tablette est désactivé par défaut, limité aux noms (ATEM) et aux labels (Videohub), et toujours confirmé sur la tablette.
+- L'envoi au matériel depuis la tablette est désactivé par défaut, limité aux noms (ATEM) et aux labels (Videohub), et toujours confirmé sur la tablette. Sans cette autorisation, la tablette ne peut pas non plus modifier les labels d'un appareil en mode direct.
 - La commutation est désactivée par défaut et a sa propre autorisation. Seules des commandes de routage (et la disposition des MultiView) sont acceptées, vers les adresses IP du projet du PC.
-- La liaison est en HTTP simple sur le réseau local : utilisez-la sur le réseau de la régie, pas sur un Wi-Fi public.
+- Les échanges avec la tablette sont chiffrés et le QR code n'est jamais transmis. La page elle-même est servie en HTTP simple : utilisez l'accès tablette sur le réseau de la régie, pas sur un Wi-Fi public.
+- Après une mise à jour de RBTools, rechargez la page sur les tablettes.
 - Windows peut demander d'autoriser RBTools dans le pare-feu au premier usage : cochez **Réseaux privés**. Sur Mac, acceptez les connexions entrantes.
 
 **Astuce** : dans Chrome sur la tablette, menu ⋮ › **Ajouter à l'écran d'accueil** pour l'ouvrir en un geste. L'adresse reste la même d'une session à l'autre (port 47950) tant que l'adresse IP du PC ne change pas : pour un QR code vraiment fixe, donnez au PC une adresse IP fixe (ou une réservation DHCP sur le routeur de la régie).
@@ -219,14 +222,23 @@ Sur Windows, gardez `RBTools.exe` dans un dossier personnel (Bureau, Documents�
 
 ### macOS 12 ou plus récent (Intel, et Apple Silicon via Rosetta)
 1. Téléchargez `RBTools-mac.tar.gz`, double-cliquez dessus, puis glissez **RBTools.app** dans Applications.
-2. Premier lancement : **clic droit > Ouvrir**, car l'application n'est pas signée par Apple. Si macOS bloque : *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*, ou dans le Terminal :
-   ```sh
-   xattr -cr /Applications/RBTools.app
-   ```
+2. Premier lancement : **clic droit > Ouvrir**, car l'application n'est pas signée par Apple. Si macOS bloque : *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*. N'utilisez pas de commande Terminal pour contourner cette vérification.
 3. Sur Apple Silicon, acceptez l'installation de **Rosetta** si macOS la propose.
 4. Autorisez l'**accès au réseau local** quand macOS le demande : il est nécessaire pour joindre le mélangeur et la grille.
 
 L'application s'ouvre dans Chrome ou Edge s'ils sont installés (conseillé), sinon dans Safari. Elle n'a pas d'icône dans le Dock : pour la fermer, utilisez **Quitter RBTools** sur l'écran d'accueil. Sinon elle se ferme seule 20 minutes après la fermeture de la fenêtre.
+
+---
+
+## Mots de passe et clés
+
+Les mots de passe des caméras, les clés de diffusion et les mots de passe SRT ne sont pas écrits dans les projets. Le fichier contient seulement une référence ; le secret est gardé dans un coffre chiffré par le système (Windows : DPAPI ; Mac : clé dans le Trousseau), sur l'ordinateur où il a été saisi.
+
+- **Sur un autre ordinateur**, il faut les ressaisir une fois. Le projet garde les références des deux.
+- Un secret est lié à l'adresse de son appareil : un projet reçu qui reprendrait la référence avec une autre adresse ne l'obtient pas.
+- **Anciens projets** : leurs mots de passe en clair sont repris à l'ouverture et retirés du fichier au prochain enregistrement. Les copies déjà envoyées ou sauvegardées les contiennent toujours : changez ces mots de passe si elles ont circulé.
+- **Web Presenter** : son protocole réseau n'est pas chiffré. RBTools demande un accord, par appareil et à chaque lancement, avant de lui envoyer une clé ou un mot de passe. Sinon, saisissez-les en USB avec Blackmagic Web Presenter Setup.
+- La version navigateur n'enregistre ni clés ni mots de passe.
 
 ---
 
@@ -244,8 +256,13 @@ RBTools/
 │  ├─ shared/Live.cs        Mode direct : connexions permanentes ATEM (UDP), Videohub / MultiView et Web Presenter (TCP)
 │  ├─ shared/Updater.cs     Mise à jour depuis les Releases GitHub (téléchargement, remplacement, relance)
 │  ├─ shared/Tablet.cs      Accès tablette : serveur réseau local, appairage, synchronisation
+│  ├─ shared/Canal.cs       Chiffrement des échanges avec la tablette (X25519, ChaCha20, HMAC-SHA256)
+│  ├─ shared/Securite.cs    Accès à la page, politique de contenu (CSP), fichiers connus, lectures bornées
+│  ├─ shared/Coffre.cs      Coffre des mots de passe et des clés de diffusion
+│  ├─ shared/tests/         Tests de ces protections : lancer-tests.ps1
 │  ├─ shared/Ptz.cs         Pont ATEM → caméras PTZ (Panasonic HTTP, Sony VISCA over IP) : réglages caméra du mélangeur traduits
 │  ├─ shared/Tally.cs       Tally du mélangeur ATEM vers caméras, CCU et ROP (TSL UMD 5.0 en UDP, HTTP Panasonic AW)
+│  ├─ shared/RopPreview.cs  Preview ROP : appui PREVIEW des ROP Panasonic par le réseau → aux ATEM ou sortie Videohub
 │  ├─ shared/Memoire.cs     Copie sur disque des réglages et des projets récents, recherche des projets
 │  ├─ shared/HyperDeck.cs   Connexions HyperDeck (TCP 9993) : état en direct et commandes de transport
 │  ├─ shared/VideoExport.cs Export vidéo RBPattern : images envoyées à ffmpeg (HAP, ProRes, H.264, H.265)
@@ -260,6 +277,7 @@ RBTools/
 │  ├─ build-windows.ps1     → dist/windows/
 │  ├─ build-mac.ps1         → dist/mac/
 │  ├─ release.ps1           compile les deux versions et prépare la release (dist/release-x.y.z/)
+│  ├─ cle-signature.ps1     crée la clé qui signe les mises à jour (une seule fois)
 │  └─ make-logo.ps1         régénère les images du logo dans src/assets/
 ├─ version.json             numéro de version, étape (Bêta…), dépôt GitHub des mises à jour
 ├─ CHANGELOG.md             nouveautés de chaque version
@@ -282,7 +300,13 @@ RBTools/
 3. Sur GitHub : **Releases › Draft a new release**, tag `v` + numéro (ex. `v1.2.0`), collez le texte de `dist/release-x.y.z/NOTES.md`, joignez `RBTools.exe` et `RBTools-mac.tar.gz` (noms inchangés), publiez.
 4. Au lancement suivant, chaque RBTools installé propose la mise à jour.
 
-Le dépôt interrogé est celui indiqué dans `version.json` (`"repo": "proprietaire/depot"`). Le fichier téléchargé est vérifié avec l'empreinte SHA-256 fournie par GitHub.
+Le dépôt interrogé est celui indiqué dans `version.json` (`"repo": "proprietaire/depot"`). Le fichier téléchargé doit avoir l'empreinte SHA-256 et la taille annoncées par GitHub ; sans empreinte, la mise à jour est refusée.
+
+**Signature des mises à jour** (conseillé). Une fois pour toutes, créez la clé de signature :
+```powershell
+powershell -ExecutionPolicy Bypass -File build\cle-signature.ps1
+```
+La clé privée reste dans `%USERPROFILE%\.rbtools`, hors du dépôt et de OneDrive : gardez-en une copie hors ligne. La partie publique (`build\cle-maj.txt`) est à versionner. Ensuite, `release.ps1` signe la liste des empreintes, et les RBTools installés refusent toute version qui n'est pas signée. Joignez aussi à la release les deux fichiers de signature qu'il prépare.
 
 ---
 

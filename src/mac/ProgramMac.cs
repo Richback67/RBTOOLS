@@ -33,27 +33,41 @@ static class ProgramMac
     {
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         DataDir = Mac ? Path.Combine(home, "Library", "Application Support", "RBTools")
-                      : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RBToolsMacTest");
+                      : Environment.GetEnvironmentVariable("RBTOOLS_DONNEES") ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RBToolsMacTest");
         Directory.CreateDirectory(DataDir);
+        Securite.DeJson = Json;
+        Securite.EnJson = o => JsonSerializer.Serialize(o);
+        if (!OperatingSystem.IsWindows())
+        {   // dossier et fichiers lisibles par ce compte seulement
+            Securite.Prive = f => Droits(f, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            try { Droits(DataDir, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute); } catch { }
+        }
+        Fichiers.CheminReel = CheminReel;
         string portFile = Path.Combine(DataDir, "port.txt"), dirFile = Path.Combine(DataDir, "lastdir.txt");
         try { if (File.Exists(dirFile)) LastDir = File.ReadAllText(dirFile).Trim(); } catch { }
         if (LastDir == null || !Directory.Exists(LastDir)) LastDir = Path.Combine(home, "Documents");
         Updater.AfterStart(args, Environment.ProcessPath);
         bool updated = Updater.HasFlag(args, "--updated");
 
-        // Déjà lancé ? On rouvre simplement la fenêtre sur l'instance existante.
+        // Déjà lancé ? On rouvre simplement la fenêtre sur l'instance existante (qui doit prouver qu'elle est bien RBTools, lancé par ce compte).
         try
         {
-            if (!updated && File.Exists(portFile) && int.TryParse(File.ReadAllText(portFile).Trim(), out int oldPort) && Alive(oldPort))
+            if (!updated && File.Exists(portFile) && int.TryParse(File.ReadAllText(portFile).Trim(), out int oldPort) && Alive(oldPort) && Acces.Reconnu(DataDir, oldPort))
             { LaunchUi(oldPort); return; }
         }
         catch { }
         Resume = Updater.TakeResume(Path.Combine(DataDir, "resume.json"));
 
         using (Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream("app.html"))
-        using (StreamReader r = new StreamReader(s, Encoding.UTF8)) Html = r.ReadToEnd();
-        Token = Guid.NewGuid().ToString("N");
+        using (StreamReader r = new StreamReader(s, Encoding.UTF8)) Html = Securite.PreparerPage(r.ReadToEnd());
+        Token = Securite.Hex(Securite.Alea(16));
+        Acces.Demarrer(DataDir, updated);
+        Fichiers.Demarrer(DataDir);
+        Coffre.Chiffrer = b => CoffreAes(b, true);
+        Coffre.Dechiffrer = b => CoffreAes(b, false);
+        Coffre.Demarrer(DataDir);
         Tab = new TabletServer { ToJson = o => JsonSerializer.Serialize(o), Videohub = Videohub, AtemLock = AtemLock, Page = Res("tablet.html"), Icon = Res("logo.svg"), KeyFile = Path.Combine(DataDir, "tablet-key.txt") };
+        if (Environment.GetEnvironmentVariable("RBTOOLS_NOUI") == "1") Tab.Ecoute = IPAddress.Loopback;
         Live = new LiveHub { ToJson = o => JsonSerializer.Serialize(o) };
         Ndi = new NdiHub { ToJson = o => JsonSerializer.Serialize(o) };
         Hd = new HdHub { ToJson = o => JsonSerializer.Serialize(o) };
@@ -82,6 +96,8 @@ static class ProgramMac
         Hd.StopAll();
     }
 
+    static void Droits(string f, UnixFileMode m) { if (!OperatingSystem.IsWindows()) File.SetUnixFileMode(f, m); }
+
     static byte[] Res(string name)
     {
         using Stream s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
@@ -103,8 +119,8 @@ static class ProgramMac
     // ---------- Navigateur en mode application ----------
     static void LaunchUi(int port)
     {
-        string url = "http://127.0.0.1:" + port + "/";
         if (Environment.GetEnvironmentVariable("RBTOOLS_NOUI") == "1") return;   // tests automatisés
+        string url = Acces.Adresse(DataDir, port);   // adresse signée, à usage unique
         try
         {
             if (Mac)
@@ -155,29 +171,35 @@ static class ProgramMac
             if ((req.Url.Host != "127.0.0.1" && req.Url.Host != "localhost") ||
                 (!string.IsNullOrEmpty(origin) && origin != "http://127.0.0.1:" + Port && origin != "http://localhost:" + Port))
             { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
+            if (path == "/preuve") { Send(c, 200, "text/plain", Encoding.ASCII.GetBytes(Acces.Repondre(req.QueryString["q"]))); return; }
             if (path == "/" || path == "/index.html")
             {
+                // La page contient le jeton et la mémoire de l'interface : seulement pour la fenêtre ouverte par RBTools
+                string code = req.QueryString["acces"];
+                if (code != null && !Acces.Autorise(req.Headers["Cookie"]))
+                {
+                    // Sur Mac, les arguments d'un programme sont visibles des autres comptes : l'adresse n'est acceptée que d'un navigateur de ce compte
+                    string cookie = ClientDeCeCompte(req.RemoteEndPoint.Port) ? Acces.Echanger(code) : null;
+                    if (cookie == null) { Send(c, 403, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Acces.Refus)); return; }
+                    c.Response.Headers["Set-Cookie"] = cookie;
+                }
+                else if (!Acces.Autorise(req.Headers["Cookie"])) { Send(c, 403, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Acces.Refus)); return; }
+                if (code != null) { c.Response.RedirectLocation = "/"; Send(c, 302, "text/plain", Array.Empty<byte>()); return; }   // le code ne reste pas dans l'adresse
                 LastPing = DateTime.Now;
-                string resume = Resume; Resume = null;
-                string native = "window.NATIVE={token:'" + Token + "',version:'" + AppInfo.Version + "',stage:" + SafeJs(JsonSerializer.Serialize(AppInfo.Stage)) +
-                                ",platform:'" + (Mac ? "mac" : "win") + "',updates:" + (Updater.Repo != "" && Mac ? "true" : "false") + "};";
-                string page = Html.Replace("/*NATIVE_TOKEN*/", native + (resume != null ? "window.RB_RESUME=" + SafeJs(resume) + ";" : "") + MemoireJs());
+                string resume = Interlocked.Exchange(ref Resume, null);
+                string nonce = Securite.Hex(Securite.Alea(16));
+                string native = "window.NATIVE=" + Securite.JsParse(JsonSerializer.Serialize(new { token = Token, version = AppInfo.Version, stage = AppInfo.Stage, platform = Mac ? "mac" : "win", updates = Updater.Repo != "" && Mac })) + ";";
+                string page = Securite.PoserNonce(Html, nonce).Replace("/*NATIVE_TOKEN*/", native + (resume != null ? "window.RB_RESUME=" + Securite.JsParse(resume) + ";" : "") + MemoireJs());
+                c.Response.Headers["Content-Security-Policy"] = Securite.Csp(nonce);
                 Send(c, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(page));
                 PageServed = true;
                 return;
             }
             if (!path.StartsWith("/api/")) { Send(c, 404, "text/plain", Encoding.UTF8.GetBytes("Not found")); return; }
-            if (req.HttpMethod != "POST" || req.Headers["X-Token"] != Token) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
+            if (req.HttpMethod != "POST" || !Securite.Egal(req.Headers["X-Token"], Token)) { Send(c, 403, "text/plain", Encoding.UTF8.GetBytes("Forbidden")); return; }
             LastPing = DateTime.Now;
-            byte[] body;
-            long blen = req.ContentLength64;
-            if (blen > 0 && blen <= 512L * 1024 * 1024)
-            {   // taille connue (images NDI : plusieurs Mo) : lecture d'un bloc
-                body = new byte[blen]; int off = 0, n;
-                while (off < blen && (n = req.InputStream.Read(body, off, (int)Math.Min(blen - off, 1 << 20))) > 0) off += n;
-                if (off != blen) Array.Resize(ref body, off);
-            }
-            else using (var ms = new MemoryStream()) { req.InputStream.CopyTo(ms); body = ms.ToArray(); }
+            byte[] body = Securite.LireCorps(req, Securite.CorpsMax(path), out int refus);
+            if (body == null) { Send(c, refus, "application/json; charset=utf-8", JsonSerializer.SerializeToUtf8Bytes(new { error = refus == 413 ? "Contenu trop volumineux pour RBTools" : "Taille du contenu non annoncée" })); return; }
             if (path.StartsWith("/api/tab/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Tab.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/live/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Live.HandlePc(path, req.QueryString, body))); return; }
             if (path.StartsWith("/api/ndi/")) { Send(c, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Ndi.HandlePc(path, req.QueryString, body))); return; }
@@ -188,10 +210,12 @@ static class ProgramMac
             switch (path)
             {
                 case "/api/ping": result = new { ok = true }; break;
+                case "/api/coffre/ecrire": Coffre.Ecrire(Encoding.UTF8.GetString(body)); result = new { ok = true }; break;
+                case "/api/coffre/lire": result = new { text = Coffre.Lire(Encoding.UTF8.GetString(body)) }; break;
                 case "/api/update/check": result = new { text = Updater.Check() }; break;
                 case "/api/update/apply":
                     if (!Mac) throw new Exception("Mise à jour automatique disponible sur Mac uniquement pour cette version");
-                    Updater.ApplyMac(req.QueryString["url"] ?? "", req.QueryString["sha"] ?? "", Environment.ProcessPath, Path.Combine(DataDir, "resume.json"), Encoding.UTF8.GetString(body));
+                    Updater.ApplyMac(req.QueryString["tag"] ?? "", Environment.ProcessPath, Path.Combine(DataDir, "resume.json"), Encoding.UTF8.GetString(body));
                     result = new { ok = true };
                     break;
                 case "/api/feedback":
@@ -213,7 +237,7 @@ static class ProgramMac
                 case "/api/save": result = SaveFile(req.QueryString["name"] ?? "fichier", req.QueryString["ext"] ?? "", body); break;
                 case "/api/memoire": Memoire.Enregistrer(DataDir, body); result = new { ok = true }; break;
                 case "/api/projets": result = Memoire.Chercher(ProjectDirs()); break;
-                case "/api/read": result = ReadProject(req.QueryString["path"] ?? ""); break;
+                case "/api/read": result = Fichiers.Relire(req.QueryString["path"] ?? "", ConfirmerLecture, out string lu); RememberDir(lu); break;
                 case "/api/scan": result = NetScan.Run(req.QueryString["subnets"] ?? ""); break;
                 case "/api/reach": result = Reach.Ping(req.QueryString["host"] ?? ""); break;
                 case "/api/quit":
@@ -250,7 +274,42 @@ static class ProgramMac
         }
     }
 
-    static string SafeJs(string json) => json.Replace("</", "<\\/").Replace("\u2028", "\\u2028").Replace("\u2029", "\\u2029");
+    // JSON → objets simples (dictionnaires, listes, textes, nombres), comme le fait le lanceur Windows
+    static object Json(string s) { using var d = JsonDocument.Parse(s, new JsonDocumentOptions { MaxDepth = 128 }); return Objet(d.RootElement); }
+    static object Objet(JsonElement e)
+    {
+        switch (e.ValueKind)
+        {
+            case JsonValueKind.Object: { var d = new Dictionary<string, object>(); foreach (var p in e.EnumerateObject()) d[p.Name] = Objet(p.Value); return d; }
+            case JsonValueKind.Array: { var l = new List<object>(); foreach (var x in e.EnumerateArray()) l.Add(Objet(x)); return l; }
+            case JsonValueKind.String: return e.GetString();
+            case JsonValueKind.Number: return e.TryGetInt64(out long n) ? n : e.GetDouble();
+            case JsonValueKind.True: return true;
+            case JsonValueKind.False: return false;
+            default: return null;
+        }
+    }
+
+    // Le client de cette connexion locale est-il un programme de ce compte ? lsof ne montre à un compte que ses propres programmes.
+    // S'il ne répond pas (absent, ou incapable de montrer notre propre port), la signature de l'adresse décide seule.
+    static bool ClientDeCeCompte(int clientPort)
+    {
+        if (!Mac) return true;
+        try
+        {
+            var psi = new ProcessStartInfo("/usr/sbin/lsof") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
+            foreach (string a in new[] { "-nP", "-a", "-u", Environment.UserName, "-iTCP@127.0.0.1:" + Port }) psi.ArgumentList.Add(a);
+            using var p = Process.Start(psi);
+            p.ErrorDataReceived += (s, e) => { };
+            p.BeginErrorReadLine();
+            var lecture = p.StandardOutput.ReadToEndAsync();
+            if (!p.WaitForExit(5000)) { try { p.Kill(); } catch { } return true; }
+            string o = lecture.Result;
+            if (!o.Contains("127.0.0.1:" + Port + " (LISTEN)")) return true;
+            return o.Contains("127.0.0.1:" + clientPort + "->127.0.0.1:" + Port);
+        }
+        catch { return true; }
+    }
     static void SendJson(HttpListenerContext c, object o) => Send(c, 200, "application/json; charset=utf-8", JsonSerializer.SerializeToUtf8Bytes(o));
     static void Send(HttpListenerContext c, int code, string type, byte[] data)
     {
@@ -263,6 +322,59 @@ static class ProgramMac
         c.Response.ContentLength64 = data.Length;
         if (data.Length > 0) c.Response.OutputStream.Write(data, 0, data.Length);
         c.Response.Close();
+    }
+
+    // ---------- Coffre des mots de passe : AES-256-GCM, clé gardée par le Trousseau ----------
+    static byte[] CleCoffre;
+    static byte[] CoffreAes(byte[] b, bool chiffrer)
+    {
+        CleCoffre ??= LireCleCoffre();
+        using var aes = new System.Security.Cryptography.AesGcm(CleCoffre, 16);
+        if (chiffrer)
+        {
+            byte[] r = new byte[12 + 16 + b.Length], nonce = Securite.Alea(12);
+            nonce.CopyTo(r, 0);
+            aes.Encrypt(nonce, b, r.AsSpan(28), r.AsSpan(12, 16));
+            return r;
+        }
+        if (b.Length < 28) throw new InvalidDataException("coffre abîmé");
+        byte[] clair = new byte[b.Length - 28];
+        aes.Decrypt(b.AsSpan(0, 12), b.AsSpan(28), b.AsSpan(12, 16), clair);
+        return clair;
+    }
+    static byte[] LireCleCoffre()
+    {
+        if (!Mac)   // essais hors Mac : clé dans un fichier réservé à ce compte
+        {
+            string f = Path.Combine(DataDir, "coffre.cle");
+            if (!File.Exists(f)) Securite.EcrirePrive(f, Securite.Hex(Securite.Alea(32)));
+            return Securite.DeHex(File.ReadAllText(f).Trim());
+        }
+        string hex = Trousseau(null, out int code, "find-generic-password", "-a", "RBTools", "-s", "RBTools coffre", "-w");
+        if (code == 44)   // 44 : pas encore de clé. Elle passe par l'entrée standard, pas par la ligne de commande que les autres programmes voient
+        {
+            hex = Securite.Hex(Securite.Alea(32));
+            Trousseau("add-generic-password -a RBTools -s \"RBTools coffre\" -w " + hex + "\n", out _, "-i");
+            hex = Trousseau(null, out code, "find-generic-password", "-a", "RBTools", "-s", "RBTools coffre", "-w");
+        }
+        hex = (hex ?? "").Trim();
+        // Trousseau verrouillé ou accès refusé : pas de clé de secours en clair, les mots de passe seront à ressaisir
+        if (code != 0 || !System.Text.RegularExpressions.Regex.IsMatch(hex, @"^[0-9a-f]{64}\z")) throw new IOException("le Trousseau du Mac n'a pas donné la clé du coffre (code " + code + ")");
+        return Securite.DeHex(hex);
+    }
+    static string Trousseau(string entree, out int code, params string[] args)
+    {
+        var psi = new ProcessStartInfo("/usr/bin/security") { RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false };
+        foreach (string a in args) psi.ArgumentList.Add(a);
+        using var p = Process.Start(psi);
+        p.ErrorDataReceived += (s, e) => { };
+        p.BeginErrorReadLine();
+        if (entree != null) p.StandardInput.Write(entree);
+        p.StandardInput.Close();
+        string o = p.StandardOutput.ReadToEnd();
+        p.WaitForExit();
+        code = p.ExitCode;
+        return o;
     }
 
     // ---------- Fenêtres Ouvrir / Enregistrer du Mac (AppleScript) ----------
@@ -311,24 +423,39 @@ static class ProgramMac
                 "Ouvrir un XML ATEM, un projet RBMagic, RBLED ou RBWire, ou un pattern RBPattern", StartDir());
         if (string.IsNullOrEmpty(file)) return null;
         RememberDir(file);
+        if (new FileInfo(file).Length > 64L * 1024 * 1024) throw new Exception("Fichier trop volumineux (64 Mo au maximum)");
+        Fichiers.Retenir(file);
         return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
     }
 
-    static string MemoireJs() { string m = Memoire.Charger(DataDir); return m != null ? "window.RB_MEMOIRE=" + SafeJs(m) + ";" : ""; }
+    static string MemoireJs() { string m = Memoire.Charger(DataDir); return m != null ? "window.RB_MEMOIRE=" + Securite.JsParse(m) + ";" : ""; }
     static string[] ProjectDirs()
     {
         string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         return new[] { LastDir, Path.Combine(home, "Documents"), Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), Path.Combine(home, "Downloads") };
     }
 
-    // Projets récents : relit un projet (.json) ou un XML ATEM déjà ouvert ou enregistré, sans boîte de dialogue
-    static object ReadProject(string file)
+    // Projets récents : un fichier déjà ouvert ou enregistré est relu sans boîte de dialogue (voir Fichiers) ; pour tout autre chemin,
+    // c'est macOS qui pose la question, avec le chemin réel
+    static bool ConfirmerLecture(string file)
     {
-        string ext = Path.GetExtension(file).ToLowerInvariant();
-        if (ext != ".json" && ext != ".xml") throw new Exception("Type de fichier non pris en charge");
-        if (!File.Exists(file)) throw new Exception("Fichier introuvable (déplacé, renommé ou supprimé) :\n" + file);
-        RememberDir(file);
-        return new { name = Path.GetFileName(file), path = file, text = File.ReadAllText(file, Encoding.UTF8) };
+        if (!Mac || Environment.GetEnvironmentVariable("RBTOOLS_NOUI") == "1") return false;
+        lock (DialogLock)
+            return Osa(new[] {
+                "on run argv", "activate",
+                "set r to display dialog (item 1 of argv) with title \"RBTools\" buttons {\"Ouvrir\", \"Annuler\"} default button \"Annuler\" cancel button \"Annuler\" with icon caution",
+                "return button returned of r", "end run" },
+                "RBTools n'a pas encore ouvert ce fichier sur cet ordinateur :\n\n" + file + "\n\nL'ouvrir ? Annulez si vous ne venez pas de choisir ce projet.") == "Ouvrir";
+    }
+
+    // Chemin réel d'un fichier (liens symboliques résolus par le système)
+    [System.Runtime.InteropServices.DllImport("libc", SetLastError = true)] static extern IntPtr realpath(byte[] chemin, byte[] resolu);
+    static string CheminReel(FileStream f, string demande)
+    {
+        if (OperatingSystem.IsWindows()) return Path.GetFullPath(demande);   // essais du lanceur Mac sous Windows
+        byte[] b = new byte[4096 + 1];
+        if (realpath(Encoding.UTF8.GetBytes(demande + "\0"), b) == IntPtr.Zero) throw new Exception("Chemin du fichier illisible");
+        return Encoding.UTF8.GetString(b, 0, Array.IndexOf(b, (byte)0));
     }
 
     static object SaveFile(string name, string ext, byte[] data)
@@ -336,6 +463,7 @@ static class ProgramMac
         string file = AskSavePath(name, ext);
         if (file == null) return null;
         File.WriteAllBytes(file, data);
+        Fichiers.Retenir(file);
         return new { path = file };
     }
 
@@ -391,6 +519,7 @@ static class ProgramMac
                 int n = ns.Read(buf, 0, buf.Length);
                 if (n <= 0) break;
                 sb.Append(cbuf, 0, dec.GetChars(buf, 0, n, cbuf, 0));
+                if (sb.Length > 4000000) throw new Exception("Réponse trop longue de l'équipement");
                 last = DateTime.Now;
                 if (endMarker != null && sb.ToString().Contains(endMarker))
                 {

@@ -103,7 +103,7 @@ window.RBW = window.RBW || {};
     try{ texte = stockage && typeof stockage.getItem === "function" ? stockage.getItem(CLE) : null; }catch(e){ return null; }
     if(typeof texte !== "string" || !texte) return null;
     let o;
-    try{ o = JSON.parse(texte); }catch(e){ return null; }
+    try{ o = CB.lireJson(texte); }catch(e){ return null; }
     if(!o || typeof o !== "object" || o.format !== FORMAT_COPIE || !o.projet || typeof o.projet !== "object") return null;
     let r;
     try{ r = RBW.projet.ouvrir(JSON.stringify(o.projet)); }catch(e){ return null; }

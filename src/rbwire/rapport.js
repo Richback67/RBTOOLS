@@ -184,7 +184,8 @@ window.RBW = window.RBW || {};
     const cellule = (v) => {
       if(typeof v === "number") return fr ? String(v).replace(".", ",") : String(v);
       let s = String(v === undefined || v === null ? "" : v);
-      if(/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      // même après des espaces ; un nombre écrit en texte (« -12,5 ») reste un nombre
+      if(/^\s*[=+\-@＝＋－＠]|^[\t\r\n]/.test(s) && !/^[+-]?\d[\d\s]*([.,]\d+)?$/.test(s)) s = "'" + s;
       return /["\r\n;,]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
     const l = [[c.titreShow || RBW.TXT.ui.sansTitre], [[c.client, c.lieu, c.date].filter(Boolean).join(" · ")]];

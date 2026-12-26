@@ -428,7 +428,7 @@ window.RBW = window.RBW || {};
     try{
       let src = texteOuObjet;
       if(typeof src === "string"){
-        try{ src = JSON.parse(src); }catch(e){ return { code: "json-invalide" }; }
+        try{ src = CB.lireJson(src); }catch(e){ return { code: "json-invalide" }; }
       }
       if(!estExterne(src)) return { code: "format-inconnu" };
       return importerObjet(JSON.parse(JSON.stringify(src)), base);

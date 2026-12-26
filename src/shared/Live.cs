@@ -43,8 +43,16 @@ class LiveHub
     public Func<object, string> ToJson;
     public readonly PtzHub Ptz = new PtzHub();   // pont ATEM → caméras PTZ (Ptz.cs)
     public readonly TallyHub Tally = new TallyHub();   // tally du mélangeur vers les caméras, CCU et ROP (Tally.cs)
-    public LiveHub() { Ptz.Hub = this; Tally.Hub = this; }
+    public readonly RopHub Rop = new RopHub();   // appui PREVIEW des ROP Panasonic → écran de l'ingénieur vision (RopPreview.cs)
+    public LiveHub() { Ptz.Hub = this; Tally.Hub = this; Rop.Hub = this; }
     public bool IsConnected(string key) { lock (lk) { LiveConn c; return conns.TryGetValue(key, out c) && c.Connected && !c.Stop; } }
+    // Commande envoyée par le lanceur lui-même (Preview ROP) sur une connexion directe ouverte par l'interface
+    public void SendTo(string key, string body)
+    {
+        LiveConn c;
+        lock (lk) { if (key == null || !conns.TryGetValue(key, out c) || c.Stop) throw new Exception("destination pas en mode direct"); }
+        c.Send(body);
+    }
     readonly object lk = new object();
     readonly Dictionary<string, LiveConn> conns = new Dictionary<string, LiveConn>();
     readonly List<LiveEvent> events = new List<LiveEvent>();
@@ -61,7 +69,7 @@ class LiveHub
         }
     }
 
-    public void StopAll() { Tally.StopAll(); lock (lk) { foreach (LiveConn c in conns.Values) c.Stop = true; conns.Clear(); } Ptz.StopAll(); }
+    public void StopAll() { Rop.StopAll(); Tally.StopAll(); lock (lk) { foreach (LiveConn c in conns.Values) c.Stop = true; conns.Clear(); } Ptz.StopAll(); }
 
     static readonly Regex HostRx = new Regex(@"^[A-Za-z0-9.\-:]{1,253}$");
 
@@ -88,6 +96,9 @@ class LiveHub
                     return ToJson(new Dictionary<string, object> { { "ok", true } });
                 case "/api/live/tally":     // corps : appareils qui reçoivent le tally de ce mélangeur, un par ligne
                     Tally.Configure(q["key"] ?? "", Encoding.UTF8.GetString(body));
+                    return ToJson(new Dictionary<string, object> { { "ok", true } });
+                case "/api/live/rop":       // corps : réglage Preview ROP de ce mélangeur (voir RopHub.Configure), vide pour arrêter
+                    Rop.Configure(q["key"] ?? "", Encoding.UTF8.GetString(body));
                     return ToJson(new Dictionary<string, object> { { "ok", true } });
                 case "/api/live/tallydo":   // essai d'une couleur pendant 3 s
                     Tally.TestColor(q["key"] ?? "", Encoding.UTF8.GetString(body));
@@ -267,7 +278,7 @@ class VhLive : LiveConn
                         {
                             string a = acc.ToString().TrimStart('\n');
                             int e = a.IndexOf("\n\n");
-                            if (e < 0) { acc.Clear().Append(a); break; }
+                            if (e < 0) { if (a.Length > 4000000) throw new Exception("Réponse trop longue de l'équipement"); acc.Clear().Append(a); break; }
                             string blk = a.Substring(0, e);
                             acc.Clear().Append(a.Substring(e + 2));
                             string[] lines = blk.Split('\n');

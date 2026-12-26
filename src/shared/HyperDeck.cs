@@ -42,6 +42,7 @@ class HdConn
                 int n = ns.Read(buf, 0, buf.Length);
                 if (n <= 0) throw new Exception("Connexion fermée par le HyperDeck");
                 acc.Append(Encoding.UTF8.GetString(buf, 0, n));
+                if (acc.Length > 4000000) throw new Exception("Réponse trop longue du HyperDeck");
             }
             else
             {
@@ -61,7 +62,7 @@ class HdConn
             int code; int sp = first.IndexOf(' ');
             if (sp < 3 || !int.TryParse(first.Substring(0, sp), out code)) continue;
             List<string> l = new List<string> { first.Substring(sp + 1).Trim() };
-            if (first.TrimEnd().EndsWith(":")) for (;;) { string x = ReadLine(timeoutMs); if (x.Trim() == "") break; l.Add(x); }
+            if (first.TrimEnd().EndsWith(":")) for (;;) { string x = ReadLine(timeoutMs); if (x.Trim() == "") break; if (l.Count > 100000) throw new Exception("Réponse trop longue du HyperDeck"); l.Add(x); }
             if (code >= 500 && code < 600) { Absorb(code, l); continue; }   // notification asynchrone
             return new KeyValuePair<int, List<string>>(code, l);
         }

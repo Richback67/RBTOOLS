@@ -14,7 +14,7 @@ using System.Threading;
 
 class TallyDev
 {
-    public string Id = "", Host = "", Proto = "tsl", Name = "", User = "", Pass = "";
+    public string Id = "", Host = "", Proto = "tsl", Name = "", User = "", Pass = "", Lien = "", Cert = "";
     public int Port = 63000, Index = 1, Source;
     public bool Red, Green;
     public HashSet<int> Mes = new HashSet<int>();
@@ -40,12 +40,12 @@ class TallyHub
         try { return string.IsNullOrEmpty(s) ? "" : Encoding.UTF8.GetString(Convert.FromBase64String(s.Trim())); } catch { return ""; }
     }
 
-    // « id|adresse|protocole (tsl, aw)|port|index|entrée|couleurs (r, g)|M/E (0,1…)|nom|identifiant|mot de passe » ; les trois derniers en base64
+    // « id|adresse|protocole (tsl, aw)|port|index|entrée|couleurs (r, g)|M/E (0,1…)|nom|identifiant|mot de passe|liaison|certificat » ; nom, identifiant et mot de passe en base64
     static TallyDev Parse(string raw)
     {
         string[] f = (raw ?? "").Trim().Split('|');
         if (f.Length < 11) return null;
-        TallyDev d = new TallyDev { Id = f[0], Host = f[1].Trim(), Proto = f[2], Name = B64(f[8]), User = B64(f[9]), Pass = B64(f[10]), Cfg = raw.Trim() };
+        TallyDev d = new TallyDev { Id = f[0], Host = f[1].Trim(), Proto = f[2], Name = B64(f[8]), User = B64(f[9]), Pass = B64(f[10]), Lien = f.Length > 11 ? f[11] : "", Cert = f.Length > 12 ? f[12] : "", Cfg = raw.Trim() };
         if (d.Id == "" || d.Host == "" || !HostRx.IsMatch(d.Host) || (d.Proto != "tsl" && d.Proto != "aw")) return null;
         if (!int.TryParse(f[3], out d.Port) || d.Port < 1 || d.Port > 65535) d.Port = 63000;
         if (!int.TryParse(f[4], out d.Index) || d.Index < 0 || d.Index > 65534) d.Index = 1;
@@ -301,7 +301,7 @@ class TallyHub
         }
         void Aw(string cmd)
         {
-            string r = PtzHub.Get(d.Host, "cam:" + cmd, d.User, d.Pass).Trim();
+            string r = PtzHub.Get(d.Host, "cam:" + cmd, d.User, d.Pass, d.Lien, d.Cert).Trim();
             if (Regex.IsMatch(r, @"^[Ee][Rr]?[1-3]")) throw new Exception("commande " + cmd + " refusée par l'appareil (" + r + ")");
         }
     }

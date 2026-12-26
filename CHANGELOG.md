@@ -2,6 +2,38 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
+## Prochaine version (numéro et date à compléter)
+
+Corrections de sécurité, à la suite d'un audit.
+
+**RBTools**
+- **Fenêtre protégée** : l'interface locale ne répond plus qu'à la fenêtre ouverte par RBTools, et ne relit que des projets déjà ouverts ou enregistrés sur cet ordinateur. Un projet récent venu d'ailleurs demande une confirmation la première fois.
+- **Projets reçus** : leur contenu est contrôlé à l'ouverture, et ne peut plus agir sur l'interface. Ouvrir un projet ne met jamais un appareil en mode direct ; la confirmation liste aussi les caméras, tallies et ROP qui seront reliés.
+- **Mises à jour et ffmpeg** : refusés sans empreinte valide. Les prochaines versions peuvent être signées.
+- **Exports CSV** (RBMagic, RBLED, RBWire) : un texte qui ressemble à une formule est neutralisé, les nombres restent des nombres.
+
+**RBMagic**
+- **Mots de passe et clés de diffusion** : ils ne sont plus écrits dans les projets, mais chiffrés sur l'ordinateur. À ressaisir une fois sur un autre PC. Enregistrez à nouveau vos anciens projets pour en retirer les mots de passe en clair.
+- **Caméras et tally Panasonic** : nouvelle liaison HTTPS. Une caméra protégée par mot de passe demande de choisir HTTPS, ou HTTP Digest si elle n'a pas HTTPS.
+- **Web Presenter** : RBTools demande un accord avant d'envoyer une clé, car l'appareil n'a pas de liaison chiffrée. L'envoi du projet ne peut plus être écrasé par les anciens réglages de l'appareil.
+- **Tablette** : échanges chiffrés, code à 6 chiffres à usage unique, attente par appareil après 5 codes faux au lieu d'un blocage de tout le monde. Sans l'autorisation d'envoi, une tablette ne peut plus modifier les labels d'un appareil en direct. Rechargez la page sur les tablettes après la mise à jour.
+
+## 🇬🇧 English
+
+Security fixes, following an audit.
+
+**RBTools**
+- **Protected window**: the local interface only answers the window opened by RBTools, and only reads projects already opened or saved on this computer. A recent project from elsewhere asks for confirmation the first time.
+- **Received projects**: their content is checked when opened and can no longer act on the interface. Opening a project never puts a device in live mode; the confirmation also lists the cameras, tallies and ROPs that will be linked.
+- **Updates and ffmpeg**: refused without a valid fingerprint. Future versions can be signed.
+- **CSV exports** (RBMagic, RBLED, RBWire): text that looks like a formula is neutralised, numbers stay numbers.
+
+**RBMagic**
+- **Passwords and stream keys**: no longer written in projects, but encrypted on the computer. Type them again once on another PC. Save your old projects again to remove their unencrypted passwords.
+- **Panasonic cameras and tally**: new HTTPS link. A password-protected camera asks you to choose HTTPS, or HTTP Digest if it has no HTTPS.
+- **Web Presenter**: RBTools asks for your agreement before sending a key, as the device has no encrypted link. Sending the project can no longer be overwritten by the device's old settings.
+- **Tablet**: encrypted exchanges, single-use 6-digit code, and a per-device wait after 5 wrong codes instead of locking everyone out. Without permission to send, a tablet can no longer change the labels of a live device. Reload the page on the tablets after the update.
+
 ## 3.0.2 (2026-12-17)
 
 **RBTools**

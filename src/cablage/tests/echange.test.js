@@ -20,6 +20,14 @@
     egal(o.modifies, { appareils: ["m.b"] });
   });
 
+  test("import : les clés de prototype sont écartées", function(){
+    const o = JSON.parse(CB.exporter(persoExemple())), a = JSON.stringify(o).replace('"marque":"M"', '"marque":"M","__proto__":{"pollue":1},"constructor":{"prototype":{"pollue":1}}');
+    const r = CB.importer(CB.persoVide(), a);
+    egal(({}).pollue, undefined);
+    vrai(JSON.stringify(r.perso).indexOf("pollue") < 0, "clés absentes du perso");
+    vrai(r.perso.elements.appareils.every(x => !Object.prototype.hasOwnProperty.call(x, "__proto__") && x.constructor === Object));
+  });
+
   test("aller-retour", function(){
     const p = persoExemple();
     const r = CB.importer(CB.persoVide(), CB.exporter(p));

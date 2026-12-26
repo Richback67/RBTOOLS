@@ -9,7 +9,7 @@
 //    la température choisit le préréglage intérieur / extérieur, le gain couleur R / B passe en balance manuelle.
 // ID caméra ATEM = numéro d'entrée du mélangeur. Les commandes sont regroupées (seule la dernière valeur
 // d'un réglage part), dédoublonnées et espacées par caméra (130 ms Panasonic, réponse attendue en VISCA).
-// Identifiant facultatif par caméra (Panasonic) : authentification HTTP Basic ou Digest (négociée par la caméra).
+// Identifiant facultatif par caméra (Panasonic) : envoyé en HTTPS seulement, ou en HTTP Digest sur choix explicite (voir Get).
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +23,7 @@ class PtzCam
 {
     public int Id;
     public string Host = "", Brand = "pana", User = "", Pass = "";
+    public string Lien = "", Cert = "";  // liaison HTTP et certificat accepté, voir PtzHub.Get
     public bool Focus, Zoom;            // mise au point et zoom : relayés seulement si cochés (le reste l'est toujours)
     // derniers réglages reçus du mélangeur (Panasonic n'a pas de gain vert : R et B sont relatifs au vert)
     public double[] Lift = { 0, 0, 0, 0 }, Gain = { 1, 1, 1, 1 };
@@ -105,7 +106,7 @@ class PtzHub
         try { return s == null || s.Trim() == "" ? "" : Encoding.UTF8.GetString(Convert.FromBase64String(s.Trim())); } catch { return ""; }
     }
 
-    // Configuration envoyée par l'interface : une caméra par ligne, « id|adresse|marque|options|identifiant|mot de passe »
+    // Configuration envoyée par l'interface : une caméra par ligne, « id|adresse|marque|options|identifiant|mot de passe|liaison|certificat »
     // (identifiant et mot de passe en base64). Options : f = mise au point, z = zoom. Remplace la configuration précédente.
     public void Configure(string atemKey, string body)
     {
@@ -118,7 +119,8 @@ class PtzHub
             string host = f[1].Trim(); if (host == "" || !HostRx.IsMatch(host)) continue;
             if (f[2] != "pana" && f[2] != "sony") continue;
             next[id] = new PtzCam { Id = id, Host = host, Brand = f[2], Focus = f[3].Contains("f"), Zoom = f[3].Contains("z"),
-                                    User = f.Length > 4 ? B64(f[4]) : "", Pass = f.Length > 5 ? B64(f[5]) : "" };
+                                    User = f.Length > 4 ? B64(f[4]) : "", Pass = f.Length > 5 ? B64(f[5]) : "",
+                                    Lien = f.Length > 6 ? f[6].Trim() : "", Cert = f.Length > 7 ? f[7].Trim() : "" };
         }
         lock (lk)
         {
@@ -129,7 +131,7 @@ class PtzHub
                     PtzCam n;
                     // même caméra à la même adresse : on garde son état (valeurs relatives, file d'attente)
                     if (next.TryGetValue(o.Id, out n) && n.Host == o.Host && n.Brand == o.Brand)
-                    { lock (o.Lk) { o.Focus = n.Focus; o.Zoom = n.Zoom; o.User = n.User; o.Pass = n.Pass; } next[o.Id] = o; }
+                    { lock (o.Lk) { o.Focus = n.Focus; o.Zoom = n.Zoom; o.User = n.User; o.Pass = n.Pass; o.Lien = n.Lien; o.Cert = n.Cert; } next[o.Id] = o; }
                     else o.Stop = true;
                 }
             if (next.Count == 0) map.Remove(atemKey); else map[atemKey] = next;
@@ -408,17 +410,17 @@ class PtzHub
         if (c.Brand == "sony") { try { SonyWorker(atemKey, c); } finally { if (c.Visca != null) c.Visca.Dispose(); } return; }
         while (!c.Stop)
         {
-            string cmd, slot, user, pass;
+            string cmd, slot, user, pass, lien, cert;
             lock (c.Lk)
             {
                 while (c.Order.Count == 0 && !c.Stop) Monitor.Wait(c.Lk, 500);
                 if (c.Stop) return;
                 slot = c.Order[0]; c.Order.RemoveAt(0);
                 cmd = c.Pending[slot]; c.Pending.Remove(slot);
-                user = c.User; pass = c.Pass;
+                user = c.User; pass = c.Pass; lien = c.Lien; cert = c.Cert;
             }
             string err = null, res = ""; int wait = 130;
-            try { res = Get(c.Host, cmd, user, pass).Trim(); }
+            try { res = Get(c.Host, cmd, user, pass, lien, cert).Trim(); }
             catch (Exception e) { err = e.Message; wait = 1000; }   // caméra injoignable : on ralentit
             // erreurs Panasonic : « ER1 / ER2 / ER3 » (aw_cam) ou « eR1… / E1… » (aw_ptz) = non pris en charge / occupée ou verrouillée / hors plage
             Match em = err == null ? ErrRx.Match(res) : Match.Empty;
@@ -490,58 +492,94 @@ class PtzHub
     }
 
     // « ptz:#AXI800 » → http://hôte/cgi-bin/aw_ptz?cmd=%23AXI800&res=1 ; « cam:OGU:08 » → cgi-bin/aw_cam
-    internal static string Get(string host, string cmd, string user, string pass)
+    // Liaison choisie pour la caméra :
+    //   ""       HTTP. L'identifiant n'est jamais envoyé : si la caméra en demande un, la commande est refusée avec une explication ;
+    //   "https"  HTTPS, Basic ou Digest. Certificat reconnu par le système, ou certificat propre à la caméra accepté par
+    //            l'utilisateur (cert : son empreinte SHA-256) ;
+    //   "digest" HTTP Digest, choix explicite pour les caméras sans HTTPS : le mot de passe ne circule pas, mais le reste est lisible.
+    //            Basic, qui l'enverrait en clair, reste refusé.
+    internal static string Get(string host, string cmd, string user, string pass, string lien, string cert)
     {
-        string url = "http://" + host + "/cgi-bin/" + (cmd.StartsWith("ptz:") ? "aw_ptz" : "aw_cam") + "?cmd=" + cmd.Substring(4).Replace("#", "%23") + "&res=1";
-        HttpWebRequest rq = (HttpWebRequest)WebRequest.Create(url);
-        rq.Timeout = 1500; rq.ReadWriteTimeout = 1500; rq.Proxy = null; rq.KeepAlive = true;
-        if (!string.IsNullOrEmpty(user))
+        bool https = lien == "https", compte = !string.IsNullOrEmpty(user);
+        string racine = (https ? "https://" : "http://") + host + "/";
+        ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
+        HttpWebRequest rq = (HttpWebRequest)WebRequest.Create(racine + "cgi-bin/" + (cmd.StartsWith("ptz:") ? "aw_ptz" : "aw_cam") + "?cmd=" + cmd.Substring(4).Replace("#", "%23") + "&res=1");
+        rq.Timeout = https ? 4000 : 1500; rq.ReadWriteTimeout = 1500; rq.Proxy = null; rq.KeepAlive = true; rq.AllowAutoRedirect = false;
+        string inconnu = null;
+        if (https)
         {
-            // Basic ou Digest, selon ce que la caméra demande
+            string attendu = (cert ?? "").Replace(":", "").ToLowerInvariant();
+            rq.ConnectionGroupName = "aw" + attendu;   // une connexion ouverte avec un autre certificat accepté n'est pas réutilisée
+            rq.ServerCertificateValidationCallback = (o, c, chaine, erreurs) =>
+            {
+                if (c == null) return false;
+                if (erreurs == System.Net.Security.SslPolicyErrors.None) return true;
+                string e; using (System.Security.Cryptography.SHA256 h = System.Security.Cryptography.SHA256.Create()) e = Securite.Hex(h.ComputeHash(c.GetRawCertData()));
+                if (attendu != "" && Securite.Egal(e, attendu)) return true;
+                inconnu = e; return false;
+            };
+        }
+        if (compte && (https || lien == "digest"))
+        {
             CredentialCache cc = new CredentialCache(); NetworkCredential nc = new NetworkCredential(user, pass ?? "");
-            Uri u = new Uri("http://" + host + "/");
-            cc.Add(u, "Digest", nc); cc.Add(u, "Basic", nc);
+            Uri u = new Uri(racine);
+            cc.Add(u, "Digest", nc); if (https) cc.Add(u, "Basic", nc);
             rq.Credentials = cc; rq.PreAuthenticate = true;
         }
         try
         {
             using (HttpWebResponse r = (HttpWebResponse)rq.GetResponse())
-            using (StreamReader sr = new StreamReader(r.GetResponseStream(), Encoding.ASCII)) return sr.ReadToEnd();
+            {
+                if ((int)r.StatusCode >= 300) throw new Exception(!https && (r.Headers["Location"] ?? "").StartsWith("https:", StringComparison.OrdinalIgnoreCase) ? "la caméra demande HTTPS : choisissez la liaison HTTPS" : "HTTP " + (int)r.StatusCode);
+                using (Stream s = r.GetResponseStream()) return Encoding.ASCII.GetString(Securite.LireFlux(s, r.ContentLength, 65536, 5, null));
+            }
         }
         catch (WebException e)
         {
-            HttpWebResponse r = e.Response as HttpWebResponse;
-            if (r != null && r.StatusCode == HttpStatusCode.Unauthorized)
-                throw new Exception(string.IsNullOrEmpty(user) ? "la caméra demande un identifiant" : "identifiant ou mot de passe refusé par la caméra");
-            if (r != null) throw new Exception("HTTP " + (int)r.StatusCode);
-            throw new Exception("caméra injoignable (" + e.Status + ")");
+            if (inconnu != null)
+                throw new Exception((string.IsNullOrEmpty(cert) ? "certificat HTTPS de l'appareil à accepter" : "le certificat HTTPS de l'appareil a changé") + ", faites un test (empreinte SHA-256 " + inconnu + ")");
+            using (HttpWebResponse r = e.Response as HttpWebResponse)
+            {
+                if (r != null && r.StatusCode == HttpStatusCode.Unauthorized)
+                {
+                    if (!compte) throw new Exception("la caméra demande un identifiant");
+                    if (https) throw new Exception("identifiant ou mot de passe refusé par la caméra");
+                    if (lien != "digest") throw new Exception("la caméra demande un identifiant, que RBTools n'envoie pas en HTTP : choisissez la liaison HTTPS, ou HTTP Digest si la caméra n'a pas HTTPS");
+                    if ((r.Headers["WWW-Authenticate"] ?? "").IndexOf("Digest", StringComparison.OrdinalIgnoreCase) < 0)
+                        throw new Exception("la caméra n'accepte que l'authentification Basic, qui enverrait le mot de passe en clair : activez HTTPS ou Digest dans la caméra");
+                    throw new Exception("identifiant ou mot de passe refusé par la caméra");
+                }
+                if (r != null) throw new Exception("HTTP " + (int)r.StatusCode);
+            }
+            throw new Exception(e.Status == WebExceptionStatus.TrustFailure || e.Status == WebExceptionStatus.SecureChannelFailure ? "liaison HTTPS impossible avec la caméra" : "caméra injoignable (" + e.Status + ")");
         }
     }
 
-    // Actions directes depuis l'interface (sans attendre le mélangeur). Corps : adresse, marque, identifiant (base64),
-    // mot de passe (base64), action : test (lit le modèle), awb (balance des blancs auto), abb (balance des noirs auto)
+    // Actions directes depuis l'interface (sans attendre le mélangeur). Corps : adresse, marque, identifiant (base64), mot de passe (base64),
+    // action : test (lit le modèle), awb (balance des blancs auto), abb (balance des noirs auto), puis liaison et certificat (voir Get)
     public string Direct(string body)
     {
         string[] f = (body ?? "").Replace("\r", "").Split('\n');
-        string host = f.Length > 0 ? f[0].Trim() : "", user = f.Length > 2 ? B64(f[2]) : "", pass = f.Length > 3 ? B64(f[3]) : "", act = f.Length > 4 ? f[4].Trim() : "test";
+        string host = f.Length > 0 ? f[0].Trim() : "", user = f.Length > 2 ? B64(f[2]) : "", pass = f.Length > 3 ? B64(f[3]) : "", act = f.Length > 4 ? f[4].Trim() : "test",
+               lien = f.Length > 5 ? f[5].Trim() : "", cert = f.Length > 6 ? f[6].Trim() : "";
         if (host == "" || !HostRx.IsMatch(host)) throw new Exception("Adresse IP invalide");
         if (f.Length > 1 && f[1].Trim() == "sony") return SonyDirect(host, act);
         if (act == "test")
         {
-            string r = Get(host, "cam:QID", user, pass).Trim();
+            string r = Get(host, "cam:QID", user, pass, lien, cert).Trim();
             if (!r.StartsWith("OID:")) throw new Exception("Réponse inattendue : " + (r.Length > 60 ? r.Substring(0, 60) : r));
             string txt = r.Substring(4);
             // modes qui bloquent le relais : iris (#GI → gi + position + mode) et balance des blancs (QAW → OAW:n)
             try
             {
-                string gi = Get(host, "ptz:#GI", user, pass).Trim();
+                string gi = Get(host, "ptz:#GI", user, pass, lien, cert).Trim();
                 if (gi.StartsWith("gi", StringComparison.OrdinalIgnoreCase) && gi.Length >= 6)
                     txt += gi[5] == '1' ? " · iris AUTO (repassé en manuel au premier réglage d'iris)" : " · iris manuel";
             }
             catch { }
             try
             {
-                string aw = Get(host, "cam:QAW", user, pass).Trim();
+                string aw = Get(host, "cam:QAW", user, pass, lien, cert).Trim();
                 if (aw.StartsWith("OAW:"))
                 {
                     string m = aw.Substring(4);
@@ -552,8 +590,8 @@ class PtzHub
             return txt;
         }
         if (act != "awb" && act != "abb") throw new Exception("Action inconnue");
-        if (act == "awb") Get(host, "cam:OAW:1", user, pass);   // AWB A : l'exécution AWB n'agit pas en ATW ni en VAR
-        string res = Get(host, act == "awb" ? "cam:OWS" : "cam:OAS", user, pass).Trim();
+        if (act == "awb") Get(host, "cam:OAW:1", user, pass, lien, cert);   // AWB A : l'exécution AWB n'agit pas en ATW ni en VAR
+        string res = Get(host, act == "awb" ? "cam:OWS" : "cam:OAS", user, pass, lien, cert).Trim();
         if (res.StartsWith("ER")) throw new Exception("refusé par la caméra (" + res + (act == "awb" ? ", AWB indisponible en mode nuit" : "") + ")");
         // la caméra a changé de mode de balance des blancs : le pont devra repasser en VAR au prochain réglage de température
         lock (lk) foreach (Dictionary<int, PtzCam> m in map.Values) foreach (PtzCam c in m.Values)

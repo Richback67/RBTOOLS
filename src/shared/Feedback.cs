@@ -69,12 +69,12 @@ static class Feedback
             r.ContentLength = body.Length;
             using (Stream s = r.GetRequestStream()) s.Write(body, 0, body.Length);
             using (WebResponse w = r.GetResponse())
-            using (StreamReader sr = new StreamReader(w.GetResponseStream(), Encoding.UTF8)) text = sr.ReadToEnd();
+            using (Stream s = w.GetResponseStream()) text = Encoding.UTF8.GetString(Securite.LireFlux(s, w.ContentLength, 1 << 20, 20, null));
         }
         catch (WebException e)
         {
             text = null;
-            try { if (e.Response != null) using (StreamReader sr = new StreamReader(e.Response.GetResponseStream(), Encoding.UTF8)) text = sr.ReadToEnd(); } catch { }
+            try { if (e.Response != null) using (Stream s = e.Response.GetResponseStream()) text = Encoding.UTF8.GetString(Securite.LireFlux(s, e.Response.ContentLength, 1 << 20, 20, null)); } catch { }
             if (text == null) { lock (L) { count--; last = DateTime.MinValue; } throw new Exception("Pas de connexion Internet ou service d'envoi indisponible."); }
         }
         if (Regex.IsMatch(text, @"""success""\s*:\s*(true|""true"")")) return;

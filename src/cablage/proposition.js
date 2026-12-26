@@ -40,7 +40,7 @@ window.CB = window.CB || {};
     let n = 0;
     for(const m of String(texte).matchAll(RE)){
       let o;
-      try{ const brut = octets(m[2]); o = JSON.parse(new TextDecoder().decode(m[1] === "1" ? CB.tableur.inflate(brut) : brut)); }
+      try{ const brut = octets(m[2]); o = CB.lireJson(new TextDecoder().decode(m[1] === "1" ? CB.tableur.inflate(brut) : brut)); }
       catch(e){ throw new Error("proposition-abimee"); }
       for(const champ of ["elements", "modifies"]) for(const t of Object.keys(o[champ] || {})){
         const cle = (x) => champ === "elements" ? x.id : x, l = r[champ][t] = r[champ][t] || [];

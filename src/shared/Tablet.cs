@@ -10,9 +10,10 @@
 //  - la commutation (routage de la grille, presets, fenêtres et disposition des MultiView Blackmagic) a sa propre
 //    autorisation sur le PC ; seules les commandes de routage / disposition sont acceptées, et chaque commutation
 //    est renvoyée au PC (événements « route » / « mv ») pour mettre le projet à jour.
-// Sécurité : rien n'écoute sur le réseau tant que l'accès n'est pas activé sur le PC. Une tablette doit
-// s'appairer avec le code à 6 chiffres ou la clé du QR code (5 essais, puis nouveau code). L'arrêt de
-// l'accès ferme le port et révoque toutes les tablettes.
+// Sécurité : rien n'écoute sur le réseau tant que l'accès n'est pas activé sur le PC. Tous les échanges passent par un canal
+// chiffré (Canal.cs) ouvert par /t/canal ; les messages suivants arrivent sur /t/c. Une tablette doit s'appairer avec la clé du QR code
+// (prouvée, jamais transmise) ou le code à 6 chiffres (envoyé dans le canal, valable une fois). Les essais ratés sont comptés par
+// adresse : une machine qui se trompe se bloque elle-même, pas les autres. L'arrêt de l'accès ferme le port et révoque toutes les tablettes.
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
@@ -32,13 +33,24 @@ class TabletServer
     public object AtemLock = new object();
     public byte[] Page = new byte[0], Icon = new byte[0];
     public string KeyFile;                                 // clé du QR code, conservée d'une session à l'autre
+    public IPAddress Ecoute = IPAddress.Any;               // tests automatisés : cet ordinateur seulement
 
-    const int FirstPort = 47950, LastPort = 47969, MaxBody = 256 * 1024, MaxDevices = 10, MaxConnections = 64;
+    const int FirstPort = 47950, LastPort = 47969, MaxBody = 256 * 1024, MaxDevices = 10;
+    const int MaxConnections = 200, MaxParAdresse = 12;            // connexions simultanées, au total et par machine
+    const int DelaiEntete = 5000, DelaiCorps = 10000;              // durée totale (ms) accordée pour recevoir l'en-tête, puis le corps
+    const int MaxEnAttente = 40, OuverturesParMinute = 30;         // canaux non appairés ; nouvelles ouvertures par machine
+    const int EssaisLibres = 5, EssaisParCode = 20;                // essais ratés avant d'attendre (par machine), avant de changer le code (tous)
+    const int MinutesInactif = 15, HeuresMax = 12;                 // durée de vie d'une connexion ; la tablette en rouvre une seule
     int active;   // connexions tablette en cours
+    readonly Dictionary<string, int> parAdresse = new Dictionary<string, int>();
     readonly object L = new object();
     readonly RandomNumberGenerator Rng = RandomNumberGenerator.Create();
 
-    class Dev { public string Name, Ip; public DateTime Last; }
+    class Dev { public string Name, Ip, Id; public DateTime Last; }
+    class Lien { public Canal Canal; public bool Cle; public string Ip; public DateTime Ouvert; public Dev Dev; }   // Dev : null tant que la tablette n'est pas appairée
+    class Compte { public int Rates, Ouvertures; public DateTime Bloque = DateTime.MinValue, Vu, Minute; }
+    // Réponse à une demande : dans le canal, avec le numéro de la demande
+    class Sortie { public NetworkStream Ns; public Canal Canal; public ulong Num; }
     class Ev { public long Seq; public string Type, Dev, Data; }
 
     TcpListener listener;
@@ -46,9 +58,10 @@ class TabletServer
     readonly List<string> mvHosts = new List<string>();   // "ip:port" de chaque MultiView du projet ("" = modèle USB)
     int port;
     string pin = "", key = "", lastError = "";
-    int fails;
-    DateTime lockUntil = DateTime.MinValue;
-    readonly Dictionary<string, Dev> sessions = new Dictionary<string, Dev>();
+    int fails;   // codes faux depuis le dernier changement de code, toutes machines confondues
+    readonly Dictionary<string, Compte> comptes = new Dictionary<string, Compte>();
+    readonly Dictionary<string, Lien> liens = new Dictionary<string, Lien>();
+    readonly HashSet<string> direct = new HashSet<string>();   // listes de labels dont l'équipement est en mode direct sur le PC (ai, aa, gi, go, mi0…)
 
     string snap = "null", atemIp = "", gridIp = "";
     int gridPort = 9990;
@@ -70,10 +83,10 @@ class TabletServer
             case "/api/tab/stop": Stop(); return ToJson(Status());
             case "/api/tab/config": lock (L) { allowSend = q["send"] == "1"; allowRoute = q["route"] == "1"; snapRev++; Monitor.PulseAll(L); } return ToJson(Status());
             case "/api/tab/revoke":
-                lock (L) { sessions.Clear(); NewPin(); AddEvent("log", "", "Toutes les tablettes ont été déconnectées (le QR code reste le même)."); Monitor.PulseAll(L); }
+                lock (L) { liens.Clear(); NewPin(); AddEvent("log", "", "Toutes les tablettes ont été déconnectées (le QR code reste le même)."); Monitor.PulseAll(L); }
                 return ToJson(Status());
             case "/api/tab/newkey":
-                lock (L) { sessions.Clear(); NewPin(); key = RandHex(16); SaveKey(); AddEvent("log", "", "Nouveau QR code : les tablettes doivent le scanner de nouveau."); Monitor.PulseAll(L); }
+                lock (L) { liens.Clear(); NewPin(); key = RandHex(16); SaveKey(); AddEvent("log", "", "Nouveau QR code : les tablettes doivent le scanner de nouveau."); Monitor.PulseAll(L); }
                 return ToJson(Status());
             case "/api/tab/publish":
                 lock (L)
@@ -84,6 +97,8 @@ class TabletServer
                     mvHosts.Clear();
                     foreach (string h in (q["mvs"] ?? "").Split(',')) mvHosts.Add(Regex.IsMatch(h.Trim(), @"^[A-Za-z0-9.\-]+:\d{1,5}$") ? h.Trim() : "");
                     if (q["mvs"] == null || q["mvs"] == "") mvHosts.Clear();
+                    direct.Clear();
+                    foreach (string v in (q["live"] ?? "").Split(',')) if (v != "") direct.Add(v);
                     long a; if (long.TryParse(q["ack"], out a)) ack = a;
                     snapRev++;
                     Monitor.PulseAll(L);
@@ -126,8 +141,9 @@ class TabletServer
     List<object> DevList()
     {
         List<object> l = new List<object>();
-        foreach (Dev d in sessions.Values)
-            l.Add(new Dictionary<string, object> { { "name", d.Name }, { "ip", d.Ip }, { "ago", (int)(DateTime.Now - d.Last).TotalSeconds } });
+        Perimer();
+        foreach (Lien x in liens.Values) if (x.Dev != null)
+            l.Add(new Dictionary<string, object> { { "name", x.Dev.Name }, { "ip", x.Dev.Ip }, { "ago", (int)(DateTime.Now - x.Dev.Last).TotalSeconds } });
         return l;
     }
 
@@ -140,12 +156,12 @@ class TabletServer
             lastError = "";
             for (int p = FirstPort; p <= LastPort; p++)
             {
-                try { TcpListener t = new TcpListener(IPAddress.Any, p); t.Start(); listener = t; port = p; break; }
+                try { TcpListener t = new TcpListener(Ecoute, p); t.Start(); listener = t; port = p; break; }
                 catch { }
             }
             if (listener == null) { lastError = "Ports " + FirstPort + " à " + LastPort + " occupés : accès tablette impossible."; return; }
             enabled = true;
-            fails = 0;
+            comptes.Clear();
             NewPin();
             LoadKey();
             TcpListener l = listener;
@@ -161,15 +177,16 @@ class TabletServer
         {
             enabled = false;
             if (listener != null) { try { listener.Stop(); } catch { } listener = null; }
-            sessions.Clear();
+            liens.Clear();
             pin = ""; port = 0;
             Monitor.PulseAll(L);
         }
     }
 
-    // Code à 6 chiffres : nouveau à chaque activation (saisie manuelle)
+    // Code à 6 chiffres (saisie manuelle) : nouveau à chaque activation, après chaque tablette appairée avec lui, et après trop d'essais ratés
     void NewPin()
     {
+        fails = 0;
         byte[] b = new byte[4];
         Rng.GetBytes(b);
         pin = ((BitConverter.ToUInt32(b, 0) % 1000000u)).ToString("000000");
@@ -185,7 +202,7 @@ class TabletServer
 
     void SaveKey()
     {
-        try { if (KeyFile != null) File.WriteAllText(KeyFile, key); } catch { }
+        try { if (KeyFile != null) Securite.EcrirePrive(KeyFile, key); } catch { }
     }
 
     string RandHex(int bytes)
@@ -197,12 +214,34 @@ class TabletServer
         return sb.ToString();
     }
 
-    static bool SafeEq(string a, string b)
+    // Connexions trop vieilles, inactives, ou jamais appairées (sous verrou)
+    void Perimer()
     {
-        if (a == null || b == null || b.Length == 0 || a.Length != b.Length) return false;
-        int d = 0;
-        for (int i = 0; i < a.Length; i++) d |= a[i] ^ b[i];
-        return d == 0;
+        DateTime n = DateTime.Now;
+        foreach (string id in new List<string>(liens.Keys))
+        {
+            Lien x = liens[id];
+            if ((n - x.Ouvert).TotalHours > HeuresMax || (x.Dev == null ? (n - x.Ouvert).TotalMinutes > 5 : (n - x.Dev.Last).TotalMinutes > MinutesInactif)) liens.Remove(id);
+        }
+    }
+
+    Compte CompteDe(string ip)   // sous verrou
+    {
+        Compte c;
+        if (!comptes.TryGetValue(ip, out c))
+        {
+            if (comptes.Count >= 2000) foreach (string k in new List<string>(comptes.Keys)) if ((DateTime.Now - comptes[k].Vu).TotalMinutes > 60 && DateTime.Now > comptes[k].Bloque) comptes.Remove(k);
+            c = new Compte();
+            if (comptes.Count < 10000) comptes[ip] = c;
+        }
+        c.Vu = DateTime.Now;
+        return c;
+    }
+    // Essai raté : les premiers sont libres, puis l'attente double, de 30 s à 15 min, pour cette machine seulement
+    void Rate(Compte c)
+    {
+        c.Rates++;
+        if (c.Rates >= EssaisLibres) c.Bloque = DateTime.Now.AddSeconds(Math.Min(900, 30 * Math.Pow(2, Math.Min(10, c.Rates - EssaisLibres))));
     }
 
     void AddEvent(string type, string dev, string data)   // appelé sous verrou
@@ -244,31 +283,50 @@ class TabletServer
         {
             TcpClient c;
             try { c = l.AcceptTcpClient(); } catch { return; }
-            // Plafond de connexions simultanées : une machine du réseau ne peut pas épuiser les threads du PC
-            if (Interlocked.Increment(ref active) > MaxConnections)
+            // Plafonds de connexions simultanées : une machine du réseau ne peut ni épuiser les threads du PC, ni prendre la place des autres
+            string ip = "";
+            try { ip = ((IPEndPoint)c.Client.RemoteEndPoint).Address.ToString(); } catch { }
+            bool admis;
+            lock (parAdresse)
             {
-                Interlocked.Decrement(ref active);
-                try { c.Close(); } catch { }
-                continue;
+                int n; parAdresse.TryGetValue(ip, out n);
+                admis = active < MaxConnections && n < MaxParAdresse;
+                if (admis) { active++; parAdresse[ip] = n + 1; }
             }
-            Thread th = new Thread(() => { try { Conn(c); } finally { Interlocked.Decrement(ref active); } });
+            if (!admis) { try { c.Close(); } catch { } continue; }
+            Thread th = new Thread(() =>
+            {
+                try { Conn(c, ip); }
+                finally { lock (parAdresse) { active--; if (--parAdresse[ip] <= 0) parAdresse.Remove(ip); } }
+            });
             th.IsBackground = true;
-            th.Start();
+            try { th.Start(); }
+            catch (Exception) { lock (parAdresse) { active--; if (--parAdresse[ip] <= 0) parAdresse.Remove(ip); } try { c.Close(); } catch { } }
         }
     }
 
-    void Conn(TcpClient c)
+    // Lecture avec une échéance pour l'ensemble, et non un délai qui repart à chaque octet reçu
+    static int LireAvant(NetworkStream ns, byte[] b, int off, int n, DateTime fin)
+    {
+        int reste = (int)(fin - DateTime.UtcNow).TotalMilliseconds;
+        if (reste <= 0) return 0;
+        ns.ReadTimeout = reste;
+        return ns.Read(b, off, n);
+    }
+
+    void Conn(TcpClient c, string ip)
     {
         try
         {
-            c.ReceiveTimeout = 15000; c.SendTimeout = 15000;
+            c.SendTimeout = 15000;
             NetworkStream ns = c.GetStream();
+            DateTime fin = DateTime.UtcNow.AddMilliseconds(DelaiEntete);
             MemoryStream hs = new MemoryStream();
             byte[] buf = new byte[8192];
             int hdrEnd = -1;
             while (hdrEnd < 0)
             {
-                int n = ns.Read(buf, 0, buf.Length);
+                int n = LireAvant(ns, buf, 0, buf.Length, fin);
                 if (n <= 0) return;
                 hs.Write(buf, 0, n);
                 if (hs.Length > 16384) return;
@@ -291,14 +349,13 @@ class TabletServer
             byte[] body = new byte[len];
             int have = Math.Min(len, all.Length - (hdrEnd + 4));
             Array.Copy(all, hdrEnd + 4, body, 0, have);
-            while (have < len) { int n = ns.Read(body, have, len - have); if (n <= 0) return; have += n; }
+            fin = DateTime.UtcNow.AddMilliseconds(DelaiCorps);
+            while (have < len) { int n = LireAvant(ns, body, have, len - have, fin); if (n <= 0) return; have += n; }
 
-            string target = rl[1], path = target, query = "";
-            int qi = target.IndexOf('?');
-            if (qi >= 0) { path = target.Substring(0, qi); query = target.Substring(qi + 1); }
-            string ip = "";
-            try { ip = ((IPEndPoint)c.Client.RemoteEndPoint).Address.ToString(); } catch { }
-            Route(ns, rl[0], path, ParseQuery(query), h, body, ip);
+            string path = rl[1];
+            int qi = path.IndexOf('?');
+            if (qi >= 0) path = path.Substring(0, qi);
+            Route(ns, rl[0], path, body, ip);
         }
         catch { }
         finally { try { c.Close(); } catch { } }
@@ -323,26 +380,36 @@ class TabletServer
         return q;
     }
 
-    static void Reply(NetworkStream ns, int code, string type, byte[] data)
+    static void Reply(NetworkStream ns, int code, string type, byte[] data, string csp = "default-src 'none'")
     {
-        string reason = code == 200 ? "OK" : code == 401 ? "Unauthorized" : code == 403 ? "Forbidden" : code == 404 ? "Not Found" : code == 413 ? "Payload Too Large" : code == 503 ? "Service Unavailable" : "Error";
+        string reason = code == 200 ? "OK" : code == 401 ? "Unauthorized" : code == 403 ? "Forbidden" : code == 404 ? "Not Found" : code == 413 ? "Payload Too Large" : code == 426 ? "Upgrade Required" : code == 429 ? "Too Many Requests" : code == 503 ? "Service Unavailable" : "Error";
         string head = "HTTP/1.1 " + code + " " + reason + "\r\nContent-Type: " + type + "\r\nContent-Length: " + data.Length +
-            "\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nConnection: close\r\n\r\n";
+            "\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nX-Frame-Options: DENY\r\nReferrer-Policy: no-referrer\r\nContent-Security-Policy: " + csp + "\r\nConnection: close\r\n\r\n";
         byte[] hb = Encoding.ASCII.GetBytes(head);
         ns.Write(hb, 0, hb.Length);
         if (data.Length > 0) ns.Write(data, 0, data.Length);
         ns.Flush();
     }
 
-    void ReplyJson(NetworkStream ns, int code, object o) { Reply(ns, code, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ToJson(o))); }
-    void ReplyErr(NetworkStream ns, int code, string msg) { ReplyJson(ns, code, new Dictionary<string, object> { { "error", msg } }); }
+    // Réponse en clair : seulement avant l'ouverture du canal, ou pour dire qu'il n'existe plus. raison : lue par la tablette
+    void Clair(NetworkStream ns, int code, string raison, string msg) { Reply(ns, code, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ToJson(new Dictionary<string, object> { { "error", msg }, { "raison", raison } }))); }
+    // Réponse dans le canal : code sur 3 chiffres, puis le JSON
+    void ReplyJson(Sortie s, int code, object o) { Reply(s.Ns, 200, "application/octet-stream", s.Canal.Fermer(s.Num, Encoding.UTF8.GetBytes(code.ToString("000") + ToJson(o)))); }
+    void ReplyErr(Sortie s, int code, string msg, string raison = "") { ReplyJson(s, code, new Dictionary<string, object> { { "error", msg }, { "raison", raison } }); }
 
-    void Route(NetworkStream ns, string method, string path, NameValueCollection q, Dictionary<string, string> h, byte[] body, string ip)
+    string pageNonce;
+    void Route(NetworkStream ns, string method, string path, byte[] body, string ip)
     {
-        lock (L) if (!enabled) { ReplyErr(ns, 503, "Accès tablette désactivé sur le PC"); return; }
+        lock (L) if (!enabled) { Clair(ns, 503, "arret", "Accès tablette désactivé sur le PC"); return; }
         if (method == "GET")
         {
-            if (path == "/" || path == "/index.html") { Reply(ns, 200, "text/html; charset=utf-8", Page); return; }
+            if (path == "/" || path == "/index.html")
+            {
+                if (pageNonce == null) pageNonce = Securite.PreparerPage(Encoding.UTF8.GetString(Page));
+                string nonce = RandHex(16);
+                Reply(ns, 200, "text/html; charset=utf-8", Encoding.UTF8.GetBytes(Securite.PoserNonce(pageNonce, nonce)), Securite.Csp(nonce));
+                return;
+            }
             if (path == "/icon.svg") { Reply(ns, 200, "image/svg+xml", Icon); return; }
             if (path == "/manifest.webmanifest")
             {
@@ -356,18 +423,67 @@ class TabletServer
         }
         if (method != "POST" || !path.StartsWith("/t/")) { Reply(ns, 404, "text/plain", Encoding.UTF8.GetBytes("Not found")); return; }
 
-        if (path == "/t/pair") { Pair(ns, ParseQuery(Encoding.UTF8.GetString(body)), ip); return; }
+        if (path == "/t/canal") { OuvrirCanal(ns, ParseQuery(Encoding.UTF8.GetString(body)), ip); return; }
+        // Page d'une version précédente, restée ouverte sur la tablette : elle parle en clair, on ne lui répond plus
+        if (path != "/t/c") { Clair(ns, 426, "page", "RBTools a été mis à jour : rechargez cette page sur la tablette."); return; }
 
-        string tok; Dev dev;
+        Lien lien = null; ulong num; byte[] clair;
+        if (body.Length >= 56) lock (L) { Perimer(); liens.TryGetValue(Securite.Hex(Crypto.Partie(body, 0, 16)), out lien); }
+        if (lien == null || (clair = lien.Canal.Ouvrir(body, out num)) == null) { Clair(ns, 401, "canal", "Connexion à rouvrir"); return; }
+        Demande(new Sortie { Ns = ns, Canal = lien.Canal, Num = num }, lien, clair, ip);
+    }
+
+    // Ouverture d'un canal. e : clé publique de la tablette ; p : preuve qu'elle connaît la clé du QR code (absente : appairage par code)
+    void OuvrirCanal(NetworkStream ns, NameValueCollection f, string ip)
+    {
+        string e = f["e"] ?? "", p = f["p"] ?? "";
+        if (f["v"] != "1" || !Regex.IsMatch(e, @"\A[0-9a-f]{64}\z") || !Regex.IsMatch(p, @"\A([0-9a-f]{64})?\z")) { Clair(ns, 400, "page", "Demande invalide : rechargez cette page sur la tablette."); return; }
+        byte[] cle = new byte[0];
         lock (L)
         {
-            if (!h.TryGetValue("x-session", out tok) || !sessions.TryGetValue(tok, out dev)) dev = null;
-            else { dev.Last = DateTime.Now; dev.Ip = ip; }
+            Compte c = CompteDe(ip);
+            if ((DateTime.Now - c.Minute).TotalSeconds > 60) { c.Minute = DateTime.Now; c.Ouvertures = 0; }
+            if (++c.Ouvertures > OuverturesParMinute) { Clair(ns, 429, "attente", "Trop de connexions : patientez une minute."); return; }
+            if (p != "")
+            {
+                // La clé du QR code est contrôlée en premier : les essais ratés d'une autre personne ne bloquent pas une tablette qui l'a
+                if (!Securite.Egal(p, Securite.Hex(Canal.PreuveCle(Encoding.ASCII.GetBytes(key), e)))) { Clair(ns, 403, "cle", "QR code périmé : scannez le QR code affiché sur le PC."); return; }
+                cle = Encoding.ASCII.GetBytes(key);
+            }
+            Perimer();
+            int attente = 0; string vieux = null; DateTime t = DateTime.MaxValue;
+            foreach (KeyValuePair<string, Lien> x in liens) if (x.Value.Dev == null) { attente++; if (x.Value.Ouvert < t) { t = x.Value.Ouvert; vieux = x.Key; } }
+            if (attente >= MaxEnAttente) liens.Remove(vieux);
+        }
+        Canal k;
+        try { k = new Canal(Securite.DeHex(e), cle); } catch (Exception) { Clair(ns, 400, "page", "Demande invalide : rechargez cette page sur la tablette."); return; }
+        lock (L) if (enabled) liens[k.Id] = new Lien { Canal = k, Cle = cle.Length > 0, Ip = ip, Ouvert = DateTime.Now };
+        Reply(ns, 200, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(ToJson(new Dictionary<string, object> { { "id", k.Id }, { "e", Securite.Hex(k.Public) }, { "s", Securite.Hex(k.Preuve) } })));
+    }
+
+    // Demande reçue dans le canal : « chemin?paramètres », retour à la ligne, contenu
+    void Demande(Sortie ns, Lien lien, byte[] clair, string ip)
+    {
+        int nl = Array.IndexOf(clair, (byte)'\n');
+        if (nl < 0) { ReplyErr(ns, 400, "Demande invalide"); return; }
+        string path = Encoding.UTF8.GetString(clair, 0, nl), query = "", tok = lien.Canal.Id;
+        byte[] body = Crypto.Partie(clair, nl + 1, clair.Length - nl - 1);
+        int qi = path.IndexOf('?');
+        if (qi >= 0) { query = path.Substring(qi + 1); path = path.Substring(0, qi); }
+        NameValueCollection q = ParseQuery(query);
+        if (path == "/t/pair") { Pair(ns, lien, ParseQuery(Encoding.UTF8.GetString(body)), ip); return; }
+
+        Dev dev;
+        lock (L)
+        {
+            dev = liens.ContainsKey(tok) ? lien.Dev : null;
+            if (dev != null) { dev.Last = DateTime.Now; dev.Ip = ip; }
         }
         if (dev == null) { ReplyErr(ns, 401, "Tablette non appairée"); return; }
 
         switch (path)
         {
+            case "/t/bye": lock (L) { liens.Remove(tok); Monitor.PulseAll(L); } ReplyJson(ns, 200, new Dictionary<string, object> { { "ok", true } }); return;
             case "/t/state":
                 {
                     long since; if (!long.TryParse(q["since"], out since)) since = -1;
@@ -375,9 +491,9 @@ class TabletServer
                     lock (L)
                     {
                         DateTime end = DateTime.Now.AddSeconds(20);
-                        while (enabled && sessions.ContainsKey(tok) && snapRev <= since && DateTime.Now < end)
+                        while (enabled && liens.ContainsKey(tok) && snapRev <= since && DateTime.Now < end)
                             Monitor.Wait(L, Math.Max(1, (int)(end - DateTime.Now).TotalMilliseconds));
-                        if (sessions.ContainsKey(tok))
+                        if (liens.ContainsKey(tok))
                             st = new Dictionary<string, object> {
                                 { "rev", snapRev }, { "ack", ack }, { "pc", PcOnline() }, { "allowSend", allowSend }, { "allowRoute", allowRoute }, { "dev", dev.Name }, { "snap", snap } };
                     }
@@ -387,11 +503,18 @@ class TabletServer
                 }
             case "/t/edit":
                 {
-                    if (body.Length == 0 || body.Length > 4096) { ReplyErr(ns, 400, "Modification invalide"); return; }
-                    long s = -1;
+                    IDictionary<string, object> m = body.Length > 0 && body.Length <= 4096 ? Securite.Analyser(Encoding.UTF8.GetString(body)) as IDictionary<string, object> : null;
+                    object liste;
+                    if (m == null || !m.TryGetValue("k", out liste) || !(liste is string)) { ReplyErr(ns, 400, "Modification invalide"); return; }
+                    long s = -1; bool refus;
                     lock (L)
-                        if (PcOnline()) { AddEvent("edit", dev.Name, Encoding.UTF8.GetString(body)); s = seq; }
-                    if (s < 0) ReplyErr(ns, 409, "Le PC ne répond pas : laissez RBMagic ouvert sur le PC.");
+                    {
+                        // Équipement en mode direct sur le PC : modifier un label l'écrit aussitôt dans le matériel, ce que « envoi au matériel » autorise ou non
+                        refus = !allowSend && direct.Contains((string)liste);
+                        if (!refus && PcOnline()) { AddEvent("edit", dev.Name, Encoding.UTF8.GetString(body)); s = seq; }
+                    }
+                    if (refus) ReplyErr(ns, 403, "Cet équipement est en mode direct sur le PC et l'envoi au matériel n'est pas autorisé depuis la tablette (à cocher sur le PC : Tablette).");
+                    else if (s < 0) ReplyErr(ns, 409, "Le PC ne répond pas : laissez RBMagic ouvert sur le PC.");
                     else ReplyJson(ns, 200, new Dictionary<string, object> { { "seq", s } });
                     return;
                 }
@@ -400,45 +523,57 @@ class TabletServer
             case "/t/route": RouteGrid(ns, body, dev); return;
             case "/t/mv": RouteMv(ns, q, body, dev); return;
         }
-        Reply(ns, 404, "text/plain", Encoding.UTF8.GetBytes("Not found"));
+        ReplyErr(ns, 404, "Commande inconnue");
     }
 
     bool PcOnline() { return pcPolling > 0 || (DateTime.Now - pcSeen).TotalSeconds < 10; }
 
-    void Pair(NetworkStream ns, NameValueCollection f, string ip)
+    // Appairage, dans le canal : ouvert avec la clé du QR code, il l'est d'office ; sinon il faut le code à 6 chiffres affiché sur le PC
+    void Pair(Sortie ns, Lien lien, NameValueCollection f, string ip)
     {
         lock (L)
         {
-            if (DateTime.Now < lockUntil) { ReplyErr(ns, 403, "Trop d'essais : nouveau code affiché sur le PC, réessayez dans 30 secondes."); return; }
-            string code = (f["code"] ?? "").Trim(), k = (f["key"] ?? "").Trim();
-            bool ok = (k != "" && SafeEq(k, key)) || (code != "" && SafeEq(code, pin));
-            if (!ok)
+            if (!enabled || !liens.ContainsKey(lien.Canal.Id)) { ReplyErr(ns, 401, "Connexion à rouvrir"); return; }
+            if (!lien.Cle)
             {
-                fails++;
-                if (fails >= 5) { fails = 0; NewPin(); lockUntil = DateTime.Now.AddSeconds(30); AddEvent("log", "", "5 codes faux depuis " + ip + " : nouveau code à 6 chiffres (le QR code ne change pas)."); }
-                ReplyErr(ns, 403, k != "" ? "QR code périmé : scannez le QR code affiché sur le PC." : "Code incorrect.");
-                return;
+                Compte c = CompteDe(ip);
+                if (DateTime.Now < c.Bloque) { ReplyErr(ns, 429, "Trop d'essais depuis cette tablette : réessayez dans " + Math.Ceiling((c.Bloque - DateTime.Now).TotalSeconds) + " secondes, ou scannez le QR code.", "attente"); return; }
+                if (pin == "" || !Securite.Egal((f["code"] ?? "").Trim(), pin))
+                {
+                    Rate(c);
+                    if (c.Rates == EssaisLibres) AddEvent("log", "", EssaisLibres + " codes faux depuis " + ip + " : cette adresse doit patienter avant de réessayer.");
+                    if (++fails >= EssaisParCode) { NewPin(); AddEvent("log", "", "Trop de codes faux : nouveau code à 6 chiffres (le QR code ne change pas)."); }
+                    ReplyErr(ns, 403, "Code incorrect.", "code");
+                    return;
+                }
+                c.Rates = 0; c.Bloque = DateTime.MinValue;
             }
-            fails = 0;
             string name = Regex.Replace(f["name"] ?? "", @"[\x00-\x1f<>]", "").Trim();
             if (name.Length > 40) name = name.Substring(0, 40);
             if (name == "") name = "Tablette " + ip;
-            if (sessions.Count >= MaxDevices)
+            string appareil = Regex.IsMatch(f["dev"] ?? "", @"\A[0-9a-f]{32}\z") ? f["dev"] : "";
+            // Même tablette qui se reconnecte (page rechargée) : sa connexion précédente est remplacée
+            if (appareil != "") foreach (string id in new List<string>(liens.Keys)) if (liens[id] != lien && liens[id].Dev != null && liens[id].Dev.Id == appareil) liens.Remove(id);
+            int nb = 0; string vieux = null; DateTime t = DateTime.MaxValue;
+            foreach (KeyValuePair<string, Lien> kv in liens) if (kv.Value.Dev != null && kv.Value != lien) { nb++; if (kv.Value.Dev.Last < t) { t = kv.Value.Dev.Last; vieux = kv.Key; } }
+            if (nb >= MaxDevices) liens.Remove(vieux);
+            bool nouveau = lien.Dev == null;
+            lien.Dev = new Dev { Name = name, Ip = ip, Id = appareil, Last = DateTime.Now };
+            Dictionary<string, object> r = new Dictionary<string, object> { { "name", name } };
+            if (!lien.Cle && nouveau)
             {
-                string oldest = null; DateTime t = DateTime.MaxValue;
-                foreach (KeyValuePair<string, Dev> kv in sessions) if (kv.Value.Last < t) { t = kv.Value.Last; oldest = kv.Key; }
-                if (oldest != null) sessions.Remove(oldest);
+                // Première connexion par code : la tablette reçoit, dans le canal, la clé qui lui permettra de se reconnecter seule ; le code a servi, il change
+                r["key"] = key;
+                NewPin();
             }
-            string tok = RandHex(24);
-            Dev d = new Dev(); d.Name = name; d.Ip = ip; d.Last = DateTime.Now;
-            sessions[tok] = d;
             AddEvent("log", name, "Tablette « " + name + " » connectée (" + ip + ").");
-            ReplyJson(ns, 200, new Dictionary<string, object> { { "token", tok }, { "name", name }, { "key", key } });   // la tablette garde la clé pour se reconnecter seule
+            Monitor.PulseAll(L);
+            ReplyJson(ns, 200, r);
         }
     }
 
     // Labels vers l'ATEM : uniquement des commandes CInL (nom d'entrée / de sortie), vers l'IP du projet du PC
-    void Atem(NetworkStream ns, byte[] body, Dev dev)
+    void Atem(Sortie ns, byte[] body, Dev dev)
     {
         string host;
         lock (L)
@@ -478,7 +613,7 @@ class TabletServer
     static readonly Regex VhLabelLine = new Regex(@"^\d{1,4}( [^\r\n]*)?$");
 
     // Labels vers le Videohub : uniquement les blocs INPUT LABELS / OUTPUT LABELS, vers l'IP du projet du PC
-    void Vh(NetworkStream ns, byte[] body, Dev dev)
+    void Vh(Sortie ns, byte[] body, Dev dev)
     {
         string host; int vport;
         lock (L)
@@ -557,7 +692,7 @@ class TabletServer
     }
 
     // Grille : routage d'une ou plusieurs sorties (commutation, preset) ; corps vide = relecture de l'état réel
-    void RouteGrid(NetworkStream ns, byte[] body, Dev dev)
+    void RouteGrid(Sortie ns, byte[] body, Dev dev)
     {
         string host; int vport;
         lock (L)
@@ -579,7 +714,7 @@ class TabletServer
     }
 
     // MultiView Blackmagic réseau (MultiView 16) : fenêtres et disposition ; ?m=index du multiview dans le projet
-    void RouteMv(NetworkStream ns, NameValueCollection q, byte[] body, Dev dev)
+    void RouteMv(Sortie ns, NameValueCollection q, byte[] body, Dev dev)
     {
         int m; string hostPort;
         lock (L)

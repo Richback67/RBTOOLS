@@ -67,7 +67,7 @@ Installation
 3. Premier lancement : clic droit (ou Ctrl+clic) sur RBTools.app > Ouvrir > Ouvrir.
    Si macOS refuse ("développeur non identifié" ou "endommagé") :
    Réglages Système > Confidentialité et sécurité > en bas, "Ouvrir quand même".
-   Ou dans Terminal :  xattr -cr /Applications/RBTools.app
+   N'utilisez pas de commande Terminal pour contourner cette vérification.
 4. Sur un Mac Apple Silicon (M1, M2, M3, M4...), macOS propose d'installer Rosetta :
    acceptez (une seule fois).
 5. Autorisez l'accès au réseau local quand macOS le demande

@@ -55,7 +55,7 @@ class VideoExport
             switch (path)
             {
                 case "/api/video/status": { string f = FindFfmpeg(); return ToJson(new { ffmpeg = f ?? "", ok = f != null, asset = Asset, inst = new { run = instRun, got = instGot, total = instTotal, err = instErr ?? "" } }); }
-                case "/api/video/install": Install(q["url"] ?? "", q["sha"] ?? ""); return ToJson(new { ok = true });
+                case "/api/video/install": Install(q["tag"] ?? ""); return ToJson(new { ok = true });
                 case "/api/video/audio": lock (L) audio = body != null && body.Length > 0 ? body : null; return ToJson(new { ok = true });
                 case "/api/video/start": return ToJson(Start(q));
                 case "/api/video/frame": Frame(body, q["same"] == "1"); return ToJson(new { ok = true, n = frames });
@@ -241,17 +241,16 @@ class VideoExport
     volatile bool instRun; long instGot, instTotal; string instErr;
 
     // Téléchargement en arrière-plan ; l'interface suit la progression par /api/video/status
-    void Install(string url, string sha)
+    void Install(string tag)
     {
         lock (L)
         {
             if (instRun) return;
-            if (!url.EndsWith("/" + Asset, StringComparison.Ordinal)) throw new Exception("fichier ffmpeg inattendu pour cet ordinateur");
             instRun = true; instGot = 0; instTotal = -1; instErr = null;
         }
         new System.Threading.Thread(() =>
         {
-            try { InstallZip(Updater.Fetch(url, sha, (g, t) => { instGot = g; instTotal = t; })); }
+            try { InstallZip(Updater.Fichier(tag, Asset, 300L * 1024 * 1024, (g, t) => { instGot = g; instTotal = t; })); }
             catch (Exception e) { instErr = e.Message; }
             finally { instRun = false; }
         }) { IsBackground = true }.Start();
@@ -260,24 +259,16 @@ class VideoExport
     void InstallZip(byte[] data)
     {
         string exe = IsWindows ? "ffmpeg.exe" : "ffmpeg", dir = FfDir, bin = Path.Combine(dir, exe);
+        Dictionary<string, byte[]> l = LireZip(data, exe);   // tout est lu et contrôlé avant d'écrire quoi que ce soit
         Directory.CreateDirectory(dir);
-        bool found = false;
-        using (MemoryStream ms = new MemoryStream(data))
-        using (ZipArchive z = new ZipArchive(ms, ZipArchiveMode.Read))
-            foreach (ZipArchiveEntry e in z.Entries)
-            {
-                // nom seul (jamais de chemin) : le programme et les textes de licence
-                string n = e.FullName.Substring(e.FullName.LastIndexOfAny(new[] { '/', '\\' }) + 1);
-                bool isExe = n.Equals(exe, StringComparison.OrdinalIgnoreCase);
-                if (!isExe && !n.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) continue;
-                string dst = Path.Combine(dir, isExe ? exe : n), part = dst + ".part";
-                using (Stream s = e.Open()) using (FileStream f = File.Create(part)) s.CopyTo(f);
-                if (File.Exists(dst)) File.Delete(dst);
-                File.Move(part, dst);
-                if (isExe) found = true;
-            }
-        if (!found) throw new Exception("le zip ne contient pas " + exe);
-        if (!IsWindows) { Updater.Run("/bin/chmod", "755", bin); try { Updater.Run("/usr/bin/xattr", "-c", bin); } catch (Exception) { } }
+        foreach (KeyValuePair<string, byte[]> e in l)
+        {
+            string dst = Path.Combine(dir, e.Key), part = dst + ".part";
+            File.WriteAllBytes(part, e.Value);
+            if (File.Exists(dst)) File.Delete(dst);
+            File.Move(part, dst);
+        }
+        if (!IsWindows) Updater.Run("/bin/chmod", "755", bin);
         // contrôle : ffmpeg doit démarrer sur cet ordinateur
         ProcessStartInfo psi = new ProcessStartInfo(bin, "-hide_banner -version") { UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true, CreateNoWindow = true };
         using (Process p = Process.Start(psi))
@@ -285,5 +276,26 @@ class VideoExport
             p.StandardOutput.ReadToEnd();
             if (!p.WaitForExit(20000) || p.ExitCode != 0) throw new Exception("ffmpeg installé mais il ne démarre pas sur cet ordinateur");
         }
+    }
+
+    // Programme et textes de licence d'un zip ffmpeg (nom seul, jamais de chemin), avec un nombre d'entrées et des tailles bornés
+    public static Dictionary<string, byte[]> LireZip(byte[] data, string exe)
+    {
+        Dictionary<string, byte[]> l = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+        using (MemoryStream ms = new MemoryStream(data))
+        using (ZipArchive z = new ZipArchive(ms, ZipArchiveMode.Read))
+        {
+            if (z.Entries.Count > 200) throw new Exception("zip ffmpeg inattendu : trop de fichiers");
+            foreach (ZipArchiveEntry e in z.Entries)
+            {
+                string n = e.FullName.Substring(e.FullName.LastIndexOfAny(new[] { '/', '\\' }) + 1);
+                bool isExe = n.Equals(exe, StringComparison.OrdinalIgnoreCase);
+                if (!isExe && (!n.EndsWith(".txt", StringComparison.OrdinalIgnoreCase) || n.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)) continue;
+                if (l.ContainsKey(n) || l.Count >= 20) throw new Exception("zip ffmpeg inattendu : fichiers en double ou trop nombreux");
+                using (Stream s = e.Open()) l[isExe ? exe : n] = Securite.LireFlux(s, e.Length, isExe ? 500L * 1024 * 1024 : 2L * 1024 * 1024, 300, null);
+            }
+        }
+        if (!l.ContainsKey(exe)) throw new Exception("le zip ne contient pas " + exe);
+        return l;
     }
 }

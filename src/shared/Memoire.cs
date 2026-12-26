@@ -12,13 +12,26 @@ static class Memoire
     static readonly object Lk = new object();
     static string Fichier(string dir) { return Path.Combine(dir, "memoire.json"); }
 
+    // Copie valide : un vrai objet JSON {at: nombre, data: {texte: texte…}}, analysé par le framework. Un fichier tronqué, ou auquel du
+    // texte a été ajouté, est refusé. Renvoie le JSON réécrit par le framework, ou null
+    static string Verifier(string s)
+    {
+        IDictionary<string, object> o = Securite.Analyser(s) as IDictionary<string, object>;
+        object at, data;
+        if (o == null || o.Count != 2 || !o.TryGetValue("at", out at) || !o.TryGetValue("data", out data)) return null;
+        if (!(at is int || at is long || at is decimal || at is double)) return null;
+        IDictionary<string, object> d = Securite.ObjetTextes(data);
+        if (d == null) return null;
+        try { return Securite.EnJson(new Dictionary<string, object> { { "at", Convert.ToInt64(at) }, { "data", d } }); } catch (OverflowException) { return null; }
+    }
+
     static string Lire(string f)
     {
         try
         {
-            if (!File.Exists(f)) return null;
-            string s = File.ReadAllText(f, Encoding.UTF8).Trim();
-            return s.StartsWith("{\"at\":") && s.EndsWith("}}") ? s : null;   // fichier tronqué : ignoré
+            FileInfo i = new FileInfo(f);
+            if (!i.Exists || i.Length > 256L * 1024 * 1024) return null;
+            return Verifier(File.ReadAllText(f, Encoding.UTF8));
         }
         catch { return null; }
     }
@@ -28,11 +41,13 @@ static class Memoire
 
     public static void Enregistrer(string dir, byte[] corps)
     {
-        string s = Encoding.UTF8.GetString(corps).Trim();
-        if (!s.StartsWith("{\"at\":") || !s.EndsWith("}}")) throw new Exception("Copie des réglages invalide");
+        string s = Verifier(Encoding.UTF8.GetString(corps));
+        if (s == null) throw new Exception("Copie des réglages invalide");
         lock (Lk)
         {
             string f = Fichier(dir), tmp = f + ".tmp";
+            File.WriteAllBytes(tmp, new byte[0]);
+            if (Securite.Prive != null) Securite.Prive(tmp);
             File.WriteAllText(tmp, s, new UTF8Encoding(false));
             if (Lire(f) != null) { File.Copy(f, f + ".bak", true); }
             if (File.Exists(f)) File.Delete(f);
@@ -87,6 +102,7 @@ static class Memoire
                 using (StreamReader s = new StreamReader(f.FullName, Encoding.UTF8)) n = s.ReadBlock(tete, 0, tete.Length);
                 if (!Signature.IsMatch(new string(tete, 0, n))) continue;
                 total += f.Length;
+                Fichiers.Retenir(f.FullName);   // proposé dans les projets récents : la page pourra le rouvrir
                 r.Add(new { name = f.Name, path = f.FullName, at = (long)(f.LastWriteTimeUtc - new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc)).TotalMilliseconds, text = File.ReadAllText(f.FullName, Encoding.UTF8) });
             }
             catch { }

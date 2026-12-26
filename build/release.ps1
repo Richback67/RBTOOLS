@@ -36,9 +36,23 @@ if ($en.Success) { $notes = $notes.Substring(0, $en.Index).TrimEnd() + "`n`n$ins
 else { $notes += "`n`n$instFr" }
 [IO.File]::WriteAllText((Join-Path $out 'NOTES.md'), $notes, (New-Object Text.UTF8Encoding $false))
 
-$hash = Get-ChildItem $out -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name }
-[IO.File]::WriteAllLines((Join-Path $out 'SHA256.txt'), $hash)
+# Empreintes des fichiers, avec le numéro de version : cette liste est signée, et RBTools la compare à ce que GitHub annonce
+$hash = @("# RBTools $ver") + @(Get-ChildItem $out -File | ForEach-Object { '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name })
+[IO.File]::WriteAllText((Join-Path $out 'SHA256.txt'), ($hash -join "`n") + "`n", (New-Object Text.UTF8Encoding $false))
+
+$signes = ''
+if (Test-Path (Join-Path $PSScriptRoot 'cle-maj.txt')) {
+  $pfx = Join-Path $env:USERPROFILE '.rbtools\signature-rbtools.pfx'
+  if (-not (Test-Path $pfx)) { throw "Clé de signature absente de cet ordinateur ($pfx) : copiez-la depuis l'autre poste. Sans signature, RBTools refuserait cette version." }
+  $x = New-Object Security.Cryptography.X509Certificates.X509Certificate2($pfx, (Read-Host 'Mot de passe de la clé de signature' -AsSecureString))
+  $rsa = [Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($x)
+  $p = $rsa.ExportParameters($false)
+  if (([Convert]::ToBase64String($p.Modulus) + '|' + [Convert]::ToBase64String($p.Exponent)) -ne (Get-Content (Join-Path $PSScriptRoot 'cle-maj.txt') -Raw).Trim()) { throw 'Cette clé ne correspond pas à build\cle-maj.txt' }
+  $sig = $rsa.SignData([IO.File]::ReadAllBytes((Join-Path $out 'SHA256.txt')), [Security.Cryptography.HashAlgorithmName]::SHA256, [Security.Cryptography.RSASignaturePadding]::Pkcs1)
+  [IO.File]::WriteAllText((Join-Path $out 'SHA256.txt.sig'), [Convert]::ToBase64String($sig), [Text.Encoding]::ASCII)
+  $signes = ', SHA256.txt, SHA256.txt.sig'
+} else { Write-Warning "Version non signée : lancez build\cle-signature.ps1 une fois pour créer la clé des mises à jour." }
 
 Write-Output ""
 Write-Output "Release $ver prête dans $out"
-Write-Output "Sur GitHub : Releases > Draft a new release > tag v$ver > coller NOTES.md > joindre RBTools.exe, RBTools-mac.tar.gz et les zips ffmpeg-*.zip (jamais un ffmpeg.exe nu) > Publish."
+Write-Output "Sur GitHub : Releases > Draft a new release > tag v$ver > coller NOTES.md > joindre RBTools.exe, RBTools-mac.tar.gz, les zips ffmpeg-*.zip (jamais un ffmpeg.exe nu)$signes > Publish."

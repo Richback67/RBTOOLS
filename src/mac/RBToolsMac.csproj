@@ -16,12 +16,16 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../shared/AppInfo.cs" Link="AppInfo.cs" />
+    <Compile Include="../shared/Securite.cs" Link="Securite.cs" />
+    <Compile Include="../shared/Canal.cs" Link="Canal.cs" />
+    <Compile Include="../shared/Coffre.cs" Link="Coffre.cs" />
     <Compile Include="../shared/Atem.cs" Link="Atem.cs" />
     <Compile Include="../shared/Live.cs" Link="Live.cs" />
     <Compile Include="../shared/Updater.cs" Link="Updater.cs" />
     <Compile Include="../shared/Tablet.cs" Link="Tablet.cs" />
     <Compile Include="../shared/Ptz.cs" Link="Ptz.cs" />
     <Compile Include="../shared/Tally.cs" Link="Tally.cs" />
+    <Compile Include="../shared/RopPreview.cs" Link="RopPreview.cs" />
     <Compile Include="../shared/Memoire.cs" Link="Memoire.cs" />
     <Compile Include="../shared/Ndi.cs" Link="Ndi.cs" />
     <Compile Include="../shared/Feedback.cs" Link="Feedback.cs" />

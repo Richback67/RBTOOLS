@@ -58,7 +58,8 @@ On launch, RBTools shows a home screen to choose the tool. The **RBTOOLS** logo,
 6. **Audio** (live): Fairlight or classic mixer, faders, OFF / ON / AFV, balance, master
 7. **Cameras** (live): control of Blackmagic cameras (iris, focus, zoom, gain, white balance, lift / gamma / gain, contrast, saturation)
    - **Camera type per input**: Blackmagic (settings received over the SDI return), **Panasonic PTZ** or **Sony PTZ**. An ATEM Camera Control Panel (or ATEM Software Control) then controls the PTZ like a Blackmagic camera: Panasonic HTTP commands (`aw_ptz` / `aw_cam`) or Sony VISCA over IP (UDP 52381). Camera ID = ATEM input number.
-   - Optional **user name and password** per camera (HTTP Basic or Digest), stored in clear in the project file.
+   - Optional **username and password** per camera, with a choice of **link**: *HTTPS* (recommended; on the first test, RBTools shows the camera's certificate and asks whether to accept it), *HTTP without username*, or *HTTP Digest* for a camera without HTTPS. RBTools never sends a username over HTTP Basic. Same setting for Panasonic AW tally.
+   - Passwords and stream keys are not in the project file: see [Passwords and keys](#passwords-and-keys).
 8. **Tally** (live): the switcher's red (on air) and green (preview) are sent over the network to cameras, CCUs and ROPs. For each device: IP address, followed input, colours taken and M/Es that count. TSL UMD 5.0 over UDP (Panasonic AK-UCX100, AK-UCU700 / 710, AK-HRP1010, recent AW-UE, or any TSL 5.0 receiver) or Panasonic AW HTTP commands. Keyers, transitions, SuperSource and an M/E used in another one are taken into account. Test buttons for each device.
 9. Export & send: XML for ATEM Software Control, CSV list, network send (UDP 9910)
 
@@ -109,7 +110,7 @@ During cabling, rename ATEM and Videohub inputs and outputs from a tablet, witho
 
 **Switching** (if the PC allows it: Tablet › "Allow switching"): routing of the router (optional **TAKE**), recalling presets, multiview windows and layout, reading back the actual state.
 
-**Security**: nothing listens on the network until access is enabled on the PC; tablets must be paired (permanent QR code or 6-digit code); sending to hardware and switching are off by default and have their own permissions; plain HTTP on the local network — use it on the production network, not on public Wi-Fi.
+**Security**: nothing listens on the network until access is enabled on the PC; tablets must be paired (permanent QR code or 6-digit code); the 6-digit code works only once and a device that gets it wrong 5 times must wait; sending to hardware and switching are off by default and have their own permissions; exchanges with the tablet are encrypted, but the page itself is served over plain HTTP: use it on the production network, not on public Wi-Fi. After updating RBTools, reload the page on the tablets.
 
 **Printable poster**: in the Tablet window, enter the Wi-Fi name and password, then **Print the poster**: an A4 page with the Wi-Fi QR code, the RBMagic QR code and instructions, in the RBTools language.
 
@@ -187,14 +188,22 @@ On Windows, keep `RBTools.exe` in a personal folder (Desktop, Documents…): the
 
 ### macOS 12 or later (Intel, and Apple Silicon via Rosetta)
 1. Download `RBTools-mac.tar.gz`, double-click it, then drag **RBTools.app** into Applications.
-2. First launch: **right-click > Open**, because the application is not signed by Apple. If macOS blocks it: *System Settings > Privacy & Security > Open Anyway*, or in Terminal:
-   ```sh
-   xattr -cr /Applications/RBTools.app
-   ```
+2. First launch: **right-click > Open**, because the application is not signed by Apple. If macOS blocks it: *System Settings > Privacy & Security > Open Anyway*. Do not use a Terminal command to get around this check.
 3. On Apple Silicon, accept the **Rosetta** installation if macOS offers it.
 4. Allow **local network access** when macOS asks: it is needed to reach the switcher and the router.
 
 The application opens in Chrome or Edge if installed (recommended), otherwise in Safari. It has no Dock icon: to close it, use **Quit RBTools** on the home screen. Otherwise it closes by itself 20 minutes after its window is closed.
+
+---
+
+## Passwords and keys
+
+Camera passwords, stream keys and SRT passwords are not written in projects. The file only holds a reference; the secret is kept in a vault encrypted by the system (Windows: DPAPI; Mac: key in the Keychain), on the computer where it was typed.
+
+- **On another computer**, type them again once.
+- **Old projects**: their unencrypted passwords are read when opened and removed from the file the next time you save. Copies already sent or backed up still contain them: change those passwords if the files have circulated.
+- **Web Presenter**: its network protocol is not encrypted. RBTools asks for your agreement, per device and at each launch, before sending a key or password. Otherwise, type them over USB with Blackmagic Web Presenter Setup.
+- The browser version does not save keys or passwords.
 
 ---
 
