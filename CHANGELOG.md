@@ -2,7 +2,7 @@
 
 Numérotation `MAJEUR.MINEUR.CORRECTIF` : le deuxième chiffre augmente avec les nouveautés, le troisième pour les corrections seules. Le numéro de la version en cours est dans `version.json`.
 
-## Prochaine version (numéro et date à compléter)
+## 3.0.3 (2026-12-26)
 
 Corrections de sécurité, à la suite d'un audit.
 
@@ -17,6 +17,7 @@ Corrections de sécurité, à la suite d'un audit.
 - **Caméras et tally Panasonic** : nouvelle liaison HTTPS. Une caméra protégée par mot de passe demande de choisir HTTPS, ou HTTP Digest si elle n'a pas HTTPS.
 - **Web Presenter** : RBTools demande un accord avant d'envoyer une clé, car l'appareil n'a pas de liaison chiffrée. L'envoi du projet ne peut plus être écrasé par les anciens réglages de l'appareil.
 - **Tablette** : échanges chiffrés, code à 6 chiffres à usage unique, attente par appareil après 5 codes faux au lieu d'un blocage de tout le monde. Sans l'autorisation d'envoi, une tablette ne peut plus modifier les labels d'un appareil en direct. Rechargez la page sur les tablettes après la mise à jour.
+- **Preview ROP (bêta)**, onglet Tally : l'appui sur PREVIEW d'un ROP Panasonic, reçu par le réseau, envoie la caméra sur l'écran de l'ingénieur vision (aux ATEM ou sortie Videohub). Panasonic ne publie pas le format du message et la fonction n'a pas encore été validée sur un vrai ROP : à essayer hors antenne.
 
 ## 🇬🇧 English
 
@@ -33,6 +34,7 @@ Security fixes, following an audit.
 - **Panasonic cameras and tally**: new HTTPS link. A password-protected camera asks you to choose HTTPS, or HTTP Digest if it has no HTTPS.
 - **Web Presenter**: RBTools asks for your agreement before sending a key, as the device has no encrypted link. Sending the project can no longer be overwritten by the device's old settings.
 - **Tablet**: encrypted exchanges, single-use 6-digit code, and a per-device wait after 5 wrong codes instead of locking everyone out. Without permission to send, a tablet can no longer change the labels of a live device. Reload the page on the tablets after the update.
+- **Preview ROP (beta)**, Tally tab: pressing PREVIEW on a Panasonic ROP, received over the network, sends the camera to the vision engineer's monitor (ATEM aux or Videohub output). Panasonic does not publish the message format and the feature has not been validated on a real ROP yet: try it off air.
 
 ## 3.0.2 (2026-12-17)
 
